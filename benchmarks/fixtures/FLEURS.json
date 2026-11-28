@@ -1,0 +1,59 @@
+{
+  "schema": "OpenCC.BundledFleursBenchmarkFixtures/1",
+  "dataset": "https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "recordings": [
+    {
+      "file": "fleurs-ar-eg.wav",
+      "config": "ar_eg",
+      "sourceSplit": "test",
+      "sourceSentenceId": 1773,
+      "sourceFile": "13811922940508003061.wav",
+      "sourceArchive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ar_eg/audio/test.tar.gz",
+      "sourceSha256": "8ea3feeea8c7bc6ebfe09c2e3d062194b6109cffd18b94abc6db8a60c57c25e9",
+      "wavSha256": "64ce5ece02eb92f301925f843826159c429e671d6732851899e813f58402945e",
+      "pcmSha256": "f5bb195a1cb093a9342fa6ba442ff3dc5bc9ce209ce8a35e748d78442313a238",
+      "samples": 176000,
+      "bytes": 352078,
+      "benchmarkRoutes": [
+        "compare20.v2.cohere-arabic",
+        "incomplete.b2e1f490b0e29430",
+        "incomplete.windows-gpu.cohere-arabic.02bd1179c0c43fe2.rtx4090-cuda-graph"
+      ]
+    },
+    {
+      "file": "fleurs-ru-ru.wav",
+      "config": "ru_ru",
+      "sourceSplit": "test",
+      "sourceSentenceId": 1857,
+      "sourceFile": "2668014690611039917.wav",
+      "sourceArchive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ru_ru/audio/test.tar.gz",
+      "sourceSha256": "7283bbc65f7881909fe3769800d7f750240ca4d93e085baf5d66e14b63180ee5",
+      "wavSha256": "babc0dc1117b4c074be8076d2396ba204e1ddab7f5302aa3865ffd27cfc9ac81",
+      "pcmSha256": "33afce33f0050792242b4009d4c99b7292dd36117455b447cd324c8b40c5dda7",
+      "samples": 175680,
+      "bytes": 351438,
+      "benchmarkRoutes": [
+        "compare20.v2.gigaam-v3",
+        "incomplete.7b08bfa47819ea4b",
+        "incomplete.windows-gpu.gigaam-v3.fd972428f1280cd8"
+      ]
+    },
+    {
+      "file": "fleurs-en-us-sensevoice.wav",
+      "config": "en_us",
+      "sourceSplit": "test",
+      "sourceSentenceId": 1852,
+      "sourceFile": "17991438134494400884.wav",
+      "sourceArchive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/audio/test.tar.gz",
+      "sourceSha256": "34541569e0ec86181ce3b7200c8877aefe2cc8c3019ee9c6739f59b9777a8fd3",
+      "wavSha256": "767d6da1b7a7b48afa8db67eff8dbd59beab919add03fde16055fb72e76cfe74",
+      "pcmSha256": "91f7d891bb51fcd03d887739ea732a7b2617eb1f7a48b336f81b440220356edd",
+      "samples": 410880,
+      "bytes": 821804,
+      "benchmarkRoutes": [
+        "asr-remaining-app1.sensevoice"
+      ]
+    }
+  ]
+}

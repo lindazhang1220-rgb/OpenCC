@@ -5,6 +5,7 @@ import json
 from math import isclose, isfinite
 from pathlib import Path
 from statistics import median
+import wave
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -371,6 +372,30 @@ def check_phases(observations, metrics):
             equal(route, "upstream inference", phases["upstreamNativeSeconds"], sample["upstreamNativeApiSeconds"])
 
 
+def check_bundled_fleurs(observations):
+    directory = ROOT / "benchmarks/fixtures"
+    manifest = json.loads((directory / "FLEURS.json").read_bytes())
+    if manifest["schema"] != "OpenCC.BundledFleursBenchmarkFixtures/1":
+        raise ValueError("Unexpected bundled FLEURS fixture format")
+    files = {file.name for file in directory.glob("*.wav")}
+    rows = {row["file"]: row for row in manifest["recordings"]}
+    if files != rows.keys() or len(files) != 3:
+        raise ValueError("Expected the three bundled FLEURS WAVs")
+    for name, row in rows.items():
+        path = directory / name
+        if path.stat().st_size != row["bytes"] or hashlib.sha256(path.read_bytes()).hexdigest() != row["wavSha256"]:
+            raise ValueError(f"{name}: bundled fixture SHA-256 differs")
+        with wave.open(str(path), "rb") as wav:
+            if (wav.getframerate(), wav.getnchannels(), wav.getsampwidth(), wav.getnframes()) != (16000, 1, 2, row["samples"]):
+                raise ValueError(f"{name}: expected pinned mono 16 kHz PCM16")
+            if hashlib.sha256(wav.readframes(wav.getnframes())).hexdigest() != row["pcmSha256"]:
+                raise ValueError(f"{name}: bundled PCM SHA-256 differs")
+        used_by = sorted(route for route, obs in observations.items() if obs.get("inputSha256") == row["wavSha256"])
+        if not used_by or used_by != row["benchmarkRoutes"]:
+            raise ValueError(f"{name}: fixture does not match its recorded benchmark routes")
+    print(f"{len(files)} bundled FLEURS benchmark WAVs checked")
+
+
 def main():
     data = load("benchmark-observations.json")
     summary = load("benchmark-metrics.json")
@@ -392,6 +417,7 @@ def main():
         check_campaigns(row)
         pairs += len(samples)
         comparable += check_profile(row, metrics[key])
+    check_bundled_fleurs(observations)
     check_window_recipes(observations)
     check_phases(observations, metrics)
     check_compatibility_libraries(routes, observations)

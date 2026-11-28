@@ -217,6 +217,10 @@ The script verifies the source before extracting audio. For the full recording i
 
 ### Public FLEURS recordings
 
+The exact Arabic, Russian and SenseVoice English WAVs are included in the source archive. Use these files for the corresponding recorded routes.
+
+[FLEURS WAVs and attribution](../benchmarks/fixtures/README.md) · [Fixture checksums and routes](../benchmarks/fixtures/FLEURS.json)
+
 The Arabic, Russian and SenseVoice English inputs can be rebuilt directly from FLEURS. Use the pinned `test.tar.gz` file for the chosen language. The script reads the named float32 recording from the archive, checks its SHA-256, and checks the reconstructed benchmark WAV before writing it. Install NumPy to run the conversion. [FLEURS by Conneau et al., Google, 2022](https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ```sh
@@ -255,7 +259,7 @@ ASR real-time factor is the ratio of inference duration to audio duration. Compa
 
 ### Check the published calculations
 
-From the repository root, run `python3 benchmarks/verify_metrics.py` with Python 3.9 or newer. The checker recomputes medians, time reduction, speech and subtitle real-time factors and translation throughput from the per-run JSON. It verifies the published Metal RTFs against the selected SDK's three-run data and checks the CPU, CUDA and Metal rows in the public benchmark and release tables, plus the Windows CPU highlights in the README and release notes. Historical matched ASR rows with explicit call counts are checked for the same number of calls. The command needs no model downloads. Repeating the underlying inference measurements requires the exact fixtures and runtimes identified in the observations.
+From the repository root, run `python3 benchmarks/verify_metrics.py` with Python 3.9 or newer. The checker recomputes medians, time reduction, speech and subtitle real-time factors and translation throughput from the per-run JSON. It verifies the published Metal RTFs against the selected SDK's three-run data and checks the CPU, CUDA and Metal rows in the public benchmark and release tables, plus the Windows CPU highlights in the README and release notes. Historical matched ASR rows with explicit call counts are checked for the same number of calls. The command also checks the bundled FLEURS WAVs against the recorded input hashes. The command needs no model downloads. Repeating the underlying inference measurements requires the exact fixtures and runtimes identified in the observations.
 
 ## Source-engine baselines
 
