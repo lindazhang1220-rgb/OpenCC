@@ -2,6 +2,9 @@
 
 This staging tree binds its file inventory to the sealed 1.0.0 source ZIP in SOURCE-BASELINE.json. It contains the independent Windows and macOS UI source, selected host adapters and installation logic. OpenCC's own source code uses the [Apache License, Version 2.0](LICENSE). A complete installer build also needs the platform dependencies in PACKAGING-INPUTS.json.
 
+The Git checkout preserves the checked-in bytes of generated
+assets and other release inputs. Cloning and extracting a source archive use the same inputs.
+
 ## UI build
 
 Install Node.js 24.14.1 and Cargo for your platform. Windows native builds use Rust 1.98.1 on x64 with MSVC and the Windows SDK. macOS native builds use Rust 1.90.0 on Apple Silicon with Xcode command-line tools. Run from the checkout root.
