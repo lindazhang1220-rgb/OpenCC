@@ -1,0 +1,142 @@
+{
+  "schema": "OpenCC.SelectedMetalTaskHostProfiles/1",
+  "installerSha256": "e5bb4806b72ed27e94dcd6ab051952474cff1022d2ed500bc458ca857d8535b8",
+  "catalogueSha256": "89421d8ae9480a09975907a13728e874d278a7621fe89f8c6ec163401f622c0c",
+  "profiles": {
+    "macos-aarch64.whisper_cpp.large-v3-turbo.m5-mel-beam": {
+      "model": "large-v3-turbo",
+      "task": "asr",
+      "backend": "metal",
+      "threads": 4,
+      "weightSha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+      "librarySha256": "f7412a34f41cfcd919a97f0d76b19617ac2eeeaab09114f5942f62c672b507e9",
+      "sdkManifestSha256": "b90269f9afc72d6f91af03519e7175d8d3e1cc724d1ac449963e2ca0f916076e"
+    },
+    "macos-aarch64.metal.parakeet-t372.aeee01e000529979.m5-gates": {
+      "model": "parakeet",
+      "task": "asr",
+      "backend": "metal",
+      "threads": 8,
+      "weightSha256": "5859f77944efcd8eafa23a6350731960b2b55b2203df51f319665c807d802cc7",
+      "librarySha256": "9353170afe7fe72e37b1061675f36ed27defe4fff5330b1ec0dbfbd24e2bfa21",
+      "sdkManifestSha256": "2ee59cdd28ea7cd6b64f870d715fcdbff25f99dee2ac3932934c6369091ce324"
+    },
+    "incomplete.7aa78959681e349f": {
+      "model": "canary",
+      "task": "asr",
+      "backend": "metal",
+      "threads": 8,
+      "weightSha256": "224f83d1bc487b3303b495a7d6874912fdece93de19d1a04b550829c30a5d289",
+      "librarySha256": "a4ff2128574034b5c3704cc39dafa87cf495e1965cfebfd3219178d11b545cc5",
+      "sdkManifestSha256": "8a39ce478a908fe534cd4d5212bf1f1691728d41671789d79b688efae121bc19"
+    },
+    "incomplete.d7b77423f390f40c": {
+      "model": "cohere",
+      "task": "asr",
+      "backend": "metal",
+      "threads": 4,
+      "weightSha256": "931916663432fd895423a4291a8400221802b288967ca2d435fc5e3141c9e71e",
+      "librarySha256": "6c5aaeaf1a91bba27751f1daa1bc0ad736a49af7bf666475fc5b90c18035c9dc",
+      "sdkManifestSha256": "2a508f52c3873dd35b13bc1273a3a095411c920404e4b4d1d5ed015aa9518913"
+    },
+    "incomplete.b2e1f490b0e29430": {
+      "model": "cohere-arabic",
+      "task": "asr",
+      "backend": "metal",
+      "threads": 4,
+      "weightSha256": "910de5c9c57f9fd8a280e1701f9cd96f63768878c1ca9e4ecf23638a5e0fef16",
+      "librarySha256": "6c5aaeaf1a91bba27751f1daa1bc0ad736a49af7bf666475fc5b90c18035c9dc",
+      "sdkManifestSha256": "0659e02ab275ed571faed394c51c56e8c31f01657c0be0a3362f5c7ffc915f7b"
+    },
+    "incomplete.7b08bfa47819ea4b": {
+      "model": "gigaam-v3",
+      "task": "asr",
+      "backend": "metal",
+      "threads": 4,
+      "weightSha256": "9ccce4750dc813a493d96ca15ee251712bedec15ac9a02fa3d2bd732f08ae5eb",
+      "librarySha256": "cbd95e8e555a0ac1e4df6004a4abd8301bf0851eae7c2b0e5189592d7bd95c93",
+      "sdkManifestSha256": "99ef0264fa413a258bfb7ef915bd57578e80a996a903382785af6796aeddc669"
+    },
+    "incomplete.2694baef76ad571b.m5-qwen06-adaptive-kv": {
+      "model": "qwen06",
+      "task": "asr",
+      "backend": "metal",
+      "threads": 8,
+      "weightSha256": "6c44ec2fb4cee513892d7863c1fcc3ea6b699ffa4d899b0ef4ab19956d9544f7",
+      "librarySha256": "7d5e8f9230c63d90fe1989798268ff0ce5bf247a8cd14974bfadb3697c090752",
+      "sdkManifestSha256": "228d564e547a8f5d8cf4e5d064a238c6c84a1681aa0af2bab1ea78dde3c2cdad"
+    },
+    "incomplete.4a96e8dd75481970.m5-orukeet-gates": {
+      "model": "orukeet",
+      "task": "asr",
+      "backend": "metal",
+      "threads": 8,
+      "weightSha256": "93ce19c6d8244acbfea980eeaf970531d4f216171578ef8e041dcc2d070a45bd",
+      "librarySha256": "562a197d247f4e54b8f40b9ab6e90f77adbbed0e0b33687f31360ff137d15572",
+      "sdkManifestSha256": "19970d6f513ebb0e981e08d3704b43ae729072513786d5af4ef53b1a6ead3cd2"
+    },
+    "incomplete.db8426a5110e7cdf": {
+      "model": "qwen17",
+      "task": "asr",
+      "backend": "metal",
+      "threads": 0,
+      "weightSha256": "bf304b009cc7eca79283056f787b44c952d24ac22cec787b39732bba3c23c13c",
+      "librarySha256": "fcb54f713e3ccdf3427bd1db25146b07a53c739d00cbe8253b3fa4916f32b1c4",
+      "sdkManifestSha256": "070c2dcefc669ad2eaaee6b075109a5add000b7f1ef511353fc53508cef8904a"
+    },
+    "incomplete.775c5e7793450039": {
+      "model": "index2b",
+      "task": "mt",
+      "backend": "metal",
+      "threads": 4,
+      "weightSha256": "a09d287f41d297206947a2e51acc29dd03c8b22356111fdb1e289c0c97c173f3",
+      "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+      "sdkManifestSha256": "1d4926d0ea8a13c2bafae025da15d4860c7de8f3cecd4a837d17ff9c625541f3"
+    },
+    "incomplete.6c48fac7b7b6ce55": {
+      "model": "index9b",
+      "task": "mt",
+      "backend": "metal",
+      "threads": 4,
+      "weightSha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+      "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+      "sdkManifestSha256": "f652ddafa5d50703e198e70668b7a057ce540d3d43572748c6265ed23a1406d8"
+    },
+    "incomplete.3daaa6261a5e52bf": {
+      "model": "hy1.8b",
+      "task": "mt",
+      "backend": "metal",
+      "threads": 4,
+      "weightSha256": "5c3fe0b1408a5ceb0143184ef247b11b579c525f4b02b060e6c851bb76fef1a4",
+      "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+      "sdkManifestSha256": "35856f6bd8af779c3be6f9a5efb21639d244ad06f77f7a9f705d7319794108f0"
+    },
+    "incomplete.2b91910b09f65d45": {
+      "model": "hy7b",
+      "task": "mt",
+      "backend": "metal",
+      "threads": 4,
+      "weightSha256": "58b3ad55dd6f6fa08c695cddc34fb5f8f708a844f78ae10508071914b0ed67c0",
+      "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+      "sdkManifestSha256": "c16757431b0b315ca190602f2eb2ec2f2ab99c0e8bc243221e85b48efdafe6c4"
+    },
+    "incomplete.7173ae175de141e3": {
+      "model": "tg4b",
+      "task": "mt",
+      "backend": "metal",
+      "threads": 4,
+      "weightSha256": "3235e61dca7eff224c59becaa525cee28e0fb6d705b8af8d3fafdb12bcff6d34",
+      "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+      "sdkManifestSha256": "1fb99e5714d6ab5a3da55b9f22811cfda9aae37e08cdf79b4a05dbd9e03eaa22"
+    },
+    "incomplete.85a40440e5261ce0": {
+      "model": "tg12b",
+      "task": "mt",
+      "backend": "metal",
+      "threads": 4,
+      "weightSha256": "f02d7086c23eedccf9ce2ca837bcea6055d9af3cbe8da18ea5f489b86fe680d1",
+      "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+      "sdkManifestSha256": "1fb99e5714d6ab5a3da55b9f22811cfda9aae37e08cdf79b4a05dbd9e03eaa22"
+    }
+  }
+}

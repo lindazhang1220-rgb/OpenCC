@@ -82,6 +82,23 @@ def duration(row):
     return row["inputSeconds"] if row["task"] == "asr" else (row["input"]["endMs"] - row["input"]["startMs"]) / 1000
 
 
+def runtime_profile(profile, row, recorded):
+    if recorded or row["backend"] != "metal":
+        return profile
+    selected = read(ROOT / "benchmarks/taskhost-selected-metal-profiles.json")
+    identity = selected_identity(row)
+    require(selected["schema"] == "OpenCC.SelectedMetalTaskHostProfiles/1" and
+            selected["installerSha256"] == identity["releaseAssetSha256"] and
+            selected["catalogueSha256"] == identity["catalogueSha256"],
+            "Selected Metal profile bindings belong to a different installer")
+    bound = selected["profiles"].get(row["route"])
+    if bound is None:
+        return profile
+    require(all(bound[key] == profile[key] for key in ("model", "task", "backend", "threads", "weightSha256")),
+            "Selected Metal profile changes the recorded request or weight")
+    return {**profile, **bound}
+
+
 def check_wav(path, row):
     pin(path, row["inputSha256"])
     with wave.open(str(path), "rb") as wav:
@@ -118,6 +135,7 @@ def prepare(args, profile, row):
     pin(catalog, identity["catalogueSha256"])
     entries = read(catalog)["entries"]
     if not args.recorded:
+        profile = runtime_profile(profile, row, False)
         entry = exact_one((e for e in entries if e["id"] == profile["entry"]), "Route is absent from selected catalogue")
         require(entry["delivery_ready"] and entry["profile"]["accepted"] and profile_matches(entry["profile"], profile),
                 "Selected catalogue profile differs from the measured recipe")
@@ -274,6 +292,7 @@ def run(args, profile, row):
                     host.kill()
                     host.wait()
     require(host.returncode == 0, f"TaskHost exited with code {host.returncode}. See {output}.")
+    profile = runtime_profile(profile, row, launch["recorded"])
     transcript = verify_trace(SimpleNamespace(request=request_path, frames=frames, observations=observations),
                               profile, row)
     write(output / "result.json", transcript)
@@ -319,6 +338,11 @@ def main():
         elif args.action == "run":
             print(json.dumps(run(args, profile, row), ensure_ascii=False, indent=2))
         else:
+            launch = args.frames.with_name("launch.json")
+            if launch.is_file():
+                metadata = read(launch)
+                require(metadata["route"] == args.route, "Launch route differs")
+                profile = runtime_profile(profile, row, metadata["recorded"])
             print(json.dumps(verify_trace(args, profile, row), ensure_ascii=False, indent=2))
     except (OSError, ValueError, KeyError, TypeError, wave.Error, subprocess.SubprocessError) as exc:
         parser.exit(1, f"{exc}\n")
