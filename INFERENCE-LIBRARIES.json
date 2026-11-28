@@ -1,0 +1,191 @@
+{
+  "schema": "opencc.precompiled-inference-libraries/1",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "benchmarks/mt-source/lib/macos-arm64/libbenchmark-mt-source.dylib",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "role": "benchmark-source-arm",
+      "sha256": "bec39f27f5b8d127e79e3eb47e4ed59f487b6e6efff69041ea88cffdcd3c6ea9",
+      "bytes": 190912,
+      "origin": "benchmarks/mt-source/SOURCE-IDENTITY.json",
+      "notices": [
+        "LICENSE",
+        "benchmarks/mt-source/LICENSE.llama.cpp"
+      ]
+    },
+    {
+      "path": "benchmarks/mt-source/lib/windows-x64/opencc-benchmark-mt-source.dll",
+      "bytes": 179200,
+      "sha256": "0dba361e2c8559cc79cd64baac98a61152ae03ddd18e3472afbdf6d0c9cd8e6e",
+      "platform": "windows-x64",
+      "backend": "cpu,cuda",
+      "role": "benchmark-source-arm",
+      "origin": "benchmarks/mt-source/WINDOWS-SOURCE-IDENTITY.json",
+      "notices": [
+        "LICENSE",
+        "benchmarks/mt-source/LICENSE.llama.cpp"
+      ]
+    },
+    {
+      "path": "engines/macos-arm64/metal/qwen-swift/libopencc_engine.0.1.0.dylib",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "role": "Qwen Swift public ABI",
+      "bytes": 538552,
+      "sha256": "fcb54f713e3ccdf3427bd1db25146b07a53c739d00cbe8253b3fa4916f32b1c4",
+      "origin": "engines/MANIFEST.json",
+      "notices": [
+        "engines/licenses/audio.cpp-Apache-2.0.txt",
+        "engines/licenses/cJSON-MIT.txt",
+        "engines/licenses/LibYAML-MIT.txt"
+      ],
+      "selectedCatalogueBindings": [
+        {
+          "entry": "macos-aarch64.metal.qwen-swift.c6de32e846ba0932.1f046ffc27b9251c96d30455ab9f6589ac987530f5d35c64460b80412bf992ea.f1d7df58aa482c0d",
+          "path": "public/versions/fcb54f713e3ccdf3427bd1db25146b07a53c739d00cbe8253b3fa4916f32b1c4/lib/libopencc_engine.0.1.0.dylib",
+          "kind": "sdk"
+        }
+      ]
+    },
+    {
+      "path": "engines/windows-x64/cpu/diarization/libopencc_engine.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Diarization public ABI",
+      "bytes": 870162,
+      "sha256": "0f3d23336c1e1ef655e53164928a6f339155ec58e8d23bd08b9d9e7f823afe83",
+      "origin": "engines/MANIFEST.json",
+      "notices": [
+        "engines/licenses/audio.cpp-Apache-2.0.txt",
+        "engines/licenses/cJSON-MIT.txt",
+        "engines/licenses/LibYAML-MIT.txt",
+        "engines/licenses/diarize-MIT.txt",
+        "engines/licenses/GCC-Runtime-Library-Exception.txt",
+        "engines/licenses/GPL-3.0.txt",
+        "engines/licenses/winpthreads-COPYING.txt"
+      ],
+      "selectedCatalogueBindings": [
+        {
+          "entry": "windows-x86_64.cpu.diar_c98_ort.b39e3270cabb443f.f42c3131c09bf20a7eb7a0a51ddcf4d84d49c6a86425e12538c075afe72e0765",
+          "path": "public/versions/0f3d23336c1e1ef655e53164928a6f339155ec58e8d23bd08b9d9e7f823afe83/bin/libopencc_engine.dll",
+          "kind": "sdk"
+        }
+      ]
+    },
+    {
+      "path": "engines/windows-x64/cpu/whisper/libopencc_engine.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Whisper ASR public ABI",
+      "bytes": 1011376,
+      "sha256": "6dce3fe7a7f5c94ef14e387a4afbc670b32b929bed333f2ec440ab7b50b78f36",
+      "origin": "engines/MANIFEST.json",
+      "notices": [
+        "engines/licenses/audio.cpp-Apache-2.0.txt",
+        "engines/licenses/cJSON-MIT.txt",
+        "engines/licenses/LibYAML-MIT.txt",
+        "engines/licenses/GCC-Runtime-Library-Exception.txt",
+        "engines/licenses/GPL-3.0.txt",
+        "engines/licenses/winpthreads-COPYING.txt",
+        "engines/licenses/OpenBLAS-LICENSE.txt",
+        "engines/licenses/LAPACK-LICENSE.txt",
+        "engines/licenses/whisper.cpp-MIT.txt",
+        "engines/licenses/OpenAI-Whisper-MIT.txt"
+      ],
+      "selectedCatalogueBindings": [
+        {
+          "entry": "windows-x86_64.cpu.whisper_cpp.54f5c4c24a66d9c7.0dbc4e57d22ff6575f8513994b031e28599da084c3d3a5a67468463ad1477a47.d0b7951b944faf45",
+          "path": "public/versions/6dce3fe7a7f5c94ef14e387a4afbc670b32b929bed333f2ec440ab7b50b78f36/bin/libopencc_engine.dll",
+          "kind": "sdk"
+        },
+        {
+          "entry": "compare20.v2.large-v3-turbo",
+          "path": "closure/public/libopencc_engine.dll",
+          "kind": "sdk"
+        }
+      ]
+    },
+    {
+      "path": "engines/windows-x64/cuda/silero/libopencc_engine.dll",
+      "platform": "windows-x64",
+      "backend": "cuda",
+      "role": "Silero VAD public ABI",
+      "bytes": 944866,
+      "sha256": "0e01da0d0fbfa85535b4c83f3d38168142f809c2f0dd709a12818bf5d546caef",
+      "origin": "engines/MANIFEST.json",
+      "notices": [
+        "engines/licenses/audio.cpp-Apache-2.0.txt",
+        "engines/licenses/cJSON-MIT.txt",
+        "engines/licenses/LibYAML-MIT.txt",
+        "engines/licenses/whisper.cpp-MIT.txt",
+        "engines/licenses/GCC-Runtime-Library-Exception.txt",
+        "engines/licenses/GPL-3.0.txt",
+        "engines/licenses/winpthreads-COPYING.txt"
+      ],
+      "selectedCatalogueBindings": [
+        {
+          "entry": "windows-x86_64.cuda.silero-whisper927.dedc02311f9ab4f1",
+          "path": "public/versions/0e01da0d0fbfa85535b4c83f3d38168142f809c2f0dd709a12818bf5d546caef/bin/libopencc_engine.dll",
+          "kind": "sdk"
+        }
+      ]
+    },
+    {
+      "path": "engines/windows-x64/cuda/silero/occe-silero-whisper927-cuda.dll",
+      "platform": "windows-x64",
+      "backend": "cuda",
+      "role": "Silero VAD ABI bridge",
+      "bytes": 86528,
+      "sha256": "14e7a9ffb92e7e45c0cda2da46c12b0a8bfa7301f817a8eb6b8a83c67459689c",
+      "origin": "engines/MANIFEST.json",
+      "notices": [
+        "engines/licenses/whisper.cpp-MIT.txt"
+      ],
+      "selectedCatalogueBindings": [
+        {
+          "entry": "windows-x86_64.cuda.silero-whisper927.dedc02311f9ab4f1",
+          "path": "bin/occe-silero-whisper927-cuda.dll",
+          "kind": "sdk"
+        }
+      ]
+    },
+    {
+      "path": "engines/windows-x64/cuda/whisper/libopencc_engine.dll",
+      "platform": "windows-x64",
+      "backend": "cuda",
+      "role": "Whisper ASR public ABI",
+      "bytes": 938344,
+      "sha256": "dcfe38035ff3c39dbd69a840b9af908f3cef268f26e6e2615cab3ae27cd77035",
+      "origin": "engines/MANIFEST.json",
+      "notices": [
+        "engines/licenses/audio.cpp-Apache-2.0.txt",
+        "engines/licenses/cJSON-MIT.txt",
+        "engines/licenses/LibYAML-MIT.txt",
+        "engines/licenses/whisper.cpp-MIT.txt",
+        "engines/licenses/GCC-Runtime-Library-Exception.txt",
+        "engines/licenses/GPL-3.0.txt",
+        "engines/licenses/winpthreads-COPYING.txt"
+      ],
+      "selectedCatalogueBindings": [
+        {
+          "entry": "windows-x86_64.cuda.whisper_cpp.9ed3adddebb51543.839dc7e1ebd7ce86f2e751778541d6183b6cf941acc58bac8cb94f69f2f8f931.61e6afec81ddf0fa",
+          "path": "public/versions/dcfe38035ff3c39dbd69a840b9af908f3cef268f26e6e2615cab3ae27cd77035/bin/libopencc_engine.dll",
+          "kind": "sdk"
+        }
+      ]
+    }
+  ],
+  "completeInferenceRuntime": false,
+  "selectedReleaseIdentity": {
+    "installerSha256": {
+      "windows-x64": "d7965b4c4522ca22ba72e3adb916c1f5e38c9fc6f95e84f23fb5574ce18aa52c",
+      "macos-arm64": "e5bb4806b72ed27e94dcd6ab051952474cff1022d2ed500bc458ca857d8535b8"
+    },
+    "catalogueSha256": {
+      "windows-x64": "51fe93df2cd4aaac401f14c8acf6b61b4fc37800915734500e81414486e47e1c",
+      "macos-arm64": "89421d8ae9480a09975907a13728e874d278a7621fe89f8c6ec163401f622c0c"
+    }
+  }
+}

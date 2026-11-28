@@ -1,0 +1,29 @@
+Additional speech model notices
+
+Fun-ASR-Nano-2512
+FunAudioLLM / FunASR. Standalone Q8_0 GGUF conversion for audio.cpp.
+Original model https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512-hf/tree/854d88f94205cd17d2afdb24332130d86fbe654a
+Publisher conversion https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512-GGUF/blob/ce72677f84900f0dc57f498ace253bfb3c9155b6/fun-asr-nano-2512-q8_0.gguf
+Publisher conversion SHA-256 4d727357574b079b7f43336b2930f39da086ca02f5d8d50872090b4c1c3d5e0a
+Publisher terms FunASR Model Open Source License Agreement v1.1
+https://github.com/modelscope/FunASR/blob/58830eca4012644aac0c3218c3ccc7d98f003fda/MODEL_LICENSE
+
+Parakeet TDT 0.6B v3
+Original by NVIDIA. GGUF conversion and Q8_0 quantization published by Handy Computer.
+Original model https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+Publisher conversion https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf/blob/d8d8c32cb2017c57e5307767343e97870f8a7f53/parakeet-tdt-0.6b-v3-Q8_0.gguf
+Publisher conversion SHA-256 5859f77944efcd8eafa23a6350731960b2b55b2203df51f319665c807d802cc7
+Publisher terms CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+SenseVoiceSmall
+FunAudioLLM / FunASR. Q8_0 audio.cpp export repacked by OpenCC as P235, without requantization.
+Original model https://huggingface.co/FunAudioLLM/SenseVoiceSmall/tree/3847d57b6bdf2dd8875cb1508d2af43d80a16bf7
+Publisher conversion https://huggingface.co/FunAudioLLM/SenseVoiceSmall-GGUF-audiocpp/blob/5c3fcfe748a8714216bc135476d5863084fddb72/sensevoice-small-q8-audiocpp-v1.gguf
+Publisher conversion SHA-256 4dedf169f625437fb336f2959674f399819729a765e184128c0e25a6e16ff0ec
+Publisher terms Source GGUF declares Apache-2.0. Original model has FunASR model terms.
+https://www.apache.org/licenses/LICENSE-2.0
+OpenCC P235 weight SHA-256 b00f0ad6df9dbd1a5fe5bc6ccb6131a77f0bfad2ebec3ff36286c3006539caa8
+
+SenseVoiceSmall original model agreement
+https://github.com/modelscope/FunASR/blob/58830eca4012644aac0c3218c3ccc7d98f003fda/MODEL_LICENSE

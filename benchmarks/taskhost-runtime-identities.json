@@ -1,0 +1,27 @@
+{
+  "schema": "OpenCC.BenchmarkTaskHostRuntimeIdentities/2",
+  "windows-x64": {
+    "releaseAssetSha256": "d7965b4c4522ca22ba72e3adb916c1f5e38c9fc6f95e84f23fb5574ce18aa52c",
+    "runnerSha256": "2f9cb52db7cb38ec541cb134a6adc9349dcbf77913c64ee8b52f4b41e4feba46",
+    "files": {
+      "TaskHostRunner.exe": "2f9cb52db7cb38ec541cb134a6adc9349dcbf77913c64ee8b52f4b41e4feba46",
+      "TaskHostRunner.dll": "13bf02e17d997ff581c326f3b0fe3904f84811bc7044dd2f4d28f3c6e73aca31",
+      "TaskHostRunner.deps.json": "6258260ba1c047ade0ef58a96886511cb44ffcd07571fcf638e6265fbadf074b",
+      "TaskHostRunner.runtimeconfig.json": "089a03f26e7e7601a28dc9278a2c8f742e35e1312640b2cd6ef2fe9c58429dab"
+    },
+    "workerSha256": "3f2f21759001448ac9e784108e5d31945b8eac0782b529ab76c4108bb32f429b",
+    "catalogueSha256": "51fe93df2cd4aaac401f14c8acf6b61b4fc37800915734500e81414486e47e1c"
+  },
+  "macos-arm64": {
+    "releaseAssetSha256": "e5bb4806b72ed27e94dcd6ab051952474cff1022d2ed500bc458ca857d8535b8",
+    "workerSha256": "f5f3aa118d3642b8f280934aa92a9661edbc0e68c38e51c3df89ae5e045edd09",
+    "catalogueSha256": "89421d8ae9480a09975907a13728e874d278a7621fe89f8c6ec163401f622c0c",
+    "runnerSha256": "83f9c8db1ce4968895708430cc1cf22581d91e425830e50f9dbd07dd4f5db095",
+    "files": {
+      "TaskHostRunner": "83f9c8db1ce4968895708430cc1cf22581d91e425830e50f9dbd07dd4f5db095",
+      "TaskHostRunner.dll": "ce8bdbaf41c00d26c920f8b1e5d4b78e32244efd0b4a9df97f4cabafe3ab52e4",
+      "TaskHostRunner.deps.json": "d2e5ad42aeedd38741e45d723c76cb5bcd76295b5e017e356b6a92b15c70fbff",
+      "TaskHostRunner.runtimeconfig.json": "44ad76310b14c3f71b834491619bb2c7763471776600f013fb484fd73962b82c"
+    }
+  }
+}

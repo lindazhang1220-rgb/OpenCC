@@ -1,0 +1,20 @@
+{
+  "schema": "OpenCC.SE.EngineAssets/1",
+  "files": [
+    {
+      "path": "Contents/MacOS/opencc-se-worker",
+      "bytes": 18191360,
+      "sha256": "1cad3b1e13ec49be80552e97260ad86415fcce1bd04427b5d8943f1bb4ac7e2f"
+    },
+    {
+      "path": "Contents/Resources/OpenCC/resources.zip",
+      "bytes": 12779698,
+      "sha256": "5e4092a7aa757cfbeea2b77537d6ecb24ad4eaf5e696c34370e1899c0058b994"
+    },
+    {
+      "path": "Contents/Resources/OpenCC/resources-package.json",
+      "bytes": 340913,
+      "sha256": "1d4e267014e428e7c6b4952bf748955a2f44f86c63112813bb2bc8282897ee9d"
+    }
+  ]
+}

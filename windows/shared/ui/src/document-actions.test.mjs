@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {undoOffer,undoSnapshotMatches,undoConfirmed} from './document-actions.mjs';
+const reply={status:'unknown',payload:{operationId:'op',status:'applied',displayed:true,persisted:false,undoAvailable:true,afterRevision:'after'}};
+const offer=undoOffer('Subtitle Edit',reply,'op','doc');assert.deepEqual(offer,{targetOperationId:'op',documentId:'doc',afterRevision:'after',source:'Subtitle Edit'});
+assert.equal(undoOffer('AutoSubs',reply,'op','doc'),null);
+for(const p of [{...reply.payload,operationId:'other'},{...reply.payload,undoAvailable:false},{...reply.payload,afterRevision:''},{...reply.payload,displayed:false}])assert.equal(undoOffer('Subtitle Edit',{...reply,payload:p},'op','doc'),null);
+assert(undoSnapshotMatches(offer,{status:'ok',payload:{documentId:'doc',documentRevision:'after'}}));
+assert(!undoSnapshotMatches(offer,{status:'ok',payload:{documentId:'doc',documentRevision:'edited'}}));
+assert(!undoSnapshotMatches(offer,{status:'ok',payload:{documentId:'other',documentRevision:'after'}}));
+assert(undoConfirmed({status:'unknown',payload:{operationId:'undo',status:'undone',displayed:true,persisted:false}},'undo'));
+assert(!undoConfirmed({status:'unknown',payload:{operationId:'different',status:'undone',displayed:true,persisted:false}},'undo'));
+assert(!undoConfirmed({status:'unknown',payload:{operationId:'undo',status:'undone',displayed:true}},'undo'));
+const autoReply={status:'ok',payload:{operationId:'op',displayed:true,persisted:true,undoAvailable:true,afterRevision:'next',afterDocumentId:'generated.json'}};
+const auto=undoOffer('AutoSubs',autoReply,'op','empty:session');assert.equal(auto.documentId,'generated.json');assert.equal(auto.source,'AutoSubs');
+assert(!undoConfirmed({status:'unknown',payload:{operationId:'undo',status:'undone',displayed:true,persisted:false}},'undo','AutoSubs'));
+assert(undoConfirmed({status:'unknown',payload:{operationId:'undo',status:'undone',displayed:true,persisted:false,historyRetained:true}},'undo','AutoSubs'));
+console.log('SE undo offer, conflict and receipt fixtures passed');

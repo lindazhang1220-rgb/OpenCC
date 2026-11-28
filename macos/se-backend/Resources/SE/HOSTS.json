@@ -1,0 +1,50 @@
+{
+  "schema": "OpenCC.SE.MacInstallHosts/1",
+  "adapter": {
+    "file": "OpenCC.SE.Adapter.dll",
+    "sha256": "4630304c69abfe4c737bb486c1d5e2b53bf967e966f283aa27f251ee73820a46"
+  },
+  "hosts": {
+    "5.1": {
+      "officialHostSha256": "b662f70d1ea10bce5c79d4c9eaf3a1ef9a6bf2ffd84beaa6332a1c7fddfba47a",
+      "managedSha256": "72459e832ffe5908846b3c6dcbd73d538b366cd1ce93ef5102d9be02481060f7",
+      "managedOffset": 143994880,
+      "bundleEntries": 251,
+      "bootstrapSha256": "3aca58e8448107785cb7d7030f7d8e4753232750813a4f5af144dc8839e8cc0f"
+    },
+    "5.2": {
+      "officialHostSha256": "75334072cc70401e12b441778271fbd8e14f53379e9240d6eecde89cf3d070d7",
+      "managedSha256": "492d0b787b94ab9add9350f35323ff46c7721c73014e1e24de1dba2bb69c63a0",
+      "managedOffset": 134832128,
+      "bundleEntries": 244,
+      "bootstrapSha256": "3aca58e8448107785cb7d7030f7d8e4753232750813a4f5af144dc8839e8cc0f"
+    },
+    "5.3": {
+      "officialHostSha256": "a781b3ee16617907c99d7cb7d45b02ce0203106c99d00290975f32699c80b2b3",
+      "managedSha256": "66f7043d364bf3e30d6316f3d44ac70d8364562235325b3820a2bcab68142db3",
+      "managedOffset": 140582912,
+      "bundleEntries": 245,
+      "bootstrapSha256": "3aca58e8448107785cb7d7030f7d8e4753232750813a4f5af144dc8839e8cc0f"
+    },
+    "5.4": {
+      "officialHostSha256": "4658bb8ba12b4648243840a871627880ef5d340c3777cfa817680c6b195c194b",
+      "managedSha256": "07c35eb0bf62c1f127c9f5b821bbbb1d9b700f4c4211fade17d35159f962c0fe",
+      "managedOffset": 146694144,
+      "bundleEntries": 253,
+      "bootstrapSha256": "3aca58e8448107785cb7d7030f7d8e4753232750813a4f5af144dc8839e8cc0f"
+    },
+    "5.5": {
+      "officialHostSha256": "05cf729e3e82a222e0dfa5807e8889b9a83e521d08b6fb7ea32c4e26b0c9b993",
+      "managedSha256": "e4621ecb18b119b4713c97e1a27c3bf0e0067f1a0c71ef1611f270ef916254a4",
+      "managedOffset": 148221952,
+      "bundleEntries": 253,
+      "bootstrapSha256": "3aca58e8448107785cb7d7030f7d8e4753232750813a4f5af144dc8839e8cc0f",
+      "adapter": {
+        "sha256": "25adb448fd6dfddc53c5d186de3fdc8e0a99863e724ffae73b95b1872aa24cb0",
+        "file": "hosts/5.5/OpenCC.SE.Adapter.dll"
+      }
+    }
+  },
+  "hostAppRuns": 0,
+  "modelRuns": 0
+}

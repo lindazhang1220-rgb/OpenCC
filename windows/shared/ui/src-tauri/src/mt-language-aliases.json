@@ -1,0 +1,14 @@
+[
+  ["tl", "fil"],
+  ["uk", "ukr_cyrl"],
+  ["fa", "fas_arab"],
+  ["cs", "ces_latn"],
+  ["el", "ell_grek"],
+  ["da", "dan_latn"],
+  ["hu", "hun_latn"],
+  ["fi", "fin_latn"],
+  ["no", "nob_latn"],
+  ["sk", "slk_latn"],
+  ["bg", "bul_cyrl"],
+  ["zh-TW", "zh-tw"]
+]

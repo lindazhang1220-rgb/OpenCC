@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {describeApply,hostName} from './apply-result.mjs';
+const se={status:'unknown',payload:{operationId:'op-1',status:'applied',displayed:true,persisted:false}};
+const shown=describeApply('Subtitle Edit',se,'op-1');
+assert.match(shown.message,/Subtitle Edit.*保存/);assert.equal(shown.displayed,true);assert.equal(shown.persisted,false);assert.equal(shown.status,'unknown');
+for(const reply of [{status:'unknown',payload:{}},{...se,payload:{...se.payload,operationId:'other'}},{...se,payload:{...se.payload,status:'pending'}},{...se,payload:{...se.payload,displayed:false}}]) assert.match(describeApply('Subtitle Edit',reply,'op-1').message,/需要核实/);
+assert.equal(describeApply('Subtitle Edit',{...se,payload:{...se.payload,operationId:'other'}},'op-1').displayed,null);
+assert.match(describeApply('AutoSubs',{status:'ok',payload:{operationId:'op',displayed:true,persisted:true}},'op').message,/确认保存/);
+assert.match(describeApply('AutoSubs',{status:'ok',payload:{operationId:'different',displayed:true,persisted:true}},'op').message,/需要核实/);
+assert.match(describeApply('AutoSubs',{status:'ok',payload:{displayed:true}},'op').message,/需要核实/);
+assert.match(describeApply('Subtitle Edit',{status:'conflict',payload:se.payload},'op-1').message,/未覆盖/);
+assert.equal(hostName('AutoSubs'),'AutoSubs');assert.equal(hostName('Subtitle Edit'),'Subtitle Edit');assert.equal(hostName('unknown'),'宿主应用');
+console.log('host apply classification fixtures passed');

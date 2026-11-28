@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {installContextObserver} from './context-observer.mjs';
+const noop=()=>{};
+const ctx={subtitles:[],speakers:[],currentSubtitleDocumentFilename:null,processTranscriptionResults:noop,updateSubtitles:noop,setSubtitles:noop,setSpeakers:noop,flushPendingSubtitleSave:noop};
+let found='none';const target={};const observer=installContextObserver(target,v=>{found=v});
+const hook=target.__REACT_DEVTOOLS_GLOBAL_HOOK__,id=hook.inject({version:'18.3.1'});
+hook.onCommitFiberRoot(id,{current:{child:{memoizedProps:{value:ctx}}}});assert.equal(found,ctx);
+hook.onCommitFiberRoot(id,{current:{child:{memoizedProps:{value:ctx},sibling:{memoizedProps:{value:{...ctx}}}}}});assert.equal(found,null);
+hook.onCommitFiberRoot(id,{current:{}});assert.equal(found,null);
+const other=hook.inject({version:'19.0.0'});hook.onCommitFiberRoot(other,{current:{memoizedProps:{value:ctx}}});assert.equal(found,null);
+assert.throws(()=>installContextObserver(target,noop),/existing/);
+observer.dispose();assert.equal('__REACT_DEVTOOLS_GLOBAL_HOOK__' in target,false);
+const limited={};let result='none';installContextObserver(limited,v=>{result=v},{maxFibers:1});const l=limited.__REACT_DEVTOOLS_GLOBAL_HOOK__,lid=l.inject({version:'18.2.0'});l.onCommitFiberRoot(lid,{current:{child:{memoizedProps:{value:ctx}}}});assert.equal(result,null);
+console.log('context observer fixtures passed');

@@ -1,0 +1,473 @@
+{
+  "archive": {
+    "path": "objects/06829863938fecbedbf357fb7d05e2b8fd9a73dcb147cb7a02226e9be3a5c959/private-tools.tar.gz",
+    "sha256": "06829863938fecbedbf357fb7d05e2b8fd9a73dcb147cb7a02226e9be3a5c959",
+    "bytes": 99825989,
+    "format": "tar.gz"
+  },
+  "capabilities": [
+    "opencc-private-bridge-v1",
+    "ejs-0.8.0",
+    "deno-2.9.7",
+    "https",
+    "ffprobe-json"
+  ],
+  "executables": {
+    "deno": "tools/deno",
+    "downloader": "yt-dlp/yt-dlp_macos",
+    "ffmpeg": "tools/ffmpeg",
+    "ffprobe": "tools/ffprobe"
+  },
+  "memberCount": 73,
+  "memberManifest": {
+    "path": "objects/568d2b14c37e689d6b64f205c11c57d321accf3bbc8cfa2fe6d9d8135bf04d90/tool-members.json",
+    "sha256": "568d2b14c37e689d6b64f205c11c57d321accf3bbc8cfa2fe6d9d8135bf04d90",
+    "bytes": 11843
+  },
+  "members": [
+    {
+      "path": "tools/deno",
+      "bytes": 80982000,
+      "sha256": "b73737579d5a84c160e3316487594783fa5c15f4e13252a6a07050b755317f1a",
+      "mode": 493
+    },
+    {
+      "path": "tools/ffmpeg",
+      "bytes": 51551944,
+      "sha256": "77d2c853f431318d55ec02676d9b2f185ebfdddb9f7677a251fbe453affe025a",
+      "mode": 493
+    },
+    {
+      "path": "tools/ffprobe",
+      "bytes": 39210776,
+      "sha256": "1167a99d340885e2e78938a4fe00045d8e33555379a33bf2cc1dbbbdf91cc2e8",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_ARC4.abi3.so",
+      "bytes": 68320,
+      "sha256": "c366f4407a97caae0e3dd85156478ccd8044075edb2da4735c4a1908122dcfb8",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_Salsa20.abi3.so",
+      "bytes": 68704,
+      "sha256": "bfd4198b4208da613fe6e5003792c9fca0dd28a4fba8e24b66127e0a0d6b2823",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_chacha20.abi3.so",
+      "bytes": 68784,
+      "sha256": "200ed77ab2a4fabdee37c121dbf2889d20bcee1f6998e49ea74e5fa05c7a911c",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_pkcs1_decode.abi3.so",
+      "bytes": 68368,
+      "sha256": "b851e4f7298c9184718c47fbde93ed1ff149fd3b8dfc11615f5360c6ce23853d",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_aes.abi3.so",
+      "bytes": 85344,
+      "sha256": "cfbe902f56e92ba8e9f92f0d25043dcb82e6e3dcd082bf1e228c2dd0c080a696",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_arc2.abi3.so",
+      "bytes": 68656,
+      "sha256": "e30c456979e7d74b6821eaa5f4c43e505a26d32931942e6068954bd89ddcc36c",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_blowfish.abi3.so",
+      "bytes": 68720,
+      "sha256": "f87bc445da128b966cddc925128f77b84e58110ab57f151bc91cea2521380bf2",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_cast.abi3.so",
+      "bytes": 69072,
+      "sha256": "24486fe05ef51579357bd9211dc78b0e33966476027deff4d509c796affb94f8",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_cbc.abi3.so",
+      "bytes": 68672,
+      "sha256": "bf8cf4afe5a94ce5d03d620c7f037e9b82f674d17bbdcedbacfdaec3e85f4d8d",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_cfb.abi3.so",
+      "bytes": 68912,
+      "sha256": "02517d6ddba05b4194ad03f556f92ffeb538f8647b8ae2737216c9a920589e4d",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_ctr.abi3.so",
+      "bytes": 68928,
+      "sha256": "c623c9152550f2162a95a875d7f9318b671f12290f319aa40702df334b0eb8ad",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_des.abi3.so",
+      "bytes": 102128,
+      "sha256": "2f87eb7a69fd284df3ff229b0eaf5a60e573e4fb1a62fe9442b535e1b239f7ff",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_des3.abi3.so",
+      "bytes": 102144,
+      "sha256": "caa654df10abcd856260673c2a4c47f8437e6c6517041509dcd38bf658533c7a",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_ecb.abi3.so",
+      "bytes": 35440,
+      "sha256": "bf373e7feff030e106a4ea237db80a7a5e49560c57588039c37eea4667c28efe",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_eksblowfish.abi3.so",
+      "bytes": 68928,
+      "sha256": "521d0b0b0b5244d5cd3727c296acbd3ed303b214992ab2a0af5a7c4724f06f02",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_ocb.abi3.so",
+      "bytes": 69136,
+      "sha256": "77d4217186844a241861e5baab991fac1cf8d36294cfd8ea8b4cf225f4842014",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Cipher/_raw_ofb.abi3.so",
+      "bytes": 68624,
+      "sha256": "57b4b1eb016c17c20cbe648fdb7ed61add304482bd7c298b1dafb074b76f7ddc",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_BLAKE2b.abi3.so",
+      "bytes": 69024,
+      "sha256": "0edad9e098b08172d8d06278d2fc633d44fd51104a620716c0c7c22f52fd256f",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_BLAKE2s.abi3.so",
+      "bytes": 69024,
+      "sha256": "5cf9f6be9b079138cfe672c3ac35dc7dece1bd95ad1aadbbe96c2edf77e5cb64",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_MD2.abi3.so",
+      "bytes": 68928,
+      "sha256": "7667304bbeb847ec631cd158e5f69c2aa493a740b158b768359eae87c08841e2",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_MD4.abi3.so",
+      "bytes": 68944,
+      "sha256": "eb5b2b41914b418a4fde90e32f8a1d7454819a44dace8e319c145f5515402284",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_MD5.abi3.so",
+      "bytes": 69648,
+      "sha256": "c7ee5dea3a694b02ba54c8265d80b615926f2528617e64a4829b6e42e78a63d9",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_RIPEMD160.abi3.so",
+      "bytes": 69040,
+      "sha256": "3a4b347804bed4b9dfca0c986548ebf584fbf9fdf6dce8fae359d44ad20e48db",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_SHA1.abi3.so",
+      "bytes": 69648,
+      "sha256": "01d1958f00e1923e40a6814b2d064372e63a6a05ea85b7f678a78ef9e72e86ed",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_SHA224.abi3.so",
+      "bytes": 69664,
+      "sha256": "19a42e6b0e22bd39bfa0f142c856850e040900d0714a6f8fbc6f8c55c5ca2825",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_SHA256.abi3.so",
+      "bytes": 69664,
+      "sha256": "b11c12f559d4f14f5ee19a5209e86e260af454a9c7a11cced2e94e32da5fe413",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_SHA384.abi3.so",
+      "bytes": 69664,
+      "sha256": "2ed2b18d46351c0613c96c7e5aa76fc9b85f86894d99b425c340f38bb782fbbb",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_SHA512.abi3.so",
+      "bytes": 69680,
+      "sha256": "a897990187eb075a0cd46e36613f5a9d3ba813064eacd8de5c6f91746d10ea94",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_ghash_portable.abi3.so",
+      "bytes": 68544,
+      "sha256": "f4c974511902b6995429a3f158e5f864d3fa329acf549338bedfc5c4dc7ed965",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_keccak.abi3.so",
+      "bytes": 69600,
+      "sha256": "425e2f69b7e4354d94bccb01c02e312be1431693f21283e04c75f479064acdd1",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Hash/_poly1305.abi3.so",
+      "bytes": 69248,
+      "sha256": "c305492912a07faea1a9a42ca07065344f6ed9935586f46f59ada724688aebf5",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Math/_modexp.abi3.so",
+      "bytes": 91936,
+      "sha256": "d6e712fcac29739ab145580f374c411a85015d77231dd0dd631a6ddd6c8b65bd",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Protocol/_scrypt.abi3.so",
+      "bytes": 68304,
+      "sha256": "768397fd8046264516dbdf9d5645cf16e9b553884e131af251e79cdfdc2bcc51",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/PublicKey/_curve25519.abi3.so",
+      "bytes": 70384,
+      "sha256": "7eb4431ab88f46d9fc494062a53155ea642a85d3560cd1d15362cb40f30dd077",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/PublicKey/_curve448.abi3.so",
+      "bytes": 92832,
+      "sha256": "88fe8f4d499289be3931cf5e15411c172c25e1461f459eaf991a64242aa14eae",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/PublicKey/_ec_ws.abi3.so",
+      "bytes": 752752,
+      "sha256": "28a6c1f5b1a00235d719bfe4bb015a9f6b2a7426cb69969c5d69adca7daae900",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/PublicKey/_ed25519.abi3.so",
+      "bytes": 71088,
+      "sha256": "1aaea738557a3184dca3c91785e9370b9c989da4fad106409b1aff1e680ad7d7",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/PublicKey/_ed448.abi3.so",
+      "bytes": 93440,
+      "sha256": "5c1d881debfa46ec768d9048a729739ae9aeed3cce269034945027a9b175c314",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Util/_cpuid_c.abi3.so",
+      "bytes": 35200,
+      "sha256": "1c6ac1aaa26770cd66f812bc493147f5f448affcb99153e77e05f98f6fc8c85c",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/Cryptodome/Util/_strxor.abi3.so",
+      "bytes": 35168,
+      "sha256": "f855b149ab8b0252f59a739a9f85282802990e8b9002dc9619571513ec56d2d8",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/THIRD_PARTY_LICENSES.txt",
+      "bytes": 243550,
+      "sha256": "472aefe951c7db35e1657c1d13fd337140511ed6f2b329205105ad441c5a02b7",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/_brotli.cpython-312-darwin.so",
+      "bytes": 949744,
+      "sha256": "720a1538cb096b7bd8856ecfdeb2ed23980c9c77887fd3db4b3f6955d573b7c3",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/_cffi_backend.cpython-312-darwin.so",
+      "bytes": 246320,
+      "sha256": "666030d7ad9adae2778834c837374b6f1c81ccef58d1358a1452334f02dc5d95",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/base_library.zip",
+      "bytes": 1333490,
+      "sha256": "a1edc72295a4fb0124be7de6bf5feef7cb3c175e4bc16d2025f183c71172485d",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/certifi/cacert.pem",
+      "bytes": 240216,
+      "sha256": "9cc2a774b5198dcff14d9be1e66091f538975d867ce029a96bce15a55dfd730f",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/certifi/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/charset_normalizer/cd.cpython-312-darwin.so",
+      "bytes": 184592,
+      "sha256": "86876fac69f7120f59a04ba23b091a3b22bd63419b0bbe596457cbebf5be7788",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/charset_normalizer/md.cpython-312-darwin.so",
+      "bytes": 266944,
+      "sha256": "0a5fca07bdc805be5dfdc41714beab08852a12949deb428fbb11ee6b053a1d70",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/curl_cffi/_wrapper.abi3.so",
+      "bytes": 6475648,
+      "sha256": "b0061e0893e347fffd668bafc4abcb899932d79043a70e15406e1c93c41ea270",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/curl_cffi-0.16.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/curl_cffi-0.16.0.dist-info/METADATA",
+      "bytes": 17463,
+      "sha256": "db12afd9a465f87b4e73028a72e72b650f85e755c5a3b56945742d60b27417e7",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/curl_cffi-0.16.0.dist-info/RECORD",
+      "bytes": 4782,
+      "sha256": "fcdd81918f62b33fde1270b5a2eba7867e0dd188aea1ee08b074ae191eb36f41",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/curl_cffi-0.16.0.dist-info/REQUESTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/curl_cffi-0.16.0.dist-info/WHEEL",
+      "bytes": 135,
+      "sha256": "96d0ee8df76314340bc496786fd6b26c1cc961e04095a1b9fdc4a5ff8a406f62",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/curl_cffi-0.16.0.dist-info/entry_points.txt",
+      "bytes": 49,
+      "sha256": "1f34f0a14a5b88a228e6e26baa7c4f93939dc59d0f853d1d3d34aa50ff09b3bd",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/curl_cffi-0.16.0.dist-info/licenses/LICENSE",
+      "bytes": 1106,
+      "sha256": "3e88b029b50b6afd36d6b18642ce4c8b6eee4c903f1cfabef5b811f61e07050b",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/curl_cffi-0.16.0.dist-info/top_level.txt",
+      "bytes": 10,
+      "sha256": "6f9d58079d08fefbba5c06d21119aab606987226000c203f6da56867f4f92f3b",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/libpython3.12.dylib",
+      "bytes": 17763424,
+      "sha256": "8e1d45fb91717f3b87a8f515b3a6d6dbcf0a9bcb0c6a2ddf8242acc281f2685d",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/websockets/speedups.cpython-312-darwin.so",
+      "bytes": 69200,
+      "sha256": "3eff571df0b9e158de2254215af00ef388c7e7ab0dbb02b595e009d471a11245",
+      "mode": 493
+    },
+    {
+      "path": "yt-dlp/_internal/websockets-17.0.1.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/websockets-17.0.1.dist-info/METADATA",
+      "bytes": 6342,
+      "sha256": "67f6eda687dfcf4b9b8875668a6d2b62314cc4d74e9ff2e1695bac2bc0990880",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/websockets-17.0.1.dist-info/RECORD",
+      "bytes": 8272,
+      "sha256": "2121d50cd812a5cf1263dd627563622ef9e85ea47d3ec659f1f9535aaf1c976b",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/websockets-17.0.1.dist-info/REQUESTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/websockets-17.0.1.dist-info/WHEEL",
+      "bytes": 136,
+      "sha256": "65d47419e480660d7ba329a734f3f7358ce8eba23b2db4806ef595c5328959fe",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/websockets-17.0.1.dist-info/entry_points.txt",
+      "bytes": 51,
+      "sha256": "0e7867e1d9b912c23864c02c1e574617a0b005766b1979d1edc9cadbe5d1ef36",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/websockets-17.0.1.dist-info/licenses/LICENSE",
+      "bytes": 1514,
+      "sha256": "3d6a0c050d8bec52fabad502e45fb25bd02bcadbd70dea34d447b6a0ff4e6da8",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/websockets-17.0.1.dist-info/top_level.txt",
+      "bytes": 11,
+      "sha256": "08ca5d2a49712acbd980283296dc5458e1e26d95d9d6e60856971af71b10f079",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/yt_dlp_ejs/yt/solver/core.min.js",
+      "bytes": 6945,
+      "sha256": "18da6ce0758b416e7ae645084f4f8801f9f9d59d6c477c05eaa0ff94ebd8cc00",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/_internal/yt_dlp_ejs/yt/solver/lib.min.js",
+      "bytes": 151561,
+      "sha256": "c55987fe697e5b9ee18830163f7af85327e9bb5c3e674b969d38c8d205eaa577",
+      "mode": 420
+    },
+    {
+      "path": "yt-dlp/yt-dlp_macos",
+      "bytes": 9841328,
+      "sha256": "ff0eb77ca92edaeaaa563a54d80885dca857c4b4fb1077d10c72cd829876757d",
+      "mode": 493
+    }
+  ],
+  "platform": "macos-arm64",
+  "schema": "OpenCC.PrivateTools.Target/1",
+  "sourceCommit": "e977a4c7c523218409d6278e925214cca4b65075",
+  "toolRevision": "macos-arm64-tools-m40-568d2b14c37e689d6b64f205c11c57d321accf3bbc8cfa2fe6d9d8135bf04d90",
+  "unpackedBytes": 213057865,
+  "upstreamCommit": "3a08beaf031ab68f966401ead017ac81fe8486cf"
+}

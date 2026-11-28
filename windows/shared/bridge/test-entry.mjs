@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {createEntry} from './entry.mjs';
+const group={children:[],appendChild(button){if(button.parentNode)button.parentNode.removeChild(button);this.children.push(button);button.parentNode=this},removeChild(button){this.children=this.children.filter(x=>x!==button);button.parentNode=null}};
+let headers=[{querySelectorAll:()=>[group]}], opened=[];
+const head={children:[],appendChild(e){this.children.push(e);e.parentNode=this},removeChild(e){this.children=this.children.filter(x=>x!==e);e.parentNode=null}};
+const document={head,querySelectorAll:()=>headers,createElement:()=>({parentNode:null,attributes:{},setAttribute(name,value){this.attributes[name]=value},addEventListener(name,fn){if(name==='click')this.click=fn}})};
+const entry=createEntry(document,ctx=>opened.push(ctx));const ctx={id:1};
+assert.equal(entry.update(ctx),true);assert.equal(group.children.length,1);assert.equal(group.children[0].attributes['data-opencc-entry'],'true');assert.match(head.children[0].textContent,/:focus-visible/);assert.match(head.children[0].textContent,/border:1px solid/);assert.match(head.children[0].textContent,/:active/);group.children[0].click();assert.deepEqual(opened,[ctx]);
+assert.equal(entry.update({id:2}),true);assert.equal(group.children.length,1);group.children[0].click();assert.equal(opened[1].id,2);
+headers=[headers[0],headers[0]];assert.equal(entry.update(ctx),false);assert.equal(group.children.length,0);
+headers=[{querySelectorAll:()=>[group]}];assert.equal(entry.update(ctx),true);entry.dispose();assert.equal(group.children.length,0);assert.equal(head.children.length,0);
+console.log('entry fixture passed');

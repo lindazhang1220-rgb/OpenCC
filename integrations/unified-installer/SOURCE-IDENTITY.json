@@ -1,0 +1,42 @@
+{
+  "schema": "opencc.unified-installer-source/1",
+  "version": "1.0.0",
+  "buildInputArchiveSha256": "3cbab7ae7218ae8d9b6cd804b8d0434f0c1e86898c6223c8c9b0d0b912c53fca",
+  "files": [
+    {
+      "path": "windows/WindowsNormalSetupUnified.nsi",
+      "sha256": "f70901c17700bfb4910d7587d7116e7983d8157ef31f8074d0a02f823c69fe00",
+      "bytes": 17150
+    },
+    {
+      "path": "windows/package/InstallerDiscovery.ps1",
+      "sha256": "ad3e4f0ee2e57bef5a8a4e7b41fc04426e068e1409a5ccfe9c04afbf52a74b7f",
+      "bytes": 16478
+    },
+    {
+      "path": "windows/package/HostTransactions.ps1",
+      "sha256": "4e492500ba78bc7ad5a3b67fe786368f6054690e95beeda1288b978ddd2887fa",
+      "bytes": 14745
+    },
+    {
+      "path": "windows/package/WindowsSetup.ps1",
+      "sha256": "783698f85d6c38676f54007082e501553e8e1f3724f671fdcdb250a9c84c287a",
+      "bytes": 9161
+    },
+    {
+      "path": "windows/package/Install.ps1",
+      "sha256": "51a843b9eee89ea6ec0515fdb7bafb897cad95a600ce114a3ac9f9f935917548",
+      "bytes": 12231
+    },
+    {
+      "path": "macos/Installer.m",
+      "sha256": "544f46d5f0a7075e9c9905d5df67ea35be190c2c7269561d51fd1601b441645d",
+      "bytes": 37427
+    },
+    {
+      "path": "macos/Seal-MacUnified.mjs",
+      "sha256": "559e5add3ce07b28267aae791a8d7eccf2c7ecedcd213671139972c8080a4287",
+      "bytes": 8552
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+
+static NSString *OCRecordRoot(void){
+    NSURL *support=[NSFileManager.defaultManager URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask].firstObject;
+    return [support.path stringByAppendingPathComponent:@"org.openstems.opencc/Installer"];
+}
+static NSDictionary *OCAppRow(NSString *candidate){
+    if(!candidate.isAbsolutePath||![candidate.pathExtension isEqual:@"app"])return nil;
+    NSString *selected=candidate.stringByStandardizingPath;
+    for(NSString *part in selected.pathComponents)if([part hasPrefix:@".opencc-"]||[part containsString:@".opencc-backup-"])return nil;
+    NSDictionary *info=[NSDictionary dictionaryWithContentsOfFile:[selected stringByAppendingPathComponent:@"Contents/Info.plist"]];
+    NSString *exe=info[@"CFBundleExecutable"],*version=info[@"CFBundleShortVersionString"];
+    if(![exe isKindOfClass:NSString.class]||![version isKindOfClass:NSString.class])return nil;
+    BOOL se=[exe isEqual:@"SubtitleEdit"],asr=[exe caseInsensitiveCompare:@"autosubs"]==NSOrderedSame;
+    NSArray *versions=se?@[@"5.1.0",@"5.2.0",@"5.3.0",@"5.4.0"]:@[@"3.8.0",@"3.9.0",@"3.10.0",@"3.10.1",@"3.11.0"];
+    if((!se&&!asr)||![versions containsObject:version])return nil;
+    NSString *binary=[selected stringByAppendingPathComponent:[@"Contents/MacOS" stringByAppendingPathComponent:exe]];
+    if(![NSFileManager.defaultManager isExecutableFileAtPath:binary])return nil;
+    NSString *name=se?@"Subtitle Edit":@"AutoSubs";
+    return @{@"path":selected,@"name":name,@"version":version,@"executable":exe};
+}
+static NSArray *OCApplications(void){
+    NSMutableOrderedSet<NSString *> *paths=[NSMutableOrderedSet orderedSet];
+    for(NSString *identifier in @[@"com.autosubs",@"com.nikse.subtitleedit",@"dk.nikse.subtitleedit"]){
+        for(NSURL *url in [NSWorkspace.sharedWorkspace URLsForApplicationsWithBundleIdentifier:identifier])[paths addObject:url.path];
+    }
+    for(NSRunningApplication *app in NSWorkspace.sharedWorkspace.runningApplications)if(app.bundleURL)[paths addObject:app.bundleURL.path];
+    // Only standard application directories, at most two levels and 1024 entries.
+    NSMutableArray *queue=[NSMutableArray arrayWithArray:@[@{@"path":@"/Applications",@"depth":@0},@{@"path":[NSHomeDirectory() stringByAppendingPathComponent:@"Applications"],@"depth":@0}]];
+    NSUInteger inspected=0;
+    while(queue.count&&inspected<1024){
+        NSDictionary *next=queue.firstObject;[queue removeObjectAtIndex:0];
+        NSArray *children=[NSFileManager.defaultManager contentsOfDirectoryAtURL:[NSURL fileURLWithPath:next[@"path"]] includingPropertiesForKeys:@[NSURLIsDirectoryKey,NSURLIsSymbolicLinkKey] options:NSDirectoryEnumerationSkipsHiddenFiles error:NULL];
+        for(NSURL *url in children){
+            if(++inspected>1024)break;
+            NSNumber *link=nil,*directory=nil;[url getResourceValue:&link forKey:NSURLIsSymbolicLinkKey error:NULL];[url getResourceValue:&directory forKey:NSURLIsDirectoryKey error:NULL];
+            if(link.boolValue||!directory.boolValue)continue;
+            if([url.pathExtension isEqual:@"app"])[paths addObject:url.path];
+            else if([next[@"depth"] integerValue]<1)[queue addObject:@{@"path":url.path,@"depth":@1}];
+        }
+    }
+    // Reuse only the existing private journal directory; no filesystem search.
+    NSUInteger records=0;
+    for(NSString *entry in [NSFileManager.defaultManager contentsOfDirectoryAtPath:OCRecordRoot() error:NULL]){
+        if(++records>512)break;
+        if(![[NSUUID alloc] initWithUUIDString:entry])continue;
+        NSString *file=[[OCRecordRoot() stringByAppendingPathComponent:entry] stringByAppendingPathComponent:@"transaction.json"];
+        NSDictionary *attrs=[NSFileManager.defaultManager attributesOfItemAtPath:file error:NULL];
+        if(![attrs[NSFileType] isEqual:NSFileTypeRegular]||[attrs[NSFileSize] unsignedLongLongValue]>2097152)continue;
+        NSData *bytes=[NSData dataWithContentsOfFile:file];
+        NSDictionary *record=bytes?[NSJSONSerialization JSONObjectWithData:bytes options:0 error:NULL]:nil;
+        if([record isKindOfClass:NSDictionary.class]&&([record[@"schema"] isEqual:@"OpenCC.SE.MacPluginTransaction/1"]||[record[@"schema"] isEqual:@"OpenCC.AutoSubs.MacPluginTransaction/1"])&&[record[@"selected"] isKindOfClass:NSString.class])[paths addObject:record[@"selected"]];
+    }
+    NSMutableArray *rows=[NSMutableArray array];NSMutableSet *seen=[NSMutableSet set];
+    for(NSString *path in paths){NSDictionary *row=OCAppRow(path);if(!row)continue;NSString *identity=[path stringByResolvingSymlinksInPath];if([seen containsObject:identity])continue;[seen addObject:identity];[rows addObject:row];}
+    [rows sortUsingComparator:^NSComparisonResult(NSDictionary *a,NSDictionary *b){return [[NSString stringWithFormat:@"%@ %@ %@",a[@"name"],a[@"version"],a[@"path"]] compare:[NSString stringWithFormat:@"%@ %@ %@",b[@"name"],b[@"version"],b[@"path"]]];}];
+    return rows;
+}
+static NSArray *OCBusySessions(NSDictionary *row){
+    NSString *selected=[row[@"path"] stringByResolvingSymlinksInPath],*prefix=[selected stringByAppendingString:@"/"];
+    NSMutableOrderedSet *held=[NSMutableOrderedSet orderedSet];
+    for(NSRunningApplication *app in NSWorkspace.sharedWorkspace.runningApplications){
+        if(app.processIdentifier==NSProcessInfo.processInfo.processIdentifier)continue;
+        NSString *bundle=app.bundleURL.path.stringByResolvingSymlinksInPath,*binary=app.executableURL.path.stringByResolvingSymlinksInPath;
+        if([bundle isEqual:selected]||[binary hasPrefix:prefix])[held addObject:[NSString stringWithFormat:@"%@ (PID %d)",app.localizedName?:row[@"name"],app.processIdentifier]];
+    }
+    NSTask *ps=[NSTask new];ps.executableURL=[NSURL fileURLWithPath:@"/bin/ps"];ps.arguments=@[@"-axo",@"pid=,comm="];NSPipe *output=NSPipe.pipe;ps.standardOutput=output;ps.standardError=NSFileHandle.fileHandleWithNullDevice;
+    if([ps launchAndReturnError:NULL]){
+        NSData *data=[output.fileHandleForReading readDataToEndOfFile];[ps waitUntilExit];
+        NSString *text=[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+        for(NSString *line in [text componentsSeparatedByString:@"\n"]){NSScanner *scan=[NSScanner scannerWithString:line];int pid=0;if(![scan scanInt:&pid]||pid==NSProcessInfo.processInfo.processIdentifier)continue;NSString *binary=[[line substringFromIndex:scan.scanLocation] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
+            if(![binary hasPrefix:prefix])continue;NSString *name=binary.lastPathComponent;
+            if([@[@"OpenCC",@"TaskHostRunner",@"opencc-se-worker",@"SubtitleEdit",@"AutoSubs",@"autosubs"] containsObject:name])[held addObject:[NSString stringWithFormat:@"%@ plugin session / %@ (PID %d)",row[@"name"],name,pid]];
+        }
+    }
+    return held.array;
+}
+@interface OCInstaller:NSObject<NSApplicationDelegate,NSWindowDelegate>
+@property(nonatomic,strong) NSWindow *window;
+@property(nonatomic,strong) NSPopUpButton *applicationList;
+@property(nonatomic,strong) NSArray *applications;
+@property(nonatomic,strong) NSTextField *status;
+@property(nonatomic,strong) NSPopUpButton *action;
+@property(nonatomic,strong) NSButton *rescan;
+@property(nonatomic,strong) NSButton *execute;
+@property(nonatomic,strong) NSDictionary *layout;
+@property(nonatomic) BOOL busy;
+@end
+@implementation OCInstaller
+-(BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)sender{(void)sender;return YES;}
+-(BOOL)windowShouldClose:(NSWindow *)sender{(void)sender;return !self.busy;}
+-(void)applicationDidFinishLaunching:(NSNotification *)notification{
+    (void)notification;self.layout=OCLayout(NULL);
+    self.window=[[NSWindow alloc] initWithContentRect:NSMakeRect(0,0,660,360) styleMask:NSWindowStyleMaskTitled|NSWindowStyleMaskClosable|NSWindowStyleMaskMiniaturizable backing:NSBackingStoreBuffered defer:NO];
+    self.window.title=@"OpenCC Plugin Installer";self.window.delegate=self;[self.window center];NSView *view=self.window.contentView;
+    NSTextField *title=[NSTextField labelWithString:@"Add OpenCC to an installed application"];title.font=[NSFont boldSystemFontOfSize:20];title.frame=NSMakeRect(24,302,612,30);[view addSubview:title];
+    NSTextField *help=[NSTextField wrappingLabelWithString:@"Select an application name and version. If the selected application or its plugin session is in use, save your work and close it normally when prompted, then retry."];
+    help.frame=NSMakeRect(24,245,612,48);[view addSubview:help];
+    self.action=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(24,204,200,28) pullsDown:NO];[self.action addItemsWithTitles:@[@"Install",@"Repair",@"Uninstall",@"Recover incomplete operation"]];[view addSubview:self.action];
+    self.applicationList=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(24,156,500,28) pullsDown:NO];[view addSubview:self.applicationList];
+    self.rescan=[NSButton buttonWithTitle:@"Rescan" target:self action:@selector(rescan:)];self.rescan.frame=NSMakeRect(536,155,100,30);[view addSubview:self.rescan];
+    NSTextField *retention=[NSTextField wrappingLabelWithString:@"Application files, subtitles, media and model caches are retained. Maintenance changes only files owned by this plugin. Repeat for another application if needed."];
+    retention.frame=NSMakeRect(24,91,612,48);[view addSubview:retention];
+    self.execute=[NSButton buttonWithTitle:@"Execute" target:self action:@selector(execute:)];self.execute.bezelStyle=NSBezelStyleRounded;self.execute.frame=NSMakeRect(528,23,108,32);[view addSubview:self.execute];
+    self.status=[NSTextField wrappingLabelWithString:@""];self.status.frame=NSMakeRect(24,18,492,64);[view addSubview:self.status];[self rescan:nil];
+    [self.window makeKeyAndOrderFront:nil];[NSRunningApplication.currentApplication activateWithOptions:0];
+}
+-(void)rescan:(id)sender{
+    (void)sender;if(self.busy)return;NSString *previous=self.applicationList.selectedItem.representedObject[@"path"];
+    self.applications=OCApplications();[self.applicationList removeAllItems];NSMutableDictionary *counts=[NSMutableDictionary dictionary];
+    for(NSDictionary *row in self.applications){NSString *title=[NSString stringWithFormat:@"%@ %@",row[@"name"],row[@"version"]];counts[title]=@([counts[title] integerValue]+1);
+        if([counts[title] integerValue]>1)title=[title stringByAppendingFormat:@" (%@)",counts[title]];
+        [self.applicationList addItemWithTitle:title];self.applicationList.lastItem.representedObject=row;
+        if([row[@"path"] isEqual:previous])[self.applicationList selectItem:self.applicationList.lastItem];
+    }
+    self.execute.enabled=self.layout&&self.applications.count>0;
+    self.status.stringValue=!self.layout?@"Installation resources are incomplete. Obtain the complete installer again.":!self.applications.count?@"No supported application found. Install or launch AutoSubs or Subtitle Edit, then click Rescan.":@"Select an application and an action.";
+}
+-(void)execute:(id)sender{
+    (void)sender;if(self.busy||!self.layout)return;
+    NSDictionary *selected=self.applicationList.selectedItem.representedObject,*fresh=selected?OCAppRow(selected[@"path"]):nil;
+    if(!fresh||![fresh isEqual:selected]){self.status.stringValue=@"The selected application changed. Click Rescan and select again.";return;}
+    NSArray *held=OCBusySessions(selected);
+    if(held.count){NSAlert *alert=[NSAlert new];alert.messageText=@"Selected application or plugin session is in use";alert.informativeText=[NSString stringWithFormat:@"%@\n\nSave your work, finish or cancel tasks normally, and close these windows. Then click Retry. Setup will not close them for you.",[held componentsJoinedByString:@"\n"]];[alert addButtonWithTitle:@"Retry"];[alert addButtonWithTitle:@"Cancel"];[alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse result){if(result==NSAlertFirstButtonReturn)[self execute:nil];}];return;}
+    NSArray *actions=@[@"install",@"repair",@"restore",@"recover"];NSInteger index=self.action.indexOfSelectedItem;if(index<0||index>=(NSInteger)actions.count)return;
+    NSDictionary *request=@{@"schema":@"OpenCC.MacInstallerRequest/1",@"protocolVersion":@1,@"action":actions[(NSUInteger)index],@"selectedApp":selected[@"path"],@"recordRoot":OCRecordRoot(),@"sharedManifest":self.layout[@"sharedManifest"],@"engineAssets":self.layout[@"engineRoot"]};
+    self.busy=YES;self.execute.enabled=NO;self.rescan.enabled=NO;self.applicationList.enabled=NO;self.action.enabled=NO;self.status.stringValue=@"Checking and processing owned files. Please wait...";
+    NSDictionary *layout=self.layout;dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{NSDictionary *result=OCRun(layout,request);dispatch_async(dispatch_get_main_queue(),^{self.busy=NO;self.execute.enabled=YES;self.rescan.enabled=YES;self.applicationList.enabled=YES;self.action.enabled=YES;self.status.stringValue=[result[@"ok"] boolValue]?@"Operation completed. Open your original application normally, or select another application.":([result[@"error"] isKindOfClass:NSString.class]?result[@"error"]:@"Operation incomplete. Recovery records were preserved.");});});
+}
+@end
+

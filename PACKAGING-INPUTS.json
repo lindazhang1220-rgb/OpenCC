@@ -1,0 +1,70 @@
+{
+  "schema": "opencc.packaging-inputs/2",
+  "version": "1.0.0",
+  "mode": "one-installer-per-platform",
+  "status": "plugin-only-candidate-host-workflows-and-download-startup-pending",
+  "platforms": [
+    {
+      "platform": "windows-x64",
+      "file": "OpenCC-1.0.0-Windows-x64.exe",
+      "status": "plugin-only-candidate-host-workflows-and-download-startup-pending",
+      "sha256": "d7965b4c4522ca22ba72e3adb916c1f5e38c9fc6f95e84f23fb5574ce18aa52c",
+      "bytes": 298165073
+    },
+    {
+      "platform": "macos-arm64",
+      "file": "OpenCC-1.0.0-macOS-arm64.dmg",
+      "status": "plugin-only-candidate-host-workflows-and-download-startup-pending",
+      "sha256": "e5bb4806b72ed27e94dcd6ab051952474cff1022d2ed500bc458ca857d8535b8",
+      "bytes": 196684501
+    }
+  ],
+  "integrations": {
+    "AutoSubs": [
+      "3.8.0",
+      "3.9.0",
+      "3.10.0",
+      "3.10.1",
+      "3.11.0"
+    ],
+    "SubtitleEdit": [
+      "5.1.0",
+      "5.2.0",
+      "5.3.0",
+      "5.4.0",
+      "5.5.0-beta14"
+    ],
+    "Buzz": {
+      "kind": "optional-local-connection-to-separately-installed-host",
+      "candidateVersions": [
+        "1.4.2",
+        "1.4.3",
+        "1.4.4",
+        "1.4.5"
+      ],
+      "hostWindowRoundTripVerified": false
+    }
+  },
+  "runtimeCatalogs": {
+    "windows-x64": "51fe93df2cd4aaac401f14c8acf6b61b4fc37800915734500e81414486e47e1c",
+    "macos-arm64": "89421d8ae9480a09975907a13728e874d278a7621fe89f8c6ec163401f622c0c"
+  },
+  "compiledRuntimeManifest": "INFERENCE-LIBRARIES.json",
+  "hostApplicationDelivery": "user-installed-from-host-publisher",
+  "priorInstallerBaselines": [
+    {
+      "platform": "windows-x64",
+      "file": "OpenCC-1.0.0-Windows-x64.exe",
+      "status": "native-inference-verified-downloaded-explorer-first-window-pending",
+      "sha256": "e6fbdfb816c3aa98a271e34e61ca7b96d0640b156f82d2ccb6fa92777d91ae90",
+      "bytes": 381913015
+    },
+    {
+      "platform": "macos-arm64",
+      "file": "OpenCC-1.0.0-macOS-arm64.zip",
+      "status": "native-verified-gatekeeper-assessment-rejected",
+      "sha256": "f6ba8d35e150ef130abef986d12d89bda0102db151fa9f9aec3f1e255bb7de2e",
+      "bytes": 651886098
+    }
+  ]
+}

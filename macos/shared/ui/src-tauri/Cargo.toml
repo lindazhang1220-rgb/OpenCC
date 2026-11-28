@@ -1,0 +1,24 @@
+[package]
+name = "opencc-prototype"
+version = "1.0.0"
+edition = "2021"
+
+[[bin]]
+name = "OpenCC"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = "=2.6.2"
+
+[dependencies]
+tauri = "=2.11.2"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = { version = "=0.10.9", features = ["asm"] }
+serde = { version = "1", features = ["derive"] }
+url = "=2.5.8"
+uuid = { version = "=1.23.1", features = ["v4"] }
+tar = { version = "=0.4.46", default-features = false }
+flate2 = "=1.1.9"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

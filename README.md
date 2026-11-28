@@ -1,0 +1,121 @@
+# OpenCC
+
+**Spend less time waiting for subtitles.** OpenCC accelerates local speech recognition and subtitle translation on the CPU or GPU you already have. On an Intel Core i7-14700KF, Orukeet lowered the native RTF from **0.0440** with NeMo-Speech.cpp to **0.0150** with OpenCC, a **65.8% RTF improvement** with matching transcript words. Preview, jump to a timecode, and send the full subtitle track back to your editor.
+
+## 1.0.0 highlights
+
+- **Three native compute routes.** Windows x64 supports CPU and NVIDIA CUDA. Apple Silicon supports Metal. Available routes depend on the model and the release configuration.
+- **Long subtitle previews.** Browse 20 subtitles per page or jump directly to a timecode. Saving and sending back can use the full result from any page.
+- **Works with the apps you already use.** Send subtitles into the current Subtitle Edit editor, save them in AutoSubs, or use the local connection to Buzz 1.4.2–1.4.5.
+- **Local models.** Run recognition and translation locally. The first use of a model may download assets into the configured model directory.
+
+## Performance
+
+| Machine | CPU / GPU | Memory | Operating system | Backends |
+| --- | --- | --- | --- | --- |
+| Windows PC | Intel Core i7-14700KF, 20 cores / 28 logical processors / NVIDIA GeForce RTX 4090, 24,564 MiB reported VRAM, driver 610.88 | 32 GiB RAM | Windows 11 x64, build 26200 | CPU, NVIDIA CUDA |
+| Apple Silicon Mac | Apple M5, 10-core CPU / Apple M5, 10-core GPU | 16 GiB unified memory | macOS 26.6.2 (25G83), arm64 | Metal |
+
+### Speech recognition (ASR)
+
+| Model | Backend | Source engine | Original RTF | OpenCC RTF | RTF improvement | Scope |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% | Native ASR call |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% | Native ASR call |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% | Native ASR call |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% | Native ASR call |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% | Native ASR call |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% | First native ASR call |
+| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% | Native ASR call |
+| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% | Native ASR call |
+| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% | First native ASR call |
+| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% | Native ASR call |
+
+The native benchmark evidence covers 18 models and 52 catalogue routes. The tables show 44 faster model and backend comparisons, including 12 of the 16 Apple Silicon Metal routes. The Metal results use the selected native libraries or archived runs with identical model, native libraries and request settings. Model loading, installation and the host application workflow have separate measurements or acceptance checks.
+
+For speech recognition, RTF is native inference duration divided by input audio duration. For subtitle translation, RTF uses the time span of the same subtitle cue on both sides. RTF improvement is `(original RTF − OpenCC RTF) / original RTF × 100`. Lower RTF is better. For translation, throughput improvement is `(OpenCC tokens/s / original tokens/s − 1) × 100`. Positive percentages indicate improvement. RTF and translation throughput use native calls on loaded models. Model loading is timed separately.
+
+Speed comparisons require the same inference work. When the source runs a full clip and OpenCC processes several audio windows, the per-run data keeps both timings and the call counts without a percentage.
+
+[Full model and route tables](docs/benchmarks.md) · [Selected Metal per-run data](docs/benchmark-selected-metal.json) · [Per-run data](docs/benchmark-observations.json) · [Calculated metrics](docs/benchmark-metrics.json) · [Model loading and inference](docs/benchmark-phases.json)
+
+## Supported Models
+
+| Model | Task | Windows CPU | Windows CUDA | Mac Metal |
+| --- | --- | --- | --- | --- |
+| Qwen3-ASR 0.6B | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| Qwen3-ASR 1.7B | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| Orukeet | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| Whisper large-v3 | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| Whisper large-v3-turbo | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| Canary 1B v2 | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| Cohere general | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| Cohere Arabic | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| SenseVoice-Small | ASR | Yes | Unavailable | Unavailable |
+| GigaAM v3 | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| Fun-ASR-Nano | ASR | Yes | Unavailable | Unavailable |
+| Parakeet TDT 0.6B v3 | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| Index-Translate 2B | Translation | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| Index-Translate 9B | Translation | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| HY-MT2 1.8B | Translation | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| HY-MT2 7B | Translation | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| TranslateGemma 4B | Translation | Disabled in 1.0.0 | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| TranslateGemma 12B | Translation | Disabled in 1.0.0 | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+
+See [Engine benchmarks](docs/benchmarks.md#coverage) for the exact tested recipes and route status.
+
+## Screenshots
+
+![OpenCC configured to transcribe English with Qwen3-ASR and translate to Chinese with Index Translate](docs/screenshots/opencc-model-selection.png)
+
+![OpenCC result preview after jumping to 01:22 on page 3](docs/screenshots/opencc-subtitle-preview.png)
+
+Screenshots show the OpenCC interface populated with sample media and subtitles.
+
+## Prebuilt Binaries
+
+Install a supported host from its publisher first. Then download the OpenCC installer for your platform to add the plugin. The installer contains OpenCC components only.
+
+| Platform | Compute backends | Installer |
+| --- | --- | --- |
+| Windows x64 | CPU, NVIDIA CUDA | `OpenCC-1.0.0-Windows-x64.exe` |
+| macOS arm64 | Metal | `OpenCC-1.0.0-macOS-arm64.dmg` |
+
+Verify the download against `SHA256SUMS.txt`. On a Mac, open the DMG in Finder, then open `OpenCC.app` on the mounted volume.
+
+## Supported hosts
+
+| Host | Versions in 1.0.0 |
+| --- | --- |
+| AutoSubs | 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0 |
+| Subtitle Edit | 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14 |
+| [Buzz](integrations/buzz-local/) | 1.4.2, 1.4.3, 1.4.4, 1.4.5 |
+
+AutoSubs and Subtitle Edit support media transcription, transcription with translation, and translation of existing subtitles. Buzz uses OpenCC as a local transcription and translation provider and keeps its own subtitle history and export. Desktop verification with the original Buzz app is still in progress.
+
+Windows requires x64. The Windows installer uses a model directory on a drive other than C:. Apple Silicon builds use the Metal runtime. The Mac installer targets macOS 15.0 or later. Check the system requirements for your model and any speech helpers before relying on macOS 15–25. [macOS requirements by model](docs/macos-requirements.md)
+
+## Quick start
+
+1. In Releases, download the OpenCC installer for your platform and check it against `SHA256SUMS.txt`.
+2. Install your host application separately if needed, then close it and run OpenCC Setup.
+3. If macOS requests authorization, follow the system prompt and enter your Mac password.
+4. Click **Next** to review application status. **Install** adds OpenCC to all detected compatible applications, including the Subtitle Edit 5.5 beta14 compatibility preview when present.
+5. Open **OpenCC** from the host menu or toolbar. Select a file, choose recognition or translation, and generate a preview.
+6. Send the full result to the current Subtitle Edit document or save it to the host’s subtitle history. For Buzz, follow the [local connection setup](integrations/buzz-local/).
+
+See the [OpenCC 1.0.0 release notes in English and 20 translations](RELEASE-v1.0.0.md) for downloads, compatibility, and maintenance.
+
+## Build from source
+
+See [Build OpenCC](BUILD.md) for toolchain requirements and the UI build commands. The installer build also needs the platform inputs listed in that guide.
+
+See the [integration source guide](integrations/README.md) for the installer and host adapters.
+
+## Third-party software and models
+
+See [Third-party notices](THIRD_PARTY_NOTICES.md) for bundled software and [model weight terms](MODEL-WEIGHTS.md) for separately downloaded models.
+
+## License
+
+OpenCC's own source code is licensed under the [Apache License, Version 2.0](LICENSE). Third-party components and model weights are covered by their own license terms.

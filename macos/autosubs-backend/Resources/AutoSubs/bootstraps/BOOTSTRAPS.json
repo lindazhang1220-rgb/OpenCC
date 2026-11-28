@@ -1,0 +1,37 @@
+{
+  "schema": "OpenCC.MacAutoSubsBootstraps/1",
+  "source": "macos/shared/bridge",
+  "scope": "Normal native media selection/authorization repair through original host dialog; original SE/model/commit routes unchanged",
+  "files": [
+    {
+      "version": "3.8.0",
+      "path": "3.8.0/bootstrap.macos.js",
+      "bytes": 57757,
+      "sha256": "cb6b1ba6f2948c8bf0de2af98f941e19e313b8acad81ff21c2e52f4c22e3d601"
+    },
+    {
+      "version": "3.9.0",
+      "path": "3.9.0/bootstrap.macos.js",
+      "bytes": 57757,
+      "sha256": "6a6f62d3361266a7726a1c9b04a1eb5a839a31187f2a7883d07761a512b5486c"
+    },
+    {
+      "version": "3.10.0",
+      "path": "3.10.0/bootstrap.macos.js",
+      "bytes": 57759,
+      "sha256": "b73dea46bcc574e4797b8cbd6abbd6d85514ff09d54a8f24bbbf9811a97414fb"
+    },
+    {
+      "version": "3.10.1",
+      "path": "3.10.1/bootstrap.macos.js",
+      "bytes": 57759,
+      "sha256": "dc905f0dd77c8d22e12c157646122339ebf69f2e2fba137b0ea21a19a3ef8f75"
+    },
+    {
+      "version": "3.11.0",
+      "path": "3.11.0/bootstrap.macos.js",
+      "bytes": 57759,
+      "sha256": "4914e62f791231fc11e591f9423b348a8d5e67da75ecd929b68ac95cd9dda1ab"
+    }
+  ]
+}

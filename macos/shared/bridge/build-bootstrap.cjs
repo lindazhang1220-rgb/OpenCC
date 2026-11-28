@@ -1,0 +1,11 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const esbuild=require('esbuild');
+const entry=path.join(__dirname,'bootstrap.mjs');
+const out=path.join(__dirname,'bootstrap.bundle.js');
+esbuild.buildSync({entryPoints:[entry],outfile:out,bundle:true,format:'iife',platform:'browser',target:'es2020',charset:'ascii',minify:true});
+const script=fs.readFileSync(out,'utf8');
+const header=path.join(__dirname,'../loader/bootstrap_script.h');
+const units=Array.from({length:script.length},(_,i)=>script.charCodeAt(i));
+fs.writeFileSync(header,`#pragma once\n// Generated from candidate/bridge/bootstrap.mjs.\nstatic constexpr wchar_t kOpenCCBootstrap[] = {${units.join(',')},0};\n`);
+console.log(`bundled bootstrap: ${script.length} bytes`);

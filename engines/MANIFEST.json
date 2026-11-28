@@ -1,0 +1,385 @@
+{
+  "schema": "OpenCC.PublicNativeLibraryCandidate/1",
+  "product": "OpenCC",
+  "version": "1.0.0",
+  "frozenReleaseIdentity": {
+    "windowsInstaller": "d90d8287835fb7a8f32534ed2eccdecc87c5010efaeb852a546fcc9aa8dfaac5",
+    "windowsCore": "d3a6b6f9d7031d5d5a2114f2b3710164ec0ae105335a46319629b6fce22fc265",
+    "windowsCatalog": "68b06e605d9fec78fe65d897cafffcb45d945c03b715aa734b70e3375031a4f2",
+    "macosInstaller": "489d61d399711ab797d9cb7ff3870723853e7564edc9468196b32d649043d29e",
+    "macosResources": "5e4092a7aa757cfbeea2b77537d6ecb24ad4eaf5e696c34370e1899c0058b994",
+    "macosCatalog": "294ca6bf6e500eca6ce97015ea57178923496da52e041c5d7df51f50341c8acf"
+  },
+  "completeInferenceRuntime": false,
+  "projectLicense": "engines/licenses/OpenCC-Apache-2.0.txt",
+  "members": [
+    {
+      "path": "engines/macos-arm64/metal/qwen-swift/libopencc_engine.0.1.0.dylib",
+      "sha256": "fcb54f713e3ccdf3427bd1db25146b07a53c739d00cbe8253b3fa4916f32b1c4",
+      "bytes": 538552,
+      "role": "Qwen Swift public ABI",
+      "format": "Mach-O arm64 dylib",
+      "directImports": [
+        "/usr/lib/libc++.1.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "originalNotices": [
+        {
+          "path": "engines/licenses/audio.cpp-Apache-2.0.txt",
+          "sha256": "8f0b762d062e1ec79a3e73189b29474051c0e957973f43146aefeb03f2e11581",
+          "terms": "Apache-2.0"
+        },
+        {
+          "path": "engines/licenses/cJSON-MIT.txt",
+          "sha256": "b956744e36eb16b84337ea1062b35e52ddace01bf91c42bb3013a8031454a5b8",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/LibYAML-MIT.txt",
+          "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
+          "terms": "MIT"
+        }
+      ],
+      "noticeBasis": "Selected Metal Qwen Swift public ABI and original wrapper notices.",
+      "packagedWithSha256": "e5bb4806b72ed27e94dcd6ab051952474cff1022d2ed500bc458ca857d8535b8",
+      "minimumMacOS": "15.0",
+      "selectedCatalogueBindings": [
+        {
+          "entry": "macos-aarch64.metal.qwen-swift.c6de32e846ba0932.1f046ffc27b9251c96d30455ab9f6589ac987530f5d35c64460b80412bf992ea.f1d7df58aa482c0d",
+          "path": "public/versions/fcb54f713e3ccdf3427bd1db25146b07a53c739d00cbe8253b3fa4916f32b1c4/lib/libopencc_engine.0.1.0.dylib",
+          "kind": "sdk"
+        }
+      ]
+    },
+    {
+      "path": "engines/windows-x64/cpu/diarization/libopencc_engine.dll",
+      "sha256": "0f3d23336c1e1ef655e53164928a6f339155ec58e8d23bd08b9d9e7f823afe83",
+      "bytes": 870162,
+      "role": "Diarization public ABI",
+      "format": "PE32+ x86-64 DLL",
+      "directImports": [
+        "libgcc_s_seh-1.dll",
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ntdll.dll",
+        "libwinpthread-1.dll",
+        "libstdc++-6.dll"
+      ],
+      "originalNotices": [
+        {
+          "path": "engines/licenses/audio.cpp-Apache-2.0.txt",
+          "sha256": "8f0b762d062e1ec79a3e73189b29474051c0e957973f43146aefeb03f2e11581",
+          "terms": "Apache-2.0"
+        },
+        {
+          "path": "engines/licenses/cJSON-MIT.txt",
+          "sha256": "b956744e36eb16b84337ea1062b35e52ddace01bf91c42bb3013a8031454a5b8",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/LibYAML-MIT.txt",
+          "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/diarize-MIT.txt",
+          "sha256": "7dd6dc0c45495d3995dd9799d9ac395c6f531d07ea7773f925edf47c8236bb76",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/GCC-Runtime-Library-Exception.txt",
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+          "terms": "GCC-exception-3.1"
+        },
+        {
+          "path": "engines/licenses/GPL-3.0.txt",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "terms": "See original notice"
+        },
+        {
+          "path": "engines/licenses/winpthreads-COPYING.txt",
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+          "terms": "See original notice"
+        }
+      ],
+      "noticeBasis": "Frozen CPU diarization catalog and its original pyannote-rs MIT notice.",
+      "selectedCatalogueBindings": [
+        {
+          "entry": "windows-x86_64.cpu.diar_c98_ort.b39e3270cabb443f.f42c3131c09bf20a7eb7a0a51ddcf4d84d49c6a86425e12538c075afe72e0765",
+          "path": "public/versions/0f3d23336c1e1ef655e53164928a6f339155ec58e8d23bd08b9d9e7f823afe83/bin/libopencc_engine.dll",
+          "kind": "sdk"
+        }
+      ]
+    },
+    {
+      "path": "engines/windows-x64/cpu/whisper/libopencc_engine.dll",
+      "sha256": "6dce3fe7a7f5c94ef14e387a4afbc670b32b929bed333f2ec440ab7b50b78f36",
+      "bytes": 1011376,
+      "role": "Whisper ASR public ABI",
+      "format": "PE32+ x86-64 DLL",
+      "directImports": [
+        "libgcc_s_seh-1.dll",
+        "libstdc++-6.dll",
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ntdll.dll",
+        "libwinpthread-1.dll"
+      ],
+      "originalNotices": [
+        {
+          "path": "engines/licenses/audio.cpp-Apache-2.0.txt",
+          "sha256": "8f0b762d062e1ec79a3e73189b29474051c0e957973f43146aefeb03f2e11581",
+          "terms": "Apache-2.0"
+        },
+        {
+          "path": "engines/licenses/cJSON-MIT.txt",
+          "sha256": "b956744e36eb16b84337ea1062b35e52ddace01bf91c42bb3013a8031454a5b8",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/LibYAML-MIT.txt",
+          "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/GCC-Runtime-Library-Exception.txt",
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+          "terms": "GCC-exception-3.1"
+        },
+        {
+          "path": "engines/licenses/GPL-3.0.txt",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "terms": "See original notice"
+        },
+        {
+          "path": "engines/licenses/winpthreads-COPYING.txt",
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+          "terms": "See original notice"
+        },
+        {
+          "path": "engines/licenses/OpenBLAS-LICENSE.txt",
+          "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff",
+          "terms": "See original notice"
+        },
+        {
+          "path": "engines/licenses/LAPACK-LICENSE.txt",
+          "sha256": "978539245c405775bf347b1256c36df4daf8b69a64b099e94b1d53742201621e",
+          "terms": "BSD-3-Clause"
+        },
+        {
+          "path": "engines/licenses/whisper.cpp-MIT.txt",
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/OpenAI-Whisper-MIT.txt",
+          "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+          "terms": "MIT"
+        }
+      ],
+      "noticeBasis": "Selected CPU Whisper public ABI and original wrapper notices.",
+      "selectedCatalogueBindings": [
+        {
+          "entry": "windows-x86_64.cpu.whisper_cpp.54f5c4c24a66d9c7.0dbc4e57d22ff6575f8513994b031e28599da084c3d3a5a67468463ad1477a47.d0b7951b944faf45",
+          "path": "public/versions/6dce3fe7a7f5c94ef14e387a4afbc670b32b929bed333f2ec440ab7b50b78f36/bin/libopencc_engine.dll",
+          "kind": "sdk"
+        },
+        {
+          "entry": "compare20.v2.large-v3-turbo",
+          "path": "closure/public/libopencc_engine.dll",
+          "kind": "sdk"
+        }
+      ]
+    },
+    {
+      "path": "engines/windows-x64/cuda/silero/libopencc_engine.dll",
+      "sha256": "0e01da0d0fbfa85535b4c83f3d38168142f809c2f0dd709a12818bf5d546caef",
+      "bytes": 944866,
+      "role": "Silero VAD public ABI",
+      "format": "PE32+ x86-64 DLL",
+      "directImports": [
+        "libgcc_s_seh-1.dll",
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ntdll.dll",
+        "libwinpthread-1.dll",
+        "libstdc++-6.dll"
+      ],
+      "originalNotices": [
+        {
+          "path": "engines/licenses/audio.cpp-Apache-2.0.txt",
+          "sha256": "8f0b762d062e1ec79a3e73189b29474051c0e957973f43146aefeb03f2e11581",
+          "terms": "Apache-2.0"
+        },
+        {
+          "path": "engines/licenses/cJSON-MIT.txt",
+          "sha256": "b956744e36eb16b84337ea1062b35e52ddace01bf91c42bb3013a8031454a5b8",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/LibYAML-MIT.txt",
+          "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/whisper.cpp-MIT.txt",
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/GCC-Runtime-Library-Exception.txt",
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+          "terms": "GCC-exception-3.1"
+        },
+        {
+          "path": "engines/licenses/GPL-3.0.txt",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "terms": "See original notice"
+        },
+        {
+          "path": "engines/licenses/winpthreads-COPYING.txt",
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+          "terms": "See original notice"
+        }
+      ],
+      "noticeBasis": "OpenCC MinGW/UCRT wrapper and production native binding to whisper.cpp 927cfce34f31707e17f2bff35c349632fb9e2c3a.",
+      "selectedCatalogueBindings": [
+        {
+          "entry": "windows-x86_64.cuda.silero-whisper927.dedc02311f9ab4f1",
+          "path": "public/versions/0e01da0d0fbfa85535b4c83f3d38168142f809c2f0dd709a12818bf5d546caef/bin/libopencc_engine.dll",
+          "kind": "sdk"
+        }
+      ]
+    },
+    {
+      "path": "engines/windows-x64/cuda/silero/occe-silero-whisper927-cuda.dll",
+      "sha256": "14e7a9ffb92e7e45c0cda2da46c12b0a8bfa7301f817a8eb6b8a83c67459689c",
+      "bytes": 86528,
+      "role": "Silero VAD ABI bridge",
+      "format": "PE32+ x86-64 DLL",
+      "directImports": [
+        "occe-silero-cuda-whisper927-core.dll",
+        "MSVCP140.dll",
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll"
+      ],
+      "originalNotices": [
+        {
+          "path": "engines/licenses/whisper.cpp-MIT.txt",
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+          "terms": "MIT"
+        }
+      ],
+      "noticeBasis": "OpenCC MSVC bridge to the separately supplied whisper.cpp-derived CUDA core.",
+      "selectedCatalogueBindings": [
+        {
+          "entry": "windows-x86_64.cuda.silero-whisper927.dedc02311f9ab4f1",
+          "path": "bin/occe-silero-whisper927-cuda.dll",
+          "kind": "sdk"
+        }
+      ]
+    },
+    {
+      "path": "engines/windows-x64/cuda/whisper/libopencc_engine.dll",
+      "sha256": "dcfe38035ff3c39dbd69a840b9af908f3cef268f26e6e2615cab3ae27cd77035",
+      "bytes": 938344,
+      "role": "Whisper ASR public ABI",
+      "format": "PE32+ x86-64 DLL",
+      "directImports": [
+        "libgcc_s_seh-1.dll",
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ntdll.dll",
+        "libwinpthread-1.dll",
+        "libstdc++-6.dll"
+      ],
+      "originalNotices": [
+        {
+          "path": "engines/licenses/audio.cpp-Apache-2.0.txt",
+          "sha256": "8f0b762d062e1ec79a3e73189b29474051c0e957973f43146aefeb03f2e11581",
+          "terms": "Apache-2.0"
+        },
+        {
+          "path": "engines/licenses/cJSON-MIT.txt",
+          "sha256": "b956744e36eb16b84337ea1062b35e52ddace01bf91c42bb3013a8031454a5b8",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/LibYAML-MIT.txt",
+          "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/whisper.cpp-MIT.txt",
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+          "terms": "MIT"
+        },
+        {
+          "path": "engines/licenses/GCC-Runtime-Library-Exception.txt",
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+          "terms": "GCC-exception-3.1"
+        },
+        {
+          "path": "engines/licenses/GPL-3.0.txt",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "terms": "See original notice"
+        },
+        {
+          "path": "engines/licenses/winpthreads-COPYING.txt",
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+          "terms": "See original notice"
+        }
+      ],
+      "noticeBasis": "Frozen CUDA Whisper catalog and its original wrapper notices.",
+      "selectedCatalogueBindings": [
+        {
+          "entry": "windows-x86_64.cuda.whisper_cpp.9ed3adddebb51543.839dc7e1ebd7ce86f2e751778541d6183b6cf941acc58bac8cb94f69f2f8f931.61e6afec81ddf0fa",
+          "path": "public/versions/dcfe38035ff3c39dbd69a840b9af908f3cef268f26e6e2615cab3ae27cd77035/bin/libopencc_engine.dll",
+          "kind": "sdk"
+        }
+      ]
+    }
+  ],
+  "selectedReleaseIdentity": {
+    "installerSha256": {
+      "windows-x64": "d7965b4c4522ca22ba72e3adb916c1f5e38c9fc6f95e84f23fb5574ce18aa52c",
+      "macos-arm64": "e5bb4806b72ed27e94dcd6ab051952474cff1022d2ed500bc458ca857d8535b8"
+    },
+    "catalogueSha256": {
+      "windows-x64": "51fe93df2cd4aaac401f14c8acf6b61b4fc37800915734500e81414486e47e1c",
+      "macos-arm64": "89421d8ae9480a09975907a13728e874d278a7621fe89f8c6ec163401f622c0c"
+    }
+  }
+}

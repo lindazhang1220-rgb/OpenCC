@@ -1,0 +1,17 @@
+artifact	deps_sha256	runtime_target	library	library_type	dependency_binding
+OpenCC-1.0.0-macOS-arm64.zip	d2e5ad42aeedd38741e45d723c76cb5bcd76295b5e017e356b6a92b15c70fbff	.NETCoreApp,Version=v10.0/osx-arm64	TaskHostRunner/1.0.0	project	
+OpenCC-1.0.0-macOS-arm64.zip	d2e5ad42aeedd38741e45d723c76cb5bcd76295b5e017e356b6a92b15c70fbff	.NETCoreApp,Version=v10.0/osx-arm64	runtimepack.Microsoft.NETCore.App.Runtime.osx-arm64/10.0.13	runtimepack	
+OpenCC-1.0.0-macOS-arm64.zip	d2e5ad42aeedd38741e45d723c76cb5bcd76295b5e017e356b6a92b15c70fbff	.NETCoreApp,Version=v10.0/osx-arm64	OpenCC.Plugin.TaskHost/1.0.0	project	
+OpenCC-1.0.0-macOS-arm64.zip	d2e5ad42aeedd38741e45d723c76cb5bcd76295b5e017e356b6a92b15c70fbff	.NETCoreApp,Version=v10.0/osx-arm64	OpenCC.WorkerClient/1.0.0	project	
+OpenCC-1.0.0-Windows-x64.exe	6258260ba1c047ade0ef58a96886511cb44ffcd07571fcf638e6265fbadf074b	.NETCoreApp,Version=v10.0/win-x64	TaskHostRunner/1.0.0	project	
+OpenCC-1.0.0-Windows-x64.exe	6258260ba1c047ade0ef58a96886511cb44ffcd07571fcf638e6265fbadf074b	.NETCoreApp,Version=v10.0/win-x64	runtimepack.Microsoft.NETCore.App.Runtime.win-x64/10.0.13	runtimepack	
+OpenCC-1.0.0-Windows-x64.exe	6258260ba1c047ade0ef58a96886511cb44ffcd07571fcf638e6265fbadf074b	.NETCoreApp,Version=v10.0/win-x64	OpenCC.Plugin.TaskHost/1.0.0	project	
+OpenCC-1.0.0-Windows-x64.exe	6258260ba1c047ade0ef58a96886511cb44ffcd07571fcf638e6265fbadf074b	.NETCoreApp,Version=v10.0/win-x64	OpenCC.WorkerClient/1.0.0	project	
+OpenCC-1.0.0-SE-5.5.0-beta14-Compatibility-Preview-macOS-arm64.zip	d2e5ad42aeedd38741e45d723c76cb5bcd76295b5e017e356b6a92b15c70fbff	.NETCoreApp,Version=v10.0/osx-arm64	TaskHostRunner/1.0.0	project	
+OpenCC-1.0.0-SE-5.5.0-beta14-Compatibility-Preview-macOS-arm64.zip	d2e5ad42aeedd38741e45d723c76cb5bcd76295b5e017e356b6a92b15c70fbff	.NETCoreApp,Version=v10.0/osx-arm64	runtimepack.Microsoft.NETCore.App.Runtime.osx-arm64/10.0.13	runtimepack	
+OpenCC-1.0.0-SE-5.5.0-beta14-Compatibility-Preview-macOS-arm64.zip	d2e5ad42aeedd38741e45d723c76cb5bcd76295b5e017e356b6a92b15c70fbff	.NETCoreApp,Version=v10.0/osx-arm64	OpenCC.Plugin.TaskHost/1.0.0	project	
+OpenCC-1.0.0-SE-5.5.0-beta14-Compatibility-Preview-macOS-arm64.zip	d2e5ad42aeedd38741e45d723c76cb5bcd76295b5e017e356b6a92b15c70fbff	.NETCoreApp,Version=v10.0/osx-arm64	OpenCC.WorkerClient/1.0.0	project	
+OpenCC-1.0.0-SE-5.5.0-beta14-Compatibility-Preview-Windows-x64.exe	6258260ba1c047ade0ef58a96886511cb44ffcd07571fcf638e6265fbadf074b	.NETCoreApp,Version=v10.0/win-x64	TaskHostRunner/1.0.0	project	
+OpenCC-1.0.0-SE-5.5.0-beta14-Compatibility-Preview-Windows-x64.exe	6258260ba1c047ade0ef58a96886511cb44ffcd07571fcf638e6265fbadf074b	.NETCoreApp,Version=v10.0/win-x64	runtimepack.Microsoft.NETCore.App.Runtime.win-x64/10.0.13	runtimepack	
+OpenCC-1.0.0-SE-5.5.0-beta14-Compatibility-Preview-Windows-x64.exe	6258260ba1c047ade0ef58a96886511cb44ffcd07571fcf638e6265fbadf074b	.NETCoreApp,Version=v10.0/win-x64	OpenCC.Plugin.TaskHost/1.0.0	project	
+OpenCC-1.0.0-SE-5.5.0-beta14-Compatibility-Preview-Windows-x64.exe	6258260ba1c047ade0ef58a96886511cb44ffcd07571fcf638e6265fbadf074b	.NETCoreApp,Version=v10.0/win-x64	OpenCC.WorkerClient/1.0.0	project	

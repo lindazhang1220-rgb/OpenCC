@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {createHostRuntime} from './host-runtime.mjs';
+import {documentDigest} from '../document/translate-transaction.mjs';
+import {alignClipTranscript} from '../document/align-clip-transcript.mjs';
+const media={mode:'file',filePath:'D:/fixture.mkv'},input={normalizedWavPath:'D:/work/normalized.wav',normalizedSha256:'a'.repeat(64),sourceSessionId:'session',audioTrack:1,clipStartMs:250,clipEndMs:750};
+const prepared={sourcePath:media.filePath,sourceSha256:'b'.repeat(64),normalizedWavPath:input.normalizedWavPath,normalizedSha256:input.normalizedSha256,audioTrack:1,clipStartMs:250,clipEndMs:750};
+const row={start:0.1,end:0.4,text:'hello',words:[{word:'hello',start:0.1,end:0.3}]};
+const raw={segments:[row],originalSegments:[row],language:'en',speakers:[],timeBase:'normalized-input-relative',inputIdentity:input};
+let saved=null,calls=0,context={currentSubtitleDocumentFilename:null,currentSubtitleDocumentSourceName:null,markIn:0,subtitles:[],speakers:[],async processTranscriptionResults(t,_settings,path){calls++;saved={segments:t.segments,originalSegments:t.originalSegments,speakers:[],metadata:{sourceFilePath:path}};context={...context,currentSubtitleDocumentFilename:'fixture.json',subtitles:t.segments};return 'fixture.json';}};
+const panel={async onTranscriptCreated(){},onViewSubtitles(){}};
+const host=createHostRuntime({allowLegacyCommit:true,sessionId:'session',getContext:()=>context,getMedia:()=>media,getPanel:()=>panel,invoke:async(_cmd,args)=>new TextEncoder().encode(JSON.stringify(args.path.endsWith('transcript-index.json')?[{filename:'fixture.json'}]:saved))});
+const send=(messageId,action,payload={},operationId)=>host.handle({protocolVersion:1,kind:'request',sessionId:'session',messageId,action,payload,operationId});
+const snapshot=(await send('snapshot','snapshot')).payload,transcript=alignClipTranscript(raw,prepared,'session',media.filePath);
+const payload={target:'new',documentId:snapshot.documentId,documentRevision:snapshot.documentRevision,transcript,resultDigest:await documentDigest(transcript),sourceMediaPath:media.filePath,preparedAudio:prepared};
+assert.equal((await send('bad','apply',{...payload,preparedAudio:{...prepared,audioTrack:0}},'bad')).status,'conflict');assert.equal(calls,0);
+const result=await send('apply','apply',payload,'good');assert.equal(result.status,'ok');assert.equal(calls,1);
+assert.equal(saved.segments[0].start,0.35);assert.equal(saved.segments[0].words[0].end,0.55);assert.equal(saved.originalSegments[0].start,0.35);
+console.log('AutoSubs simulated prepared receipt binding and one-time clip timestamp shift passed; no host or model executed.');

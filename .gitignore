@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+build-output/
+external/
+build-config.json
+*.log
+.env
+.env.*

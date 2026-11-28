@@ -1,0 +1,313 @@
+{
+  "sampleRate": 16000,
+  "sampleFormat": "mono PCM16",
+  "windowsByFixture": {
+    "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30": [
+      {
+        "beginSample": 480,
+        "endSample": 158720,
+        "sha256": "3495f373dcf105191a0cab3b30440ab1fe30c5780713d0347d53190b6095bb60"
+      },
+      {
+        "beginSample": 166400,
+        "endSample": 190880,
+        "sha256": "d4fd16c65f7596fcafe543fbaabf1731a3534102ad926a0fe38b3f931d9f6faa"
+      },
+      {
+        "beginSample": 195680,
+        "endSample": 228800,
+        "sha256": "94de2d6da859889ad6ca698d6de9c9ea0a5ed5192416c880015b6e7e7d3cc2b3"
+      },
+      {
+        "beginSample": 231520,
+        "endSample": 247200,
+        "sha256": "bc6f91b109fd242dc23bd8989e43e593720eac4bf67d21a93967003431291aa5"
+      },
+      {
+        "beginSample": 257600,
+        "endSample": 282560,
+        "sha256": "a3656e0e813e4d747589856983ce9f6f77b6e135aae83a01105de1807ef73d38"
+      },
+      {
+        "beginSample": 285760,
+        "endSample": 305120,
+        "sha256": "0fe9ee8a2c612c66c1612aa803bd12ee3f60fba4f8371aefdd848a39623f8185"
+      },
+      {
+        "beginSample": 309280,
+        "endSample": 317440,
+        "sha256": "0fe4ab3612ac258112f74c62fed0a93ba957e4f1e5c5b3efa74b4047dd2da38f"
+      }
+    ],
+    "babc0dc1117b4c074be8076d2396ba204e1ddab7f5302aa3865ffd27cfc9ac81": [
+      {
+        "beginSample": 12800,
+        "endSample": 128000,
+        "sha256": "18e782431ed0f405e6ea883debfd9ad662fbcdb0a65a2f180a0096318b1ff2c3"
+      },
+      {
+        "beginSample": 131680,
+        "endSample": 160800,
+        "sha256": "9d77616b60cd35c222355c26af9399fb8c0c8baa8a1374af7594c50f60fb5917"
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "route": "incomplete.7aa78959681e349f",
+      "model": "canary",
+      "backend": "metal",
+      "threads": 8,
+      "inputSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "nativeOptions": {
+        "audio_chunk_mode": "auto",
+        "language": "en",
+        "pnc": "default",
+        "timestamps": "none"
+      },
+      "sourceArgv": [
+        "{cli}",
+        "--backend",
+        "metal",
+        "--device",
+        "0",
+        "--threads",
+        "8",
+        "-l",
+        "en",
+        "--timestamps",
+        "none",
+        "--batch",
+        "{windows}/batch-paths.txt",
+        "--batch-jsonl",
+        "-m",
+        "{weights}"
+      ],
+      "archiveSha256": "2ff572335752c59739ae8079b89ba602ed03e5b54588e0461b1faa408e430564"
+    },
+    {
+      "route": "incomplete.7b08bfa47819ea4b",
+      "model": "gigaam-v3",
+      "backend": "metal",
+      "threads": 4,
+      "inputSha256": "babc0dc1117b4c074be8076d2396ba204e1ddab7f5302aa3865ffd27cfc9ac81",
+      "nativeOptions": {
+        "language": "ru",
+        "timestamps": "token"
+      },
+      "sourceArgv": [
+        "{cli}",
+        "--backend",
+        "metal",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "-l",
+        "ru",
+        "--timestamps",
+        "token",
+        "--batch",
+        "{windows}/batch-paths.txt",
+        "--batch-jsonl",
+        "-m",
+        "{weights}"
+      ],
+      "archiveSha256": "2ff572335752c59739ae8079b89ba602ed03e5b54588e0461b1faa408e430564"
+    },
+    {
+      "route": "macos-aarch64.metal.parakeet-t372.aeee01e000529979.m5-gates",
+      "model": "parakeet",
+      "backend": "metal",
+      "threads": 8,
+      "inputSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "nativeOptions": {
+        "att_context_right": "-1",
+        "language": "en",
+        "lookahead_tokens": "-1",
+        "timestamps": "auto"
+      },
+      "sourceArgv": [
+        "{cli}",
+        "--backend",
+        "metal",
+        "--device",
+        "0",
+        "--threads",
+        "8",
+        "-l",
+        "en",
+        "--timestamps",
+        "auto",
+        "--batch",
+        "{windows}/batch-paths.txt",
+        "--batch-jsonl",
+        "-m",
+        "{weights}"
+      ],
+      "archiveSha256": "871c179207a868e3572e2cce8037f85201d6dd0a631b5ebb3fc946a9c5a45284"
+    },
+    {
+      "route": "incomplete.db8426a5110e7cdf",
+      "model": "qwen17",
+      "backend": "metal",
+      "threads": 0,
+      "inputSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "nativeOptions": {
+        "context": "",
+        "language": "English",
+        "maxTokens": "448"
+      },
+      "sourceArgv": [
+        "python3",
+        "benchmarks/asr-windows/qwen_swift_clock.py",
+        "{swift-library}",
+        "{model-directory}",
+        "{model-variant}",
+        "{windows}/requests.json"
+      ],
+      "archiveSha256": "f0601113296a479778191c8a21bc65cfa06782b2a564d96b28a74e4c5dd419da",
+      "swiftModelVariant": "aufklarer/Qwen3-ASR-1.7B-MLX-8bit",
+      "openccWindowGroups": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "route": "incomplete.windows-gpu.canary.ed8dd776c4790e22",
+      "model": "canary",
+      "backend": "cuda",
+      "threads": 8,
+      "inputSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "nativeOptions": {
+        "audio_chunk_mode": "auto",
+        "language": "en",
+        "pnc": "default",
+        "timestamps": "none"
+      },
+      "sourceArgv": [
+        "{cli}",
+        "--backend",
+        "cuda",
+        "--device",
+        "0",
+        "--threads",
+        "8",
+        "-l",
+        "en",
+        "--timestamps",
+        "none",
+        "--batch",
+        "{windows}/batch-paths.txt",
+        "--batch-jsonl",
+        "-m",
+        "{weights}"
+      ],
+      "archiveSha256": "f03fa03faa8600826ed1e4a1d478ea17754cbaf8771b4d24d07c96a1d754a7f4"
+    },
+    {
+      "route": "incomplete.windows-gpu.cohere.f4bdb0e34926048c",
+      "model": "cohere",
+      "backend": "cuda",
+      "threads": 8,
+      "inputSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "nativeOptions": {
+        "audio_chunk_mode": "auto",
+        "language": "en",
+        "timestamps": "none"
+      },
+      "sourceArgv": [
+        "{cli}",
+        "--backend",
+        "cuda",
+        "--device",
+        "0",
+        "--threads",
+        "8",
+        "-l",
+        "en",
+        "--timestamps",
+        "none",
+        "--batch",
+        "{windows}/batch-paths.txt",
+        "--batch-jsonl",
+        "-m",
+        "{weights}"
+      ],
+      "archiveSha256": "f03fa03faa8600826ed1e4a1d478ea17754cbaf8771b4d24d07c96a1d754a7f4"
+    },
+    {
+      "route": "incomplete.windows-gpu.large-v3-turbo.0d3afafe037c707a",
+      "model": "large-v3-turbo",
+      "backend": "cuda",
+      "threads": 8,
+      "inputSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "nativeOptions": {
+        "beam_size": "5",
+        "language": "en",
+        "patience": "-1",
+        "single_segment": "false",
+        "strategy": "beam",
+        "suppress_blank": "true",
+        "timestamps": "token"
+      },
+      "sourceArgv": [
+        "{cli}",
+        "-m",
+        "{weights}",
+        "-l",
+        "en",
+        "-t",
+        "8",
+        "-bs",
+        "5",
+        "-bo",
+        "5",
+        "-fa",
+        "-ojf",
+        "-dev",
+        "0",
+        "-f",
+        "{windows}/00.wav",
+        "-of",
+        "{windows}/00",
+        "-f",
+        "{windows}/01.wav",
+        "-of",
+        "{windows}/01",
+        "-f",
+        "{windows}/02.wav",
+        "-of",
+        "{windows}/02",
+        "-f",
+        "{windows}/03.wav",
+        "-of",
+        "{windows}/03",
+        "-f",
+        "{windows}/04.wav",
+        "-of",
+        "{windows}/04",
+        "-f",
+        "{windows}/05.wav",
+        "-of",
+        "{windows}/05",
+        "-f",
+        "{windows}/06.wav",
+        "-of",
+        "{windows}/06"
+      ],
+      "archiveSha256": "b14e9c64d1fa628fffefafc514cea15ff210215cd415ac4896ae5e26b025c11e"
+    }
+  ]
+}

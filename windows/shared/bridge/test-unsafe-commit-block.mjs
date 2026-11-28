@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {createHostRuntime} from './host-runtime.mjs';
+import {documentDigest} from '../document/translate-transaction.mjs';
+let saves=0;const media={mode:'file',filePath:'D:/fixture.wav'};
+const context={currentSubtitleDocumentFilename:null,currentSubtitleDocumentSourceName:null,markIn:0,subtitles:[],speakers:[],async processTranscriptionResults(){saves++;throw Error('unsafe host commit must not run')}};
+const panel={};const host=createHostRuntime({sessionId:'s',getContext:()=>context,getMedia:()=>media,getPanel:()=>panel,invoke:async()=>{throw Error('unexpected host call')}});
+const call=(id,action,payload={},operationId)=>host.handle({protocolVersion:1,kind:'request',sessionId:'s',messageId:id,action,payload,operationId});
+const snapshot=await call('snapshot','snapshot');assert.equal(snapshot.payload.capabilities.createNew,false);
+const row={start:0,end:1,text:'result'},transcript={segments:[row],originalSegments:[row],timeBase:'normalized-input-relative',inputIdentity:{sourceSessionId:'s',clipStartMs:0,normalizedWavPath:media.filePath}};
+const pending=call('apply','apply',{target:'new',documentId:snapshot.payload.documentId,documentRevision:snapshot.payload.documentRevision,sourceMediaPath:media.filePath,transcript,resultDigest:await documentDigest(transcript)},'op');
+context.subtitles.push({start:2,end:3,text:'user edit'});
+assert.equal((await pending).status,'conflict');assert.equal(saves,0);assert.equal(context.subtitles[0].text,'user edit');
+console.log('PASS: unprotected AutoSubs commit is blocked and a concurrent user edit is retained; no host/model run.');

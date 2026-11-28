@@ -1,0 +1,147 @@
+{
+  "schema": "OpenCC.cpp/mt-recipe/1",
+  "variant": "hy1.8b",
+  "core_pin": "df18bee11e96557b07aa7b12db0976f3c7ac9165",
+  "model": "tencent/Hy-MT2-1.8B",
+  "original_model_revision": "9a341cd1b679d3efd23b46e847b01745a71ed792",
+  "weight_file": "Hy-MT2-1.8B-Q8_0.gguf",
+  "weight_bytes": 1908528192,
+  "weight_sha256": "5c3fe0b1408a5ceb0143184ef247b11b579c525f4b02b060e6c851bb76fef1a4",
+  "selected_weight_identity": {
+    "model": "tencent/Hy-MT2-1.8B",
+    "source_repository": "tencent/Hy-MT2-1.8B-GGUF",
+    "source_revision": "a0c709d9fac510f2c807aa3af52872340dc37a4a",
+    "file": "Hy-MT2-1.8B-Q8_0.gguf",
+    "bytes": 1908528192,
+    "sha256": "5c3fe0b1408a5ceb0143184ef247b11b579c525f4b02b060e6c851bb76fef1a4",
+    "identity_evidence": "123#5659/5779 official2980-2981 once2.750s verified local identity; no new hash/read"
+  },
+  "gguf_architecture": "hunyuan-dense",
+  "template_utf8": "{% if messages[0]['role'] == 'system' %}{% set loop_messages = messages[1:] %}{% set system_message = messages[0]['content'] %}<｜hy_begin▁of▁sentence｜>{{ system_message }}<｜hy_place▁holder▁no▁3｜>{% else %}{% set loop_messages = messages %}<｜hy_begin▁of▁sentence｜>{% endif %}{% for message in loop_messages %}{% if message['role'] == 'user' %}<｜hy_User｜>{{ message['content'] }}{% elif message['role'] == 'assistant' %}<｜hy_Assistant｜>{{ message['content'] }}<｜hy_place▁holder▁no▁2｜>{% endif %}{% endfor %}{% if add_generation_prompt %}<｜hy_Assistant｜>{% else %}<｜hy_place▁holder▁no▁8｜>{% endif %}",
+  "template_sha256": "b7491ec0e9c869dfce20f2176758099bf248d979dd05530ede99deb21698acee",
+  "language_contract": {
+    "mode": "existing_Hy38_and_exact_aliases",
+    "aliases": {
+      "zh": "中文",
+      "en": "英语",
+      "fr": "法语",
+      "pt": "葡萄牙语",
+      "es": "西班牙语",
+      "ja": "日语",
+      "tr": "土耳其语",
+      "ru": "俄语",
+      "ar": "阿拉伯语",
+      "ko": "韩语",
+      "th": "泰语",
+      "it": "意大利语",
+      "de": "德语",
+      "vi": "越南语",
+      "ms": "马来语",
+      "id": "印尼语",
+      "tl": "菲律宾语",
+      "hi": "印地语",
+      "zh-hant": "繁体中文",
+      "pl": "波兰语",
+      "cs": "捷克语",
+      "nl": "荷兰语",
+      "km": "高棉语",
+      "my": "缅甸语",
+      "fa": "波斯语",
+      "gu": "古吉拉特语",
+      "ur": "乌尔都语",
+      "te": "泰卢固语",
+      "mr": "马拉地语",
+      "he": "希伯来语",
+      "bn": "孟加拉语",
+      "ta": "泰米尔语",
+      "uk": "乌克兰语",
+      "bo": "藏语",
+      "kk": "哈萨克语",
+      "mn": "蒙古语",
+      "ug": "维吾尔语",
+      "yue": "粤语",
+      "fil": "菲律宾语",
+      "zh-hans": "简体中文",
+      "zh-cn": "简体中文",
+      "zh-sg": "简体中文",
+      "zh-hans-cn": "简体中文",
+      "zh-hans-sg": "简体中文",
+      "zh-tw": "繁体中文",
+      "zh-hk": "繁体中文",
+      "zh-mo": "繁体中文",
+      "zh-hant-tw": "繁体中文",
+      "zh-hant-hk": "繁体中文",
+      "zh-hant-mo": "繁体中文"
+    },
+    "writing_policy": {
+      "case_and_separator": "ASCII case-insensitive; underscore normalized to hyphen",
+      "fil": {
+        "canonical": "tl",
+        "english_name": "Filipino",
+        "chinese_name": "菲律宾语"
+      },
+      "ordinary_ASR_locale": "Known non-zh primary language such as en-US/fil-PH resolves to the declared primary code; region or script fidelity is not promised.",
+      "zh": {
+        "canonical": "zh",
+        "prompt_name": "中文",
+        "writing_variant": "unspecified"
+      },
+      "zh_Hans_aliases": {
+        "codes": [
+          "zh-Hans",
+          "zh-CN",
+          "zh-SG",
+          "zh-Hans-CN",
+          "zh-Hans-SG"
+        ],
+        "canonical": "zh",
+        "prompt_name": "简体中文",
+        "english_name": "Simplified Chinese",
+        "writing_variant": "Hans",
+        "status": "Application writing preference under official zh; not a 39th official code; script fidelity not model-tested"
+      },
+      "zh_Hant_aliases": {
+        "codes": [
+          "zh-Hant",
+          "zh-TW",
+          "zh-HK",
+          "zh-MO",
+          "zh-Hant-TW",
+          "zh-Hant-HK",
+          "zh-Hant-MO"
+        ],
+        "canonical": "zh-Hant",
+        "prompt_name": "繁体中文",
+        "english_name": "Traditional Chinese",
+        "writing_variant": "Hant"
+      },
+      "yue": {
+        "canonical": "yue",
+        "prompt_name": "粤语",
+        "writing_variant": "unspecified",
+        "note": "Distinct declared language; not an alias of zh or zh-Hant. No automatic conversion of ASR language zh-HK to Cantonese."
+      },
+      "unknown_Chinese_tag": "Reject; do not silently collapse zh-foo or zh-yue into zh/yue"
+    }
+  },
+  "sampler": {
+    "temperature": 0,
+    "top_k": 1,
+    "top_p": 1,
+    "min_p": 0,
+    "repeat_penalty": 1.05,
+    "seed": 42
+  },
+  "sampler_recipe": "hy1.8_historical_greedy",
+  "max_tokens": 256,
+  "eos": {
+    "ids": [
+      120020
+    ]
+  },
+  "unspecified_native_sampler_fields": "exact pinned original common_params_sampling defaults recorded by actual run; not assumed original HF/server equality",
+  "product_default": false,
+  "quality_qualified": false,
+  "source_HF_vs_GGUF_runtime_dtype": "not implied by label; actual evidence separate",
+  "Model": 0
+}

@@ -1,0 +1,4458 @@
+{
+  "units": "seconds",
+  "clocks": {
+    "openccLoadingSeconds": "Worker-reported loading for this request; can include public session setup and auxiliary model loading.",
+    "openccPrimaryModelLoadingSeconds": "Sum of observed loading intervals for the primary ASR or MT role. openccLoadingByRole lists all timed model loads separately, including auxiliary stages.",
+    "upstreamLoadingSeconds": "Measured loader as defined by upstreamLoadClock. Scope varies by engine. Missing timings are omitted.",
+    "independentUpstreamLoading": "Supplemental measurements of the pinned upstream loader. These trials are independent of the original inference rounds and are never added to their timings.",
+    "nativeSeconds": "Measured call on a loaded model. Only profiles with matchedInferenceForRelease contribute performance ratios. A first translation call can include first-context allocation, as specified in benchmark-metrics.json. Model loading and process startup are excluded.",
+    "translationSubphases": "Where recorded, upstream context creation and first translation are parts of the first native call. The later translation on a reused context is a separate call. Worker native time remains the measured public call."
+  },
+  "observationsSha256": "e8c949d31645b3153556f3c478510d93038ec8a05cacd146a4619147e9983e3d",
+  "supplementalLoaderEvidenceSha256": "fce3f3adb282fe0c18e4f8355f04559d0906b8a9b7ae9e4cbf78904bf9e40d09",
+  "profiles": [
+    {
+      "model": "large-v3",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "macos-aarch64.whisper_cpp.large-v3.64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 12.64216475,
+          "workerReceiptSha256": "1cff77aea6ec27fe57b5d55708a285082ad951250325040730a0bd69318d475c",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3",
+              "seconds": 12.64216475
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.64216475,
+          "upstreamLoadingSeconds": 0.62528,
+          "upstreamLogSha256": "abdf541f7b2f2e5ac8fe970650426dcf93cd99c6576bec007abb22dd51fdb9d3",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 2.518522541,
+          "openccNativeSeconds": 2.502195334
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.661399042,
+          "workerReceiptSha256": "8608eff31d2cf9b87700cb51e51dbdbd804a8ca337d33856f1471608149b3ca3",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3",
+              "seconds": 0.661399042
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.661399042,
+          "upstreamLoadingSeconds": 0.58873,
+          "upstreamLogSha256": "02f32d0e1eb5c9643e0a9192a7227bee6e69a3c5288b02a4c305a0a2bc5f1800",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 2.548060666,
+          "openccNativeSeconds": 2.480864958
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 12.61808325,
+          "workerReceiptSha256": "768da76dd1c3dc3951d414f2d56d8f9d9792293d41e6aa70ff06a27db92ea687",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3",
+              "seconds": 12.61808325
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.61808325,
+          "upstreamLoadingSeconds": 0.63162,
+          "upstreamLogSha256": "82c5683bda056a457188e335d7ff2b90accbec73770363497a62d00ca84634f9",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 2.47625725,
+          "openccNativeSeconds": 2.496172875
+        }
+      ]
+    },
+    {
+      "model": "large-v3-turbo",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "macos-aarch64.whisper_cpp.large-v3-turbo.m5-mel-beam",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 12.183000625,
+          "workerReceiptSha256": "c1b10ab839fb5bf2bf3ec44257386fa44e7853197d4060ab1b26c7b1feaa13ec",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 12.183000625
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.183000625,
+          "upstreamLoadingSeconds": 0.31955,
+          "upstreamLogSha256": "fb44be886a48791483737d32ca1ea2c2b25b443968389826c6b2c487b2e1547e",
+          "upstreamLoadClock": "whisper_print_timings model load in the paired source process",
+          "openccSessionCreationSeconds": 0.007174875,
+          "openccModelLoadOnlySeconds": 12.175026791,
+          "upstreamNativeSeconds": 0.872489875,
+          "openccNativeSeconds": 0.858570209
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.359469667,
+          "workerReceiptSha256": "a39d6164d75514ddc208010fd2a90a76d48b83ba54333d192e44821840ec8020",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 0.359469667
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.359469667,
+          "upstreamLoadingSeconds": 0.31927999999999995,
+          "upstreamLogSha256": "dfcf1e44ee2e4c9a6cec86f8bdfe5849ce64dcbe1641985cb51e4ecd32f1e48b",
+          "upstreamLoadClock": "whisper_print_timings model load in the paired source process",
+          "openccSessionCreationSeconds": 0.006962209,
+          "openccModelLoadOnlySeconds": 0.35173725,
+          "upstreamNativeSeconds": 0.871551917,
+          "openccNativeSeconds": 0.85731275
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 12.218004125,
+          "workerReceiptSha256": "2e180360b359e10bfd080e24c4fcbe8689f86beb8abf9fef5743b6b0f5056945",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 12.218004125
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.218004125,
+          "upstreamLoadingSeconds": 0.35512,
+          "upstreamLogSha256": "62a8099a2f83caa49aeaf973a125de0831f7cfbbae741dfb47a11b72512a3f22",
+          "upstreamLoadClock": "whisper_print_timings model load in the paired source process",
+          "openccSessionCreationSeconds": 0.007031875,
+          "openccModelLoadOnlySeconds": 12.210174667,
+          "upstreamNativeSeconds": 0.877557166,
+          "openccNativeSeconds": 0.862468625
+        }
+      ]
+    },
+    {
+      "model": "parakeet",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "macos-aarch64.metal.parakeet-t372.aeee01e000529979.m5-gates",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 12.853502959,
+          "workerReceiptSha256": "923f6162a4807ad570436b165808dbd597dd5b9fcc7ea6af175ed467bd6ee271",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.002102792
+            },
+            {
+              "role": "asr",
+              "model": "parakeet",
+              "seconds": 12.851400167
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.851400167,
+          "upstreamLoadingSeconds": 0.1426,
+          "upstreamLogSha256": "c0d93bf0c96d6a51e17b6450ae0122e28bb594701bcc646fefebcc95a016f7e2",
+          "upstreamLoadClock": "T372 batch header model load in the paired source process",
+          "openccSessionCreationSeconds": 3.458e-06,
+          "openccModelLoadOnlySeconds": 12.848882458,
+          "upstreamNativeSeconds": 0.312357751,
+          "openccNativeSeconds": 0.30844987500000004
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.176347167,
+          "workerReceiptSha256": "b956464aeed3c1b99d190fc7710722e0ed157c2e979d5018feb1c6c856c7342d",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.002077667
+            },
+            {
+              "role": "asr",
+              "model": "parakeet",
+              "seconds": 0.1742695
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.1742695,
+          "upstreamLoadingSeconds": 0.1425,
+          "upstreamLogSha256": "41e6db91d07da1ce0194afc3bdad2aef7bb56215b912ac47b650fef2842a834c",
+          "upstreamLoadClock": "T372 batch header model load in the paired source process",
+          "openccSessionCreationSeconds": 2.916e-06,
+          "openccModelLoadOnlySeconds": 0.171712917,
+          "upstreamNativeSeconds": 0.308712875,
+          "openccNativeSeconds": 0.30409200000000003
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 12.883242833,
+          "workerReceiptSha256": "1deed22064956cad1b4852645bc3b936d186c602d8edd009fb58a95d5847a273",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.002101458
+            },
+            {
+              "role": "asr",
+              "model": "parakeet",
+              "seconds": 12.881141375
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.881141375,
+          "upstreamLoadingSeconds": 0.1463,
+          "upstreamLogSha256": "df74f3759fe24926bf8fe0d28c97abe7b8844f3503ac40fa0b932641840b5ba9",
+          "upstreamLoadClock": "T372 batch header model load in the paired source process",
+          "openccSessionCreationSeconds": 2.917e-06,
+          "openccModelLoadOnlySeconds": 12.878745917,
+          "upstreamNativeSeconds": 0.30416616599999996,
+          "openccNativeSeconds": 0.308290081
+        }
+      ]
+    },
+    {
+      "model": "qwen17",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "qwen17-language-v1.qwen17",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 3.5323721999999997,
+          "workerReceiptSha256": "c5dfde67589753936b14709fd20218b56390bc947000c06aea593f25126c9aad",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen17",
+              "seconds": 2.2896235
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.2427487
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.2896235,
+          "upstreamNativeSeconds": 8.4862765,
+          "openccNativeSeconds": 2.6817363
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 3.4369267,
+          "workerReceiptSha256": "ab36d73de9b1e32f64f23e411d88ff8397d12c0ef07569d987d0d3e3c78c666f",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen17",
+              "seconds": 2.2583798
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.1785469
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.2583798,
+          "upstreamNativeSeconds": 7.463077599999999,
+          "openccNativeSeconds": 2.1639972
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 3.4249874,
+          "workerReceiptSha256": "1009dad1d9b3828cdc2665d5cd1755b63a56b3d8f6525566dac655028867d0b8",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen17",
+              "seconds": 2.1787874
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.2462
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.1787874,
+          "upstreamNativeSeconds": 7.4403764,
+          "openccNativeSeconds": 2.1772871
+        }
+      ],
+      "independentUpstreamLoading": {
+        "sourceCommit": "715108a8efde4bb9831dd19771dc3a5efbbdc953",
+        "weightSha256": "da4fc2ac7f24dee784d1684eb1f35836cdbf559519452ae11777670734c0a4f8",
+        "timingScope": "registry.load, create_task_session and session.prepare are timed separately in each fresh process. Execution stops before inference.",
+        "trials": [
+          {
+            "round": 1,
+            "modelLoadSeconds": 1.0433192,
+            "sessionCreateSeconds": 1.4332433,
+            "sessionPrepareSeconds": 2.7e-06,
+            "stderrSha256": "a60bea2bcbb69a0d4fd58dc61b75d528a96bf4ba33006d5ae60f85caaf15d081",
+            "sourceExecutableSha256": "a94a7a0d36cb04288bb2e2c9bf6f40a5c6feae2a8ac35084464534c3e4f6ab0e"
+          },
+          {
+            "round": 2,
+            "modelLoadSeconds": 1.0237614,
+            "sessionCreateSeconds": 1.5251726,
+            "sessionPrepareSeconds": 2.5999999999999997e-06,
+            "stderrSha256": "7670fba3a13bf80fc33910642b7e8d94e49a5eea3433518cbf3b1f360081d641",
+            "sourceExecutableSha256": "a94a7a0d36cb04288bb2e2c9bf6f40a5c6feae2a8ac35084464534c3e4f6ab0e"
+          },
+          {
+            "round": 3,
+            "modelLoadSeconds": 1.0361775,
+            "sessionCreateSeconds": 1.3665515000000001,
+            "sessionPrepareSeconds": 2.7e-06,
+            "stderrSha256": "7b8119acd4b02cd2f184195cb243e2de145267b2b3aec9a3b76e12a0f00b84d0",
+            "sourceExecutableSha256": "a94a7a0d36cb04288bb2e2c9bf6f40a5c6feae2a8ac35084464534c3e4f6ab0e"
+          }
+        ]
+      }
+    },
+    {
+      "model": "parakeet",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "asr-remaining-app1.parakeet",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "workerReceiptSha256": "63a441046cd95d6adc0d7c598f9871a98ab3d831760fc90e5cbbf5efe89e63dc",
+          "openccLoadingSeconds": 0.2948415,
+          "openccPrimaryModelLoadingSeconds": 0.2948415,
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "parakeet",
+              "seconds": 0.2948415
+            }
+          ],
+          "upstreamNativeSeconds": 0.9438668,
+          "openccNativeSeconds": 0.3516574
+        },
+        {
+          "round": 2,
+          "workerReceiptSha256": "4b6be3c3277b8bd004f72f45a6237a5d5c03c302ebccac4a48a5c1fcfe645e3e",
+          "openccLoadingSeconds": 0.2884381,
+          "openccPrimaryModelLoadingSeconds": 0.2884381,
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "parakeet",
+              "seconds": 0.2884381
+            }
+          ],
+          "upstreamNativeSeconds": 1.0153043,
+          "openccNativeSeconds": 0.3589175
+        },
+        {
+          "round": 3,
+          "workerReceiptSha256": "2850eff5f625996d7e6732592280973679a80957646b6af1c4f4d92d8a1e013f",
+          "openccLoadingSeconds": 0.2887175,
+          "openccPrimaryModelLoadingSeconds": 0.2887175,
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "parakeet",
+              "seconds": 0.2887175
+            }
+          ],
+          "upstreamNativeSeconds": 0.9183433999999999,
+          "openccNativeSeconds": 0.3746358
+        }
+      ],
+      "independentUpstreamLoading": {
+        "method": "Three independent load-only runs using the same original engine libraries.",
+        "weightSha256": "6fa498f10f8cb606f041aa9512733cfee842a932359b00b0c45b9b723c4f4f4b",
+        "audioSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+        "sourceCommit": "715108a8efde4bb9831dd19771dc3a5efbbdc953",
+        "sourceLoadClock": "registry.load",
+        "sourceExecutableSha256": "fabed03265b058387a1d2a3d15ad684e000b8e5482eb8ffef5988a42d32bc019",
+        "rawArchiveSha256": "fa6ec15675592ad5ff8cb8bbb1c8b39ae77438de6b2f0e925c0e37a03830633e",
+        "trials": [
+          {
+            "round": 1,
+            "modelLoadSeconds": 0.1082565,
+            "sessionCreateSeconds": 1.8025795,
+            "sessionPrepareSeconds": 0.1131455,
+            "stderrSha256": "6fbd0914372ca86f1ad329d1471711dd30720cce49d0e4e225cd0d49e2cd6e2d",
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sourceExecutableSha256": "fabed03265b058387a1d2a3d15ad684e000b8e5482eb8ffef5988a42d32bc019",
+            "sourceReceiptSha256": "6fbd0914372ca86f1ad329d1471711dd30720cce49d0e4e225cd0d49e2cd6e2d"
+          },
+          {
+            "round": 2,
+            "modelLoadSeconds": 0.10613299999999999,
+            "sessionCreateSeconds": 1.7028334,
+            "sessionPrepareSeconds": 0.0875855,
+            "stderrSha256": "0c6ef0d9b42f62c6399d2def760d9c018b1865dcdf5385d451226261a37f71a5",
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sourceExecutableSha256": "fabed03265b058387a1d2a3d15ad684e000b8e5482eb8ffef5988a42d32bc019",
+            "sourceReceiptSha256": "0c6ef0d9b42f62c6399d2def760d9c018b1865dcdf5385d451226261a37f71a5"
+          },
+          {
+            "round": 3,
+            "modelLoadSeconds": 0.10509310000000001,
+            "sessionCreateSeconds": 1.5658359,
+            "sessionPrepareSeconds": 0.1034354,
+            "stderrSha256": "0e27201acab2da4dbf776422c6ea9a0f09bca91a8051a7fcc59815bd961ace9a",
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sourceExecutableSha256": "fabed03265b058387a1d2a3d15ad684e000b8e5482eb8ffef5988a42d32bc019",
+            "sourceReceiptSha256": "0e27201acab2da4dbf776422c6ea9a0f09bca91a8051a7fcc59815bd961ace9a"
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen06",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "qwen-placement-v2.qwen06",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 2.1605630000000002,
+          "workerReceiptSha256": "65a12ab711d8bf1d297905a8ae63c9b70ed507c7b080db857819fccda3822a48",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen06",
+              "seconds": 0.7512951
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.4092679000000001
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.7512951,
+          "upstreamNativeSeconds": 4.6479095,
+          "openccNativeSeconds": 1.6027983
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.9470785,
+          "workerReceiptSha256": "18874106acdb3337992e85ecf8d8c9c5daf45b4202f06bce9b516101c0ad5d12",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen06",
+              "seconds": 0.7673066
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.1797719
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.7673066,
+          "upstreamNativeSeconds": 4.6533974,
+          "openccNativeSeconds": 1.5908324
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.8975172999999999,
+          "workerReceiptSha256": "1e2df32d1e7adfcfbf7b446ab6d2f0cac234061a09f70907e54bfcccf83845ae",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen06",
+              "seconds": 0.715031
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.1824862999999999
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.715031,
+          "upstreamNativeSeconds": 5.0434348,
+          "openccNativeSeconds": 1.7141858
+        }
+      ],
+      "independentUpstreamLoading": {
+        "sourceCommit": "715108a8efde4bb9831dd19771dc3a5efbbdc953",
+        "weightSha256": "6c44ec2fb4cee513892d7863c1fcc3ea6b699ffa4d899b0ef4ab19956d9544f7",
+        "timingScope": "registry.load, create_task_session and session.prepare are timed separately in each fresh process. Execution stops before inference.",
+        "trials": [
+          {
+            "round": 1,
+            "modelLoadSeconds": 0.296752,
+            "sessionCreateSeconds": 0.6692326000000001,
+            "sessionPrepareSeconds": 4.2e-06,
+            "stderrSha256": "c3690dcfe4472270caf9e6fb8f191a5386d8650bac7d9259466b0d62c5a48a20",
+            "sourceExecutableSha256": "a94a7a0d36cb04288bb2e2c9bf6f40a5c6feae2a8ac35084464534c3e4f6ab0e"
+          },
+          {
+            "round": 2,
+            "modelLoadSeconds": 0.2953687,
+            "sessionCreateSeconds": 0.66712,
+            "sessionPrepareSeconds": 3.1e-06,
+            "stderrSha256": "77b81368acada40235ce6ce296820f381641808aa4d5de80e123ad7e756fdcae",
+            "sourceExecutableSha256": "a94a7a0d36cb04288bb2e2c9bf6f40a5c6feae2a8ac35084464534c3e4f6ab0e"
+          },
+          {
+            "round": 3,
+            "modelLoadSeconds": 0.292574,
+            "sessionCreateSeconds": 0.6648028,
+            "sessionPrepareSeconds": 2.8999999999999998e-06,
+            "stderrSha256": "1ade25398121405969465db57cff21fca5ac9e708db24c9395b2040e240b2cda",
+            "sourceExecutableSha256": "a94a7a0d36cb04288bb2e2c9bf6f40a5c6feae2a8ac35084464534c3e4f6ab0e"
+          }
+        ]
+      }
+    },
+    {
+      "model": "orukeet",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "orukeet-timing-v1.orukeet",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.2568252,
+          "workerReceiptSha256": "7e4020f7f4a8c94dff83aac21a5a67d99ef99cd4c9606206d019a1e85720bc04",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "orukeet",
+              "seconds": 0.2568252
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2568252,
+          "upstreamLoadingSeconds": 0.0191567,
+          "upstreamLogSha256": "c66dbe3d33fe8db6f13467ded169411f89405cb0a49d5770eb0dd54f9e770ab8",
+          "upstreamLoadClock": "load_seconds",
+          "upstreamNativeSeconds": 0.8802348,
+          "openccNativeSeconds": 0.3119151
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.2683825,
+          "workerReceiptSha256": "76123f3298cce24427d011a514fafe7e6ad41d71e78e4c6c4a855ce53f6a4fda",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "orukeet",
+              "seconds": 0.2683825
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2683825,
+          "upstreamLoadingSeconds": 0.0199137,
+          "upstreamLogSha256": "b71958a704a05aedf4d0cbd7cea157b60eacc0b86d96a1f3321425e0ec57a84b",
+          "upstreamLoadClock": "load_seconds",
+          "upstreamNativeSeconds": 0.8961759,
+          "openccNativeSeconds": 0.3007616
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.2481721,
+          "workerReceiptSha256": "0a21842d36a99c59b858e21c63a20ac305985723c25a854fb2d41e08b6ca9f6c",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "orukeet",
+              "seconds": 0.2481721
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2481721,
+          "upstreamLoadingSeconds": 0.0206577,
+          "upstreamLogSha256": "c1eb15663b06ec8da857f08e5a3c4ea28c2cde6ad3eff1bdfbadbf075e2041df",
+          "upstreamLoadClock": "load_seconds",
+          "upstreamNativeSeconds": 0.8800735,
+          "openccNativeSeconds": 0.2975
+        }
+      ]
+    },
+    {
+      "model": "orukeet",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.orukeet.4dc35491061e4141.rtx4090-cuda-shared-frontend",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.0759047,
+          "workerReceiptSha256": "06a997c4e3a6a46d23fddf1e2e29ca1bae9d5f76ea8bbddcf8c15f6e229fcdcf",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "orukeet",
+              "seconds": 0.0759047
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.0759047,
+          "upstreamLoadingSeconds": 0.106006,
+          "upstreamLogSha256": "9525c506eb3dcb8f2f72cca22c653935c6ec48254064d208f44bb9c3dd355caf",
+          "upstreamLoadClock": "modelLoadSeconds",
+          "upstreamNativeSeconds": 0.2546231,
+          "openccNativeSeconds": 0.2577721
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.0756624,
+          "workerReceiptSha256": "87c36ac3e0e5c7554223f11657b55ecb29f86ab7e36bdf56df0eb2dcc137056d",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "orukeet",
+              "seconds": 0.0756624
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.0756624,
+          "upstreamLoadingSeconds": 0.0904306,
+          "upstreamLogSha256": "c8b5871bf7a38309b728980f1df841afd78fb729e382da3dd186ace72539220f",
+          "upstreamLoadClock": "modelLoadSeconds",
+          "upstreamNativeSeconds": 0.2602965,
+          "openccNativeSeconds": 0.257424
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.0759276,
+          "workerReceiptSha256": "88775e7c3cb509cd9e8608f37c29225aa2f4f8f06759f33f6bd47295233771d1",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "orukeet",
+              "seconds": 0.0759276
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.0759276,
+          "upstreamLoadingSeconds": 0.0932405,
+          "upstreamLogSha256": "6858c3e1193e2a49ef22683c5a84bb607330cc034730e1c22eb00854136be70f",
+          "upstreamLoadClock": "modelLoadSeconds",
+          "upstreamNativeSeconds": 0.2581881,
+          "openccNativeSeconds": 0.2573553
+        }
+      ]
+    },
+    {
+      "model": "canary",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.7aa78959681e349f",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 13.546130373999999,
+          "workerReceiptSha256": "f5bc35b212a1152286f1c214dbb4c9c54bdc3c4a9cc4f30e751f86a60165789b",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.002060291
+            },
+            {
+              "role": "asr",
+              "model": "canary",
+              "seconds": 12.733295875
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.810774208
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.733295875,
+          "upstreamLoadingSeconds": 0.21919999999999998,
+          "upstreamLogSha256": "29324aac69698c106f18c8f53dc61018d525c4a188f4205c2323db00125124e5",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.55671275,
+          "openccNativeSeconds": 0.54360225
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.006225917,
+          "workerReceiptSha256": "3c8342302cbd1f2c120ce67b02bd145b487965d36338ac0b6ec0e3a7380bd431",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.002010458
+            },
+            {
+              "role": "asr",
+              "model": "canary",
+              "seconds": 0.260048334
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.744167125
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.260048334,
+          "upstreamLoadingSeconds": 0.2495,
+          "upstreamLogSha256": "8f8d01d975b5861779b127abe938327c68deb22d6ee95a55bbadf48368b1d8a3",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.556230542,
+          "openccNativeSeconds": 0.551094958
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 13.599629209,
+          "workerReceiptSha256": "cd44f39e811037351682177beead313daf60cb13bdf0257cd81ef703a42523b8",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.0018805
+            },
+            {
+              "role": "asr",
+              "model": "canary",
+              "seconds": 12.814729875
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.783018834
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.814729875,
+          "upstreamLoadingSeconds": 0.2302,
+          "upstreamLogSha256": "b38e1e521fb4549e4a84bcfa745f50206bf95cfb3d3fbc93bc9a6fadce8b078d",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.557385499,
+          "openccNativeSeconds": 0.5514612489999999
+        }
+      ]
+    },
+    {
+      "model": "cohere",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.d7b77423f390f40c",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 21.558535415999998,
+          "workerReceiptSha256": "1234f025b5e419c81dd043e008100ef3b135e5f5c0a49ce2bbc489424640bfd1",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere",
+              "seconds": 12.927536083
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 8.630999333
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.927536083,
+          "upstreamLoadingSeconds": 0.47864999999999996,
+          "upstreamLogSha256": "0feadc8330a31d4567b286a77d20ba17069619ca9b117b3feedd581c2307fb8d",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.438573084,
+          "openccNativeSeconds": 0.47464275
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.28723075,
+          "workerReceiptSha256": "2c1d142a09643b6cd643f4e33bca5083553d9d24b4d0433e7c25a4cbd731b855",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere",
+              "seconds": 0.547841708
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.739389042
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.547841708,
+          "upstreamLoadingSeconds": 0.53726,
+          "upstreamLogSha256": "53992d28b4d0096fa2669f5fcd1ae18218240b60cd5be66e4ab862c72a117379",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.440657042,
+          "openccNativeSeconds": 0.428989084
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 21.708431042,
+          "workerReceiptSha256": "495dac4732f118b6895f7c7d342098df5c0703ae58f783ef8b92df1c700e0962",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere",
+              "seconds": 13.127792542
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 8.5806385
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 13.127792542,
+          "upstreamLoadingSeconds": 0.46338999999999997,
+          "upstreamLogSha256": "87c861bd0ea70dd6c587ef356081054e488d15f9ed9466a0ace6b3f37f847e39",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.430042083,
+          "openccNativeSeconds": 0.433737167
+        }
+      ]
+    },
+    {
+      "model": "cohere-arabic",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.b2e1f490b0e29430",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.657642124,
+          "workerReceiptSha256": "026e053855ad09a5dad9d92ccdd16a7e320d17d33904f4ff49b355f958333704",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.006188458
+            },
+            {
+              "role": "asr",
+              "model": "cohere-arabic",
+              "seconds": 0.570116958
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.081336708
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.570116958,
+          "upstreamLoadingSeconds": 0.50522,
+          "upstreamLogSha256": "013f83bb73f15b93f05c93c55b3a4e6b153c89d931bd43b863e29670d7afba21",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.304339291,
+          "openccNativeSeconds": 0.270525167
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.531886708,
+          "workerReceiptSha256": "1b0ac35bdfe365cd2eb3862ecef6e1fa92cfd6af53068222fea3ab062e971598",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.001836792
+            },
+            {
+              "role": "asr",
+              "model": "cohere-arabic",
+              "seconds": 0.516980791
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.013069125
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.516980791,
+          "upstreamLoadingSeconds": 0.46706,
+          "upstreamLogSha256": "70c9584d8f674afbd7d26b4dddfa369e013efe64747dc8c3155f909823c2644d",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.30366125,
+          "openccNativeSeconds": 0.262587
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.5554104179999999,
+          "workerReceiptSha256": "7ecabb9f16a495399e7918200bf05037513701af37583e1971e14913e7fd8ccb",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.001902584
+            },
+            {
+              "role": "asr",
+              "model": "cohere-arabic",
+              "seconds": 0.540456584
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.01305125
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.540456584,
+          "upstreamLoadingSeconds": 0.47182999999999997,
+          "upstreamLogSha256": "b0c12d6c8cb1005eff88263cb05853582e23e82db6c2a6e27d57170b54f63fd3",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.304106416,
+          "openccNativeSeconds": 0.269486042
+        }
+      ]
+    },
+    {
+      "model": "gigaam-v3",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.7b08bfa47819ea4b",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 13.345671834000001,
+          "workerReceiptSha256": "f585dfcd7b18092d4b652cc79a16984526acda53cedfd8727b015a744531d1fc",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.0019805
+            },
+            {
+              "role": "asr",
+              "model": "gigaam-v3",
+              "seconds": 12.537839459
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.805851875
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.537839459,
+          "upstreamLoadingSeconds": 0.0514,
+          "upstreamLogSha256": "69ed1c1eb7b577bba33cd6e1aa6f2792c008bbf7bb3f00c99e37d4f33a913889",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.055459084000000006,
+          "openccNativeSeconds": 0.052996625
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.820759958,
+          "workerReceiptSha256": "b55aeeab15c0457961540227c4a1fe58710874553259a852140affc324a05e1d",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.00182575
+            },
+            {
+              "role": "asr",
+              "model": "gigaam-v3",
+              "seconds": 0.086253
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.732681208
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.086253,
+          "upstreamLoadingSeconds": 0.0514,
+          "upstreamLogSha256": "395910db5594329d649eab1426bf2daa3fba12ecf697c31d8256d17821b22f03",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.055129459000000006,
+          "openccNativeSeconds": 0.053066418000000004
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 13.32760125,
+          "workerReceiptSha256": "92a4e8b8a51d2aa28e75fcc2dc08433f168ad7491dadead0253f2ec3c2eec15c",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.001865625
+            },
+            {
+              "role": "asr",
+              "model": "gigaam-v3",
+              "seconds": 12.583671541
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.742064084
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 12.583671541,
+          "upstreamLoadingSeconds": 0.0528,
+          "upstreamLogSha256": "8619f7df174a2fb00c13a0867f07b4634f04fa46ee2b3bf28793c1c04e9c15c0",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.045361667,
+          "openccNativeSeconds": 0.052933125
+        }
+      ]
+    },
+    {
+      "model": "qwen06",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.2694baef76ad571b.m5-qwen06-adaptive-kv",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 6.925590708,
+          "workerReceiptSha256": "dfbccaccc1d82b0d5165230095cfbfe7338ba758b6f8f8f14681fdf7b02445c3",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen06",
+              "seconds": 0.38377725
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 6.541813458
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.38377725,
+          "upstreamLoadingSeconds": 0.244631792,
+          "upstreamLogSha256": "de0be4d546ec33e0c5bc5275528fe4368b32f52fa0c2ed027f5352fef8bb9ea5",
+          "upstreamLoadClock": "registry.load, same upstream process as the native call",
+          "upstreamSessionCreationSeconds": 5.919285208,
+          "upstreamSessionPreparationSeconds": 1.333e-06,
+          "openccSessionCreationSeconds": 0.193555459,
+          "openccModelLoadOnlySeconds": 0.189493834,
+          "openccAlignmentModelAndSessionLoadingSeconds": 6.541813458,
+          "openccAlignmentNativeSeconds": 0.202774083,
+          "upstreamNativeSeconds": 0.987611542,
+          "openccNativeSeconds": 0.86818675
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.205151917,
+          "workerReceiptSha256": "bf0bd60a364c7fe7df6c69dd09b8d9584f43a1b79f80b33f8451a321ec289b43",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen06",
+              "seconds": 0.463463667
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.74168825
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.463463667,
+          "upstreamLoadingSeconds": 0.26135987499999996,
+          "upstreamLogSha256": "de0be4d546ec33e0c5bc5275528fe4368b32f52fa0c2ed027f5352fef8bb9ea5",
+          "upstreamLoadClock": "registry.load, same upstream process as the native call",
+          "upstreamSessionCreationSeconds": 6.027924292,
+          "upstreamSessionPreparationSeconds": 1.3339999999999998e-06,
+          "openccSessionCreationSeconds": 0.27206675,
+          "openccModelLoadOnlySeconds": 0.190645917,
+          "openccAlignmentModelAndSessionLoadingSeconds": 0.74168825,
+          "openccAlignmentNativeSeconds": 0.175503167,
+          "upstreamNativeSeconds": 0.990121417,
+          "openccNativeSeconds": 0.874364083
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 6.981794625,
+          "workerReceiptSha256": "13dcb0d1996a2cbe7adffefef9e8ddda9bb65265bc155c15ad4165b3febb53d3",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen06",
+              "seconds": 0.38544275
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 6.596351875
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.38544275,
+          "upstreamLoadingSeconds": 0.263546959,
+          "upstreamLogSha256": "de0be4d546ec33e0c5bc5275528fe4368b32f52fa0c2ed027f5352fef8bb9ea5",
+          "upstreamLoadClock": "registry.load, same upstream process as the native call",
+          "upstreamSessionCreationSeconds": 0.202355041,
+          "upstreamSessionPreparationSeconds": 1.167e-06,
+          "openccSessionCreationSeconds": 0.196102959,
+          "openccModelLoadOnlySeconds": 0.188568709,
+          "openccAlignmentModelAndSessionLoadingSeconds": 6.596351875,
+          "openccAlignmentNativeSeconds": 0.176672875,
+          "upstreamNativeSeconds": 0.994960084,
+          "openccNativeSeconds": 0.863640583
+        }
+      ]
+    },
+    {
+      "model": "orukeet",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.4a96e8dd75481970.m5-orukeet-gates",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.035984583,
+          "workerReceiptSha256": "815dfaff889328047f8069aedebff2efa2e877f407ffc936cf47692c5124d70f",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "orukeet",
+              "seconds": 0.035984583
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.035984583,
+          "upstreamLoadingSeconds": 0.0355245,
+          "upstreamLogSha256": "089934bb7b4937f7e14010b64abffab862e4a6631d0ae5567d027b586461a266",
+          "upstreamLoadClock": "NeMo recognizer creation in the paired source process",
+          "openccSessionCreationSeconds": 5.125e-06,
+          "openccModelLoadOnlySeconds": 0.033572541,
+          "upstreamNativeSeconds": 0.265938667,
+          "openccNativeSeconds": 0.253623958
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.036584584,
+          "workerReceiptSha256": "e4954700d570bfb66b96f91f3a8a078aa9f9c84e6382aa8f1d7a0dca2e9a53fe",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "orukeet",
+              "seconds": 0.036584584
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.036584584,
+          "upstreamLoadingSeconds": 0.033202666,
+          "upstreamLogSha256": "24523604fd4e075cef7dbbe79ea7b7d1d6c8437e099db7b6f04c71703f350387",
+          "upstreamLoadClock": "NeMo recognizer creation in the paired source process",
+          "openccSessionCreationSeconds": 5.625e-06,
+          "openccModelLoadOnlySeconds": 0.03412875,
+          "upstreamNativeSeconds": 0.263612709,
+          "openccNativeSeconds": 0.254198708
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.036159291,
+          "workerReceiptSha256": "5f322b28ac650770be2164e4ba24fd000d3ffcbd430a148a4917411651d85d6c",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "orukeet",
+              "seconds": 0.036159291
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.036159291,
+          "upstreamLoadingSeconds": 0.03228375,
+          "upstreamLogSha256": "c819cfecfaf14b57a14432812957856c159f09e3a6a9da36a2272c938084197b",
+          "upstreamLoadClock": "NeMo recognizer creation in the paired source process",
+          "openccSessionCreationSeconds": 4.875e-06,
+          "openccModelLoadOnlySeconds": 0.033703625,
+          "upstreamNativeSeconds": 0.26296525,
+          "openccNativeSeconds": 0.256234209
+        }
+      ]
+    },
+    {
+      "model": "canary",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "asr-remaining-app1.canary",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.4636266999999998,
+          "workerReceiptSha256": "455dc9fd71e98694db32dacc339eb0d083b13b3fe907bb94015390c2fd112e9d",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "canary",
+              "seconds": 0.5325666
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.9310601
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.5325666,
+          "upstreamLoadingSeconds": 0.82402,
+          "upstreamLogSha256": "d5754f672b0e92b390c2c70cdbfc648aa19054ecaf83bdd3f93fd1e52098136e",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 1.4487009,
+          "openccNativeSeconds": 0.8801459
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.3856053,
+          "workerReceiptSha256": "71350898709e4a93f8013ae26c6370dd307471c33d6514c1c038bbbd80ab7b36",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "canary",
+              "seconds": 0.4933319
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.8922734
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.4933319,
+          "upstreamLoadingSeconds": 0.66364,
+          "upstreamLogSha256": "6a917d43c1e63c2b32eb50e25a8dad05ffe5ad1f615c2578f1a2ce657d6cf24d",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 1.4369052,
+          "openccNativeSeconds": 0.7320247
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.413802,
+          "workerReceiptSha256": "56b41ab78e7d392cf7933f5cb4961bd87a6177d9130e8412495797d20fc69e40",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "canary",
+              "seconds": 0.5119263
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.9018757
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.5119263,
+          "upstreamLoadingSeconds": 0.71438,
+          "upstreamLogSha256": "4412a7650e298fe877dfdd1228cec37c036afc00b562b9d6201eb989bf103983",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 1.39985,
+          "openccNativeSeconds": 0.7310264
+        }
+      ]
+    },
+    {
+      "model": "cohere",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "asr-remaining-app1.cohere_general",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.8111615,
+          "workerReceiptSha256": "475189953dd98967f92a4284b6736c6bd877f68331cabd9012af6e81c2a60286",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere",
+              "seconds": 0.7302282
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.0809333
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.7302282,
+          "upstreamLoadingSeconds": 1.5712300000000001,
+          "upstreamLogSha256": "6058d501dda4df4613b7c3dd15513c6b32b39b6850d4912ef9c760535feb6cbc",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 3.2839805,
+          "openccNativeSeconds": 0.98981
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.725217,
+          "workerReceiptSha256": "098ea321dc355ada3b382c1a2eb67d90db2e2986e6da674a6ad5963b4538d4e1",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere",
+              "seconds": 0.7263922
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.9988248
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.7263922,
+          "upstreamLoadingSeconds": 1.36536,
+          "upstreamLogSha256": "8bf80b901c42117f950703afb10c86d48ca6248936d1b22e4cd451fb4418f214",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 2.3439057,
+          "openccNativeSeconds": 0.9908776
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.8775502999999998,
+          "workerReceiptSha256": "2a8948d2d65b90966f69b127e96db4702384213aaf9ad7487bc20d77493d8737",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere",
+              "seconds": 0.7442398
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.1333104999999999
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.7442398,
+          "upstreamLoadingSeconds": 1.36259,
+          "upstreamLogSha256": "cdeb87c322b215635112f6dea8efbf2027d20e096fd74cf08f0cbd1a5eda1407",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 2.388561,
+          "openccNativeSeconds": 1.1801699
+        }
+      ]
+    },
+    {
+      "model": "qwen17",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.db8426a5110e7cdf",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.354763417,
+          "workerReceiptSha256": "a76cbee2f66fd1f7fc69be372ed40de78d4bd4c93bbc19131622c1969d363470",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.002333042
+            },
+            {
+              "role": "asr",
+              "model": "qwen17",
+              "seconds": 0.370741417
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.981688958
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.370741417,
+          "upstreamLoadingSeconds": 0.365930708,
+          "upstreamLogSha256": "1235dc717822bbc95b4fc7794a6f333ffe6accb3d0bb3697f0226b628e683979",
+          "upstreamLoadClock": "Original Swift model-load job through terminal success",
+          "openccModelLoadOnlySeconds": 0.370741417,
+          "upstreamNativeSeconds": 2.067189125,
+          "openccNativeSeconds": 1.7450409590000002
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.207104583,
+          "workerReceiptSha256": "60beab6505f6c5be11663fe55bab826dff6ffdb338dc398e5728269cf12a3c63",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.002153417
+            },
+            {
+              "role": "asr",
+              "model": "qwen17",
+              "seconds": 0.35992075
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.845030416
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.35992075,
+          "upstreamLoadingSeconds": 0.370217,
+          "upstreamLogSha256": "963f5f8af0ca52dba8b2592759f44aa6d1cd642abbe6e2514737312fa03ce391",
+          "upstreamLoadClock": "Original Swift model-load job through terminal success",
+          "openccModelLoadOnlySeconds": 0.35992075,
+          "upstreamNativeSeconds": 2.0657147909999996,
+          "openccNativeSeconds": 1.693913125
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.360506126,
+          "workerReceiptSha256": "5d0fdfd7a976684749083c209523638069b7d922ef1a26d23fd6a20c5f75219d",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.003842167
+            },
+            {
+              "role": "asr",
+              "model": "qwen17",
+              "seconds": 0.356225417
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.000438542
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.356225417,
+          "upstreamLoadingSeconds": 0.338047917,
+          "upstreamLogSha256": "5b652695d401725e30c9bf015ecdf30e512ccce235a9615a995aa9079a2158e2",
+          "upstreamLoadClock": "Original Swift model-load job through terminal success",
+          "openccModelLoadOnlySeconds": 0.356225417,
+          "upstreamNativeSeconds": 2.063528001,
+          "openccNativeSeconds": 1.6968860829999999
+        }
+      ]
+    },
+    {
+      "model": "canary",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.canary.ed8dd776c4790e22",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.4499033,
+          "workerReceiptSha256": "9c9b971f4757005318b0fccb4c6c8c50799f3027069d040330df7b1b08fece88",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.0144742
+            },
+            {
+              "role": "asr",
+              "model": "canary",
+              "seconds": 0.5811365
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.8542926
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.5811365,
+          "upstreamLoadingSeconds": 0.618,
+          "upstreamLogSha256": "6c7f857593c0677ed0d73b28afad95ba3189d3aa9709ba2d640f3a357a689707",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.7918024,
+          "openccNativeSeconds": 0.7871773000000001
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.4431876,
+          "workerReceiptSha256": "dd6ee295ee4ee47ab44c9d19b41a2ba49c0d139b35dbc470d57d565b7511bcaf",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.0137527
+            },
+            {
+              "role": "asr",
+              "model": "canary",
+              "seconds": 0.5801392
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.8492957
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.5801392,
+          "upstreamLoadingSeconds": 0.612,
+          "upstreamLogSha256": "9d7d0068ca6ada6d93f884d418b5f9b5bd3767c03123c735c6c630577764ede9",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.8095059,
+          "openccNativeSeconds": 0.7182276
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.4333466000000001,
+          "workerReceiptSha256": "57462027d4a55b8ce8af4419ca77afcdd5e6abb9d4ab8a16ad127074bd9b9ac2",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.0136615
+            },
+            {
+              "role": "asr",
+              "model": "canary",
+              "seconds": 0.5729963
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.8466888
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.5729963,
+          "upstreamLoadingSeconds": 0.6204,
+          "upstreamLogSha256": "e3c80d9f0ef10c2fe43404f23fc123f1d3e566003d81df75c310f70987b94065",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.7330303,
+          "openccNativeSeconds": 0.7240783
+        }
+      ]
+    },
+    {
+      "model": "cohere",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.cohere.f4bdb0e34926048c",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 2.0633185000000003,
+          "workerReceiptSha256": "f0053031e8e7ab25d3584a3470aa325c158567e618fd3e7204f3714db1b2e081",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.0138351
+            },
+            {
+              "role": "asr",
+              "model": "cohere",
+              "seconds": 1.1600317
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.8894517
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.1600317,
+          "upstreamLoadingSeconds": 1.2072,
+          "upstreamLogSha256": "3774e6ea384bda4581e65c9d2766d941fd0093c8bcb297ff5669cc66a1694eb7",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.9654090000000001,
+          "openccNativeSeconds": 0.8649157000000001
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 2.0444268,
+          "workerReceiptSha256": "2876cd31b2fcd3625e085a7fdccbe3af6c6bc83e6ec7a873550ac417e7e9d3de",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.0134534
+            },
+            {
+              "role": "asr",
+              "model": "cohere",
+              "seconds": 1.1715088
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.8594646
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.1715088,
+          "upstreamLoadingSeconds": 1.1937,
+          "upstreamLogSha256": "36880674494d2ae04381fbf3c695834b1789b42621bd6548433f1e11e49ef055",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.9458021,
+          "openccNativeSeconds": 0.8826371000000001
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 2.0281578000000002,
+          "workerReceiptSha256": "b70209ba17388d7bcf32c618e3e0062313c0e2f169cabaee9a9b3d27f2d2b046",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.013446
+            },
+            {
+              "role": "asr",
+              "model": "cohere",
+              "seconds": 1.1531781
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.8615337
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.1531781,
+          "upstreamLoadingSeconds": 1.1907,
+          "upstreamLogSha256": "b5eff18b63753d7712d29520bcbce58b5900efd1759beabed007cacc4d838d3e",
+          "upstreamLoadClock": "header",
+          "upstreamNativeSeconds": 0.9385187,
+          "openccNativeSeconds": 0.8987819
+        }
+      ]
+    },
+    {
+      "model": "cohere-arabic",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.cohere-arabic.02bd1179c0c43fe2.rtx4090-cuda-graph",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.3298004,
+          "workerReceiptSha256": "2cc448e9f1aa80b3780f017ee89cd18e007f25d8cb5ba041eb984f7a6443caf1",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere-arabic",
+              "seconds": 1.2777182
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.0520822
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.2777182,
+          "upstreamLoadingSeconds": 1.21414,
+          "upstreamLogSha256": "d3110a8598b2156158f52038aee16eda88e6b8169bb4a2b143c9eb796f3af5c1",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.384946,
+          "openccNativeSeconds": 0.3410631
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.3245163000000002,
+          "workerReceiptSha256": "47dc3b40f91675452dec22349b12867d6cc030186db1e0ec262bddba345271d7",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere-arabic",
+              "seconds": 1.2722337000000001
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.0522826
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.2722337000000001,
+          "upstreamLoadingSeconds": 1.2123199999999998,
+          "upstreamLogSha256": "847f712be41f21e5bab93dc5a58ecebfe6369c4867d983e2378263c952f52090",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.3922282,
+          "openccNativeSeconds": 0.3400607
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.3155367,
+          "workerReceiptSha256": "5524f0d08fcd265891ce16556ad2d823ae50ac078504aebf02e6b624714739b1",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere-arabic",
+              "seconds": 1.2646327
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.050904
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.2646327,
+          "upstreamLoadingSeconds": 1.19774,
+          "upstreamLogSha256": "78733673006ff1295b14dd3580c5b8db622cb604afd3c423dad7044c81917d58",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.3896845,
+          "openccNativeSeconds": 0.3323409
+        }
+      ]
+    },
+    {
+      "model": "gigaam-v3",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.gigaam-v3.fd972428f1280cd8",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 2.7863429999999996,
+          "workerReceiptSha256": "ff53ec35b30aa9465b65c4fa8dcc73b7c2fc77dd1fd140823da0b4df9b51efb3",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "gigaam-v3",
+              "seconds": 0.6218842
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 2.1644588
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.6218842,
+          "upstreamLoadingSeconds": 0.18375,
+          "upstreamLogSha256": "b9cdc6dc0fc5aa632c4a3142ad7e4cb4d676f3ec46f090216d86c90ee44480ad",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.1457977,
+          "openccNativeSeconds": 0.1830327
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.1849399,
+          "workerReceiptSha256": "c5df8f70d3a51eb545389baa2a28ff900e785805b65c43fe8da106c7d8363f27",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "gigaam-v3",
+              "seconds": 0.2591025
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.9258374
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2591025,
+          "upstreamLoadingSeconds": 0.18381,
+          "upstreamLogSha256": "7541684305048e151becdb12d77b431ec5072c607b746b0990e42828503faf0f",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.1416878,
+          "openccNativeSeconds": 0.1371003
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.174935,
+          "workerReceiptSha256": "4e5af4ab5d5707bad415fc6e62ca3b3e11918fa73ad088c301547f753f00cf8e",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "gigaam-v3",
+              "seconds": 0.2505363
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.9243987
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2505363,
+          "upstreamLoadingSeconds": 0.18092,
+          "upstreamLogSha256": "7445289dd40a31cb6b651b19f567b3f8e3e193d8e0b44e455a51db39b53679a9",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.1376848,
+          "openccNativeSeconds": 0.1330491
+        }
+      ]
+    },
+    {
+      "model": "cohere-arabic",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "compare20.v2.cohere-arabic",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.7634266,
+          "workerReceiptSha256": "a818699a4b7c5ea41b432e309a915ec204f209a96ac0af866038fe205f55aaa9",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere-arabic",
+              "seconds": 0.7578362
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.0055904
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.7578362,
+          "upstreamLoadingSeconds": 1.4953800000000002,
+          "upstreamLogSha256": "88dfe0ecf79c16da09eab74fdf32a955e4e34963bfb8c0146fddf80d77e09fd7",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 1.4562507,
+          "openccNativeSeconds": 0.7500848
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.7793732999999999,
+          "workerReceiptSha256": "93822ced73fa82edc601dc3a961245103ed5e7839eb7e25567f4883765ddcc66",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere-arabic",
+              "seconds": 0.7741267
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.0052466
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.7741267,
+          "upstreamLoadingSeconds": 1.32665,
+          "upstreamLogSha256": "d8e9c3a151828184c757ef96bbee1a2fdebb42c55a67938e6c1613e471f94418",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 1.4377125,
+          "openccNativeSeconds": 0.7665718
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.7722990000000001,
+          "workerReceiptSha256": "4f621ca80309bb7166bcc269d7d48ac49dbf7bf3f8e0085803d1780f7f956a96",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "cohere-arabic",
+              "seconds": 0.7666363
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.0056627
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.7666363,
+          "upstreamLoadingSeconds": 1.36384,
+          "upstreamLogSha256": "fc3a4b6551a661bc3e95a60525336e3faf6cdb9f5e52fe6a0d91f1f8c3ed37d1",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 1.3716262,
+          "openccNativeSeconds": 0.7591595
+        }
+      ]
+    },
+    {
+      "model": "gigaam-v3",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "compare20.v2.gigaam-v3",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.3328223,
+          "workerReceiptSha256": "159cfc0a164fee925505e02901dfeb5ecf0ecc9448830764859b1d5d0840cfa2",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "gigaam-v3",
+              "seconds": 0.27508
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.0577423
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.27508,
+          "upstreamLoadingSeconds": 0.15184999999999998,
+          "upstreamLogSha256": "e98368e9a14feea040f70fea84f69d4607da448f4d779a8ad8c432786165ecd4",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.3966991,
+          "openccNativeSeconds": 0.1219798
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.2538608,
+          "workerReceiptSha256": "b2f0ad301a1f71dcf9ba1a364c1dd0bd236a080c25f4108bf21d22198824796a",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "gigaam-v3",
+              "seconds": 0.2411417
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.0127191
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2411417,
+          "upstreamLoadingSeconds": 0.15388,
+          "upstreamLogSha256": "51d647de052113ae66d5b067fcd3ba27769e9d822279d8aed3e37b0f702029a6",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.3805373,
+          "openccNativeSeconds": 0.1235323
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.2014779,
+          "workerReceiptSha256": "ea9c563f26e0145178972fcc7e6dbb55bd822284d2be4eef8159faa4d3394518",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "gigaam-v3",
+              "seconds": 0.2365216
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.9649563
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2365216,
+          "upstreamLoadingSeconds": 0.15514,
+          "upstreamLogSha256": "65edd466e6e4684dc7add66e91ca453e5dc1d5153237c23ab6665fd194024407",
+          "upstreamLoadClock": "transcribe",
+          "upstreamNativeSeconds": 0.3850083,
+          "openccNativeSeconds": 0.1225637
+        }
+      ]
+    },
+    {
+      "model": "large-v3-turbo",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "whisper-app1.large-v3-turbo",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.5572694999999999,
+          "workerReceiptSha256": "b24d203765c0800b01b527eb0306a5019f83285c33c386807c0b515bd8444b0f",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 1.5515332
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.0057363
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.5515332,
+          "upstreamLoadingSeconds": 0.81612,
+          "upstreamLogSha256": "eb13d58d389fbcc2838969f6964d58d2a3a5feb9b73aeb2a002bdca096b2857e",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 6.5975743,
+          "openccNativeSeconds": 2.3274262
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.5289754,
+          "workerReceiptSha256": "980b2e332ded3986eb6d62954e1e881a2652dcc5aebdbbd5b3b2ee506acaa9c8",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 1.523738
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.0052374
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.523738,
+          "upstreamLoadingSeconds": 0.82123,
+          "upstreamLogSha256": "2d78344aa2f9da4e00124bbb57692d6dbb7f05ecb4186f5dc4453e706861bc1a",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 6.5783292,
+          "openccNativeSeconds": 2.3652525
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.6640012,
+          "workerReceiptSha256": "11c400ff9d8ae8e02a7cff4bffa6017d8075f87e4fb77ebaa4f7ddd562a059f0",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 1.6583375
+            },
+            {
+              "role": "align",
+              "model": "mms-forced-aligner",
+              "seconds": 0.0056637
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.6583375,
+          "upstreamLoadingSeconds": 0.81133,
+          "upstreamLogSha256": "c41d6dee5dbe73c7d9c0ad9a3823e0e1431ac2dfdbd551131e0239d6f8a4f9f1",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 6.6007928,
+          "openccNativeSeconds": 2.8676959
+        }
+      ]
+    },
+    {
+      "model": "large-v3",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "incomplete.windows-cpu.large-v3.a461cc4b935d1394",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.1331729,
+          "workerReceiptSha256": "d26ac3f75159656b05d3ca4fa2e17f2019b8b8292c44ede2ac7bc24688093163",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3",
+              "seconds": 1.1331729
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.1331729,
+          "upstreamLoadingSeconds": 1.7526300000000001,
+          "upstreamLogSha256": "44b488c670a2703a6c5fa5bf1e5b327fb17a7b49a4a338e59c41c32b274ab2a1",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 9.9189722,
+          "openccNativeSeconds": 8.6781682
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.1296522,
+          "workerReceiptSha256": "e9bab55a2c2a835e3fa6d09aebbec8c8feb91585fee5d80c743c8b0adacf1d78",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3",
+              "seconds": 1.1296522
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.1296522,
+          "upstreamLoadingSeconds": 1.6501199999999998,
+          "upstreamLogSha256": "b8db516f39c1c5c582ce530850410e2858218f5dbd463634205b63eeef46184f",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 9.7552399,
+          "openccNativeSeconds": 8.6786571
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.1153767,
+          "workerReceiptSha256": "cbab1323dd8d403a429251a7ea4c58188a46839db38a79ef1237ff2e1db70db2",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3",
+              "seconds": 1.1153767
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.1153767,
+          "upstreamLoadingSeconds": 1.58517,
+          "upstreamLogSha256": "800a6c5b088b97f5ac910d880714274a5c27e4748809cdf565e27309ac5b29b1",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 9.8182571,
+          "openccNativeSeconds": 8.6456918
+        }
+      ]
+    },
+    {
+      "model": "large-v3-turbo",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "compare20.v2.large-v3-turbo",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.4772384,
+          "workerReceiptSha256": "0ef1321d5558032d88924115ad8ae6cca0012e0883fa004ffa7b49909bdbd8a6",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 0.4772384
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.4772384,
+          "upstreamLoadingSeconds": 0.97561,
+          "upstreamLogSha256": "8049a9a952e89f5fa4cce83d1ed6728b77f27bd031213ddcf28578390855ac98",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 5.3782516,
+          "openccNativeSeconds": 4.2521332
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.4760924,
+          "workerReceiptSha256": "49d15c51b13426fecb9c9d4cdbad206045c4eb9e380d2790c3c89644a07ed5f4",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 0.4760924
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.4760924,
+          "upstreamLoadingSeconds": 0.86072,
+          "upstreamLogSha256": "1fc9c811f83657b850cf84c9b919fff5730d6cad45fabef98b6337abff6f8e9d",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 5.2644234,
+          "openccNativeSeconds": 4.2067985
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.4819068,
+          "workerReceiptSha256": "63e38ba5feb7b37679769547d7fd3498abe4fdcc5937c9e602e16b6cc4ae139b",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 0.4819068
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.4819068,
+          "upstreamLoadingSeconds": 0.83489,
+          "upstreamLogSha256": "d78951b6d1797e74481b0c68a244465038b26a6f52414a0087bd2af69293ae06",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 5.2943986,
+          "openccNativeSeconds": 4.2253818
+        }
+      ]
+    },
+    {
+      "model": "large-v3",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.large-v3.a9e5a231be2e5b4e",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.6661359999999998,
+          "workerReceiptSha256": "aedfe93fb6dcfe5b7ed9861109da58f642b0ac7a76711d6df0c217278d82c74e",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3",
+              "seconds": 1.6661359999999998
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.6661359999999998,
+          "upstreamLoadingSeconds": 1.63682,
+          "upstreamLogSha256": "ff0e0ae9e5871976d8c455988d4ad126c8fae9f1e4281c101c080c1b3ecc2b15",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 0.9637505,
+          "openccNativeSeconds": 1.0016222
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.679608,
+          "workerReceiptSha256": "02c766078e9067fc06b796fe2b749ef251c7e2db7811aa0df4e7ebfb9c2b9af7",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3",
+              "seconds": 1.679608
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.679608,
+          "upstreamLoadingSeconds": 1.61267,
+          "upstreamLogSha256": "3f9d20969aabf1f0941cc658b5eeaf3063844718aeabe38fb792f91651fb9287",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 0.95804,
+          "openccNativeSeconds": 0.9410631
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.6874218,
+          "workerReceiptSha256": "0309b3b9662ea6fc51595cac32c9d1adbf02b13f1118c2de6c6ba6e8a39daa26",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "large-v3",
+              "seconds": 1.6874218
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.6874218,
+          "upstreamLoadingSeconds": 1.60742,
+          "upstreamLogSha256": "0289c377e03f0bac0f1efe6f425f5c53328aee52fa7d0316dd43c05e1f9a1d07",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 0.9573796,
+          "openccNativeSeconds": 0.9383389
+        }
+      ]
+    },
+    {
+      "model": "large-v3-turbo",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.large-v3-turbo.0d3afafe037c707a",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 4.9067752,
+          "workerReceiptSha256": "3299d704f8e51725d41b5049e6d6242f7b08f16988598581ee1ea85e2b2de190",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.0139566
+            },
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 4.8928186
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 4.8928186,
+          "upstreamLoadingSeconds": 0.87307,
+          "upstreamLogSha256": "66f60a34e5f77711e94d1c5e60e25e40eb9f9dc00e834987bdc0ab60f8f69a22",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 0.5828507,
+          "openccNativeSeconds": 0.5340047
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 4.8305176,
+          "workerReceiptSha256": "006613d72eb8cefc9af0d09c7dde203c96a4c14da3793c0483f1052db0b4f682",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.0136383
+            },
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 4.8168793
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 4.8168793,
+          "upstreamLoadingSeconds": 0.88366,
+          "upstreamLogSha256": "b0fd42c6377ac6e78e329cf6c97815ba72da3c805e6960a13b83f7547e800a84",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 0.5112042,
+          "openccNativeSeconds": 0.5078140999999999
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 4.8613681,
+          "workerReceiptSha256": "44b739e044065cadfacb6657fc577c2c3179b4f25e5c78b485f6043f9f94c379",
+          "openccLoadingByRole": [
+            {
+              "role": "vad",
+              "model": "silero-vad",
+              "seconds": 0.0134064
+            },
+            {
+              "role": "asr",
+              "model": "large-v3-turbo",
+              "seconds": 4.8479617
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 4.8479617,
+          "upstreamLoadingSeconds": 0.83958,
+          "upstreamLogSha256": "cc338512010c0ba5639acf0730173cd196a0fa739dfe919676b024396c3020a7",
+          "upstreamLoadClock": "whisper",
+          "upstreamNativeSeconds": 0.4933441,
+          "openccNativeSeconds": 0.5092438
+        }
+      ]
+    },
+    {
+      "model": "funasr",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "asr-remaining-app1.funasr",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 3.3184066000000003,
+          "workerReceiptSha256": "ae9a5d7308d4d6d89cd0fa372117c69c50b3cba92dcb875e72bc9814346a1f01",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "funasr",
+              "seconds": 1.8723954
+            },
+            {
+              "role": "lid",
+              "model": "sensevoice-lid",
+              "seconds": 0.2656158
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.1803954
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.8723954,
+          "upstreamLoadingSeconds": 1.557841,
+          "upstreamLogSha256": "01dc18a520623ccbd0d9c7094cb703987decd977012d973bb0a580eb9e2ae410",
+          "upstreamLoadClock": "load_seconds",
+          "upstreamNativeSeconds": 4.8868217,
+          "openccNativeSeconds": 1.79523
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 3.1762687,
+          "workerReceiptSha256": "001e73c9a7bcbd737a8bccd15a4f38be55174b07bb04d17cd2b0ce96e856285b",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "funasr",
+              "seconds": 1.8494131
+            },
+            {
+              "role": "lid",
+              "model": "sensevoice-lid",
+              "seconds": 0.1928423
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.1340133
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.8494131,
+          "upstreamLoadingSeconds": 1.5791308,
+          "upstreamLogSha256": "b4aaac44f4303214e2515dc94f07c811fa82ba2f932c56bad312a26869021a83",
+          "upstreamLoadClock": "load_seconds",
+          "upstreamNativeSeconds": 4.9039938,
+          "openccNativeSeconds": 1.7525392
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 3.1941641999999995,
+          "workerReceiptSha256": "fe104c03045b5149882eb44ce19a30f9def3f9243d734beaf8e7e320d6a2350c",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "funasr",
+              "seconds": 1.8701805999999999
+            },
+            {
+              "role": "lid",
+              "model": "sensevoice-lid",
+              "seconds": 0.1983759
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.1256077
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.8701805999999999,
+          "upstreamLoadingSeconds": 1.5885516,
+          "upstreamLogSha256": "dea1dec8be49ce3833e1f6f7875d023bdc5cb2eb4c39e651d02083a183958467",
+          "upstreamLoadClock": "load_seconds",
+          "upstreamNativeSeconds": 4.8831953,
+          "openccNativeSeconds": 1.8328567
+        }
+      ]
+    },
+    {
+      "model": "sensevoice",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "asr-remaining-app1.sensevoice",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 2.5366223999999997,
+          "workerReceiptSha256": "d5fcfcea8c24cb19b31056e3517eca4d172fe36d0293953b989e040539f90045",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "sensevoice",
+              "seconds": 0.2857797
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 2.2508426999999998
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2857797,
+          "upstreamLoadingSeconds": 0.1416532,
+          "upstreamLogSha256": "a11b30680e5c4017953b2d682163593f5db18e91709e31aebb4fc5d97b39a29d",
+          "upstreamLoadClock": "cycle0_library_model_session",
+          "upstreamNativeSeconds": 0.5448883,
+          "openccNativeSeconds": 0.2679936
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.2060205,
+          "workerReceiptSha256": "3f479f546418a468bbd5a727c04e2a6d866590577d91ab1197d8848e780b0ea0",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "sensevoice",
+              "seconds": 0.1966286
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.0093919
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.1966286,
+          "upstreamLoadingSeconds": 0.14219,
+          "upstreamLogSha256": "c2ce825615b66de54a7bb93fd024a5f0a49ae25dd3a13a7bcdef30b0928d192e",
+          "upstreamLoadClock": "cycle0_library_model_session",
+          "upstreamNativeSeconds": 0.5106769,
+          "openccNativeSeconds": 0.2589971
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.1770046,
+          "workerReceiptSha256": "9e36b657f9f6ba1732090b324b64e2cc4b1c8e045ac1d562720560afcd0f8731",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "sensevoice",
+              "seconds": 0.2187879
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.9582167
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2187879,
+          "upstreamLoadingSeconds": 0.1403328,
+          "upstreamLogSha256": "c7826634633dde25d553c491910043ba79846b045e65858ed533d0c5ad071a8d",
+          "upstreamLoadClock": "cycle0_library_model_session",
+          "upstreamNativeSeconds": 0.5233922,
+          "openccNativeSeconds": 0.2761094
+        }
+      ]
+    },
+    {
+      "model": "qwen06",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.qwen06.a733487122733c0d",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 2.2620843,
+          "workerReceiptSha256": "08807225a40d1d422258b062107690937c6113a775a7e3dfe773fc888de21a5d",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen06",
+              "seconds": 1.2996569
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.9624274
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.2996569,
+          "upstreamNativeSeconds": 0.5306004000000001,
+          "openccNativeSeconds": 0.5283825
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.7779151,
+          "workerReceiptSha256": "a18ec4ff3f5936a5354b133b689f9096086d11b211e8b8c5bd3daa05997d8e1d",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen06",
+              "seconds": 0.9429209
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.8349942
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.9429209,
+          "upstreamNativeSeconds": 0.4847946,
+          "openccNativeSeconds": 0.4553123
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.7512045,
+          "workerReceiptSha256": "b1bfa2ca00233aa2f7af648f7867c90df1ff24927eafe614a8446aca124bb4b3",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen06",
+              "seconds": 0.9237193
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 0.8274852
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.9237193,
+          "upstreamNativeSeconds": 0.45961759999999996,
+          "openccNativeSeconds": 0.418155
+        }
+      ],
+      "independentUpstreamLoading": {
+        "sourceCommit": "715108a8efde4bb9831dd19771dc3a5efbbdc953",
+        "weightSha256": "6c44ec2fb4cee513892d7863c1fcc3ea6b699ffa4d899b0ef4ab19956d9544f7",
+        "timingScope": "registry.load, create_task_session and session.prepare are timed separately in each fresh process. Execution stops before inference.",
+        "trials": [
+          {
+            "round": 1,
+            "modelLoadSeconds": 0.3129819,
+            "sessionCreateSeconds": 0.6801072,
+            "sessionPrepareSeconds": 2.4e-06,
+            "stderrSha256": "d0a12d0c0d120648cf6aa558b662c3a960018d4b9349188d17c014a70fcce36a",
+            "sourceExecutableSha256": "f8e0b84f0638c0d9e925381ed0a935712e3ab84344682116ff5535ee6a5afe20"
+          },
+          {
+            "round": 2,
+            "modelLoadSeconds": 0.300066,
+            "sessionCreateSeconds": 0.6697116,
+            "sessionPrepareSeconds": 2.8999999999999998e-06,
+            "stderrSha256": "b1f40c6b418e7b6cea6e9e88b736fa82aaddda01e892657f619b05a267b4b50c",
+            "sourceExecutableSha256": "f8e0b84f0638c0d9e925381ed0a935712e3ab84344682116ff5535ee6a5afe20"
+          },
+          {
+            "round": 3,
+            "modelLoadSeconds": 0.2997507,
+            "sessionCreateSeconds": 0.6656852,
+            "sessionPrepareSeconds": 2.2e-06,
+            "stderrSha256": "45e45491f73012a1d3a078684d6c4af09a4a2bd004c3da9ee28b2848f06d634a",
+            "sourceExecutableSha256": "f8e0b84f0638c0d9e925381ed0a935712e3ab84344682116ff5535ee6a5afe20"
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen17",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.qwen17.729ac75ea63bc6b9",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 3.9446258,
+          "workerReceiptSha256": "bbec42b4357ebbab4b80785f13ecd34d24d688ceefeaac2c995135dc1d3d6c87",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen17",
+              "seconds": 2.7576611
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.1869647
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.7576611,
+          "upstreamNativeSeconds": 0.6504627000000001,
+          "openccNativeSeconds": 0.6068026
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 3.4446246,
+          "workerReceiptSha256": "3a0ef8c59f6d2f80dc9f318c51a3df618a0dbbc9c877a92f955248c500752e58",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen17",
+              "seconds": 2.2147733
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.2298513
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.2147733,
+          "upstreamNativeSeconds": 0.6346096999999999,
+          "openccNativeSeconds": 0.5724211
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 3.4225967,
+          "workerReceiptSha256": "305f8dc84fe507d548f2afb66a8d69295da46a3ce9e4a733fd03648c5804d61b",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "qwen17",
+              "seconds": 2.2295123
+            },
+            {
+              "role": "align",
+              "model": "qwen3-forced-aligner-0.6b",
+              "seconds": 1.1930844
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.2295123,
+          "upstreamNativeSeconds": 0.6288809,
+          "openccNativeSeconds": 0.5746037
+        }
+      ],
+      "independentUpstreamLoading": {
+        "sourceCommit": "715108a8efde4bb9831dd19771dc3a5efbbdc953",
+        "weightSha256": "da4fc2ac7f24dee784d1684eb1f35836cdbf559519452ae11777670734c0a4f8",
+        "timingScope": "registry.load, create_task_session and session.prepare are timed separately in each fresh process. Execution stops before inference.",
+        "trials": [
+          {
+            "round": 1,
+            "modelLoadSeconds": 1.1228662999999999,
+            "sessionCreateSeconds": 1.2161391000000001,
+            "sessionPrepareSeconds": 2.3e-06,
+            "stderrSha256": "79a44f497a7cf1918f78214b71536bcea1e29680d68a8d51fa8603cf59a33c87",
+            "sourceExecutableSha256": "f8e0b84f0638c0d9e925381ed0a935712e3ab84344682116ff5535ee6a5afe20"
+          },
+          {
+            "round": 2,
+            "modelLoadSeconds": 1.114404,
+            "sessionCreateSeconds": 1.2215569,
+            "sessionPrepareSeconds": 2.4e-06,
+            "stderrSha256": "d6a560f90ef8e854c1d7052a6b180efd494a1f2a55071b1cbd4a8d6fd8a80278",
+            "sourceExecutableSha256": "f8e0b84f0638c0d9e925381ed0a935712e3ab84344682116ff5535ee6a5afe20"
+          },
+          {
+            "round": 3,
+            "modelLoadSeconds": 1.1263106,
+            "sessionCreateSeconds": 1.1860472,
+            "sessionPrepareSeconds": 3.6e-06,
+            "stderrSha256": "9bc47d8d09e4763155c1ff5baa2c55f4801d924dd3421874c24ac6804e07a2c8",
+            "sourceExecutableSha256": "f8e0b84f0638c0d9e925381ed0a935712e3ab84344682116ff5535ee6a5afe20"
+          }
+        ]
+      }
+    },
+    {
+      "model": "index2b",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.775c5e7793450039",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.236557583,
+          "workerReceiptSha256": "7fab4140bdbb466dddabf6099421fca63557af27d1157dcf28aa517fdf29bce1",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index2b",
+              "seconds": 0.236557583
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.236557583,
+          "upstreamLoadingSeconds": 0.2441385,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.248508959,
+          "openccNativeSeconds": 0.251180834,
+          "upstreamContextCreationSeconds": 0.009739417,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.238765,
+          "upstreamTranslationOnReusedContextSeconds": 0.221000583,
+          "upstreamLogSha256": "d0d1bb0d83b5a0dea3f80a7fd8daf615a1ff9a0040a9f1f8d3fcf02d13a41e46"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.235438458,
+          "workerReceiptSha256": "7433661bf960ec8db02c3196f5f2bef72f9e8fea5893a21ff9e2554a17d637a1",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index2b",
+              "seconds": 0.235438458
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.235438458,
+          "upstreamLoadingSeconds": 0.234771375,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.240984,
+          "openccNativeSeconds": 0.240188833,
+          "upstreamContextCreationSeconds": 0.008295958,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.2326855,
+          "upstreamTranslationOnReusedContextSeconds": 0.221740709,
+          "upstreamLogSha256": "51c78e1a599800b30e4716dd78d9ba348ad0599e7982d18710f5e7534a4de0ea"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.23389325,
+          "workerReceiptSha256": "6d7a917bf032f2ed521be14feac0854c0e697fea669fa1ad181302a341cd74cc",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index2b",
+              "seconds": 0.23389325
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.23389325,
+          "upstreamLoadingSeconds": 0.238070458,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.240590291,
+          "openccNativeSeconds": 0.240537875,
+          "upstreamContextCreationSeconds": 0.008107125,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.232480583,
+          "upstreamTranslationOnReusedContextSeconds": 0.221479666,
+          "upstreamLogSha256": "c8c69e72c8a72b265a3ba3844cf0c79d0003b214d41f6c27cadd06131c2caefa"
+        }
+      ]
+    },
+    {
+      "model": "index9b",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.6c48fac7b7b6ce55",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 6.046279166,
+          "workerReceiptSha256": "dd624e5222c4305934a7dbb3fca232b8b6baa319a9cf5479a82d8adb117d4f87",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 6.046279166
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 6.046279166,
+          "upstreamLoadingSeconds": 0.355406,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.657915333,
+          "openccNativeSeconds": 0.667160166,
+          "upstreamContextCreationSeconds": 0.02212575,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.635787541,
+          "upstreamTranslationOnReusedContextSeconds": 0.625477041,
+          "upstreamLogSha256": "d43c4d91405c233998241b91499221f2661c1834c169af09de9aeacab47502d7"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.365527959,
+          "workerReceiptSha256": "58aac4c489a747abff772a406f34cccf32b38708d0559dde3dab281cf02dba9b",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 0.365527959
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.365527959,
+          "upstreamLoadingSeconds": 4.44694175,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.661730375,
+          "openccNativeSeconds": 0.61708675,
+          "upstreamContextCreationSeconds": 0.016143041,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.645584334,
+          "upstreamTranslationOnReusedContextSeconds": 0.630660084,
+          "upstreamLogSha256": "5e9ea1371c37782090dbd86ed521634a789a8eda23a8b2f3d1a753a70a205b21"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 4.216102416,
+          "workerReceiptSha256": "51b5c8a567be7fb8ad217747eb5ef183d952e13bb3441c034750b12ffc9b004c",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 4.216102416
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 4.216102416,
+          "upstreamLoadingSeconds": 0.361417959,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.656201625,
+          "openccNativeSeconds": 0.621558583,
+          "upstreamContextCreationSeconds": 0.016015375,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.640183458,
+          "upstreamTranslationOnReusedContextSeconds": 0.631117792,
+          "upstreamLogSha256": "aa95f27acb429aa3a9efb43493a88757c7402e6d0156c588ddb4a11a50d96945"
+        }
+      ]
+    },
+    {
+      "model": "hy1.8b",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.3daaa6261a5e52bf",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 2.8877997090000003,
+          "workerReceiptSha256": "9db8784cc7ea6a13d5504195077906bc3c06f4e3150e50468dcbad44e1f55f32",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 2.8877997090000003
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.8877997090000003,
+          "upstreamLoadingSeconds": 0.187707625,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.233580083,
+          "openccNativeSeconds": 0.248328667,
+          "upstreamContextCreationSeconds": 0.016961166,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.216616792,
+          "upstreamTranslationOnReusedContextSeconds": 0.203379666,
+          "upstreamLogSha256": "6cc44942bb6e3d29b517f50ea88e79e6d300cda6a31685e603cbd05a96f82aad"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.1681315,
+          "workerReceiptSha256": "78f4d1aaceee11c7c3828f156709b7468305744d69c986a9148ee7f090ed5dda",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.1681315
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.1681315,
+          "upstreamLoadingSeconds": 0.154146708,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.234717625,
+          "openccNativeSeconds": 0.230264291,
+          "upstreamContextCreationSeconds": 0.018120791,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.216593667,
+          "upstreamTranslationOnReusedContextSeconds": 0.20512325,
+          "upstreamLogSha256": "dd45aaa1633fab164a869bef6f886ea0b93b4611bdb0b61428e3e9ed6599c5ff"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.151948834,
+          "workerReceiptSha256": "294f5624d65083cb11c7c9e9c28f43439dc04295a6bf6f4980367883d2496a85",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.151948834
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.151948834,
+          "upstreamLoadingSeconds": 0.162380333,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.233214333,
+          "openccNativeSeconds": 0.228662792,
+          "upstreamContextCreationSeconds": 0.019166917,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.214044083,
+          "upstreamTranslationOnReusedContextSeconds": 0.208427958,
+          "upstreamLogSha256": "4f61f6ce7b7dcf36f643499156412413915599f60a3b284ba60223e0b1df13ad"
+        }
+      ]
+    },
+    {
+      "model": "hy7b",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.2b91910b09f65d45",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.421321334,
+          "workerReceiptSha256": "326b8dc1767c02c0239ef0e5d697e8ee159caf5895ada2ecf18514f2aa227786",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy7b",
+              "seconds": 0.421321334
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.421321334,
+          "upstreamLoadingSeconds": 5.152512333,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 1.002310333,
+          "openccNativeSeconds": 0.898283833,
+          "upstreamContextCreationSeconds": 0.162950583,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.839345833,
+          "upstreamTranslationOnReusedContextSeconds": 0.815133583,
+          "upstreamLogSha256": "61e645978fe0c33b47460553f7e8a36b27516337e91fe06772dbe5a1e67cc818"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.387762875,
+          "workerReceiptSha256": "645fe539f3e93c9f562153f656daa33f741be78e355e0d17acc87eea944d42ae",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy7b",
+              "seconds": 0.387762875
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.387762875,
+          "upstreamLoadingSeconds": 0.383778791,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.928206375,
+          "openccNativeSeconds": 0.848677708,
+          "upstreamContextCreationSeconds": 0.095765125,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.832434666,
+          "upstreamTranslationOnReusedContextSeconds": 0.820169166,
+          "upstreamLogSha256": "4f4b0fa12e3972333a3ffda1ff44bd600679ba5317299cea1d79a7510319e105"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.3890885,
+          "workerReceiptSha256": "a618b8c69eb497f37c96377a986b44e7c6685263ad838bfcaf89942989b11759",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy7b",
+              "seconds": 0.3890885
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.3890885,
+          "upstreamLoadingSeconds": 0.3886705,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.895937083,
+          "openccNativeSeconds": 0.850613667,
+          "upstreamContextCreationSeconds": 0.0633975,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.832535416,
+          "upstreamTranslationOnReusedContextSeconds": 0.828794542,
+          "upstreamLogSha256": "a203d34616f4030a6accae2b8dbbdb0a57bd90418b4d4862b227c2329d762a6b"
+        }
+      ]
+    },
+    {
+      "model": "tg4b",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.7173ae175de141e3",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.281927459,
+          "workerReceiptSha256": "03ed97a29181a724a1dce2fa0406ba76a1e13f38877dbbcab2c10b6f15a8ba68",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg4b",
+              "seconds": 0.281927459
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.281927459,
+          "upstreamLoadingSeconds": 0.318476833,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.5042955,
+          "openccNativeSeconds": 0.493180125,
+          "upstreamContextCreationSeconds": 0.023038292,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.481253625,
+          "upstreamTranslationOnReusedContextSeconds": 0.463894625,
+          "upstreamLogSha256": "eeb056d69ec6873d351291b878b5fbe6f2d0d5603ee875df3e2051932ce09511"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.28086875,
+          "workerReceiptSha256": "1082ace0a4b9a50a3dce2ce8cb574f3c9a3442dfe44d7454f0951b183f2d8651",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg4b",
+              "seconds": 0.28086875
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.28086875,
+          "upstreamLoadingSeconds": 0.277052042,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.495579792,
+          "openccNativeSeconds": 0.491397084,
+          "upstreamContextCreationSeconds": 0.025711167,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.469865209,
+          "upstreamTranslationOnReusedContextSeconds": 0.462876209,
+          "upstreamLogSha256": "33dd842531a3225b56ace01ff09edefb2b3dcedb5dfa7d6904878d62ce75c8c1"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.279174042,
+          "workerReceiptSha256": "89b347545e128bec50d59b3c8769ad68461339f26dad2a52cbbe9b1b88906bce",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg4b",
+              "seconds": 0.279174042
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.279174042,
+          "upstreamLoadingSeconds": 0.278012834,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.497201041,
+          "openccNativeSeconds": 0.49190825,
+          "upstreamContextCreationSeconds": 0.025653541,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.4715435,
+          "upstreamTranslationOnReusedContextSeconds": 0.462237792,
+          "upstreamLogSha256": "c7a78508339e42d1f65d05482f1eaab952d0681c5e63aa56bbfc836f0d3d389c"
+        }
+      ]
+    },
+    {
+      "model": "tg12b",
+      "backend": "metal",
+      "machine": ".21",
+      "route": "incomplete.85a40440e5261ce0",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.392825708,
+          "workerReceiptSha256": "2d898cd3151fd621a249f66bf44c4b310ba2590eb17d16ab12b9de26512b71d9",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg12b",
+              "seconds": 0.392825708
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.392825708,
+          "upstreamLoadingSeconds": 0.392527,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 1.09094025,
+          "openccNativeSeconds": 1.087443875,
+          "upstreamContextCreationSeconds": 0.090459083,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 1.000471708,
+          "upstreamTranslationOnReusedContextSeconds": 0.986008667,
+          "upstreamLogSha256": "102ceb5068b87daa0dbbcedc9d7d5aaef91c87943f84e56612dcbef36faa8cd7"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.382419166,
+          "workerReceiptSha256": "805c6ebe43ff5de2b4a44bec4e3aa048595a7512973eca58483185ddf5cc4ef7",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg12b",
+              "seconds": 0.382419166
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.382419166,
+          "upstreamLoadingSeconds": 0.3864525,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 1.0539425,
+          "openccNativeSeconds": 1.047995333,
+          "upstreamContextCreationSeconds": 0.056794167,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.997143792,
+          "upstreamTranslationOnReusedContextSeconds": 0.987809959,
+          "upstreamLogSha256": "9a8a77773f4504d1ad7e8d45648b0249aa983430e56fee154c1d6717a8c0a43c"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.385154666,
+          "workerReceiptSha256": "ad57909f95610256b52f17840845224515421bfd6c50bb509982370b3b1ef534",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg12b",
+              "seconds": 0.385154666
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.385154666,
+          "upstreamLoadingSeconds": 0.393799958,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 1.053426542,
+          "openccNativeSeconds": 1.048922458,
+          "upstreamContextCreationSeconds": 0.056615375,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.996805584,
+          "upstreamTranslationOnReusedContextSeconds": 0.987641083,
+          "upstreamLogSha256": "50bc36e189c562fb97985cf5ee02aa4fb580b2476a1813b9e647fc61a1398db0"
+        }
+      ]
+    },
+    {
+      "model": "index2b",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "mt-app1.compatibility.index2b",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.3333718,
+          "workerReceiptSha256": "bde0c1e1705f46f488ae26372a88f8dd4a766f64d4ebf595bf6eec99ac96b85e",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index2b",
+              "seconds": 0.3333718
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.3333718,
+          "upstreamLoadingSeconds": 0.4437697,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 1.4241666,
+          "openccNativeSeconds": 1.100072,
+          "upstreamContextCreationSeconds": 0.0135332,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 1.4106296,
+          "upstreamTranslationOnReusedContextSeconds": 1.2629151,
+          "upstreamLogSha256": "1e969f70beb5c721ff30aeef04a285bad282bd9a5d4f31206fb7d7c04ac79499"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.3372702,
+          "workerReceiptSha256": "75e88d9c736e8a1dfc1aebb5815639792b6acf3ac9eda6a46d53a13e73b68879",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index2b",
+              "seconds": 0.3372702
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.3372702,
+          "upstreamLoadingSeconds": 0.4470782,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 1.4326695,
+          "openccNativeSeconds": 1.1051081,
+          "upstreamContextCreationSeconds": 0.0134634,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 1.4192027,
+          "upstreamTranslationOnReusedContextSeconds": 1.2655971,
+          "upstreamLogSha256": "16fb8b82e46bcb981916c5ad89feb7da3d5a4d491e7797fc8ff69f8ccaf931a7"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.3444587,
+          "workerReceiptSha256": "4cca3f10e6c121431aa06de2dd8306eb8843abda1e94e5720f8bbf2de099f8f3",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index2b",
+              "seconds": 0.3444587
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.3444587,
+          "upstreamLoadingSeconds": 0.4374656,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 1.4340145,
+          "openccNativeSeconds": 1.1116332,
+          "upstreamContextCreationSeconds": 0.0133253,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 1.4206855,
+          "upstreamTranslationOnReusedContextSeconds": 1.2652105,
+          "upstreamLogSha256": "3363743c6b6ed44a361569176c14b9ddb973094dfa2f5d653e18dcadfa0fb5b2"
+        }
+      ]
+    },
+    {
+      "model": "index9b",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "mt-app1.compatibility.index9b.q4k-vnni",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 2.4530266,
+          "workerReceiptSha256": "cf253f37e3710a1172d17bfe14876b31d2c28e4bd3532806480b0d6b4b5aefef",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 2.4530266
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.4530266,
+          "upstreamLoadingSeconds": 2.625166,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 2.5150234,
+          "openccNativeSeconds": 2.4964154,
+          "upstreamContextCreationSeconds": 0.0411465,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 2.4738708,
+          "upstreamTranslationOnReusedContextSeconds": 2.2625227
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.7595364999999998,
+          "workerReceiptSha256": "3c991c116f231588daa40b69e440c6cdc00dc76b62e9030bf805872f5ccc5104",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 1.7595364999999998
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.7595364999999998,
+          "upstreamLoadingSeconds": 2.5965868,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 2.5106176,
+          "openccNativeSeconds": 2.4568359,
+          "upstreamContextCreationSeconds": 0.0400899,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 2.4705219,
+          "upstreamTranslationOnReusedContextSeconds": 2.2718124
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.6872865,
+          "workerReceiptSha256": "a27d61a1404802d35ca52d1caedb39247e5b7e7f3750d107e07f02d818201cb3",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 1.6872865
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.6872865,
+          "upstreamLoadingSeconds": 2.6156389,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 2.5148412,
+          "openccNativeSeconds": 2.4906882,
+          "upstreamContextCreationSeconds": 0.0368393,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 2.4779956,
+          "upstreamTranslationOnReusedContextSeconds": 2.2804407
+        }
+      ]
+    },
+    {
+      "model": "hy1.8b",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "mt-app1.compatibility.hy1.8b",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.2003412,
+          "workerReceiptSha256": "65fc3b28c73c75de277ad5ecd5a52a3346798a743ffa7bcda94a88517b12a791",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.2003412
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2003412,
+          "upstreamLoadingSeconds": 0.2694817,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 1.2333219,
+          "openccNativeSeconds": 0.9893336,
+          "upstreamContextCreationSeconds": 0.0275153,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 1.2058025,
+          "upstreamTranslationOnReusedContextSeconds": 1.0722779,
+          "upstreamLogSha256": "2c69b2db8fce10ac6c63f16ead3dc99277945f6aefdcab2a1dd69562deaa49b7"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.2060231,
+          "workerReceiptSha256": "937d1a9998330091f27c0c1cf982bd0d361832b53f91f7ddba3bde0224f43898",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.2060231
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2060231,
+          "upstreamLoadingSeconds": 0.2697717,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 1.2466737,
+          "openccNativeSeconds": 0.9890836,
+          "upstreamContextCreationSeconds": 0.0289375,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 1.2177295,
+          "upstreamTranslationOnReusedContextSeconds": 1.080201,
+          "upstreamLogSha256": "1898e3bd4db4719db48ea970fae6739dc7bf5901e652fb23bdc5f065485463ae"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.200077,
+          "workerReceiptSha256": "3ab251d32ff06f76c6ebd813ced0f36842fdf5aa4ef8de769d32fafb24124031",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.200077
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.200077,
+          "upstreamLoadingSeconds": 0.2612568,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 1.25288,
+          "openccNativeSeconds": 0.9960019,
+          "upstreamContextCreationSeconds": 0.0276139,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 1.2252614,
+          "upstreamTranslationOnReusedContextSeconds": 1.0795915,
+          "upstreamLogSha256": "aa2f120af64ff1a1cf030472567d13ebfe7413bfe37a1cb6bf8c0f0f3417b92e"
+        }
+      ]
+    },
+    {
+      "model": "hy7b",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "mt-app1.compatibility.hy7b",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.2415808,
+          "workerReceiptSha256": "da3b732fd76510e9765820b56753cbdc06f3e178541cc699ed0c5b5def55613c",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy7b",
+              "seconds": 0.2415808
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2415808,
+          "upstreamLoadingSeconds": 0.9911642,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 5.5118564,
+          "openccNativeSeconds": 3.8000077,
+          "upstreamContextCreationSeconds": 0.2083416,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 5.3035009,
+          "upstreamTranslationOnReusedContextSeconds": 4.7594276,
+          "upstreamLogSha256": "8e1475cbd84d07dfbbef8ef8e85da43444297299ca6751434fb40aba39f89ad7"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.2423212,
+          "workerReceiptSha256": "797ec9adf6f8005f93938222b72614fde3ed613ea67be36f6ecfdfe9daeffafb",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy7b",
+              "seconds": 0.2423212
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2423212,
+          "upstreamLoadingSeconds": 0.8961122,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 5.4543671,
+          "openccNativeSeconds": 3.7335493,
+          "upstreamContextCreationSeconds": 0.1938319,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 5.2605286,
+          "upstreamTranslationOnReusedContextSeconds": 4.7225311,
+          "upstreamLogSha256": "45f84066474dc5c4907170fae7ddb38295e9b5f3e468f6f21e50766f9de6c557"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.2381429,
+          "workerReceiptSha256": "09d522ddfc1067b6694f32c24f832f999443122586c66451db5985cf55fd2a7a",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy7b",
+              "seconds": 0.2381429
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.2381429,
+          "upstreamLoadingSeconds": 0.9413142,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 5.5068358,
+          "openccNativeSeconds": 3.7488874,
+          "upstreamContextCreationSeconds": 0.2017641,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 5.3050629,
+          "upstreamTranslationOnReusedContextSeconds": 4.7436567,
+          "upstreamLogSha256": "827a8ca13136ad0d4223cf15c9a2eef27034255aeb45e7871f0918560c1253ec"
+        }
+      ]
+    },
+    {
+      "model": "index2b",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "mt-app2.photon.index2b",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.6947737,
+          "workerReceiptSha256": "4f87ec639368e02a263c76657037f368b8e44d9777d5a53cb68dde2aa3ff2789",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index2b",
+              "seconds": 0.6947737
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.6947737,
+          "upstreamNativeSeconds": 0.9991601000074297,
+          "openccNativeSeconds": 0.830008
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.7010519,
+          "workerReceiptSha256": "d6c73ea8c4ffce7dc42a5e700f02910baa1e5a9cebe4568f565555e13bd27637",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index2b",
+              "seconds": 0.7010519
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.7010519,
+          "upstreamNativeSeconds": 1.0222397000179626,
+          "openccNativeSeconds": 0.7890644
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.7007079,
+          "workerReceiptSha256": "20181dafb8b8f3c8cd43ad5913b4f25fe332c005088b5ee12cee11a8a4ae466f",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index2b",
+              "seconds": 0.7007079
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.7007079,
+          "upstreamNativeSeconds": 1.0099789999658242,
+          "openccNativeSeconds": 0.7451273
+        }
+      ],
+      "independentUpstreamLoading": {
+        "sourceCommit": "df18bee11e96557b07aa7b12db0976f3c7ac9165",
+        "weightSha256": "a09d287f41d297206947a2e51acc29dd03c8b22356111fdb1e289c0c97c173f3",
+        "sourceLibrarySha256": "8031a39c6ba155222b7c5418d2b12f271a72639d745a4adacf64b14280688771",
+        "timingScope": "occe_mt_model_load, CPU, zero GPU layers. Model-load readings reused from the identical upstream CPU weight and loader. Inference thread count is set later at context creation.",
+        "trials": [
+          {
+            "round": 1,
+            "modelLoadSeconds": 0.4437697,
+            "sourceReceiptSha256": "1e969f70beb5c721ff30aeef04a285bad282bd9a5d4f31206fb7d7c04ac79499"
+          },
+          {
+            "round": 2,
+            "modelLoadSeconds": 0.4470782,
+            "sourceReceiptSha256": "16fb8b82e46bcb981916c5ad89feb7da3d5a4d491e7797fc8ff69f8ccaf931a7"
+          },
+          {
+            "round": 3,
+            "modelLoadSeconds": 0.4374656,
+            "sourceReceiptSha256": "3363743c6b6ed44a361569176c14b9ddb973094dfa2f5d653e18dcadfa0fb5b2"
+          }
+        ]
+      }
+    },
+    {
+      "model": "hy1.8b",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "mt-app2.photon.hy1.8b",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.6217855,
+          "workerReceiptSha256": "c4b7d1640b54299f40354f2838cc477977fbd215d7dd5d1fc03999d9c48184d7",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.6217855
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.6217855,
+          "upstreamNativeSeconds": 0.8641395999875385,
+          "openccNativeSeconds": 0.6834842
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.5312146,
+          "workerReceiptSha256": "34183630e4c3b58572574249441792f01b6468975d48df7dbc8f98ac0294d928",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.5312146
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.5312146,
+          "upstreamNativeSeconds": 0.9048437000019476,
+          "openccNativeSeconds": 0.6976926
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.5387095,
+          "workerReceiptSha256": "d07a4a725c9faf8f5c530a73819e2b6f65494d3021a8ccf8710e2843b030b576",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.5387095
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.5387095,
+          "upstreamNativeSeconds": 0.9144203999894671,
+          "openccNativeSeconds": 0.7927496
+        }
+      ],
+      "independentUpstreamLoading": {
+        "sourceCommit": "df18bee11e96557b07aa7b12db0976f3c7ac9165",
+        "weightSha256": "5c3fe0b1408a5ceb0143184ef247b11b579c525f4b02b060e6c851bb76fef1a4",
+        "sourceLibrarySha256": "8031a39c6ba155222b7c5418d2b12f271a72639d745a4adacf64b14280688771",
+        "timingScope": "occe_mt_model_load, CPU, zero GPU layers. Model-load readings reused from the identical upstream CPU weight and loader. Inference thread count is set later at context creation.",
+        "trials": [
+          {
+            "round": 1,
+            "modelLoadSeconds": 0.2694817,
+            "sourceReceiptSha256": "2c69b2db8fce10ac6c63f16ead3dc99277945f6aefdcab2a1dd69562deaa49b7"
+          },
+          {
+            "round": 2,
+            "modelLoadSeconds": 0.2697717,
+            "sourceReceiptSha256": "1898e3bd4db4719db48ea970fae6739dc7bf5901e652fb23bdc5f065485463ae"
+          },
+          {
+            "round": 3,
+            "modelLoadSeconds": 0.2612568,
+            "sourceReceiptSha256": "aa2f120af64ff1a1cf030472567d13ebfe7413bfe37a1cb6bf8c0f0f3417b92e"
+          }
+        ]
+      }
+    },
+    {
+      "model": "index9b",
+      "backend": "cpu",
+      "machine": ".4",
+      "route": "mt-app2.photon.index9b",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.5268918999999999,
+          "workerReceiptSha256": "b1fea69dfac74adeff46b447f7cb8383115b58338226da6c7e64df347d02158e",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 1.5268918999999999
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.5268918999999999,
+          "upstreamNativeSeconds": 4.179579099989496,
+          "openccNativeSeconds": 2.8197923
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.305448,
+          "workerReceiptSha256": "d1fa266eb0a30842477d0fb9f0423a4a711e2c1eeabbf5e9377182e9a414abb7",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 1.305448
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.305448,
+          "upstreamNativeSeconds": 4.229705300007481,
+          "openccNativeSeconds": 2.3328724
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.2905849,
+          "workerReceiptSha256": "cbebddda7a5476061216d7f6250aa2b95e9ff2bbeb4c7c489483f6b9a286598b",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 1.2905849
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.2905849,
+          "upstreamNativeSeconds": 4.179785199987236,
+          "openccNativeSeconds": 2.3366975
+        }
+      ],
+      "independentUpstreamLoading": {
+        "sourceCommit": "df18bee11e96557b07aa7b12db0976f3c7ac9165",
+        "weightSha256": "21c65d2f8402ee03cb90135b29d8b9eceba7d6ed4ef680c8fcede2def77b5184",
+        "sourceLibrarySha256": "8031a39c6ba155222b7c5418d2b12f271a72639d745a4adacf64b14280688771",
+        "timingScope": "occe_mt_model_load, CPU, zero GPU layers. Load-only trials; execution stopped before session creation.",
+        "trials": [
+          {
+            "round": 1,
+            "modelLoadSeconds": 1.0026196,
+            "sourceReceiptSha256": "e888c30730ca5c71e05bb53304c6acff0c899ae98c5bbd2d3be26615becbc822"
+          },
+          {
+            "round": 2,
+            "modelLoadSeconds": 0.9807072,
+            "sourceReceiptSha256": "8a452b06e21643c557cee1d7c45855825bc78d1a142678a4644535408199ce49"
+          },
+          {
+            "round": 3,
+            "modelLoadSeconds": 0.9996238,
+            "sourceReceiptSha256": "3ea2049bcfd2b93788713dd63f6ec6f2c39770794fc27466c155d0e96fccbd49"
+          }
+        ]
+      }
+    },
+    {
+      "model": "index2b",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.index2b.e0cbe898d6d7bb2d",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.1151098,
+          "workerReceiptSha256": "654c45bc7a0933075d7099ca31a674d41e9bf353fd1f55505ed88d58795212f4",
+          "upstreamReceiptSha256": "5eb745906a798fd8d043653d1284c3b7a1fc33fe0fba05696c70ac828478bd3c",
+          "openccLoadingByRole": [
+            {
+              "model": "index2b",
+              "role": "mt",
+              "seconds": 1.1151098
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.1151098,
+          "upstreamLoadingSeconds": 1.0499705,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1141419,
+          "openccNativeSeconds": 0.1125309,
+          "upstreamContextCreationSeconds": 0.0130076,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1011343,
+          "upstreamTranslationOnReusedContextSeconds": 0.0581828
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.0515137,
+          "workerReceiptSha256": "7dbf34a1de9241ea23905bd3cf182171ff57df718d7643dcd707defa34edbbec",
+          "upstreamReceiptSha256": "e49872feec457231ee66f881367ed9b6691528d919376309d98d8b135e83af5d",
+          "openccLoadingByRole": [
+            {
+              "model": "index2b",
+              "role": "mt",
+              "seconds": 1.0515137
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.0515137,
+          "upstreamLoadingSeconds": 1.0549867,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1064976,
+          "openccNativeSeconds": 0.1167598,
+          "upstreamContextCreationSeconds": 0.0110219,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.0954757,
+          "upstreamTranslationOnReusedContextSeconds": 0.051106
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.1026142,
+          "workerReceiptSha256": "a4f283c419b6f0d20ef8026aa20370fa99f63b923658f0d1fbd00276161a7e39",
+          "upstreamReceiptSha256": "267156a7eb7a37fd1831ad76a82e4ccb8c74ed355a0de9b51edd10bbdff2b5b5",
+          "openccLoadingByRole": [
+            {
+              "model": "index2b",
+              "role": "mt",
+              "seconds": 1.1026142
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.1026142,
+          "upstreamLoadingSeconds": 1.052859,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1044469,
+          "openccNativeSeconds": 0.1042928,
+          "upstreamContextCreationSeconds": 0.0122645,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.0921824,
+          "upstreamTranslationOnReusedContextSeconds": 0.0510016
+        },
+        {
+          "round": 4,
+          "openccLoadingSeconds": 1.0996318999999999,
+          "workerReceiptSha256": "b6a9b50254089c830404eebd382a04d638c40a0c3d7930c1cb7558a4039520f8",
+          "upstreamReceiptSha256": "72a6dedd023f8f6794fd6cee56af19adaec4ad0d12f00a2155cfdff5b0ea8f77",
+          "openccLoadingByRole": [
+            {
+              "model": "index2b",
+              "role": "mt",
+              "seconds": 1.0996318999999999
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.0996318999999999,
+          "upstreamLoadingSeconds": 1.066385,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.118143,
+          "openccNativeSeconds": 0.107038,
+          "upstreamContextCreationSeconds": 0.012824,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.105319,
+          "upstreamTranslationOnReusedContextSeconds": 0.0576026
+        },
+        {
+          "round": 5,
+          "openccLoadingSeconds": 1.0590577,
+          "workerReceiptSha256": "da571d7fdc5b4ca11d37f0aea329e5540ebf8cdcc8b860a9a9c90625656703df",
+          "upstreamReceiptSha256": "cccffa119e6303a48ef6af72cda1b580c2ed46aa09256cf846b2a1fd549a7d74",
+          "openccLoadingByRole": [
+            {
+              "model": "index2b",
+              "role": "mt",
+              "seconds": 1.0590577
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.0590577,
+          "upstreamLoadingSeconds": 1.0481321,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1104663,
+          "openccNativeSeconds": 0.1203384,
+          "upstreamContextCreationSeconds": 0.0138861,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.0965802,
+          "upstreamTranslationOnReusedContextSeconds": 0.0507087
+        },
+        {
+          "round": 6,
+          "openccLoadingSeconds": 1.0736455,
+          "workerReceiptSha256": "0a0742b09755e5ffb265d0c87cfa5c519af1e9ba9da37166d9b2a3022d30869f",
+          "upstreamReceiptSha256": "33086dbf02202b7deaa291f691e56c25ed5c98ea054cac437595058b2f6060c7",
+          "openccLoadingByRole": [
+            {
+              "model": "index2b",
+              "role": "mt",
+              "seconds": 1.0736455
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.0736455,
+          "upstreamLoadingSeconds": 1.0587616,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1101315,
+          "openccNativeSeconds": 0.1022018,
+          "upstreamContextCreationSeconds": 0.0115714,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.0985601,
+          "upstreamTranslationOnReusedContextSeconds": 0.0499421
+        },
+        {
+          "round": 7,
+          "openccLoadingSeconds": 1.0965379,
+          "workerReceiptSha256": "f894d48cce5154e2d73528ad87f8eb035b1b667dd435a919fd8c68418af3310f",
+          "upstreamReceiptSha256": "64d9641e0561f8c77b5087e1de97fa08980b75b635364e5eb555116ac6e1684c",
+          "openccLoadingByRole": [
+            {
+              "model": "index2b",
+              "role": "mt",
+              "seconds": 1.0965379
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.0965379,
+          "upstreamLoadingSeconds": 1.0344674,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.115624,
+          "openccNativeSeconds": 0.0996606,
+          "upstreamContextCreationSeconds": 0.0127306,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1028934,
+          "upstreamTranslationOnReusedContextSeconds": 0.0486409
+        },
+        {
+          "round": 8,
+          "openccLoadingSeconds": 1.0455218,
+          "workerReceiptSha256": "a9c5e6bb9d909d3bcebc49bef055af2e9f53313c5a41999b5f2e202dacdf9426",
+          "upstreamReceiptSha256": "465717eb12a124fb5a644365d9c19c3435ba957abf4b2b6ec31bb2ed21731b2c",
+          "openccLoadingByRole": [
+            {
+              "model": "index2b",
+              "role": "mt",
+              "seconds": 1.0455218
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.0455218,
+          "upstreamLoadingSeconds": 1.0280094,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.102292,
+          "openccNativeSeconds": 0.0986129,
+          "upstreamContextCreationSeconds": 0.0123958,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.0898962,
+          "upstreamTranslationOnReusedContextSeconds": 0.0496214
+        },
+        {
+          "round": 9,
+          "openccLoadingSeconds": 1.0743244,
+          "workerReceiptSha256": "0b93bd27b520e21dd9f437d7d0b7edb4a5c2b3db21d9c647beb9c9ed666715a5",
+          "upstreamReceiptSha256": "ea9b3263ffab9ee9b945ec31a8232f932d52a613289ad3ffc5a4945444c4c099",
+          "openccLoadingByRole": [
+            {
+              "model": "index2b",
+              "role": "mt",
+              "seconds": 1.0743244
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.0743244,
+          "upstreamLoadingSeconds": 1.0410004,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1064467,
+          "openccNativeSeconds": 0.099759,
+          "upstreamContextCreationSeconds": 0.0123664,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.0940803,
+          "upstreamTranslationOnReusedContextSeconds": 0.0490052
+        }
+      ],
+      "previousSelection": {
+        "samples": [
+          {
+            "round": 1,
+            "openccLoadingSeconds": 1.5086629999999999,
+            "workerReceiptSha256": "a07881ef27bda01c6687d7f71d74dcc3811ccd665e56cacf84687dfbbbebbe02",
+            "openccLoadingByRole": [
+              {
+                "role": "mt",
+                "model": "index2b",
+                "seconds": 1.5086629999999999
+              }
+            ],
+            "openccPrimaryModelLoadingSeconds": 1.5086629999999999,
+            "upstreamLoadingSeconds": 1.0872181,
+            "upstreamLoadClock": "model_load",
+            "upstreamNativeSeconds": 0.1089479,
+            "openccNativeSeconds": 0.1392417,
+            "upstreamContextCreationSeconds": 0.0135361,
+            "upstreamFirstTranslationAfterContextCreationSeconds": 0.0954072,
+            "upstreamTranslationOnReusedContextSeconds": 0.0509385,
+            "upstreamLogSha256": "cc2a3096097953d0c2a2b61c63742eef5000660dbffe9986ebfe9c4e8d6ca773"
+          },
+          {
+            "round": 2,
+            "openccLoadingSeconds": 1.1063448,
+            "workerReceiptSha256": "d686472ba31b215efa1169ffce42fa9207de542ce74f425c9ba8c8879e7230f5",
+            "openccLoadingByRole": [
+              {
+                "role": "mt",
+                "model": "index2b",
+                "seconds": 1.1063448
+              }
+            ],
+            "openccPrimaryModelLoadingSeconds": 1.1063448,
+            "upstreamLoadingSeconds": 1.0296746,
+            "upstreamLoadClock": "model_load",
+            "upstreamNativeSeconds": 0.1032554,
+            "openccNativeSeconds": 0.1104709,
+            "upstreamContextCreationSeconds": 0.0115133,
+            "upstreamFirstTranslationAfterContextCreationSeconds": 0.0917382,
+            "upstreamTranslationOnReusedContextSeconds": 0.0503241,
+            "upstreamLogSha256": "76cc2fbd4cb953ae4a4bf197546fb545724f53858624a3f41e405f9dd9256fb7"
+          },
+          {
+            "round": 3,
+            "openccLoadingSeconds": 1.057762,
+            "workerReceiptSha256": "593c09f14402ae1431e4e50aed3d3f4a8310c5139be1be86f5c3f8c120db9d74",
+            "openccLoadingByRole": [
+              {
+                "role": "mt",
+                "model": "index2b",
+                "seconds": 1.057762
+              }
+            ],
+            "openccPrimaryModelLoadingSeconds": 1.057762,
+            "upstreamLoadingSeconds": 1.0411709,
+            "upstreamLoadClock": "model_load",
+            "upstreamNativeSeconds": 0.1161159,
+            "openccNativeSeconds": 0.1023975,
+            "upstreamContextCreationSeconds": 0.0126324,
+            "upstreamFirstTranslationAfterContextCreationSeconds": 0.1034795,
+            "upstreamTranslationOnReusedContextSeconds": 0.0493443,
+            "upstreamLogSha256": "60c05a521268012412472e85448c9dc3067d3111b4dd63ecafba165e8c2e8233"
+          }
+        ]
+      }
+    },
+    {
+      "model": "index9b",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.index9b.55453202f77038c1",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 2.4986027,
+          "workerReceiptSha256": "f0f037534c5cc632b54a87379da5fda2b3a62cdfa7faeb5e522edad9e3cf6169",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 2.4986027
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.4986027,
+          "upstreamLoadingSeconds": 3.2091175,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1591405,
+          "openccNativeSeconds": 0.1917826,
+          "upstreamContextCreationSeconds": 0.0201108,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1390236,
+          "upstreamTranslationOnReusedContextSeconds": 0.1001286,
+          "upstreamLogSha256": "4581daa03d5026f3b1a1903f9a76c20c0dd5ce1b536737d8c8ee164b2371ee05"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 2.1625751,
+          "workerReceiptSha256": "ae86181765104f41293c76a548cc1493555b4af72d189bef896d7940cb86e189",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 2.1625751
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.1625751,
+          "upstreamLoadingSeconds": 2.9686835,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1649835,
+          "openccNativeSeconds": 0.1470726,
+          "upstreamContextCreationSeconds": 0.0183569,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1466207,
+          "upstreamTranslationOnReusedContextSeconds": 0.1023338,
+          "upstreamLogSha256": "62c10b116633c2f11d8bf6b241fb6bf0d5e173579e322205b9af92ebb025fd70"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 2.1285267,
+          "workerReceiptSha256": "2b668becf87ad44993ff10e8ccbe29fe2f8cfa7d3f4e1beea1cabd41cd6fcb4e",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "index9b",
+              "seconds": 2.1285267
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.1285267,
+          "upstreamLoadingSeconds": 2.9397068,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.180465,
+          "openccNativeSeconds": 0.1496751,
+          "upstreamContextCreationSeconds": 0.0165849,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1638761,
+          "upstreamTranslationOnReusedContextSeconds": 0.1026585,
+          "upstreamLogSha256": "6b199573cbbf03e14b67b2943c97a38c49ee206e8477bb34cf824ca4fd2aec1f"
+        }
+      ]
+    },
+    {
+      "model": "hy1.8b",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.hy1.8b.5978e3397f81b01c",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.9320936,
+          "workerReceiptSha256": "0664b848146a44274794986be82b44d1c2b35bf09d8ca0c5b06b203f52ee2dbb",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.9320936
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.9320936,
+          "upstreamLoadingSeconds": 0.8635096,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1013448,
+          "openccNativeSeconds": 0.1287683,
+          "upstreamContextCreationSeconds": 0.0128082,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.0885331,
+          "upstreamTranslationOnReusedContextSeconds": 0.0510046,
+          "upstreamLogSha256": "c81241dd86a60a8d7afb2099d56cb90917f34a02a2bf6d24d68024af3c0875d5"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.8969834,
+          "workerReceiptSha256": "70b54afb4b825b8a6e2e8addf4666a0c25f6ddb6fe08f6dd9c77d32ba49f9291",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.8969834
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.8969834,
+          "upstreamLoadingSeconds": 0.8392469,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1054818,
+          "openccNativeSeconds": 0.0998565,
+          "upstreamContextCreationSeconds": 0.0145949,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.09088,
+          "upstreamTranslationOnReusedContextSeconds": 0.049562,
+          "upstreamLogSha256": "c347ece3da7e055c5831ca1ced37e77f8a01c7686cf650cfcd9fc71e3bc7aac7"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.876934,
+          "workerReceiptSha256": "87994bcc47d743e8f2f267aacfb7563d291c2e118a4770bac4d416b0596bc005",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "hy1.8b",
+              "seconds": 0.876934
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.876934,
+          "upstreamLoadingSeconds": 0.8594568,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1014599,
+          "openccNativeSeconds": 0.0960473,
+          "upstreamContextCreationSeconds": 0.013725,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.0877307,
+          "upstreamTranslationOnReusedContextSeconds": 0.0510296,
+          "upstreamLogSha256": "805d069a94bbfe4f59fc31788889dd453a136f63c5c741759fe1c299c0a91255"
+        }
+      ]
+    },
+    {
+      "model": "hy7b",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.hy7b.c266082cbb353e43",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 4.2878947,
+          "workerReceiptSha256": "5b00ed6e7c17f80298fb24e2b9e965f3223b2aea5c1c9a6c170108c8aa308a40",
+          "upstreamReceiptSha256": "8b21b976ce9dcf6acbd82183270c0ff16845de4d4b6fd03fe29368fa5ed0d748",
+          "openccLoadingByRole": [
+            {
+              "model": "hy7b",
+              "role": "mt",
+              "seconds": 4.2878947
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 4.2878947,
+          "upstreamLoadingSeconds": 3.9266269,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.2116282,
+          "openccNativeSeconds": 0.1964303,
+          "upstreamContextCreationSeconds": 0.0388252,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1727998,
+          "upstreamTranslationOnReusedContextSeconds": 0.1268662
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 3.0253935,
+          "workerReceiptSha256": "659770a6c388c89e6913e5f47936bb3251833ac4eb87b4d5d1a3c4818ca9cffe",
+          "upstreamReceiptSha256": "ec5836f067f1e2503230e2c2a16f39a1c5736f73e4d897d3da1fbcfd87d18d92",
+          "openccLoadingByRole": [
+            {
+              "model": "hy7b",
+              "role": "mt",
+              "seconds": 3.0253935
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 3.0253935,
+          "upstreamLoadingSeconds": 4.2120345,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.2043162,
+          "openccNativeSeconds": 0.1972549,
+          "upstreamContextCreationSeconds": 0.037306,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1670056,
+          "upstreamTranslationOnReusedContextSeconds": 0.129876
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 2.9466236,
+          "workerReceiptSha256": "2109c8b5b26fc5a6fb43e621a3dc73fa899fb25ca8c74d65c2901ea397368863",
+          "upstreamReceiptSha256": "1ef1fb6d41c0a8f0cf920a6317db18d59b69786f923ba43b0c06300d623ade4e",
+          "openccLoadingByRole": [
+            {
+              "model": "hy7b",
+              "role": "mt",
+              "seconds": 2.9466236
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.9466236,
+          "upstreamLoadingSeconds": 3.9372281,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.2173768,
+          "openccNativeSeconds": 0.2042006,
+          "upstreamContextCreationSeconds": 0.0483749,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1689972,
+          "upstreamTranslationOnReusedContextSeconds": 0.1257922
+        },
+        {
+          "round": 4,
+          "openccLoadingSeconds": 3.9821071,
+          "workerReceiptSha256": "60932b704152ad4f7a4edd770765443e6742ccb2ebd4b660c4c48010cf88922f",
+          "upstreamReceiptSha256": "c57fa10fcbdba35f1563b912f8f2ee4e2e4dad8b7fc5855a646bf92ac06e8a0e",
+          "openccLoadingByRole": [
+            {
+              "model": "hy7b",
+              "role": "mt",
+              "seconds": 3.9821071
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 3.9821071,
+          "upstreamLoadingSeconds": 3.9992974,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.217051,
+          "openccNativeSeconds": 0.2301899,
+          "upstreamContextCreationSeconds": 0.0408986,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1761487,
+          "upstreamTranslationOnReusedContextSeconds": 0.1279089
+        },
+        {
+          "round": 5,
+          "openccLoadingSeconds": 2.9789262,
+          "workerReceiptSha256": "93ef83b040ca38908daea863c7410cc9e0d379a788f2acc61d5f603bc160dcd3",
+          "upstreamReceiptSha256": "01a3da125a179771c452a8d0794fbc929d3807743ffc1971245ddb1e1fc60b14",
+          "openccLoadingByRole": [
+            {
+              "model": "hy7b",
+              "role": "mt",
+              "seconds": 2.9789262
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.9789262,
+          "upstreamLoadingSeconds": 4.2685939,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.2171387,
+          "openccNativeSeconds": 0.2048332,
+          "upstreamContextCreationSeconds": 0.046382,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1707526,
+          "upstreamTranslationOnReusedContextSeconds": 0.1270858
+        },
+        {
+          "round": 6,
+          "openccLoadingSeconds": 2.8854775999999998,
+          "workerReceiptSha256": "ce5446ef2d3b6e6a84b30160f117d99a9d1a06990f6726b61941db25a1301adc",
+          "upstreamReceiptSha256": "924d7e295f55f0a58b9e175984d2ebd217712b3a4f955102282140ebafe3d544",
+          "openccLoadingByRole": [
+            {
+              "model": "hy7b",
+              "role": "mt",
+              "seconds": 2.8854775999999998
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.8854775999999998,
+          "upstreamLoadingSeconds": 4.0966273,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.2144479,
+          "openccNativeSeconds": 0.2023524,
+          "upstreamContextCreationSeconds": 0.0376823,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1767623,
+          "upstreamTranslationOnReusedContextSeconds": 0.1300611
+        }
+      ],
+      "previousSelection": {
+        "samples": [
+          {
+            "round": 1,
+            "openccLoadingSeconds": 2.9288055,
+            "workerReceiptSha256": "0d31485187325af4973329b18d90dbff23934992178160c60980c35dd7cb0872",
+            "openccLoadingByRole": [
+              {
+                "role": "mt",
+                "model": "hy7b",
+                "seconds": 2.9288055
+              }
+            ],
+            "openccPrimaryModelLoadingSeconds": 2.9288055,
+            "upstreamLoadingSeconds": 4.3436107,
+            "upstreamLoadClock": "model_load",
+            "upstreamNativeSeconds": 0.2097721,
+            "openccNativeSeconds": 0.2372936,
+            "upstreamContextCreationSeconds": 0.0425713,
+            "upstreamFirstTranslationAfterContextCreationSeconds": 0.1671929,
+            "upstreamTranslationOnReusedContextSeconds": 0.1274394,
+            "upstreamLogSha256": "1323a69cedcf72d0085a12f5101c464e1af021d37097d12a4f5d2772847cfac6"
+          },
+          {
+            "round": 2,
+            "openccLoadingSeconds": 2.8995907,
+            "workerReceiptSha256": "d4792fa2ef362d33eeff7b209f00e3938b1332b2f6c66b77d5837e744801135b",
+            "openccLoadingByRole": [
+              {
+                "role": "mt",
+                "model": "hy7b",
+                "seconds": 2.8995907
+              }
+            ],
+            "openccPrimaryModelLoadingSeconds": 2.8995907,
+            "upstreamLoadingSeconds": 4.1941252,
+            "upstreamLoadClock": "model_load",
+            "upstreamNativeSeconds": 0.2038308,
+            "openccNativeSeconds": 0.2005984,
+            "upstreamContextCreationSeconds": 0.0385313,
+            "upstreamFirstTranslationAfterContextCreationSeconds": 0.1652923,
+            "upstreamTranslationOnReusedContextSeconds": 0.1280906,
+            "upstreamLogSha256": "60f060bf7730db522c6de05141014951f2b014e1620a1c92b65afe39d6041878"
+          },
+          {
+            "round": 3,
+            "openccLoadingSeconds": 3.0237249,
+            "workerReceiptSha256": "a83efa3fab450e9482110c723c9bb79ed74cf71ff69f75f79f97d3b493d88bf3",
+            "openccLoadingByRole": [
+              {
+                "role": "mt",
+                "model": "hy7b",
+                "seconds": 3.0237249
+              }
+            ],
+            "openccPrimaryModelLoadingSeconds": 3.0237249,
+            "upstreamLoadingSeconds": 4.0664568,
+            "upstreamLoadClock": "model_load",
+            "upstreamNativeSeconds": 0.2020149,
+            "openccNativeSeconds": 0.2079849,
+            "upstreamContextCreationSeconds": 0.0367352,
+            "upstreamFirstTranslationAfterContextCreationSeconds": 0.165272,
+            "upstreamTranslationOnReusedContextSeconds": 0.1259171,
+            "upstreamLogSha256": "6eb74480918b40d0b7545d35e03a41c608933a330ff64b4cccaf7347079e43fa"
+          }
+        ]
+      }
+    },
+    {
+      "model": "tg4b",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.tg4b.7013f40eb3663903",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 1.7809811,
+          "workerReceiptSha256": "2a2a2be249e955591ea965aa1747204ce89cfb5a116e0114a59b5a98c8c0b543",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg4b",
+              "seconds": 1.7809811
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.7809811,
+          "upstreamLoadingSeconds": 2.0845654,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1798024,
+          "openccNativeSeconds": 0.1722614,
+          "upstreamContextCreationSeconds": 0.0221345,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1576632,
+          "upstreamTranslationOnReusedContextSeconds": 0.0956474,
+          "upstreamLogSha256": "dfd45de77adae99736f824251bd063a0181a49ac0f4f9845e47bbe39afbc8e1f"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 1.7556818,
+          "workerReceiptSha256": "0f06a3b44ed9cd1f4b0b78caac55f768ebffacffd93706c981745cb61cc31e12",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg4b",
+              "seconds": 1.7556818
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.7556818,
+          "upstreamLoadingSeconds": 2.3127859,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1756387,
+          "openccNativeSeconds": 0.1498562,
+          "upstreamContextCreationSeconds": 0.0196567,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1559745,
+          "upstreamTranslationOnReusedContextSeconds": 0.0935706,
+          "upstreamLogSha256": "5e15a18b4e0f6114c566fa8f3a84fc72279c09ce5863db87823e213e6a5daad2"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 1.7376327,
+          "workerReceiptSha256": "9e4de35c32f70e87389b42f1e352516a6f5fbb7ed98c5041d6aa1784d56c35a4",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg4b",
+              "seconds": 1.7376327
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 1.7376327,
+          "upstreamLoadingSeconds": 2.0873234,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.1667564,
+          "openccNativeSeconds": 0.1361934,
+          "upstreamContextCreationSeconds": 0.0229034,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1438471,
+          "upstreamTranslationOnReusedContextSeconds": 0.1007712,
+          "upstreamLogSha256": "2e6234be80d0a19e072bd331dacdc764478452a3e3cd24aabc575ef1436d9a0f"
+        }
+      ]
+    },
+    {
+      "model": "tg12b",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "incomplete.windows-gpu.tg12b.de8315123b0d9024",
+      "task": "mt",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 2.7571757999999997,
+          "workerReceiptSha256": "c6b4776c9624a60d49a9d911e1cb7f39dae68ec91b5387ffb9f47cc45f819cd7",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg12b",
+              "seconds": 2.7571757999999997
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.7571757999999997,
+          "upstreamLoadingSeconds": 4.1385896,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.2485301,
+          "openccNativeSeconds": 0.2530111,
+          "upstreamContextCreationSeconds": 0.0392194,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.2092965,
+          "upstreamTranslationOnReusedContextSeconds": 0.1545824,
+          "upstreamLogSha256": "c90244b4612dbd276727636b1881371e4bfe09eda15fe78ecc1af20e28aa3f39"
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 2.751707,
+          "workerReceiptSha256": "be033d4070b8d9363c7957d27d9ba52d14fc5990cf558f63ed09e668e509490f",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg12b",
+              "seconds": 2.751707
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.751707,
+          "upstreamLoadingSeconds": 3.7598753,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.2415349,
+          "openccNativeSeconds": 0.2245925,
+          "upstreamContextCreationSeconds": 0.0327666,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.2087638,
+          "upstreamTranslationOnReusedContextSeconds": 0.153931,
+          "upstreamLogSha256": "d52d9715289e51fea66f53fcb79a02973a663f0dad32349c27378a473b39aa84"
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 2.6830691,
+          "workerReceiptSha256": "fbdedea6132962fd7a7620c458ef9ef4e7ef1b4fd7520f3fe66d668c39fa753d",
+          "openccLoadingByRole": [
+            {
+              "role": "mt",
+              "model": "tg12b",
+              "seconds": 2.6830691
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 2.6830691,
+          "upstreamLoadingSeconds": 3.937262,
+          "upstreamLoadClock": "model_load",
+          "upstreamNativeSeconds": 0.227734,
+          "openccNativeSeconds": 0.2102957,
+          "upstreamContextCreationSeconds": 0.0344717,
+          "upstreamFirstTranslationAfterContextCreationSeconds": 0.1932552,
+          "upstreamTranslationOnReusedContextSeconds": 0.1536317,
+          "upstreamLogSha256": "4ca4145eb3064c7823670b04b67a42d09f448a201162df741b9546e2c9d84577"
+        }
+      ]
+    },
+    {
+      "model": "parakeet",
+      "backend": "cuda",
+      "machine": ".4",
+      "route": "windows-x86_64.cuda.parakeet-t372.df9dc3680e5162e6.rtx4090-sparse-mel",
+      "task": "asr",
+      "matchedInferenceForRelease": true,
+      "samples": [
+        {
+          "round": 1,
+          "openccLoadingSeconds": 0.4778467,
+          "workerReceiptSha256": "ba7767efe2fc921f8b24c6ed822bd55c47f0eb467addad6da22b5c293ffeb7aa",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "parakeet",
+              "seconds": 0.4778467
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.4778467,
+          "upstreamLoadingSeconds": 0.448575,
+          "upstreamLogSha256": "2a78dc0d59dfa4c00f14f315deef28f23edf33f0f6fb5196cb7c6f9b67aabefd",
+          "upstreamLoadClock": "load_seconds",
+          "upstreamNativeSeconds": 0.300973,
+          "openccNativeSeconds": 0.2633093
+        },
+        {
+          "round": 2,
+          "openccLoadingSeconds": 0.468341,
+          "workerReceiptSha256": "e6854edc6005096d3fab3a9306547f94a7795480b3dade45a023a8785a8cb959",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "parakeet",
+              "seconds": 0.468341
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.468341,
+          "upstreamLoadingSeconds": 0.437303,
+          "upstreamLogSha256": "8373a34843c627e886b74e9618bff73a3670640d4e3b0df686bf608443dbba3b",
+          "upstreamLoadClock": "load_seconds",
+          "upstreamNativeSeconds": 0.278368,
+          "openccNativeSeconds": 0.2666163
+        },
+        {
+          "round": 3,
+          "openccLoadingSeconds": 0.469352,
+          "workerReceiptSha256": "dbcb11440ca02feb5f0ea3e5317bca149162cc36633e1de36dec074636d9c174",
+          "openccLoadingByRole": [
+            {
+              "role": "asr",
+              "model": "parakeet",
+              "seconds": 0.469352
+            }
+          ],
+          "openccPrimaryModelLoadingSeconds": 0.469352,
+          "upstreamLoadingSeconds": 0.444774,
+          "upstreamLogSha256": "2fcdd011df3d397926e8d9bcd43e1f76d44d052611fafe352bda5c5c210e7fc2",
+          "upstreamLoadClock": "load_seconds",
+          "upstreamNativeSeconds": 0.283135,
+          "openccNativeSeconds": 0.2426634
+        }
+      ]
+    }
+  ]
+}

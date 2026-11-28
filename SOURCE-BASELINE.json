@@ -1,0 +1,2315 @@
+{
+  "releaseSourceZipSha256": "e7a20e9e1d90371e1d08ccb42aeb1baffa1338464d19d4f1986ea7d32f6e0644",
+  "members": [
+    {
+      "path": "licenses/Node-LICENSE-reference",
+      "baselineMember": "macos/se-backend/Resources/Private/Node/LICENSE",
+      "bytes": 156926,
+      "sha256": "4573185d56580da2b890ba34a85a409257640f1c5632eade4300137266194d18"
+    },
+    {
+      "path": "licenses/SubtitleEdit-LICENSE-reference",
+      "baselineMember": "sdk/windows/se/LICENSE",
+      "bytes": 1071,
+      "sha256": "1bc4dcdb06d5507eacf67399674a5a6fa0f5f5270d15eefd7b4b2040319ceba0"
+    },
+    {
+      "path": "licenses/native/LICENSE.WhisperLiveKit",
+      "baselineMember": "sdk/macos/native/public-sdk/third_party/LICENSE.WhisperLiveKit",
+      "bytes": 11925,
+      "sha256": "fb30c09cd8a88d09b69354c481d64dc4120c9bb6a8a1b97cc0eec7406d163871"
+    },
+    {
+      "path": "licenses/native/LICENSE.audio.cpp",
+      "baselineMember": "sdk/macos/native/public-sdk/third_party/LICENSE.audio.cpp",
+      "bytes": 10276,
+      "sha256": "8f0b762d062e1ec79a3e73189b29474051c0e957973f43146aefeb03f2e11581"
+    },
+    {
+      "path": "licenses/native/LICENSE.transcribe.cpp",
+      "baselineMember": "sdk/macos/native/public-sdk/third_party/LICENSE.transcribe.cpp",
+      "bytes": 1083,
+      "sha256": "86a53633b56f6b029d3cb42158bcc7aac0cdff898aceb13e83b93e368bbc4ac6"
+    },
+    {
+      "path": "licenses/native/NOTICE.WhisperLiveKit",
+      "baselineMember": "sdk/macos/native/public-sdk/third_party/NOTICE.WhisperLiveKit",
+      "bytes": 639,
+      "sha256": "44771ab09f62be073c9665773279cf55159850587c26d4ebdafd062bf13f6cb5"
+    },
+    {
+      "path": "licenses/native/ggml-LICENSE",
+      "baselineMember": "sdk/macos/native/public-sdk/third_party/ggml/LICENSE",
+      "bytes": 1099,
+      "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285"
+    },
+    {
+      "path": "licenses/native/transcribe-core-LICENSE",
+      "baselineMember": "sdk/macos/native/public-sdk/third_party/transcribe-core/LICENSE",
+      "bytes": 1083,
+      "sha256": "86a53633b56f6b029d3cb42158bcc7aac0cdff898aceb13e83b93e368bbc4ac6"
+    },
+    {
+      "path": "licenses/native/transcribe-core-src-third_party-miniz-LICENSE",
+      "baselineMember": "sdk/macos/native/public-sdk/third_party/transcribe-core/src/third_party/miniz/LICENSE",
+      "bytes": 1162,
+      "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d"
+    },
+    {
+      "path": "licenses/native/whisper-LICENSE",
+      "baselineMember": "sdk/macos/native/public-sdk/third_party/whisper/LICENSE",
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "path": "licenses/react-test-renderer-LICENSE",
+      "baselineMember": "windows/shared/vendor/react-test-renderer/LICENSE",
+      "bytes": 1086,
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/Assemble.mjs",
+      "bytes": 7302,
+      "sha256": "9dc297a6b755e36d383b3f22f1f02a62f26f9538e72aac1dc8ef646dc263141e"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/BundleFiles.mjs",
+      "bytes": 4313,
+      "sha256": "bf27bf704a34567d8d5067d270c184c035b3f8df7bd9a03654540ec48e958f82"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/HOSTS.json",
+      "bytes": 1851,
+      "sha256": "ac05fa5167c33b16d343dc2d38a9d7bc66a31bc96b43b7f55d460217dfaa64a9"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/Maintenance.mjs",
+      "bytes": 13595,
+      "sha256": "38d11b96b363d322398ccebd405a14a0a960e301153b4d099e6d139b08ace6dd"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/PackagePaths.mjs",
+      "bytes": 4101,
+      "sha256": "cecfecb745b90422b2c64cb81c51c13a1b3f4b12f04520962c46815814ffd554"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/Payload.mjs",
+      "bytes": 1395,
+      "sha256": "1d6fec399739268493bdd3d3ccb0722d1fdf592ae3863aaa06c1d1887a7f2c9d"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/PluginTransaction.mjs",
+      "bytes": 10025,
+      "sha256": "41eb667d00c71a8a4b520e6bfa6a336e33984ce773e9a133edc79977e1a7dbf3"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/bootstraps/3.10.0/bootstrap.macos.js",
+      "bytes": 57759,
+      "sha256": "b73dea46bcc574e4797b8cbd6abbd6d85514ff09d54a8f24bbbf9811a97414fb"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/bootstraps/3.10.1/bootstrap.macos.js",
+      "bytes": 57759,
+      "sha256": "dc905f0dd77c8d22e12c157646122339ebf69f2e2fba137b0ea21a19a3ef8f75"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/bootstraps/3.11.0/bootstrap.macos.js",
+      "bytes": 57759,
+      "sha256": "4914e62f791231fc11e591f9423b348a8d5e67da75ecd929b68ac95cd9dda1ab"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/bootstraps/3.8.0/bootstrap.macos.js",
+      "bytes": 57757,
+      "sha256": "cb6b1ba6f2948c8bf0de2af98f941e19e313b8acad81ff21c2e52f4c22e3d601"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/bootstraps/3.9.0/bootstrap.macos.js",
+      "bytes": 57757,
+      "sha256": "6a6f62d3361266a7726a1c9b04a1eb5a839a31187f2a7883d07761a512b5486c"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/bootstraps/BOOTSTRAPS.json",
+      "bytes": 1174,
+      "sha256": "0ee3388be92b39007bbbb5f66812c722b440127c2658d10162bdb76595aba15f"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/engine-input.json",
+      "bytes": 593,
+      "sha256": "e9c200973719ef2949bbee532d444fbc59cf1af9ffa747670d380ce20f44b145"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/entry.mjs",
+      "bytes": 8013,
+      "sha256": "89f1ab7f2962e169953cc3ba2d9c6173fcab2a5f7974c4ecdaeab1b12b35a709"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/loaders/LOADERS.json",
+      "bytes": 2609,
+      "sha256": "3ccc075ca5fe0aa53ad04a2b73ef00dfb728fe8117c6271ba8078d98d6c226ec"
+    },
+    {
+      "path": "macos/autosubs-backend/Resources/AutoSubs/patch-macho.mjs",
+      "bytes": 2404,
+      "sha256": "41c1d1c19471f0f261da0d3ecd9e97b85e877fcb240210360fe69445e4153268"
+    },
+    {
+      "path": "macos/autosubs-backend/autosubs_loader.template.m",
+      "bytes": 13932,
+      "sha256": "89bb3078cc086093554a79def7d4a6cf63174b3c7b825580da6152acaff53a64"
+    },
+    {
+      "path": "macos/autosubs-backend/loader-sources/3.10.0.m",
+      "bytes": 13920,
+      "sha256": "938ad1ca1357a95c93ec744329c5743646bccda0e2b1ca59a4f0a4689e664ac9"
+    },
+    {
+      "path": "macos/autosubs-backend/loader-sources/3.10.1.m",
+      "bytes": 13920,
+      "sha256": "3c712c912ec743e73f8268d5a298e0c9c0ecf9b2b9e0132b8f4f9efd84e975d8"
+    },
+    {
+      "path": "macos/autosubs-backend/loader-sources/3.11.0.m",
+      "bytes": 13920,
+      "sha256": "93b631b7cc3a77d7e9e976c31413c06b7b8fb4f51564ef7c8e267029b1df028f"
+    },
+    {
+      "path": "macos/autosubs-backend/loader-sources/3.8.0.m",
+      "bytes": 13919,
+      "sha256": "159f0793ad309b236afcb764004d362c4aefe7e031f63607f3fe84c164ae32a6"
+    },
+    {
+      "path": "macos/autosubs-backend/loader-sources/3.9.0.m",
+      "bytes": 13919,
+      "sha256": "4b2eb713a865d4f323409cf498e6dcf6b7021c99e714cc971ad3e6b80f73b360"
+    },
+    {
+      "path": "macos/installer/Installer.m",
+      "bytes": 32068,
+      "sha256": "df171f64cea65d99b508f26a175b6baa381dc5e0844adef4676bcc70f244333c"
+    },
+    {
+      "path": "macos/installer/InstallerUI.fragment",
+      "bytes": 13203,
+      "sha256": "7afee7a64d4e26d8f9399c84b467c560fd5486aba9b524c2e5ba25bf9982d0cb"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/Assemble.mjs",
+      "bytes": 7424,
+      "sha256": "877af26a3eb8ceaab69452d8473a90aa305616eadb4dfa1e9a4bc79cd49fb0e9"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/BundleFiles.mjs",
+      "bytes": 4313,
+      "sha256": "bf27bf704a34567d8d5067d270c184c035b3f8df7bd9a03654540ec48e958f82"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/HOSTS.json",
+      "bytes": 2659,
+      "sha256": "532770c87b65b55818b6e8e283b2ba8a09af800830383883a0da836996d072bf"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/Install.mjs",
+      "bytes": 599,
+      "sha256": "115d4079673c561c38255dd372f473d6769040cfb46382dd9291393033d018a6"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/Maintenance.mjs",
+      "bytes": 16814,
+      "sha256": "fafd1ca1893cc056b232357167df60d03e593d8b5a1ac8b79f4ed1f791536107"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/PackagePaths.mjs",
+      "bytes": 4101,
+      "sha256": "cecfecb745b90422b2c64cb81c51c13a1b3f4b12f04520962c46815814ffd554"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/PluginTransaction.mjs",
+      "bytes": 10190,
+      "sha256": "0fa1f6d13a02e382bc6250d6a59b0618b9495b1f52bdac95e7bf165d9bebed72"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/Restore.mjs",
+      "bytes": 347,
+      "sha256": "53484608a08887d6bd39dbd4c4c850cf0e3545fc2d4e5aebd3594fd802ac9237"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/UserSettings.mjs",
+      "bytes": 2220,
+      "sha256": "cdd8b2e3a9c0b87b1256e3c65e4d925e1e660108721cdc01793fdfc757e96665"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/engine-input.json",
+      "bytes": 593,
+      "sha256": "e9c200973719ef2949bbee532d444fbc59cf1af9ffa747670d380ce20f44b145"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/entry.mjs",
+      "bytes": 8163,
+      "sha256": "6c6535c72c8c7cfc1d80fd0b2e1700f61c1e4f57734c402ae8c42b33628beae4"
+    },
+    {
+      "path": "macos/se-backend/Resources/SE/target-status-text.json",
+      "bytes": 17733,
+      "sha256": "152ba26f6005aa072f209d7d4caf3e457615a8487de5e139e26dbfb80d863ae7"
+    },
+    {
+      "path": "macos/se/Adapter/AssemblyInfo.cs",
+      "bytes": 241,
+      "sha256": "fe7af62e216454f0d1f1ddf17316e755f881764977de70e3fe933d3534f6bfca"
+    },
+    {
+      "path": "macos/se/Adapter/AvaloniaUiDispatcher.cs",
+      "bytes": 2371,
+      "sha256": "2032c3bd96784f5bc35ddd9c2d02eaa7db42270e99f03e9f4bf6f69ee96c4707"
+    },
+    {
+      "path": "macos/se/Adapter/Bridge.cs",
+      "bytes": 8147,
+      "sha256": "9d2494a07cea69f864b7a02c2c99ad59cd22a2643306f44429ef84b6b16bae88"
+    },
+    {
+      "path": "macos/se/Adapter/Contracts.cs",
+      "bytes": 2125,
+      "sha256": "e8419dbedc2512e83bac6ec6d66f7227cbe5844aa6a27e7564b0a7046c5aea4b"
+    },
+    {
+      "path": "macos/se/Adapter/CurrentMediaPreparation.cs",
+      "bytes": 7691,
+      "sha256": "4261ef384b38bdd56658704e06b7db3b7090b7eea5c1e1f338b1cc0af9c47fb2"
+    },
+    {
+      "path": "macos/se/Adapter/FormatAssessment.cs",
+      "bytes": 1893,
+      "sha256": "38294d14e45bb916499ab4071de22e5cd138637fc11db26b1d0ff45d8c753e74"
+    },
+    {
+      "path": "macos/se/Adapter/HostBridge.cs",
+      "bytes": 18574,
+      "sha256": "266e50b2fdb9fcd0996744ca2abb0b2a27b3a67aa3c9a8704ff34e1bde01f323"
+    },
+    {
+      "path": "macos/se/Adapter/HostUiPresentation.cs",
+      "bytes": 2265,
+      "sha256": "a06dbe062cecef341c5a81a2dcbe4a305f4dee6dc06cdd00b3c0a0e1b7c11d53"
+    },
+    {
+      "path": "macos/se/Adapter/IHostChild.cs",
+      "bytes": 100,
+      "sha256": "6dca3c25eabfc1d515406f33d1bf2351e5f504ea0276cfca3e6fe8c9107e73d6"
+    },
+    {
+      "path": "macos/se/Adapter/IndependentMediaSetup.cs",
+      "bytes": 7052,
+      "sha256": "f05183ca75fc5a2c9ad161e3bc39e6f754cf3f61c90414dbc068019c01a03bfa"
+    },
+    {
+      "path": "macos/se/Adapter/IndependentTarget.cs",
+      "bytes": 10896,
+      "sha256": "4a67fe6df5f67add4721bef5029c41023961c79068c39683bb5ae30484a12df2"
+    },
+    {
+      "path": "macos/se/Adapter/IndependentTargetClient.cs",
+      "bytes": 7676,
+      "sha256": "65d760baa2e91ef72bd808132293fcc5733057a610e8def44e0762fa59dd7a38"
+    },
+    {
+      "path": "macos/se/Adapter/IndependentTargetStartup.cs",
+      "bytes": 4016,
+      "sha256": "7c237ad463ffb0c91ff8b6fa7758658dd8b0dc5ac1a4c6e9475117706f370086"
+    },
+    {
+      "path": "macos/se/Adapter/IndependentTargetWire.cs",
+      "bytes": 8028,
+      "sha256": "d88feacc1613289e9607ad665738ed34df2b775e376802f67495235245b10e64"
+    },
+    {
+      "path": "macos/se/Adapter/LegacyNativeApply.cs",
+      "bytes": 3595,
+      "sha256": "d40eda2ddc0df0e2f5ca0486149aaaa39c2e0113bb3be1415f8b0f70d2d3fcc0"
+    },
+    {
+      "path": "macos/se/Adapter/LegacyParagraphSnapshot.cs",
+      "bytes": 1978,
+      "sha256": "01ea383b05c262687142becd9d6413264a9a12a588e3901600023aa258a7d650"
+    },
+    {
+      "path": "macos/se/Adapter/Mac51AudioSelection.cs",
+      "bytes": 3680,
+      "sha256": "53a7f99e4895a9793da6521832cb9cd6a63c3b68d3002f79d1f61037a48e70db"
+    },
+    {
+      "path": "macos/se/Adapter/MacChild.cs",
+      "bytes": 4396,
+      "sha256": "82948277cb35bd6704fa9743b878fb22297def164809415f860dd3734422d57d"
+    },
+    {
+      "path": "macos/se/Adapter/MacHostChannel.cs",
+      "bytes": 9214,
+      "sha256": "916acc6690ffc64050252975da48001f6f80b21851630f23555c3b8885de19d6"
+    },
+    {
+      "path": "macos/se/Adapter/MacMenuBridge.cs",
+      "bytes": 5899,
+      "sha256": "d389ba85d7ec4b4e4b7019ac0266a427142eb2672ff8b55f2de5aa78de446556"
+    },
+    {
+      "path": "macos/se/Adapter/MacTargetChannel.cs",
+      "bytes": 3912,
+      "sha256": "4a274643f3382d9febdf5dd4c2ff5601889685725d9c86785e74c349983bcd8c"
+    },
+    {
+      "path": "macos/se/Adapter/NativeAudioSelection.cs",
+      "bytes": 6726,
+      "sha256": "18f3e411c00ddb738f3a62ec43a315e866272c14f6baf24c0cab4cd3a9a19cd8"
+    },
+    {
+      "path": "macos/se/Adapter/NativeDocumentHistory.cs",
+      "bytes": 24378,
+      "sha256": "113004ad6d3a12ca6c973937dac78eb48ca6a7c8300d92706a7048d3fbad4ee0"
+    },
+    {
+      "path": "macos/se/Adapter/NativeDocumentRestoreSeam.cs",
+      "bytes": 2970,
+      "sha256": "8280751757d6d2e656ac70a292feb6c5ce417c81320cf16a1788b6ecb1792c9c"
+    },
+    {
+      "path": "macos/se/Adapter/NativeDocumentWindow.cs",
+      "bytes": 6846,
+      "sha256": "17030c99a9c3515d4e1c8bbb60249f724c4312712546fe9d14d6551cf730df4c"
+    },
+    {
+      "path": "macos/se/Adapter/NativeGeneratedDocument.cs",
+      "bytes": 9088,
+      "sha256": "3ba932372d8eb97bd67711b8008ccff43cd4fe925aa9eca461902228a5214bba"
+    },
+    {
+      "path": "macos/se/Adapter/NativeRevisionDiagnostics.cs",
+      "bytes": 4813,
+      "sha256": "8acda23a061439be502add215b9267864351c7ba017af09971912f703917607f"
+    },
+    {
+      "path": "macos/se/Adapter/NativeStatusSummary.cs",
+      "bytes": 2184,
+      "sha256": "f0f8bcc88cbf5a21a2889f7017518802631e5a17bdb95fd7d30b7302c17c0954"
+    },
+    {
+      "path": "macos/se/Adapter/NativeTargetStatus.cs",
+      "bytes": 9469,
+      "sha256": "c4bb28b437d13a095989c0d2acab572b03dcb4ffbafb5182058d023add50d1f9"
+    },
+    {
+      "path": "macos/se/Adapter/OpenCC.SE.Adapter.csproj",
+      "bytes": 354,
+      "sha256": "686607f544b6566b8591f426630962f4c78f1a60de3b3a210eb48a17ae4a2e9e"
+    },
+    {
+      "path": "macos/se/Adapter/PrototypePort.cs",
+      "bytes": 3389,
+      "sha256": "9edbbf882d956f4c5792dfd3924881a557052d073b16075bb5266cb5b3e835f9"
+    },
+    {
+      "path": "macos/se/Adapter/ReflectionAccess.cs",
+      "bytes": 5022,
+      "sha256": "959ba26d31910d920d659f3ec3b894813fcf9e0cabe5ba00ea7f1d3ddbc04b26"
+    },
+    {
+      "path": "macos/se/Adapter/SeSession.cs",
+      "bytes": 61299,
+      "sha256": "23fb9e0c012ff408f6113420e2bc8b47145bfdc5cb20f39676670f0deeec14ab"
+    },
+    {
+      "path": "macos/se/Adapter/SharedPrototypeCodec.cs",
+      "bytes": 18193,
+      "sha256": "f813b5b0ace0fd3b2cba18f5db3eea2da9f0ef90836b31353f3199ada6a594d1"
+    },
+    {
+      "path": "macos/se/Adapter/WindowsChild.cs",
+      "bytes": 8081,
+      "sha256": "a72b9ebc6798c32fe85181beacbb32063e4be1ce791346cf84e425cf9323079f"
+    },
+    {
+      "path": "macos/se/Adapter/WindowsTargetChannel.cs",
+      "bytes": 8159,
+      "sha256": "9005f7686135c17e2203e213ae8d76d542a8c9f397a2b557a0b879d9d81dea1d"
+    },
+    {
+      "path": "macos/se/Shared/BundleConfiguration.cs",
+      "bytes": 2780,
+      "sha256": "550d26e8783b427903ddf8417a7ace711e1079a69a424105e6a820459a3f6384"
+    },
+    {
+      "path": "macos/shared/bridge/bootstrap.3.11.0.macos.js",
+      "bytes": 42031,
+      "sha256": "c4fe7e8efa69c1f804c0eeaa0220eb6809ffe115275d1bbaf901544e9cb9bcc0"
+    },
+    {
+      "path": "macos/shared/bridge/bootstrap.mjs",
+      "bytes": 3716,
+      "sha256": "9d28382575b7faf2fa2097a676fa8f2669e2606d2ba901605cbf4ca8fc083937"
+    },
+    {
+      "path": "macos/shared/bridge/build-bootstrap.cjs",
+      "bytes": 750,
+      "sha256": "8308914782a2fb5c3a07213f6e3f2e4ad432ba6c7cf8818f706ac98cb9beb898"
+    },
+    {
+      "path": "macos/shared/bridge/build-mac-bootstrap.cjs",
+      "bytes": 546,
+      "sha256": "b196379e00d57ee5a7927d487cb1c17efd96ff3897dddc22226f4acdbd5e2c8b"
+    },
+    {
+      "path": "macos/shared/bridge/context-observer.mjs",
+      "bytes": 11341,
+      "sha256": "460b79a869f8dec71f5d232e24ddb348e0b4a4ee14d1f0a4f23e072b8b284b2f"
+    },
+    {
+      "path": "macos/shared/bridge/entry-locale.mjs",
+      "bytes": 853,
+      "sha256": "7c5911ef9dcc1c41c477e88777b5699dd0d0a879c38430b21718fb42a06238db"
+    },
+    {
+      "path": "macos/shared/bridge/entry.mjs",
+      "bytes": 4342,
+      "sha256": "ffcde0e02803de2a800ceb4682d1d5cdee7b2a579801c010dc4a546379960439"
+    },
+    {
+      "path": "macos/shared/bridge/host-locale-sentinels.json",
+      "bytes": 562,
+      "sha256": "e8c8229a07bdf136c2513ee57674ea340eadbea5b98a097a6fb0cbd3dee79d2c"
+    },
+    {
+      "path": "macos/shared/bridge/host-presentation.mjs",
+      "bytes": 1917,
+      "sha256": "51524840e7cd5f20928d0b349fcc9761d4cc72c66d5b22fca03f6814e92294a3"
+    },
+    {
+      "path": "macos/shared/bridge/host-runtime.mjs",
+      "bytes": 42288,
+      "sha256": "c78bfb2fa655a84d3b50309f8190679d0f7838363683d350f538abd687aefb7c"
+    },
+    {
+      "path": "macos/shared/bridge/input-media.mjs",
+      "bytes": 7264,
+      "sha256": "408f2511ceb14e46f8825bac080ae431b088900449bb3a4f0580451cc8213eeb"
+    },
+    {
+      "path": "macos/shared/bridge/native-media-choice.mjs",
+      "bytes": 4169,
+      "sha256": "cfe140304a28978361103cfd9c56f7afa592f18f9744453f0b8e4789a322c0f1"
+    },
+    {
+      "path": "macos/shared/bridge/provider-probe.mjs",
+      "bytes": 3764,
+      "sha256": "bbf117093c3b8722889fa0b3f4d33c481c2408d3d272b8755cf688ee63d3c6f2"
+    },
+    {
+      "path": "macos/shared/bridge/safe-document.mjs",
+      "bytes": 2592,
+      "sha256": "ff3e2e5cfabf79b6451dcf88cb0e0c9255bf641de5776fa6c184a08bb5d2ab64"
+    },
+    {
+      "path": "macos/shared/bridge/test-context-observer.mjs",
+      "bytes": 1409,
+      "sha256": "515445b13b75fc8890bf764901f998c9148ce6277e7a6ee33e0bb0d63b4f443a"
+    },
+    {
+      "path": "macos/shared/bridge/test-entry.mjs",
+      "bytes": 1671,
+      "sha256": "5a043dc3a5dfc3cc1790ae38677f67be2178081d305de16a1d87dad63242bb4b"
+    },
+    {
+      "path": "macos/shared/bridge/test-host-media.mjs",
+      "bytes": 2666,
+      "sha256": "c0d7e0f049cf1d2e634694a95bc4fb7631e08fd7f42cfee636906316cfb40b2e"
+    },
+    {
+      "path": "macos/shared/bridge/test-host-runtime-38.mjs",
+      "bytes": 3000,
+      "sha256": "11af79d09ec1e28b5fd3e7c230499d014b13b071dec32d396b8b53501d60d540"
+    },
+    {
+      "path": "macos/shared/bridge/test-host-runtime.mjs",
+      "bytes": 6712,
+      "sha256": "6479b07c0a774708b7adc11100813bb146595b683492c6b6ddc096e2752d65d2"
+    },
+    {
+      "path": "macos/shared/bridge/test-input-media-native-commit.mjs",
+      "bytes": 4378,
+      "sha256": "ce33925fde2f658b8c1f792e7ea892919fdb4cd43cbe6dbecbbbda827b82e7e4"
+    },
+    {
+      "path": "macos/shared/bridge/test-provider-probe.mjs",
+      "bytes": 2737,
+      "sha256": "6ab30a7176c7605e7c94afe0a2763a022bb225dd7efbfa8f2271fe959cea2224"
+    },
+    {
+      "path": "macos/shared/bridge/test-query-apply.mjs",
+      "bytes": 3304,
+      "sha256": "02289abaea91df51c2a523d6bc9775c663584374dc78f2eb002af1b36e40ae80"
+    },
+    {
+      "path": "macos/shared/bridge/test-real-react-context.mjs",
+      "bytes": 2009,
+      "sha256": "3e95fcc4c744304c537354c3c87a39712341b6abd74c0a42b58efe036160e68f"
+    },
+    {
+      "path": "macos/shared/bridge/test-safe-document-commit.mjs",
+      "bytes": 4992,
+      "sha256": "f6f2da85a645eac4f8c71e48e248a05fd37339d08498f99efb5f63497c2dc2ab"
+    },
+    {
+      "path": "macos/shared/bridge/test-safe-real-react.mjs",
+      "bytes": 4755,
+      "sha256": "ef55d62120bcc0ef853c1a1fd8a51b984d6e871ff73750bd755f23f0bf98ca5b"
+    },
+    {
+      "path": "macos/shared/bridge/test-selection-observer.mjs",
+      "bytes": 2420,
+      "sha256": "218bb01989a17f75a9917985868970eab8b37c985240649442c8fee76bc6083d"
+    },
+    {
+      "path": "macos/shared/bridge/test-translate.mjs",
+      "bytes": 3011,
+      "sha256": "29b3eb70cfd22bdccbebd87d2de4cd8471b49ae8e4779b16649f83a350756092"
+    },
+    {
+      "path": "macos/shared/bridge/test-unsafe-commit-block.mjs",
+      "bytes": 1634,
+      "sha256": "442146153e7f70a193148bc6a255503846dcae7e3db34b1b11c7d4d253484eef"
+    },
+    {
+      "path": "macos/shared/document/align-clip-transcript.mjs",
+      "bytes": 2531,
+      "sha256": "d47d029d05ed9fee6f65b7dcfd647179c92efcdd304f25f43742f4e094b5fda7"
+    },
+    {
+      "path": "macos/shared/document/sha256-fallback.mjs",
+      "bytes": 2192,
+      "sha256": "a94aa04168f06e4a4bb67e0e0a8579ecc4efed6a8de91a348798ec32700b60b7"
+    },
+    {
+      "path": "macos/shared/document/test-sha256-fallback.mjs",
+      "bytes": 598,
+      "sha256": "87e11295126f4a297d845c70694072ae13f637f62e192101750d1d707a8e86bf"
+    },
+    {
+      "path": "macos/shared/document/test-translate-transaction.mjs",
+      "bytes": 4629,
+      "sha256": "8e81f2edf554c02b91b9f5f192e0514adfbfedb6781c375ae5b1f417e07b2504"
+    },
+    {
+      "path": "macos/shared/document/translate-transaction.mjs",
+      "bytes": 8913,
+      "sha256": "b7df0f46c5c98cbeb94068655dd0aca399714d27bf88296b5db5eed27efa65c3"
+    },
+    {
+      "path": "macos/shared/loader/bootstrap_script.h",
+      "bytes": 67698,
+      "sha256": "6095c8528a93df799bfd24d12e40e8c7585fe33a5ef508a4d21068e1470ef0be"
+    },
+    {
+      "path": "macos/shared/loader/controller_callback.cpp",
+      "bytes": 2565,
+      "sha256": "4f5baf98ca6af9f1070525e82264dae2aaa77690587bbe33601b69d7f302ba91"
+    },
+    {
+      "path": "macos/shared/loader/controller_callback.h",
+      "bytes": 668,
+      "sha256": "fcef56058fde9fa717765ae1b9c552d827fca6b333fded9cd074a016d280bb92"
+    },
+    {
+      "path": "macos/shared/loader/early_hook.cpp",
+      "bytes": 3718,
+      "sha256": "2e2ac86fc6d6399dc71d2907e1972176e2c00596bea3406deb8235ea35893bb2"
+    },
+    {
+      "path": "macos/shared/loader/early_hook.h",
+      "bytes": 356,
+      "sha256": "8160199aeee5406b6735d17193f86b4a3fa33fab5e15784a90d23196d186791f"
+    },
+    {
+      "path": "macos/shared/loader/environment_callback.cpp",
+      "bytes": 2134,
+      "sha256": "3b2acfb2e9c599a1dd98542c8f1a49565ae5f0ef8795127d7395aa3b6c6f4140"
+    },
+    {
+      "path": "macos/shared/loader/environment_callback.h",
+      "bytes": 367,
+      "sha256": "be8177922c17b144ffc56821e4f5bead93e5c2547bd316f645b4aed5dc7f45f7"
+    },
+    {
+      "path": "macos/shared/loader/environment_proxy.cpp",
+      "bytes": 5781,
+      "sha256": "ee309a7a154fb2361f8281c90a83a4e7b359e6e535e9702be6df7eccf11eb15c"
+    },
+    {
+      "path": "macos/shared/loader/environment_proxy.h",
+      "bytes": 564,
+      "sha256": "46bbd96c81a416defd42308313049630abf86833561db14f5bae638da4ae80ed"
+    },
+    {
+      "path": "macos/shared/loader/host_bridge.cpp",
+      "bytes": 7402,
+      "sha256": "12983f7951909c3771f3d7269667a01f217d7db856df2284b9180b3e4bb70444"
+    },
+    {
+      "path": "macos/shared/loader/host_bridge.h",
+      "bytes": 359,
+      "sha256": "f12afaad169385b1c039d0f3fffd54cb62b54f018c14b46ebf686bb576f71deb"
+    },
+    {
+      "path": "macos/shared/loader/msvcp140_1.def",
+      "bytes": 675,
+      "sha256": "8f2c372aff39339c3adbfabd5f01e6f60275b8133da20097b497edd2b8832aa2"
+    },
+    {
+      "path": "macos/shared/loader/original_runtime.def",
+      "bytes": 297,
+      "sha256": "d85e57a5a6e874d7306c799c76bd76f967ffc35bd010384ae861439569b5c948"
+    },
+    {
+      "path": "macos/shared/loader/pipe_channel.cpp",
+      "bytes": 4391,
+      "sha256": "0a937d0822679be0b7d88ce4133ee310cf490a510c7cfee62e2e0b27157558ba"
+    },
+    {
+      "path": "macos/shared/loader/pipe_channel.h",
+      "bytes": 555,
+      "sha256": "65b9a6641f81aaaafd6e098df17adadd117cdadbe389589a9e119af835ec7c86"
+    },
+    {
+      "path": "macos/shared/loader/proxy.cpp",
+      "bytes": 1475,
+      "sha256": "2dfed897b270e79cd769f813f2b12aa746afb0d4d913442b15d1ee5c85ad8428"
+    },
+    {
+      "path": "macos/shared/loader/runtime_intercept.cpp",
+      "bytes": 2471,
+      "sha256": "63868c60cc82ec66aac272604036be54d77c7ad8711b45bd748e23b21a547030"
+    },
+    {
+      "path": "macos/shared/loader/runtime_intercept.h",
+      "bytes": 518,
+      "sha256": "b894bb2413d997e3618b84cdb29b569f1b9f2daea97c9bed682c88e0abcbe27c"
+    },
+    {
+      "path": "macos/shared/loader/script_gate.cpp",
+      "bytes": 5384,
+      "sha256": "37b75cc86c1c59cc773068de676a132c1fbab59e6041aafeda38efc9e073d782"
+    },
+    {
+      "path": "macos/shared/loader/script_gate.h",
+      "bytes": 1088,
+      "sha256": "bfb105b7ae0e9002fcf524f39b99b43288cc89380d14f532d45f126157bce399"
+    },
+    {
+      "path": "macos/shared/loader/target_identity.cpp",
+      "bytes": 3548,
+      "sha256": "6ea85a5ea7907a7fd883e11973f95b60f9b894c8d17d1bea7aac1959348990e0"
+    },
+    {
+      "path": "macos/shared/loader/target_identity.h",
+      "bytes": 305,
+      "sha256": "2d1763c5638df6e765449821a2c82a7c66cbe4e70cb3d7b19b182116899538e7"
+    },
+    {
+      "path": "macos/shared/loader/test_candidate_chain.cpp",
+      "bytes": 5401,
+      "sha256": "4c5eff4eba5feca9a506228353b79f89b5a8ce9d71fd3bccdd40e6ccea4d6938"
+    },
+    {
+      "path": "macos/shared/loader/test_context_child.cpp",
+      "bytes": 1544,
+      "sha256": "feb497d1585ecf0176a6165813bf41de122cae168613f545aff1be0fd711582c"
+    },
+    {
+      "path": "macos/shared/loader/test_controller_callback.cpp",
+      "bytes": 2033,
+      "sha256": "289c8fbb0a91482d6449af3f616e87decaadb5ab50a99d2b969518ff23b07e6f"
+    },
+    {
+      "path": "macos/shared/loader/test_early_hook.cpp",
+      "bytes": 2246,
+      "sha256": "9ab74a701dfb8f5bbe0176d1ff443d4c539c8084b9dbd65cffb1050964ada275"
+    },
+    {
+      "path": "macos/shared/loader/test_environment_proxy.cpp",
+      "bytes": 6723,
+      "sha256": "32ebbea6f0aaa46402bf072931bd275ad5bec8d3c88a286619b519b3e8da0017"
+    },
+    {
+      "path": "macos/shared/loader/test_forwarding.cpp",
+      "bytes": 639,
+      "sha256": "7f4263e392d117660986938bcd497b4340e31b0e59645e42a736c1e4170cb714"
+    },
+    {
+      "path": "macos/shared/loader/test_host_bridge.cpp",
+      "bytes": 2953,
+      "sha256": "b70f544c6f4486deb15e48d0a6db5bd09cf9f2d88e3a7e1cacf1d3b2797093c8"
+    },
+    {
+      "path": "macos/shared/loader/test_pipe_channel.cpp",
+      "bytes": 1036,
+      "sha256": "5ec787fad85f667c7f7af34cbb6f64712af622ab38040ada93bf5a5611fa0f49"
+    },
+    {
+      "path": "macos/shared/loader/test_runtime_intercept.cpp",
+      "bytes": 2385,
+      "sha256": "19bcecf8c4604744173ce37dd30d77daa8bb098e8d41308a30fc67301270a4c9"
+    },
+    {
+      "path": "macos/shared/loader/test_script_gate.cpp",
+      "bytes": 2472,
+      "sha256": "d412e66b352db1fd6c80d13488d888f95bca0056b5b620c157133a059dd3a63b"
+    },
+    {
+      "path": "macos/shared/loader/test_script_gate_webview_fixture.cpp",
+      "bytes": 3044,
+      "sha256": "124c67789b9ba79719a749895493c6242878addf84d9ab89e068a14dd768ce70"
+    },
+    {
+      "path": "macos/shared/loader/test_target_identity.cpp",
+      "bytes": 646,
+      "sha256": "2c9e72c950bd039c24f41e042bf4aed481fc5f4f1c0c01c003e04724127dce99"
+    },
+    {
+      "path": "macos/shared/taskhost-runner/OpenCcResourceBundle.cs",
+      "bytes": 13219,
+      "sha256": "e9d663d8cbdb7a8ebd8d1205a3de9b6e7783082e27ba082fe15158434d1b6ecf"
+    },
+    {
+      "path": "macos/shared/taskhost-runner/Program.cs",
+      "bytes": 11959,
+      "sha256": "00003d5a101898ead50d34df31f0faa4b9a9e39a388e146eba48e91406cce78e"
+    },
+    {
+      "path": "macos/shared/taskhost-runner/TaskHostRunner.csproj",
+      "bytes": 924,
+      "sha256": "c8f820ac20daf662d7f3e6f40e769415ebc50c8016b1045ba49d12effc09715b"
+    },
+    {
+      "path": "macos/shared/taskhost/GenerationSession.cs",
+      "bytes": 14094,
+      "sha256": "87bebea84958df6f441d8061620a1e7553f50c385c27aa1e8250deea62e17889"
+    },
+    {
+      "path": "macos/shared/taskhost/OpenCC.Plugin.TaskHost.csproj",
+      "bytes": 463,
+      "sha256": "0baccbd4fc1bc8fe5f23028db64190a74d3534ee74ffa4cc5c2480bceff733fa"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/AssemblyInfo.cs",
+      "bytes": 158,
+      "sha256": "de3533430945ddaaf479645cc5caa53de4f935f66db7b923368e8e2298fa19a2"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/AudioContracts.cs",
+      "bytes": 9371,
+      "sha256": "895b240b95092b229f5672a4a71a61dc821207494b7cce312b866f3afa22e9b4"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/BoundedPipeReader.cs",
+      "bytes": 1251,
+      "sha256": "f91602b88eb40ec0c2cd83d2de2356f907ae5d3bb3adaa8d64db411edd356891"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/Contracts.cs",
+      "bytes": 4258,
+      "sha256": "60c128a307c4bb8de3f4faad4734936afb65cc88edf2b8defcd5265dcf9241fc"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/GenerationTiming.cs",
+      "bytes": 14788,
+      "sha256": "e40788bad4bee435010c0ed65e68389ef22575a6a3885b20621e88857ab1ec7a"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/OpenCC.WorkerClient.csproj",
+      "bytes": 329,
+      "sha256": "ac6413ab6e98c7abd8f9e4730cece081c44c093a531baeb3cae8fd661d46d6b3"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/OpenCcWorkerClient.cs",
+      "bytes": 21780,
+      "sha256": "dcdfab5fcdc3dcc48d7752004fd2e4f49ea349c422dcada59df149c5579e0e82"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/WindowsJob.cs",
+      "bytes": 2680,
+      "sha256": "3df4dc97c03340e7e9a6dbdcbe9b8537b0a608f9110a78c055837095ef2ad594"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/WorkerProcessException.cs",
+      "bytes": 2811,
+      "sha256": "6b42edffb3e7fb0310eed9195c880f1759995120663659647b3fe3ff49b35320"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/WorkerTransport.cs",
+      "bytes": 7307,
+      "sha256": "a9ad1afec9d0d0f0b4c0cfce8222bc8be944e8c5a2346e100600963687df950b"
+    },
+    {
+      "path": "macos/shared/taskhost/vendor/OpenCC.WorkerClient/packages.lock.json",
+      "bytes": 66,
+      "sha256": "a4364d81a6de2707d66fbced18fbbc926c882ab96e1d1aebbb17e871285b9d75"
+    },
+    {
+      "path": "macos/shared/ui/build-ui.cjs",
+      "bytes": 963,
+      "sha256": "e06a6a57eb84c7199592d5d712d9d8e51ca1437c3bd5ce4095c63a2adeb17839"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/Cargo.lock",
+      "bytes": 111354,
+      "sha256": "b2a21271da3d1de93fb9edce1346b8cecf8c5141f02e38af4e685606f1dbfb50"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/Cargo.toml",
+      "bytes": 546,
+      "sha256": "4a5ef9924e778f69d01a412274df68d207ef921d795ab53f2b358cb784815696"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/build.rs",
+      "bytes": 1057,
+      "sha256": "75d2bf34b7627ae18565835d545c5549a4bf2299651a4b4a44e96cbca3a1d1e9"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/capabilities/default.json",
+      "bytes": 135,
+      "sha256": "e9e339e02a9ea5e4613b9a950a4f2b4a895a3f38875c7650549cbc39a5a76e83"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/gen/schemas/acl-manifests.json",
+      "bytes": 65934,
+      "sha256": "b8665c2471bd4c59d570c77e226f37410ce396da52525383a15b5cbbff9d786e"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/gen/schemas/capabilities.json",
+      "bytes": 124,
+      "sha256": "6caae80f197669798e284a1bad24c1e2b547a3bebfdad3ee02358681e849d62f"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/gen/schemas/desktop-schema.json",
+      "bytes": 116049,
+      "sha256": "f68a9c570ecff07ac6826145d33b966d6fc02f7d680967f44437268b08a6ba78"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/gen/schemas/windows-schema.json",
+      "bytes": 116049,
+      "sha256": "f68a9c570ecff07ac6826145d33b966d6fc02f7d680967f44437268b08a6ba78"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/icons/icon.ico",
+      "bytes": 2686,
+      "sha256": "a1cf48914fa19df4b3389781fc913ed1ae6962b96cc43609d84aa935b4722308"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/icons/icon.png",
+      "bytes": 527,
+      "sha256": "f60c7e9db76c9b257efbd986277c8ec8d1b1d2923913dfaa11dbbfce444e17fb"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/audio.rs",
+      "bytes": 2982,
+      "sha256": "0f7b1d8203812a9c851009fce9035402d73a26a48486c814b61ce5eb2af8a7f3"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/bridge.rs",
+      "bytes": 7588,
+      "sha256": "7e637a2938bcdffdc5e380a5b1130cec89c433133dda7e783b71210ff9db612b"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/current_media.rs",
+      "bytes": 15055,
+      "sha256": "0dd876276d4f611661c652db1a620c61da6dc413df8e9278284dc06f633521d2"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/export.rs",
+      "bytes": 5085,
+      "sha256": "8cc394285ddca2106b9f8ed398087142815dd7e4f7008e085bd7bb6c3ff864bc"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/export_panel.m",
+      "bytes": 4017,
+      "sha256": "3d8f2aea99676c36e69b3cbc3f388fcfd59eca0d68494019402c3ed1defc52bc"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/macos_channel.rs",
+      "bytes": 7835,
+      "sha256": "e1aa4552c56be899b278060c37a4af62c74e60cbc018bb39121f479657a8a9a0"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/main.rs",
+      "bytes": 19050,
+      "sha256": "1aab054fdefe261b0c8aca77344ef8c32b762d48d616ef3048823076185e82ee"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/mt-language-aliases.json",
+      "bytes": 276,
+      "sha256": "ac6449eb69fe6b46c9a7d88674d01bb2b15deb4dbdc958e9ae4b6b6cb2961403"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/native_media_choice.rs",
+      "bytes": 2775,
+      "sha256": "bfc67c972fb5996bf716ebabd0a01b69180a44dd9397a5ba7e25a6f81f4dd980"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/runtime_identity.rs",
+      "bytes": 3483,
+      "sha256": "4780854df976d34e922f7289adb765d79f803a863ef1cc08c5929641cbbaa512"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/runtime_paths.rs",
+      "bytes": 5164,
+      "sha256": "7a330fac1802695343aa498093c4105ecb178ae13a24714e4151b42c5fa3f9d5"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/source_guard_log.rs",
+      "bytes": 3453,
+      "sha256": "9cdcbd13c1a1de7f3d883067ac36954268489b60ffeae738b5a2155b262e4a74"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/url_media/connectivity.rs",
+      "bytes": 10408,
+      "sha256": "8ca1dc6c7b88b2997f4ebdfd0496aaa3ecfe0e5e34da1e32d4a78c17133dab4e"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/url_media/mod.rs",
+      "bytes": 28487,
+      "sha256": "8363a5dd31ea36a3ffb41bfdf878fbc2cd9ec9475e03ed5345cc0cb2eeed8da5"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/url_media/pins/macos-arm64.json",
+      "bytes": 16001,
+      "sha256": "6e809a57107fe0c9278e6f0499209c4c47119cc3a5a7f72911fb7a3b2f098531"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/url_media/process.rs",
+      "bytes": 11323,
+      "sha256": "73bbb58f93eff74eac38144dd493bf996680fee0701c150dcfef78fbe07ebf55"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/url_media/tools.rs",
+      "bytes": 14506,
+      "sha256": "00fa8463f7b99e342de4b53679c291cd55dba1c4e4c488c807d49024556c9778"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/src/worker.rs",
+      "bytes": 50311,
+      "sha256": "a8c6d2c502b1997c41755034f4d63feb62e5a57398246ee34f5ddee482620c4b"
+    },
+    {
+      "path": "macos/shared/ui/src-tauri/tauri.conf.json",
+      "bytes": 431,
+      "sha256": "fb4b809ae0b2f975b5dc9a05331bb403b56ebcf18484d8ca4397dc3beaf06b55"
+    },
+    {
+      "path": "macos/shared/ui/src/apply-result.mjs",
+      "bytes": 3433,
+      "sha256": "ea303c1518aa6b0430d3fe54e593975feb242242fb3e269c2de37da04751e341"
+    },
+    {
+      "path": "macos/shared/ui/src/apply-result.test.mjs",
+      "bytes": 1541,
+      "sha256": "fb5eec6237ed4b361fb556e6d878bebb3cdd7d201238fb468a96c6a7ce4e6a75"
+    },
+    {
+      "path": "macos/shared/ui/src/current-document.test.mjs",
+      "bytes": 3464,
+      "sha256": "687cc019528549fe2f7d16e2da818befde361b58ef5c6c593a62208b4e2888a2"
+    },
+    {
+      "path": "macos/shared/ui/src/document-actions.mjs",
+      "bytes": 1388,
+      "sha256": "47968b5f2e2074d64a2705a27caeccadaeeb55fa25de8972b01b7381e244850e"
+    },
+    {
+      "path": "macos/shared/ui/src/document-actions.test.mjs",
+      "bytes": 2099,
+      "sha256": "b6bc881a79d125acb47ca08a1a2a75b2d7637834e76d57bdbb6047095921b91d"
+    },
+    {
+      "path": "macos/shared/ui/src/format-warning.mjs",
+      "bytes": 2228,
+      "sha256": "73c221b622335d849585a593ad158891ed3719d7c6ba2caa904ca393ebc5c7b8"
+    },
+    {
+      "path": "macos/shared/ui/src/generation-target.mjs",
+      "bytes": 669,
+      "sha256": "f74ee25344c8fffecc2e1210f8813a1434f9697a958aa032cb763a78ea881ede"
+    },
+    {
+      "path": "macos/shared/ui/src/main.jsx",
+      "bytes": 63849,
+      "sha256": "491c17fa316dd19e6c761ac0e09589c7836fe65d29155a8b816084865e20fbbc"
+    },
+    {
+      "path": "macos/shared/ui/src/media-preparation.mjs",
+      "bytes": 8470,
+      "sha256": "0426a8afc6cc9268a1af42fedb67c9cdbfa5cfeebabd98bf0734e77360612426"
+    },
+    {
+      "path": "macos/shared/ui/src/media-preparation.test.mjs",
+      "bytes": 10005,
+      "sha256": "63aeefb1311e07f6d1d18f655d05fa5a44f24feae91e4f8067a38a1c63654ea6"
+    },
+    {
+      "path": "macos/shared/ui/src/media-selection.mjs",
+      "bytes": 736,
+      "sha256": "21c76f0282ec93645af54ffc02cdbc158548f9a81f9c90d34fa543adfb4770a2"
+    },
+    {
+      "path": "macos/shared/ui/src/preview-timeline.mjs",
+      "bytes": 2078,
+      "sha256": "d6c36a48d60ea01db22e37e462097a35418f68e019137cba04c1c4fcbd056bb9"
+    },
+    {
+      "path": "macos/shared/ui/src/processing-panel.jsx",
+      "bytes": 2243,
+      "sha256": "85825dd176e207f4523dce8ba225aa9add06d8fd8be7948380e8964324bc930e"
+    },
+    {
+      "path": "macos/shared/ui/src/processing-progress.mjs",
+      "bytes": 9749,
+      "sha256": "b014029993de515528b79b5c051572bf725cc30762258c909d9597337d01d953"
+    },
+    {
+      "path": "macos/shared/ui/src/query-apply.mjs",
+      "bytes": 566,
+      "sha256": "020509c03143446b520e73a1bba3159d8bd9e88ba7506df0dbb3d286474ea8bc"
+    },
+    {
+      "path": "macos/shared/ui/src/resource-sources.jsx",
+      "bytes": 1205,
+      "sha256": "b93b96a2f5f938352d587dcb48a733ca717ec0efe9362848458ed935ff0dc87c"
+    },
+    {
+      "path": "macos/shared/ui/src/result-preview.jsx",
+      "bytes": 3231,
+      "sha256": "de5e19f783911e542aff1ba75bf5c7a928c8ad27ee9083434b5a20b5f4b53c85"
+    },
+    {
+      "path": "macos/shared/ui/src/result-variants.mjs",
+      "bytes": 716,
+      "sha256": "a6316057916e0d914402ec1e91746a7f75756d9baab3fe2ef6f34751f9c5334d"
+    },
+    {
+      "path": "macos/shared/ui/src/settings-panel.jsx",
+      "bytes": 11689,
+      "sha256": "1f81fc96f9950aeac19e53a9058ca23faf7916aeec822bd62a76ab19a19b2405"
+    },
+    {
+      "path": "macos/shared/ui/src/settings-selection.mjs",
+      "bytes": 7016,
+      "sha256": "f647af6be3740320f987d892a95ccb560cd9939ad86c1a557d2daff5adc9607c"
+    },
+    {
+      "path": "macos/shared/ui/src/shared-policy.mjs",
+      "bytes": 4498759,
+      "sha256": "ffccec5ed341bb91839813a08c612b5c50cfbe9b7ccacb23342ae1851824d425",
+      "baselineSha256": "9e492f4b5cd25f14a887859ed390d829f348b81013f031bf71ee131f5df9f20d",
+      "change": "Hash local provenance literals and remove generated internal source comments."
+    },
+    {
+      "path": "macos/shared/ui/src/source-guard-observation.mjs",
+      "bytes": 4729,
+      "sha256": "56a5ba03c97b4bda701b6e75d015e3717c813ae156dd1dbcefe9e40dd84d4420"
+    },
+    {
+      "path": "macos/shared/ui/src/style.css",
+      "bytes": 4976,
+      "sha256": "6a23bc0c740ab7c8d29e1f77c8f8852ac8c3655265b82d86bc1cce67a4c654e9"
+    },
+    {
+      "path": "macos/shared/ui/src/ui-locale.mjs",
+      "bytes": 2274,
+      "sha256": "5d059314b6c9bb489456ce1ba9f8b4233d6fae5b19c77138d3e7066f5bbe6a35"
+    },
+    {
+      "path": "macos/shared/ui/src/ui-message.mjs",
+      "bytes": 939,
+      "sha256": "7235a0527dd53438325e565c939b2843f53b26c19f7b312e42f86799140e319e"
+    },
+    {
+      "path": "macos/shared/ui/src/ui-resources.json",
+      "bytes": 1081059,
+      "sha256": "c478f71cb246eb8c17fa4c784b01f3a983658cab595f23308901395bf772c0b7"
+    },
+    {
+      "path": "macos/shared/ui/test-active-progress.cjs",
+      "bytes": 10088,
+      "sha256": "a17a35889ea24874528f04748f65f52105eaaa42113dd6530ec67651dcb90ce9"
+    },
+    {
+      "path": "macos/shared/ui/test-auto-apply.cjs",
+      "bytes": 9305,
+      "sha256": "e800346b5dabba570a704dd6b6522c00edb81882b6494045ec5896acad72bfd5"
+    },
+    {
+      "path": "macos/shared/ui/test-component.cjs",
+      "bytes": 6252,
+      "sha256": "cf4babd60fedb3613710ebe79ed836978fd125ff7463f975e3fc835dd187a876"
+    },
+    {
+      "path": "macos/shared/ui/test-format-warning.mjs",
+      "bytes": 2257,
+      "sha256": "f116459388312f7cbc48d4432060e35f890db31d793e935841870c8e4ac2e4fe"
+    },
+    {
+      "path": "macos/shared/ui/test-host-ui-locale.cjs",
+      "bytes": 4095,
+      "sha256": "bfc26d05dbf2f98a839df648ad441868701fa4b77320d4a569c63ea1087614ba"
+    },
+    {
+      "path": "macos/shared/ui/test-inspect-error.cjs",
+      "bytes": 1659,
+      "sha256": "c645c8d01f93c7982bacc24851145ca953dff3bb0efe3fe6534e02ad7a5155de"
+    },
+    {
+      "path": "macos/shared/ui/test-refresh-ui.cjs",
+      "bytes": 4086,
+      "sha256": "8de7d05c8afe3d6aa0da9f7a35c1d879ed2158ac02de02444c526b749a87f540"
+    },
+    {
+      "path": "macos/shared/ui/test-settings-ui.cjs",
+      "bytes": 5184,
+      "sha256": "02621d4c6077c4d55798c09192524cec2a854971d687ca369d7d416ba133a25f"
+    },
+    {
+      "path": "macos/shared/ui/test-translation-ui.cjs",
+      "bytes": 4069,
+      "sha256": "840ae7cbd697e7d47ee863bd88c125ddf228c3fd559cecec21678d5806d80e87"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 17573,
+      "sha256": "ec4c60047d5eefdafc63bde67400e027e179c59979e5fb46e3dbae72986b462c"
+    },
+    {
+      "path": "package.json",
+      "bytes": 336,
+      "sha256": "47389bd8aafd4e52600052ff0af511bddc596aacefab4d2bc5f305632887ca0c"
+    },
+    {
+      "path": "windows/installer/Common.ps1",
+      "bytes": 13579,
+      "sha256": "d5ba753be752479001dcec2320e8ec100dda6088a1f44d41474654f7152e495d"
+    },
+    {
+      "path": "windows/installer/Extract-Core.ps1",
+      "bytes": 3180,
+      "sha256": "c29b2e2eca0cdd5662bfe3f6ea1e4ea5bf1b3a4d52215fa8a1e4ae542f69eaff"
+    },
+    {
+      "path": "windows/installer/HostTransactions.ps1",
+      "bytes": 14565,
+      "sha256": "9e39671133b84e0e995c78bebd18bb37b2a357093bb16ce25f5badfa2ab66f04"
+    },
+    {
+      "path": "windows/installer/Initialize-WindowsPowerShell.ps1",
+      "bytes": 618,
+      "sha256": "0df387df513086a35060d97fd4b3fb72143588953a934c4a77835694864ec79b"
+    },
+    {
+      "path": "windows/installer/Install.ps1",
+      "bytes": 11526,
+      "sha256": "7c33b4af6d4c026e3aa108915146ba262dd30920693b61c0ba505655dc29a35f"
+    },
+    {
+      "path": "windows/installer/InstallerDiscovery.ps1",
+      "bytes": 15606,
+      "sha256": "d8810aed8a17fbc80beeabd9aca1541bfb512339cee4c9a00062d9e8c8600f15"
+    },
+    {
+      "path": "windows/installer/InstallerFailureDialog.ps1",
+      "bytes": 5233,
+      "sha256": "55fc535954ba0bd56d13c741f882f60f2a83391c5d9ea48ad0bdaa9eff5e787a"
+    },
+    {
+      "path": "windows/installer/InstallerProgress.ps1",
+      "bytes": 7362,
+      "sha256": "bda1c1ffa7fb90c9da303863372cb48c89bab8e72a951dc5e2c9b0cb94fd7e7f"
+    },
+    {
+      "path": "windows/installer/InstallerResults.ps1",
+      "bytes": 4609,
+      "sha256": "93a05bb3d6db380a28619a14c62b2ee12603a5a5bac071ef42a05fa866054a60"
+    },
+    {
+      "path": "windows/installer/InterruptedInstall.ps1",
+      "bytes": 8521,
+      "sha256": "38534bfe99c268f8fb0c9a82a7bae03a405cb60ad4a10321a5910ee2beef1b15"
+    },
+    {
+      "path": "windows/installer/Recover.ps1",
+      "bytes": 6305,
+      "sha256": "2aee794906d8859e5d0fe89aca7b45d63c77bc0ad203fd8380b8633d31b5bb73"
+    },
+    {
+      "path": "windows/installer/Repair.ps1",
+      "bytes": 9476,
+      "sha256": "2660e30c01c812b1cd90be1f122b4f0a046169a9133e74a92944de8fa0a6cff7"
+    },
+    {
+      "path": "windows/installer/Retire-MaintenanceInstaller.ps1",
+      "bytes": 3464,
+      "sha256": "849e5e81b7d54f7ea9e2746c917865af1cc87e4a009bdd0e4b1e29a4aefccfd9"
+    },
+    {
+      "path": "windows/installer/Show-InstallerFailure.ps1",
+      "bytes": 839,
+      "sha256": "5b3ead3cdda62508a07bb26d5a5b57e67c1de823250d1855debb91c9a88b5192"
+    },
+    {
+      "path": "windows/installer/Support/VC/manifest.json",
+      "bytes": 3119,
+      "sha256": "e6cbe16e4f297b860decf73f1df68818ce8a70dd03ac4da6483114a5b2cffdd4"
+    },
+    {
+      "path": "windows/installer/Support/adapters/se/SeInstallBridge.5.1.ps1",
+      "bytes": 5048,
+      "sha256": "7b938ceb681256d059eee7c7e07868b3de450f16fca85e716b5041ce7d5f37fc"
+    },
+    {
+      "path": "windows/installer/Support/adapters/se/SeInstallBridge.5.2.ps1",
+      "bytes": 5048,
+      "sha256": "d3c728081bf04e1952912e8586b7ce5b3afd7df9187a4aa8f1d8b2c7217ffd2b"
+    },
+    {
+      "path": "windows/installer/Support/adapters/se/SeInstallBridge.5.3.ps1",
+      "bytes": 5048,
+      "sha256": "44d49d25300a0f8a404c4e8b5b5b7a1b70b7ad32501b88c18bd6f468fd6690d2"
+    },
+    {
+      "path": "windows/installer/Support/adapters/se/SeInstallBridge.5.4.ps1",
+      "bytes": 6522,
+      "sha256": "820ce2205bf5e51e2131ad9b36766f697e5fb176bf93cc5c65c86280711ba59d"
+    },
+    {
+      "path": "windows/installer/Support/adapters/se/SeInstallBridge.ps1",
+      "bytes": 4631,
+      "sha256": "5504cdada37342dfdfab500083451c5aa18ad7a6e59fa55476fc6ef634fb96a4"
+    },
+    {
+      "path": "windows/installer/Uninstall.ps1",
+      "bytes": 33,
+      "sha256": "a6cd181873dbd9d3667e1b3c37fb92e08a3773cf3d6e1efb19706cbf25170853"
+    },
+    {
+      "path": "windows/installer/WindowsNormalSetup.nsi",
+      "bytes": 13620,
+      "sha256": "c4a1e4c7cf8fbd13cca77c61111745027d91f4eac04d86d2352b32304ad41dd7"
+    },
+    {
+      "path": "windows/installer/WindowsNormalSetupEnglish.nsi",
+      "bytes": 13620,
+      "sha256": "c4a1e4c7cf8fbd13cca77c61111745027d91f4eac04d86d2352b32304ad41dd7"
+    },
+    {
+      "path": "windows/installer/WindowsSetup.ps1",
+      "bytes": 7630,
+      "sha256": "9342e7b2f1ace4268a8c4dd9d602c0afb9b5d7bd10e47d97c232ee179e54cd9f"
+    },
+    {
+      "path": "windows/se-native-tools/OpenCC.SE.Bootstrap/Bootstrap.cs",
+      "bytes": 1437,
+      "sha256": "be32228a4c3811d184eb089fda28535c49784646cd4c77b2ae69af4ef6721396"
+    },
+    {
+      "path": "windows/se-native-tools/OpenCC.SE.Bootstrap/OpenCC.SE.Bootstrap.csproj",
+      "bytes": 234,
+      "sha256": "32d8bca01eca74ff14fc01efd84cd620d38f1ff6e27e262159fce7c698bf54a7"
+    },
+    {
+      "path": "windows/se-native-tools/SE51-Patcher/PreserveCurrentAssOnMediaOpen.cs",
+      "bytes": 4846,
+      "sha256": "ecd3bad18fd88020c99786cc3d6021d0fe41983b44360a7c3358a6ff18d117e4"
+    },
+    {
+      "path": "windows/se-native-tools/SE51-Patcher/Producer.csproj",
+      "bytes": 492,
+      "sha256": "ea018dce8105856325c206017e8e8ebf6fe44e97e56228e41d1b175ca224972b"
+    },
+    {
+      "path": "windows/se-native-tools/SE51-Patcher/Program.cs",
+      "bytes": 15725,
+      "sha256": "74b0e6e1cb43c4c4a637430584db4cc674a5e0525b58c73c60d62c825a56c78a"
+    },
+    {
+      "path": "windows/se-native-tools/SE51-Patcher/ResetOriginalEditModeOnDocumentReset.cs",
+      "bytes": 4436,
+      "sha256": "f5e113f9551b1cf66550512c9b2e940ed77bfe265410adfc9b4f49d88cdacf76"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/AssemblyInfo.cs",
+      "bytes": 241,
+      "sha256": "fe7af62e216454f0d1f1ddf17316e755f881764977de70e3fe933d3534f6bfca"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/AvaloniaUiDispatcher.cs",
+      "bytes": 2371,
+      "sha256": "2032c3bd96784f5bc35ddd9c2d02eaa7db42270e99f03e9f4bf6f69ee96c4707"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/Bridge.cs",
+      "bytes": 11202,
+      "sha256": "a0279dc5d1e7dd7ef079aae900c4874966cbd7169511ac50b22e28325348577a"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/Contracts.cs",
+      "bytes": 2125,
+      "sha256": "e8419dbedc2512e83bac6ec6d66f7227cbe5844aa6a27e7564b0a7046c5aea4b"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/CurrentMediaPreparation.cs",
+      "bytes": 7907,
+      "sha256": "ba86735a9ecb27ca731d4d22139cb4a75b1b0348ab165864ccd32cefac279fe0"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/FormatAssessment.cs",
+      "bytes": 1893,
+      "sha256": "38294d14e45bb916499ab4071de22e5cd138637fc11db26b1d0ff45d8c753e74"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/HostBridge.cs",
+      "bytes": 22136,
+      "sha256": "7f0fd38be30fa0125ffec13c850b1fdbd28ac8ec59228b91ee4a2ba89cda4509"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/HostUiPresentation.cs",
+      "bytes": 2265,
+      "sha256": "a06dbe062cecef341c5a81a2dcbe4a305f4dee6dc06cdd00b3c0a0e1b7c11d53"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/IHostChild.cs",
+      "bytes": 100,
+      "sha256": "6dca3c25eabfc1d515406f33d1bf2351e5f504ea0276cfca3e6fe8c9107e73d6"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/IndependentMediaSetup.cs",
+      "bytes": 7481,
+      "sha256": "cb9306a23a3bc5b647c4157ace16003fee2b8c54e20b78d8e2acea49d2c9ea4b"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/IndependentTarget.cs",
+      "bytes": 10303,
+      "sha256": "4e82b112dd20e03d7eb175e741d0d0dc64ba960191cf27f88a5394b2a404522f"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/IndependentTargetClient.cs",
+      "bytes": 8071,
+      "sha256": "bd0c63b08e6b9b438886e2979d5eda59b0e11410019aa7788bd32d03130db39a"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/IndependentTargetStartup.cs",
+      "bytes": 4016,
+      "sha256": "7c237ad463ffb0c91ff8b6fa7758658dd8b0dc5ac1a4c6e9475117706f370086"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/IndependentTargetWire.cs",
+      "bytes": 7694,
+      "sha256": "8894a8afe71c5e844f093a0e78f278dc38f5e9568d3d33330c7b43c98d7e5c9b"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/LegacyNativeApply.cs",
+      "bytes": 3595,
+      "sha256": "d40eda2ddc0df0e2f5ca0486149aaaa39c2e0113bb3be1415f8b0f70d2d3fcc0"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/LegacyParagraphSnapshot.cs",
+      "bytes": 1978,
+      "sha256": "01ea383b05c262687142becd9d6413264a9a12a588e3901600023aa258a7d650"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/MacChild.cs",
+      "bytes": 4396,
+      "sha256": "82948277cb35bd6704fa9743b878fb22297def164809415f860dd3734422d57d"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/MacHostChannel.cs",
+      "bytes": 9214,
+      "sha256": "916acc6690ffc64050252975da48001f6f80b21851630f23555c3b8885de19d6"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/MacMenuBridge.cs",
+      "bytes": 3620,
+      "sha256": "e9e1dce3f3cf16373d6640643143177d5ea1274bf066d1dc6aa53cea4165dd64"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/MacTargetChannel.cs",
+      "bytes": 3912,
+      "sha256": "4a274643f3382d9febdf5dd4c2ff5601889685725d9c86785e74c349983bcd8c"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/NativeAudioSelection.cs",
+      "bytes": 6394,
+      "sha256": "0c23f19643092ab8c3aaab04ca4410feb920eecdb63e18dd5b3e5f8ff99f3a98"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/NativeDocumentHistory.cs",
+      "bytes": 23979,
+      "sha256": "4163dc8d32eb3320a38d5e53b2161aae825f3b84813b3663e04b73c55e814c28"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/NativeDocumentRestoreSeam.cs",
+      "bytes": 2970,
+      "sha256": "8280751757d6d2e656ac70a292feb6c5ce417c81320cf16a1788b6ecb1792c9c"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/NativeDocumentWindow.cs",
+      "bytes": 6846,
+      "sha256": "17030c99a9c3515d4e1c8bbb60249f724c4312712546fe9d14d6551cf730df4c"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/NativeGeneratedDocument.cs",
+      "bytes": 9088,
+      "sha256": "3ba932372d8eb97bd67711b8008ccff43cd4fe925aa9eca461902228a5214bba"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/NativeRevisionDiagnostics.cs",
+      "bytes": 4813,
+      "sha256": "8acda23a061439be502add215b9267864351c7ba017af09971912f703917607f"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/NativeStatusSummary.cs",
+      "bytes": 2184,
+      "sha256": "f0f8bcc88cbf5a21a2889f7017518802631e5a17bdb95fd7d30b7302c17c0954"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/OpenCC.SE.Adapter.csproj",
+      "bytes": 234,
+      "sha256": "32d8bca01eca74ff14fc01efd84cd620d38f1ff6e27e262159fce7c698bf54a7"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/OperationObservation.cs",
+      "bytes": 2806,
+      "sha256": "89834ee80d62fc2b8be655312b00509b82fec23a4dcba33c941f0a9e271f58a0"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/PrototypePort.cs",
+      "bytes": 3303,
+      "sha256": "b385f1015a2843af0e1ede0ca65cbbcfbea373b08d5d61f11a822020a26a8152"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/ReflectionAccess.cs",
+      "bytes": 5022,
+      "sha256": "959ba26d31910d920d659f3ec3b894813fcf9e0cabe5ba00ea7f1d3ddbc04b26"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/SeSession.cs",
+      "bytes": 62164,
+      "sha256": "e04b1e1cf3ce2001a1eceed30f89647b93cf0c63d060af6c2c7ee8f17486abc2"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/SharedPrototypeCodec.cs",
+      "bytes": 18193,
+      "sha256": "f813b5b0ace0fd3b2cba18f5db3eea2da9f0ef90836b31353f3199ada6a594d1"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/WindowsChild.cs",
+      "bytes": 10090,
+      "sha256": "d1b3cd7417fb9a5e79e455efda2f9b8ed1a80f9b4818cae9a1116945f664670a"
+    },
+    {
+      "path": "windows/se/OpenCC.SE.Adapter/WindowsTargetChannel.cs",
+      "bytes": 8159,
+      "sha256": "9005f7686135c17e2203e213ae8d76d542a8c9f397a2b557a0b879d9d81dea1d"
+    },
+    {
+      "path": "windows/shared/bridge/bootstrap.3.10.0.bundle.js",
+      "bytes": 47846,
+      "sha256": "8c58ae5bd390f0bf54b41c0abe1fd6a0fe5599dac86b6212db61eff907317c06"
+    },
+    {
+      "path": "windows/shared/bridge/bootstrap.3.10.1.bundle.js",
+      "bytes": 60283,
+      "sha256": "56210150aa57f81579df3cdf7b0361646c815d4bd123f3e0b9367d00ada17241"
+    },
+    {
+      "path": "windows/shared/bridge/bootstrap.3.11.0.bundle.js",
+      "bytes": 60319,
+      "sha256": "0fc32f9cebd18d0ed7abc171d4afe1203e72e73fc10efee45e893efeacb0d16d"
+    },
+    {
+      "path": "windows/shared/bridge/bootstrap.3.8.0.bundle.js",
+      "bytes": 47845,
+      "sha256": "f1e943377a03e57820d1da175c86b79c54585d9dd17df71b16639d4cb7f0bcec"
+    },
+    {
+      "path": "windows/shared/bridge/bootstrap.3.9.0.bundle.js",
+      "bytes": 47845,
+      "sha256": "5fe22196c61ef7d06254694375a5f5f357a89b1dfca41faef3f7ff69e47e3309"
+    },
+    {
+      "path": "windows/shared/bridge/bootstrap.bundle.js",
+      "bytes": 47846,
+      "sha256": "57cedc8f67f6a5ae257464e9bcf7ce4233c2d997c8b87f8535a55cbea4fd7c6b"
+    },
+    {
+      "path": "windows/shared/bridge/bootstrap.mjs",
+      "bytes": 3212,
+      "sha256": "2655df4b8b246e777fe57ab48aaa7bfeb48c248fa717b827efd336b7cbb55708"
+    },
+    {
+      "path": "windows/shared/bridge/build-bootstrap.cjs",
+      "bytes": 981,
+      "sha256": "e39f57b4183d9baed5a5c100b8801e712391764ec614c57bd11b75993d5e9d12"
+    },
+    {
+      "path": "windows/shared/bridge/context-observer.mjs",
+      "bytes": 11341,
+      "sha256": "460b79a869f8dec71f5d232e24ddb348e0b4a4ee14d1f0a4f23e072b8b284b2f"
+    },
+    {
+      "path": "windows/shared/bridge/entry-locale.mjs",
+      "bytes": 853,
+      "sha256": "7c5911ef9dcc1c41c477e88777b5699dd0d0a879c38430b21718fb42a06238db"
+    },
+    {
+      "path": "windows/shared/bridge/entry.mjs",
+      "bytes": 4342,
+      "sha256": "ffcde0e02803de2a800ceb4682d1d5cdee7b2a579801c010dc4a546379960439"
+    },
+    {
+      "path": "windows/shared/bridge/host-locale-sentinels.json",
+      "bytes": 562,
+      "sha256": "e8c8229a07bdf136c2513ee57674ea340eadbea5b98a097a6fb0cbd3dee79d2c"
+    },
+    {
+      "path": "windows/shared/bridge/host-presentation.mjs",
+      "bytes": 1917,
+      "sha256": "51524840e7cd5f20928d0b349fcc9761d4cc72c66d5b22fca03f6814e92294a3"
+    },
+    {
+      "path": "windows/shared/bridge/host-runtime.mjs",
+      "bytes": 46161,
+      "sha256": "e89a591ea8872bae6fc4d5ce2d12b87b44c1d20580a2b5a4b6c44713e78afc35"
+    },
+    {
+      "path": "windows/shared/bridge/input-media.mjs",
+      "bytes": 7264,
+      "sha256": "408f2511ceb14e46f8825bac080ae431b088900449bb3a4f0580451cc8213eeb"
+    },
+    {
+      "path": "windows/shared/bridge/native-media-choice.mjs",
+      "bytes": 4169,
+      "sha256": "cfe140304a28978361103cfd9c56f7afa592f18f9744453f0b8e4789a322c0f1"
+    },
+    {
+      "path": "windows/shared/bridge/provider-probe.mjs",
+      "bytes": 3764,
+      "sha256": "bbf117093c3b8722889fa0b3f4d33c481c2408d3d272b8755cf688ee63d3c6f2"
+    },
+    {
+      "path": "windows/shared/bridge/safe-document.mjs",
+      "bytes": 3658,
+      "sha256": "7bc562be86cc199696820fdbd44dcbfa16c885cd057621f341aa3bf4e8745450"
+    },
+    {
+      "path": "windows/shared/bridge/test-context-observer.mjs",
+      "bytes": 1409,
+      "sha256": "515445b13b75fc8890bf764901f998c9148ce6277e7a6ee33e0bb0d63b4f443a"
+    },
+    {
+      "path": "windows/shared/bridge/test-entry.mjs",
+      "bytes": 1671,
+      "sha256": "5a043dc3a5dfc3cc1790ae38677f67be2178081d305de16a1d87dad63242bb4b"
+    },
+    {
+      "path": "windows/shared/bridge/test-host-media.mjs",
+      "bytes": 2666,
+      "sha256": "c0d7e0f049cf1d2e634694a95bc4fb7631e08fd7f42cfee636906316cfb40b2e"
+    },
+    {
+      "path": "windows/shared/bridge/test-host-presentation.mjs",
+      "bytes": 2991,
+      "sha256": "cf287f95926d024bf6e49261b42160247209886f49881502afd33af7762c47fb"
+    },
+    {
+      "path": "windows/shared/bridge/test-host-runtime-38.mjs",
+      "bytes": 3000,
+      "sha256": "11af79d09ec1e28b5fd3e7c230499d014b13b071dec32d396b8b53501d60d540"
+    },
+    {
+      "path": "windows/shared/bridge/test-host-runtime.mjs",
+      "bytes": 6712,
+      "sha256": "6479b07c0a774708b7adc11100813bb146595b683492c6b6ddc096e2752d65d2"
+    },
+    {
+      "path": "windows/shared/bridge/test-input-media-native-commit.mjs",
+      "bytes": 4378,
+      "sha256": "ce33925fde2f658b8c1f792e7ea892919fdb4cd43cbe6dbecbbbda827b82e7e4"
+    },
+    {
+      "path": "windows/shared/bridge/test-provider-probe.mjs",
+      "bytes": 2737,
+      "sha256": "6ab30a7176c7605e7c94afe0a2763a022bb225dd7efbfa8f2271fe959cea2224"
+    },
+    {
+      "path": "windows/shared/bridge/test-query-apply.mjs",
+      "bytes": 3304,
+      "sha256": "02289abaea91df51c2a523d6bc9775c663584374dc78f2eb002af1b36e40ae80"
+    },
+    {
+      "path": "windows/shared/bridge/test-real-react-context.mjs",
+      "bytes": 2009,
+      "sha256": "3e95fcc4c744304c537354c3c87a39712341b6abd74c0a42b58efe036160e68f"
+    },
+    {
+      "path": "windows/shared/bridge/test-safe-document-commit.mjs",
+      "bytes": 4992,
+      "sha256": "f6f2da85a645eac4f8c71e48e248a05fd37339d08498f99efb5f63497c2dc2ab"
+    },
+    {
+      "path": "windows/shared/bridge/test-safe-real-react.mjs",
+      "bytes": 4755,
+      "sha256": "ef55d62120bcc0ef853c1a1fd8a51b984d6e871ff73750bd755f23f0bf98ca5b"
+    },
+    {
+      "path": "windows/shared/bridge/test-selection-observer.mjs",
+      "bytes": 2612,
+      "sha256": "f5ba51873044aeddd963b959a9f888cb2154490d22081b83c301d9218a3d9b98"
+    },
+    {
+      "path": "windows/shared/bridge/test-translate.mjs",
+      "bytes": 3011,
+      "sha256": "29b3eb70cfd22bdccbebd87d2de4cd8471b49ae8e4779b16649f83a350756092"
+    },
+    {
+      "path": "windows/shared/bridge/test-unsafe-commit-block.mjs",
+      "bytes": 1634,
+      "sha256": "442146153e7f70a193148bc6a255503846dcae7e3db34b1b11c7d4d253484eef"
+    },
+    {
+      "path": "windows/shared/document/align-clip-transcript.mjs",
+      "bytes": 2531,
+      "sha256": "d47d029d05ed9fee6f65b7dcfd647179c92efcdd304f25f43742f4e094b5fda7"
+    },
+    {
+      "path": "windows/shared/document/sha256-fallback.mjs",
+      "bytes": 2192,
+      "sha256": "a94aa04168f06e4a4bb67e0e0a8579ecc4efed6a8de91a348798ec32700b60b7"
+    },
+    {
+      "path": "windows/shared/document/test-translate-transaction.mjs",
+      "bytes": 4629,
+      "sha256": "8e81f2edf554c02b91b9f5f192e0514adfbfedb6781c375ae5b1f417e07b2504"
+    },
+    {
+      "path": "windows/shared/document/translate-transaction.mjs",
+      "bytes": 8913,
+      "sha256": "b7df0f46c5c98cbeb94068655dd0aca399714d27bf88296b5db5eed27efa65c3"
+    },
+    {
+      "path": "windows/shared/loader/bootstrap_script.3.10.0.h",
+      "bytes": 171974,
+      "sha256": "2d79036e0906e6765103a4c33ff0e9ddea8a6fb002f4562f0d5d1af4e16dc73d"
+    },
+    {
+      "path": "windows/shared/loader/bootstrap_script.3.10.1.h",
+      "bytes": 216747,
+      "sha256": "3a3b86fed8c3e5e6d7d40c3d5f0b86e6c18bcc41b27e687a8a27d029622b247e"
+    },
+    {
+      "path": "windows/shared/loader/bootstrap_script.3.11.0.h",
+      "bytes": 216877,
+      "sha256": "b7f783ea931e05ce0457977f864a6f33d66f773b86198b5e947fa4017ca50d3a"
+    },
+    {
+      "path": "windows/shared/loader/bootstrap_script.3.8.0.h",
+      "bytes": 171971,
+      "sha256": "716cd46fafc29b9e863b4bd6a4582a0221c4bc6d1530623b1345120963bdf67a"
+    },
+    {
+      "path": "windows/shared/loader/bootstrap_script.3.9.0.h",
+      "bytes": 171971,
+      "sha256": "6322258dea083b2ca0bacbfd70d197553507cb2c243ae3ef49cfd7d9e74a55a9"
+    },
+    {
+      "path": "windows/shared/loader/bootstrap_script.h",
+      "bytes": 171974,
+      "sha256": "e66dd9858de0cb7061d5a89cd0df50e773d97be6e493b8046611d35d3ccbbfae"
+    },
+    {
+      "path": "windows/shared/loader/controller_callback.cpp",
+      "bytes": 2565,
+      "sha256": "4f5baf98ca6af9f1070525e82264dae2aaa77690587bbe33601b69d7f302ba91"
+    },
+    {
+      "path": "windows/shared/loader/controller_callback.h",
+      "bytes": 668,
+      "sha256": "fcef56058fde9fa717765ae1b9c552d827fca6b333fded9cd074a016d280bb92"
+    },
+    {
+      "path": "windows/shared/loader/early_hook.cpp",
+      "bytes": 3718,
+      "sha256": "2e2ac86fc6d6399dc71d2907e1972176e2c00596bea3406deb8235ea35893bb2"
+    },
+    {
+      "path": "windows/shared/loader/early_hook.h",
+      "bytes": 356,
+      "sha256": "8160199aeee5406b6735d17193f86b4a3fa33fab5e15784a90d23196d186791f"
+    },
+    {
+      "path": "windows/shared/loader/environment_callback.cpp",
+      "bytes": 2134,
+      "sha256": "3b2acfb2e9c599a1dd98542c8f1a49565ae5f0ef8795127d7395aa3b6c6f4140"
+    },
+    {
+      "path": "windows/shared/loader/environment_callback.h",
+      "bytes": 367,
+      "sha256": "be8177922c17b144ffc56821e4f5bead93e5c2547bd316f645b4aed5dc7f45f7"
+    },
+    {
+      "path": "windows/shared/loader/environment_proxy.cpp",
+      "bytes": 5781,
+      "sha256": "ee309a7a154fb2361f8281c90a83a4e7b359e6e535e9702be6df7eccf11eb15c"
+    },
+    {
+      "path": "windows/shared/loader/environment_proxy.h",
+      "bytes": 564,
+      "sha256": "46bbd96c81a416defd42308313049630abf86833561db14f5bae638da4ae80ed"
+    },
+    {
+      "path": "windows/shared/loader/host_bridge.cpp",
+      "bytes": 7402,
+      "sha256": "12983f7951909c3771f3d7269667a01f217d7db856df2284b9180b3e4bb70444"
+    },
+    {
+      "path": "windows/shared/loader/host_bridge.h",
+      "bytes": 359,
+      "sha256": "f12afaad169385b1c039d0f3fffd54cb62b54f018c14b46ebf686bb576f71deb"
+    },
+    {
+      "path": "windows/shared/loader/msvcp140_1.def",
+      "bytes": 675,
+      "sha256": "8f2c372aff39339c3adbfabd5f01e6f60275b8133da20097b497edd2b8832aa2"
+    },
+    {
+      "path": "windows/shared/loader/original_runtime.def",
+      "bytes": 297,
+      "sha256": "d85e57a5a6e874d7306c799c76bd76f967ffc35bd010384ae861439569b5c948"
+    },
+    {
+      "path": "windows/shared/loader/pipe_channel.cpp",
+      "bytes": 4391,
+      "sha256": "0a937d0822679be0b7d88ce4133ee310cf490a510c7cfee62e2e0b27157558ba"
+    },
+    {
+      "path": "windows/shared/loader/pipe_channel.h",
+      "bytes": 555,
+      "sha256": "65b9a6641f81aaaafd6e098df17adadd117cdadbe389589a9e119af835ec7c86"
+    },
+    {
+      "path": "windows/shared/loader/proxy.cpp",
+      "bytes": 1475,
+      "sha256": "2dfed897b270e79cd769f813f2b12aa746afb0d4d913442b15d1ee5c85ad8428"
+    },
+    {
+      "path": "windows/shared/loader/runtime_intercept.cpp",
+      "bytes": 2471,
+      "sha256": "63868c60cc82ec66aac272604036be54d77c7ad8711b45bd748e23b21a547030"
+    },
+    {
+      "path": "windows/shared/loader/runtime_intercept.h",
+      "bytes": 518,
+      "sha256": "b894bb2413d997e3618b84cdb29b569f1b9f2daea97c9bed682c88e0abcbe27c"
+    },
+    {
+      "path": "windows/shared/loader/script_gate.cpp",
+      "bytes": 5384,
+      "sha256": "37b75cc86c1c59cc773068de676a132c1fbab59e6041aafeda38efc9e073d782"
+    },
+    {
+      "path": "windows/shared/loader/script_gate.h",
+      "bytes": 1088,
+      "sha256": "bfb105b7ae0e9002fcf524f39b99b43288cc89380d14f532d45f126157bce399"
+    },
+    {
+      "path": "windows/shared/loader/target_identity.cpp",
+      "bytes": 3389,
+      "sha256": "a4ec14addde58842565851d657bd32abbe14b92dc719134582ef84e388b1f1df"
+    },
+    {
+      "path": "windows/shared/loader/target_identity.h",
+      "bytes": 305,
+      "sha256": "2d1763c5638df6e765449821a2c82a7c66cbe4e70cb3d7b19b182116899538e7"
+    },
+    {
+      "path": "windows/shared/loader/test_candidate_chain.cpp",
+      "bytes": 5401,
+      "sha256": "4c5eff4eba5feca9a506228353b79f89b5a8ce9d71fd3bccdd40e6ccea4d6938"
+    },
+    {
+      "path": "windows/shared/loader/test_context_child.cpp",
+      "bytes": 1544,
+      "sha256": "feb497d1585ecf0176a6165813bf41de122cae168613f545aff1be0fd711582c"
+    },
+    {
+      "path": "windows/shared/loader/test_controller_callback.cpp",
+      "bytes": 2033,
+      "sha256": "289c8fbb0a91482d6449af3f616e87decaadb5ab50a99d2b969518ff23b07e6f"
+    },
+    {
+      "path": "windows/shared/loader/test_early_hook.cpp",
+      "bytes": 2246,
+      "sha256": "9ab74a701dfb8f5bbe0176d1ff443d4c539c8084b9dbd65cffb1050964ada275"
+    },
+    {
+      "path": "windows/shared/loader/test_environment_proxy.cpp",
+      "bytes": 6723,
+      "sha256": "32ebbea6f0aaa46402bf072931bd275ad5bec8d3c88a286619b519b3e8da0017"
+    },
+    {
+      "path": "windows/shared/loader/test_forwarding.cpp",
+      "bytes": 639,
+      "sha256": "7f4263e392d117660986938bcd497b4340e31b0e59645e42a736c1e4170cb714"
+    },
+    {
+      "path": "windows/shared/loader/test_host_bridge.cpp",
+      "bytes": 2953,
+      "sha256": "b70f544c6f4486deb15e48d0a6db5bd09cf9f2d88e3a7e1cacf1d3b2797093c8"
+    },
+    {
+      "path": "windows/shared/loader/test_pipe_channel.cpp",
+      "bytes": 1036,
+      "sha256": "5ec787fad85f667c7f7af34cbb6f64712af622ab38040ada93bf5a5611fa0f49"
+    },
+    {
+      "path": "windows/shared/loader/test_runtime_intercept.cpp",
+      "bytes": 2385,
+      "sha256": "19bcecf8c4604744173ce37dd30d77daa8bb098e8d41308a30fc67301270a4c9"
+    },
+    {
+      "path": "windows/shared/loader/test_script_gate.cpp",
+      "bytes": 2472,
+      "sha256": "d412e66b352db1fd6c80d13488d888f95bca0056b5b620c157133a059dd3a63b"
+    },
+    {
+      "path": "windows/shared/loader/test_script_gate_webview_fixture.cpp",
+      "bytes": 3044,
+      "sha256": "124c67789b9ba79719a749895493c6242878addf84d9ab89e068a14dd768ce70"
+    },
+    {
+      "path": "windows/shared/loader/test_target_identity.cpp",
+      "bytes": 646,
+      "sha256": "2c9e72c950bd039c24f41e042bf4aed481fc5f4f1c0c01c003e04724127dce99"
+    },
+    {
+      "path": "windows/shared/taskhost-runner/Program.cs",
+      "bytes": 10785,
+      "sha256": "398ccc7147069a90e8e01f0586a45fb8d98d6e4fde99459d15ad39de9f039690"
+    },
+    {
+      "path": "windows/shared/taskhost-runner/RunnerSendObservation.cs",
+      "bytes": 1205,
+      "sha256": "64fbb25951a677bac389cce230533c54c03f338174dcf959057b7f0f40e73acf"
+    },
+    {
+      "path": "windows/shared/taskhost-runner/TaskHostRunner.csproj",
+      "bytes": 753,
+      "sha256": "f7c5837e5876e53c2f66772ba0c765fd75e63cd5f95aa1fff2942382c64c5a27"
+    },
+    {
+      "path": "windows/shared/taskhost/GenerationSession.cs",
+      "bytes": 14094,
+      "sha256": "87bebea84958df6f441d8061620a1e7553f50c385c27aa1e8250deea62e17889"
+    },
+    {
+      "path": "windows/shared/taskhost/OpenCC.Plugin.TaskHost.csproj",
+      "bytes": 463,
+      "sha256": "0baccbd4fc1bc8fe5f23028db64190a74d3534ee74ffa4cc5c2480bceff733fa"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/AssemblyInfo.cs",
+      "bytes": 158,
+      "sha256": "de3533430945ddaaf479645cc5caa53de4f935f66db7b923368e8e2298fa19a2"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/AudioContracts.cs",
+      "bytes": 9371,
+      "sha256": "895b240b95092b229f5672a4a71a61dc821207494b7cce312b866f3afa22e9b4"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/BoundedPipeReader.cs",
+      "bytes": 1251,
+      "sha256": "f91602b88eb40ec0c2cd83d2de2356f907ae5d3bb3adaa8d64db411edd356891"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/Contracts.cs",
+      "bytes": 4258,
+      "sha256": "60c128a307c4bb8de3f4faad4734936afb65cc88edf2b8defcd5265dcf9241fc"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/GenerationTiming.cs",
+      "bytes": 12000,
+      "sha256": "03b4cdbf731be564b338cc5661d62f4c2e55a19fe100b5e2d15f56aadf88f581"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/OpenCC.WorkerClient.csproj",
+      "bytes": 329,
+      "sha256": "ac6413ab6e98c7abd8f9e4730cece081c44c093a531baeb3cae8fd661d46d6b3"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/OpenCcWorkerClient.cs",
+      "bytes": 23376,
+      "sha256": "8dcc8466f1ea28b40d65c861163c7c11680ad417b7c6ccdac6a2698774e918b2"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/WindowsJob.cs",
+      "bytes": 2680,
+      "sha256": "3df4dc97c03340e7e9a6dbdcbe9b8537b0a608f9110a78c055837095ef2ad594"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/WorkerProcessException.cs",
+      "bytes": 2811,
+      "sha256": "6b42edffb3e7fb0310eed9195c880f1759995120663659647b3fe3ff49b35320"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/WorkerTransport.cs",
+      "bytes": 7307,
+      "sha256": "a9ad1afec9d0d0f0b4c0cfce8222bc8be944e8c5a2346e100600963687df950b"
+    },
+    {
+      "path": "windows/shared/taskhost/vendor/OpenCC.WorkerClient/packages.lock.json",
+      "bytes": 66,
+      "sha256": "a4364d81a6de2707d66fbced18fbbc926c882ab96e1d1aebbb17e871285b9d75"
+    },
+    {
+      "path": "windows/shared/ui/build-ui.cjs",
+      "bytes": 963,
+      "sha256": "e06a6a57eb84c7199592d5d712d9d8e51ca1437c3bd5ce4095c63a2adeb17839"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/Cargo.lock",
+      "bytes": 111622,
+      "sha256": "d60aaedd288bccca882a0cde71945126bfbf8757f496afbb5cd6a65170376eb3"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/Cargo.toml",
+      "bytes": 807,
+      "sha256": "96df7a8b92c740839a068b569d0a0589cb3acadd5e714bd4669c707e8510304b"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/build.rs",
+      "bytes": 35,
+      "sha256": "8af41c0062014fc594e4bb9899e60ee9930ab57d4cf0c73041ff557d6ec736e6"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/capabilities/default.json",
+      "bytes": 135,
+      "sha256": "e9e339e02a9ea5e4613b9a950a4f2b4a895a3f38875c7650549cbc39a5a76e83"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/gen/schemas/acl-manifests.json",
+      "bytes": 65934,
+      "sha256": "b8665c2471bd4c59d570c77e226f37410ce396da52525383a15b5cbbff9d786e"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/gen/schemas/capabilities.json",
+      "bytes": 124,
+      "sha256": "6caae80f197669798e284a1bad24c1e2b547a3bebfdad3ee02358681e849d62f"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/gen/schemas/desktop-schema.json",
+      "bytes": 116049,
+      "sha256": "f68a9c570ecff07ac6826145d33b966d6fc02f7d680967f44437268b08a6ba78"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/gen/schemas/windows-schema.json",
+      "bytes": 116049,
+      "sha256": "f68a9c570ecff07ac6826145d33b966d6fc02f7d680967f44437268b08a6ba78"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/icons/icon.ico",
+      "bytes": 2686,
+      "sha256": "a1cf48914fa19df4b3389781fc913ed1ae6962b96cc43609d84aa935b4722308"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/audio.rs",
+      "bytes": 2982,
+      "sha256": "0f7b1d8203812a9c851009fce9035402d73a26a48486c814b61ce5eb2af8a7f3"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/bridge.rs",
+      "bytes": 6301,
+      "sha256": "f11e002d81220b01ee53fe785b4b7053696ab9418cc65a9cb440c273bbd5bff9"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/current_media.rs",
+      "bytes": 15055,
+      "sha256": "0dd876276d4f611661c652db1a620c61da6dc413df8e9278284dc06f633521d2"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/export.rs",
+      "bytes": 5813,
+      "sha256": "2b6ab8197b3418d8845996da2ac0730a766e515893188d2f5cff0ec36e756fe7"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/main.rs",
+      "bytes": 14760,
+      "sha256": "e6a21ea5035d3438044b428b7dda0022af3ae8bba8257fbd75d23eecdea5e25c"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/mt-language-aliases.json",
+      "bytes": 276,
+      "sha256": "ac6449eb69fe6b46c9a7d88674d01bb2b15deb4dbdc958e9ae4b6b6cb2961403"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/native_media_choice.rs",
+      "bytes": 2775,
+      "sha256": "bfc67c972fb5996bf716ebabd0a01b69180a44dd9397a5ba7e25a6f81f4dd980"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/native_media_focus.rs",
+      "bytes": 8469,
+      "sha256": "4c0e2390526e0ac018b127be59eff3437db246442ad9e0e04e689d649abc954d"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/source_guard_log.rs",
+      "bytes": 3453,
+      "sha256": "9cdcbd13c1a1de7f3d883067ac36954268489b60ffeae738b5a2155b262e4a74"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/url_media/connectivity.rs",
+      "bytes": 10408,
+      "sha256": "8ca1dc6c7b88b2997f4ebdfd0496aaa3ecfe0e5e34da1e32d4a78c17133dab4e"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/url_media/mod.rs",
+      "bytes": 26406,
+      "sha256": "6a4ed6a6f7481da742eefaeaec017f51a0e2aaf96002891dc8cc97368b3467bd"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/url_media/pins/windows-x86_64.json",
+      "bytes": 24985,
+      "sha256": "755fe5d9d359f338769cec6531015edcab753557d1e66a9ef031e67dc0dc0213"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/url_media/process.rs",
+      "bytes": 11323,
+      "sha256": "73bbb58f93eff74eac38144dd493bf996680fee0701c150dcfef78fbe07ebf55"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/url_media/tools.rs",
+      "bytes": 13108,
+      "sha256": "3f01bd1fde562162034cd92d8882c8226fa75b323928fcce4941114d9704fed4"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/url_media/windows_job.rs",
+      "bytes": 29842,
+      "sha256": "6627612fe909053b533c5a6eff5c6d492b513b8efe6ffeaa0255f6217dd8decd"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/src/worker.rs",
+      "bytes": 47685,
+      "sha256": "1544e27886485fb0727c35082f4604b2458973d911dad7804a6041a0371c9289"
+    },
+    {
+      "path": "windows/shared/ui/src-tauri/tauri.conf.json",
+      "bytes": 357,
+      "sha256": "7fde2f5059a0bd970a5517af79389c9fbd3ea37e994a18aa23e99fdb0aee6cec"
+    },
+    {
+      "path": "windows/shared/ui/src/apply-result.mjs",
+      "bytes": 3433,
+      "sha256": "ea303c1518aa6b0430d3fe54e593975feb242242fb3e269c2de37da04751e341"
+    },
+    {
+      "path": "windows/shared/ui/src/apply-result.test.mjs",
+      "bytes": 1541,
+      "sha256": "fb5eec6237ed4b361fb556e6d878bebb3cdd7d201238fb468a96c6a7ce4e6a75"
+    },
+    {
+      "path": "windows/shared/ui/src/current-document.test.mjs",
+      "bytes": 3464,
+      "sha256": "687cc019528549fe2f7d16e2da818befde361b58ef5c6c593a62208b4e2888a2"
+    },
+    {
+      "path": "windows/shared/ui/src/document-actions.mjs",
+      "bytes": 1388,
+      "sha256": "47968b5f2e2074d64a2705a27caeccadaeeb55fa25de8972b01b7381e244850e"
+    },
+    {
+      "path": "windows/shared/ui/src/document-actions.test.mjs",
+      "bytes": 2099,
+      "sha256": "b6bc881a79d125acb47ca08a1a2a75b2d7637834e76d57bdbb6047095921b91d"
+    },
+    {
+      "path": "windows/shared/ui/src/format-warning.mjs",
+      "bytes": 2228,
+      "sha256": "73c221b622335d849585a593ad158891ed3719d7c6ba2caa904ca393ebc5c7b8"
+    },
+    {
+      "path": "windows/shared/ui/src/generation-target.mjs",
+      "bytes": 669,
+      "sha256": "f74ee25344c8fffecc2e1210f8813a1434f9697a958aa032cb763a78ea881ede"
+    },
+    {
+      "path": "windows/shared/ui/src/main.jsx",
+      "bytes": 64115,
+      "sha256": "bf2894bb84837d3abdfed7ff01de8320dd936a0b7fdedd095d1889aa655b6247"
+    },
+    {
+      "path": "windows/shared/ui/src/media-preparation.mjs",
+      "bytes": 8628,
+      "sha256": "2b4a4be66d20311da14e3ebc4026fd83739847760d8a391420143454572ea3fe"
+    },
+    {
+      "path": "windows/shared/ui/src/media-preparation.test.mjs",
+      "bytes": 10286,
+      "sha256": "9bcd5d2983f2d988889dcb5b83b50f63ea14b854d43f57a770d9c85dcea6f620"
+    },
+    {
+      "path": "windows/shared/ui/src/media-selection.mjs",
+      "bytes": 736,
+      "sha256": "21c76f0282ec93645af54ffc02cdbc158548f9a81f9c90d34fa543adfb4770a2"
+    },
+    {
+      "path": "windows/shared/ui/src/preview-timeline.mjs",
+      "bytes": 2078,
+      "sha256": "d6c36a48d60ea01db22e37e462097a35418f68e019137cba04c1c4fcbd056bb9"
+    },
+    {
+      "path": "windows/shared/ui/src/processing-panel.jsx",
+      "bytes": 2243,
+      "sha256": "85825dd176e207f4523dce8ba225aa9add06d8fd8be7948380e8964324bc930e"
+    },
+    {
+      "path": "windows/shared/ui/src/processing-progress.mjs",
+      "bytes": 9749,
+      "sha256": "b014029993de515528b79b5c051572bf725cc30762258c909d9597337d01d953"
+    },
+    {
+      "path": "windows/shared/ui/src/query-apply.mjs",
+      "bytes": 566,
+      "sha256": "020509c03143446b520e73a1bba3159d8bd9e88ba7506df0dbb3d286474ea8bc"
+    },
+    {
+      "path": "windows/shared/ui/src/resource-sources.jsx",
+      "bytes": 1205,
+      "sha256": "b93b96a2f5f938352d587dcb48a733ca717ec0efe9362848458ed935ff0dc87c"
+    },
+    {
+      "path": "windows/shared/ui/src/result-preview.jsx",
+      "bytes": 3231,
+      "sha256": "de5e19f783911e542aff1ba75bf5c7a928c8ad27ee9083434b5a20b5f4b53c85"
+    },
+    {
+      "path": "windows/shared/ui/src/result-variants.mjs",
+      "bytes": 716,
+      "sha256": "a6316057916e0d914402ec1e91746a7f75756d9baab3fe2ef6f34751f9c5334d"
+    },
+    {
+      "path": "windows/shared/ui/src/settings-panel.jsx",
+      "bytes": 14023,
+      "sha256": "83bbafe8fe8c073934d38c9ecee8392ebb0afe954da5469c98b6b4ee276fcd2c"
+    },
+    {
+      "path": "windows/shared/ui/src/settings-selection.mjs",
+      "bytes": 7954,
+      "sha256": "1258ad0c9dfa950a2c4e3971e53815175e3e1d4714d966577ab5f064bf4c3065"
+    },
+    {
+      "path": "windows/shared/ui/src/shared-policy.mjs",
+      "bytes": 4498759,
+      "sha256": "ffccec5ed341bb91839813a08c612b5c50cfbe9b7ccacb23342ae1851824d425",
+      "baselineSha256": "9e492f4b5cd25f14a887859ed390d829f348b81013f031bf71ee131f5df9f20d",
+      "change": "Hash local provenance literals and remove generated internal source comments."
+    },
+    {
+      "path": "windows/shared/ui/src/source-guard-observation.mjs",
+      "bytes": 4729,
+      "sha256": "56a5ba03c97b4bda701b6e75d015e3717c813ae156dd1dbcefe9e40dd84d4420"
+    },
+    {
+      "path": "windows/shared/ui/src/style.css",
+      "bytes": 4976,
+      "sha256": "6a23bc0c740ab7c8d29e1f77c8f8852ac8c3655265b82d86bc1cce67a4c654e9"
+    },
+    {
+      "path": "windows/shared/ui/src/ui-locale.mjs",
+      "bytes": 2274,
+      "sha256": "5d059314b6c9bb489456ce1ba9f8b4233d6fae5b19c77138d3e7066f5bbe6a35"
+    },
+    {
+      "path": "windows/shared/ui/src/ui-message.mjs",
+      "bytes": 1968,
+      "sha256": "83ee27641691d21b79f33877986b4fd97f9b7a33e5ee708447c55485747778cb"
+    },
+    {
+      "path": "windows/shared/ui/src/ui-resources.json",
+      "bytes": 1099298,
+      "sha256": "5d4ed162de4941fa3c62f704663a38cbd628d207bbf0081e995180569020576e"
+    },
+    {
+      "path": "windows/shared/ui/test-active-progress.cjs",
+      "bytes": 11494,
+      "sha256": "ddb5e9f3bc8c79520bae30534da109ff7c9504c42ec83540402291ec7fa47e63"
+    },
+    {
+      "path": "windows/shared/ui/test-auto-apply.cjs",
+      "bytes": 9833,
+      "sha256": "37deb5318e802d8a019956d79bb9840f2bfca159367496f53e291ccfed0856be"
+    },
+    {
+      "path": "windows/shared/ui/test-component.cjs",
+      "bytes": 6249,
+      "sha256": "1e76ac6f63116c25b0cfe15dc05aace58d7ee5a88af187e1fa5dfc6636304a37"
+    },
+    {
+      "path": "windows/shared/ui/test-format-warning.mjs",
+      "bytes": 2257,
+      "sha256": "f116459388312f7cbc48d4432060e35f890db31d793e935841870c8e4ac2e4fe"
+    },
+    {
+      "path": "windows/shared/ui/test-host-ui-locale.cjs",
+      "bytes": 5209,
+      "sha256": "4fda348ed3b36bc45cbcc057bc6205b69e3bc2c2e41fcee0dc488b519b5d5e09"
+    },
+    {
+      "path": "windows/shared/ui/test-inspect-error.cjs",
+      "bytes": 1656,
+      "sha256": "186ff08bf45323bea7121b46fee46515f101162152d11bf7f7fd66d667601b82"
+    },
+    {
+      "path": "windows/shared/ui/test-media-flow.cjs",
+      "bytes": 4762,
+      "sha256": "3b93d4f686ae4aa90240db5f7cc99a5db4257978e24b22e01ac58fb98e199b91"
+    },
+    {
+      "path": "windows/shared/ui/test-media-selection.mjs",
+      "bytes": 518,
+      "sha256": "6cacaf4c3669709904268dc507428efc1e0f85d3c706a2a9b34603f81cf9308d"
+    },
+    {
+      "path": "windows/shared/ui/test-refresh-ui.cjs",
+      "bytes": 4086,
+      "sha256": "8de7d05c8afe3d6aa0da9f7a35c1d879ed2158ac02de02444c526b749a87f540"
+    },
+    {
+      "path": "windows/shared/ui/test-result-retention.cjs",
+      "bytes": 8632,
+      "sha256": "f086cf411319179f4919e4545a3f19d342446102758d20fcfd49edc35ee6eb4e"
+    },
+    {
+      "path": "windows/shared/ui/test-result-variants.mjs",
+      "bytes": 987,
+      "sha256": "9ac92b8c34864a6f2f3f8817f58631623390ad78c539f42f9953f88f926e085e"
+    },
+    {
+      "path": "windows/shared/ui/test-runtime-status.fixture.json",
+      "bytes": 409323,
+      "sha256": "d265c33d8f6fc9f313200803cc7bbd0958c63483219b79373a3aa75175ad1064"
+    },
+    {
+      "path": "windows/shared/ui/test-settings-ui.cjs",
+      "bytes": 5919,
+      "sha256": "90f0ebc744d007f2660a98a020904043394880c8fc62e7ec4dc2fb2adca1582c"
+    },
+    {
+      "path": "windows/shared/ui/test-translation-ui.cjs",
+      "bytes": 4933,
+      "sha256": "a1a73c67d4646eb582f970c697aeb4e3d369c4dc536327ba69cdeccb57d621e7"
+    }
+  ]
+}

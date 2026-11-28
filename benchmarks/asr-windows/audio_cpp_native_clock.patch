@@ -1,0 +1,16 @@
+--- a/app/cli/main.cpp
++++ b/app/cli/main.cpp
+@@ -958,8 +958,12 @@
+             if (offline == nullptr) {
+                 throw std::runtime_error("selected task session does not support offline execution");
+             }
++            const auto opencc_native_start = std::chrono::steady_clock::now();
+             const auto result = offline->run(request);
+-            const double wall_ms = duration_ms(std::chrono::steady_clock::now() - session_start);
++            const auto opencc_native_end = std::chrono::steady_clock::now();
++            const double wall_ms = duration_ms(opencc_native_end - session_start);
++            std::fprintf(stderr, "OPENCC_BENCH_AUDIO_NATIVE ms=%.9f\n",
++                         duration_ms(opencc_native_end - opencc_native_start));
+             std::cout << "family=" << session->family() << "\n";
+             std::cout << "task=" << engine::runtime::to_string(session->task_kind()) << "\n";
+             std::cout << "mode=" << engine::runtime::to_string(session->run_mode()) << "\n";

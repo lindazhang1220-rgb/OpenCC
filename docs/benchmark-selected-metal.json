@@ -1,0 +1,957 @@
+{
+  "schema": "OpenCC.SelectedMetalPublicBenchmarks/1",
+  "hardware": "Apple M5, 10-core CPU and 10-core GPU, 16 GiB unified memory",
+  "os": "macOS 26.6.2 (25G83), arm64",
+  "backend": "Metal",
+  "installerSha256": "e5bb4806b72ed27e94dcd6ab051952474cff1022d2ed500bc458ca857d8535b8",
+  "catalogueSha256": "89421d8ae9480a09975907a13728e874d278a7621fe89f8c6ec163401f622c0c",
+  "catalogueRoutesCompared": 16,
+  "fasterRoutesShown": 12,
+  "installerAndHostWorkflowMeasuredByTheseRows": false,
+  "results": [
+    {
+      "model": "large-v3",
+      "displayName": "Whisper large-v3",
+      "backend": "Metal",
+      "task": "asr",
+      "route": "macos-aarch64.whisper_cpp.large-v3.64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+      "basis": "matching-package-observation",
+      "numerator": "One native ASR window after model and state allocation",
+      "durationSeconds": 20,
+      "threads": 4,
+      "originalRtf": 0.12592612705,
+      "openccRtf": 0.12480864375,
+      "rtfImprovementPercent": 0.8874117914833501,
+      "source": {
+        "engine": "whisper.cpp",
+        "commit": "927cfce34f31707e17f2bff35c349632fb9e2c3a"
+      },
+      "opencc": {
+        "weightSha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+        "librarySha256": "f7412a34f41cfcd919a97f0d76b19617ac2eeeaab09114f5942f62c672b507e9",
+        "sdkManifestSha256": "7606123fa421eaefaafec65759b02b79b779a2e47d7bf870ded66431fc3e3a46"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 2.518522541,
+          "openccSeconds": 2.502195334,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 1.0068
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 2.548060666,
+          "openccSeconds": 2.480864958,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.6928099999999999
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 2.47625725,
+          "openccSeconds": 2.496172875,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.76432
+        }
+      ],
+      "matchedOutput": true,
+      "inputMediaSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30"
+    },
+    {
+      "model": "large-v3-turbo",
+      "displayName": "Whisper large-v3-turbo",
+      "backend": "Metal",
+      "task": "asr",
+      "route": "macos-aarch64.whisper_cpp.large-v3-turbo.m5-mel-beam",
+      "basis": "selected-native-sdk-direct",
+      "numerator": "One native ASR window from the selected SDK",
+      "durationSeconds": 20,
+      "threads": 4,
+      "originalRtf": 0.04416515835,
+      "openccRtf": 0.043521020849999995,
+      "rtfImprovementPercent": 1.4584743360260166,
+      "source": {
+        "engine": "whisper.cpp",
+        "commit": "927cfce34f31707e17f2bff35c349632fb9e2c3a"
+      },
+      "opencc": {
+        "weightSha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+        "librarySha256": "f7412a34f41cfcd919a97f0d76b19617ac2eeeaab09114f5942f62c672b507e9",
+        "sdkManifestSha256": "b90269f9afc72d6f91af03519e7175d8d3e1cc724d1ac449963e2ca0f916076e"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 0.909608125,
+          "openccSeconds": 1.314420667,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.32907,
+          "openccModelLoadSeconds": 14.45579125
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 0.883303167,
+          "openccSeconds": 0.867400833,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.36144,
+          "openccModelLoadSeconds": 0.37479425
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 0.87586025,
+          "openccSeconds": 0.870420417,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.363,
+          "openccModelLoadSeconds": 0.388008125
+        }
+      ],
+      "matchedOutput": true,
+      "inputMediaSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "nativeFiles": {
+        "lib/whisper-sdk/lib/libocce-whisper-native-metal.1.dylib": "40ede69c8ef15839e6d4e7ef569405a9946353924f94b960f9a90dbda2266e5e",
+        "lib/whisper-sdk/lib/libocce-whisper-ggml-base.0.dylib": "001fc29a885b3dd2e15b33a3f6ac179bca421f44701e9af85920b9c4303602a8",
+        "lib/whisper-sdk/lib/libocce-whisper-ggml-cpu.0.dylib": "8b8414d467f863eda94c592c73bface5d2a1d28338892ff723d82f5e0ae720b0",
+        "lib/whisper-sdk/lib/libocce-whisper-ggml-metal.0.dylib": "7127feff216896566606024a90487b6ae9e4f8f6f01f812ad5f75505690a9f77",
+        "lib/whisper-sdk/lib/libocce-whisper-ggml.0.dylib": "4ec1aef0835ebef8343d428ef06340c7fd71c9b5a99bcbeef3237c619a41fb89"
+      },
+      "sourceBinarySha256": "058930c4b5a7e2a57e5ff02a51a1c4c5c202edea877f01e7ba19d07118926f1b"
+    },
+    {
+      "model": "canary",
+      "displayName": "Canary 1B v2",
+      "backend": "Metal",
+      "task": "asr",
+      "route": "incomplete.7aa78959681e349f",
+      "basis": "archived-identical-native-closure",
+      "numerator": "Seven matching source and OpenCC ASR windows",
+      "durationSeconds": 20.0,
+      "threads": 8,
+      "originalRtf": 0.027857812500000002,
+      "openccRtf": 0.027807168700000003,
+      "rtfImprovementPercent": 0.18179388636491156,
+      "source": {
+        "engine": "transcribe.cpp",
+        "commit": "18947cf405f957195dd457db4e34c1cff9e88889"
+      },
+      "opencc": {
+        "weightSha256": "224f83d1bc487b3303b495a7d6874912fdece93de19d1a04b550829c30a5d289",
+        "librarySha256": "a4ff2128574034b5c3704cc39dafa87cf495e1965cfebfd3219178d11b545cc5",
+        "sdkManifestSha256": "8a39ce478a908fe534cd4d5212bf1f1691728d41671789d79b688efae121bc19"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 0.56507525,
+          "openccSeconds": 0.548683085,
+          "sourceCalls": 7,
+          "openccCalls": 7,
+          "sourceModelLoadSeconds": 0.2246,
+          "openccModelLoadSeconds": 13.536080709,
+          "audioWindows": [
+            [
+              480,
+              158720
+            ],
+            [
+              166400,
+              190880
+            ],
+            [
+              195680,
+              228800
+            ],
+            [
+              231520,
+              247200
+            ],
+            [
+              257600,
+              282560
+            ],
+            [
+              285760,
+              305120
+            ],
+            [
+              309280,
+              317440
+            ]
+          ]
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 0.55715625,
+          "openccSeconds": 0.556143374,
+          "sourceCalls": 7,
+          "openccCalls": 7,
+          "sourceModelLoadSeconds": 0.2507,
+          "openccModelLoadSeconds": 0.26045775,
+          "audioWindows": [
+            [
+              480,
+              158720
+            ],
+            [
+              166400,
+              190880
+            ],
+            [
+              195680,
+              228800
+            ],
+            [
+              231520,
+              247200
+            ],
+            [
+              257600,
+              282560
+            ],
+            [
+              285760,
+              305120
+            ],
+            [
+              309280,
+              317440
+            ]
+          ]
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 0.556830584,
+          "openccSeconds": 0.559140541,
+          "sourceCalls": 7,
+          "openccCalls": 7,
+          "sourceModelLoadSeconds": 0.22130000000000002,
+          "openccModelLoadSeconds": 12.823617625,
+          "audioWindows": [
+            [
+              480,
+              158720
+            ],
+            [
+              166400,
+              190880
+            ],
+            [
+              195680,
+              228800
+            ],
+            [
+              231520,
+              247200
+            ],
+            [
+              257600,
+              282560
+            ],
+            [
+              285760,
+              305120
+            ],
+            [
+              309280,
+              317440
+            ]
+          ]
+        }
+      ],
+      "matchedOutput": true,
+      "inputMediaSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "measuredInstallerSha256": "415d32fe626c33f2472c187fb64ef29dbb4b90c57e9d7abddfbd9afa5a31fe6b"
+    },
+    {
+      "model": "gigaam-v3",
+      "displayName": "GigaAM v3",
+      "backend": "Metal",
+      "task": "asr",
+      "route": "incomplete.7b08bfa47819ea4b",
+      "basis": "archived-identical-native-closure",
+      "numerator": "Two matching source and OpenCC ASR windows",
+      "durationSeconds": 10.98,
+      "threads": 4,
+      "originalRtf": 0.005038828233151184,
+      "openccRtf": 0.004832999362477231,
+      "rtfImprovementPercent": 4.084855866286031,
+      "source": {
+        "engine": "transcribe.cpp",
+        "commit": "18947cf405f957195dd457db4e34c1cff9e88889"
+      },
+      "opencc": {
+        "weightSha256": "9ccce4750dc813a493d96ca15ee251712bedec15ac9a02fa3d2bd732f08ae5eb",
+        "librarySha256": "cbd95e8e555a0ac1e4df6004a4abd8301bf0851eae7c2b0e5189592d7bd95c93",
+        "sdkManifestSha256": "99ef0264fa413a258bfb7ef915bd57578e80a996a903382785af6796aeddc669"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 0.056849833,
+          "openccSeconds": 0.05306633299999999,
+          "sourceCalls": 2,
+          "openccCalls": 2,
+          "sourceModelLoadSeconds": 0.049100000000000005,
+          "openccModelLoadSeconds": 13.422466458,
+          "audioWindows": [
+            [
+              12800,
+              128000
+            ],
+            [
+              131680,
+              160800
+            ]
+          ]
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 0.055326334,
+          "openccSeconds": 0.053114918,
+          "sourceCalls": 2,
+          "openccCalls": 2,
+          "sourceModelLoadSeconds": 0.0512,
+          "openccModelLoadSeconds": 0.083855583,
+          "audioWindows": [
+            [
+              12800,
+              128000
+            ],
+            [
+              131680,
+              160800
+            ]
+          ]
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 0.045572376,
+          "openccSeconds": 0.052787709,
+          "sourceCalls": 2,
+          "openccCalls": 2,
+          "sourceModelLoadSeconds": 0.0505,
+          "openccModelLoadSeconds": 12.556126583,
+          "audioWindows": [
+            [
+              12800,
+              128000
+            ],
+            [
+              131680,
+              160800
+            ]
+          ]
+        }
+      ],
+      "matchedOutput": true,
+      "inputMediaSha256": "babc0dc1117b4c074be8076d2396ba204e1ddab7f5302aa3865ffd27cfc9ac81",
+      "measuredInstallerSha256": "415d32fe626c33f2472c187fb64ef29dbb4b90c57e9d7abddfbd9afa5a31fe6b"
+    },
+    {
+      "model": "qwen06",
+      "displayName": "Qwen3-ASR 0.6B",
+      "backend": "Metal",
+      "task": "asr",
+      "route": "incomplete.2694baef76ad571b.m5-qwen06-adaptive-kv",
+      "basis": "selected-native-sdk-direct",
+      "numerator": "One native ASR window from the selected SDK",
+      "durationSeconds": 20,
+      "threads": 8,
+      "originalRtf": 0.050201458350000006,
+      "openccRtf": 0.043759816699999995,
+      "rtfImprovementPercent": 12.831582710385558,
+      "source": {
+        "engine": "audio.cpp",
+        "commit": "715108a8efde4bb9831dd19771dc3a5efbbdc953"
+      },
+      "opencc": {
+        "weightSha256": "6c44ec2fb4cee513892d7863c1fcc3ea6b699ffa4d899b0ef4ab19956d9544f7",
+        "librarySha256": "7d5e8f9230c63d90fe1989798268ff0ce5bf247a8cd14974bfadb3697c090752",
+        "sdkManifestSha256": "228d564e547a8f5d8cf4e5d064a238c6c84a1681aa0af2bab1ea78dde3c2cdad"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 1.0040291670000001,
+          "openccSeconds": 1.340128875,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.24283729199999998,
+          "openccModelLoadSeconds": 0.842883375
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 0.998924042,
+          "openccSeconds": 0.871569792,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.266328125,
+          "openccModelLoadSeconds": 0.18695075
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 1.006220416,
+          "openccSeconds": 0.875196334,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.287227125,
+          "openccModelLoadSeconds": 0.194588792
+        }
+      ],
+      "matchedOutput": true,
+      "inputMediaSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "nativeFiles": {
+        "lib/libaudiocpp.0.dylib": "66464036dc7fe468c26dbfa46bfa97f74ee038bbfccaad745160f82ae36fb0ef",
+        "lib/resources/ggml-metal-9ee04ee-bf16-tensor.metallib": "69b3e15da6afe371fa43197a205bfec9e7df8e3be32cee990d837f18f9159289"
+      },
+      "sourceBinarySha256": "d2c20aa41e0f0e2eca23c3cb865f237aa2af427139c7c06c0d6cd2612e860ffe"
+    },
+    {
+      "model": "orukeet",
+      "displayName": "Orukeet",
+      "backend": "Metal",
+      "task": "asr",
+      "route": "incomplete.4a96e8dd75481970.m5-orukeet-gates",
+      "basis": "selected-native-sdk-direct",
+      "numerator": "One native ASR window and 68 matching word timings",
+      "durationSeconds": 20,
+      "threads": 8,
+      "originalRtf": 0.01359441665,
+      "openccRtf": 0.012982858350000001,
+      "rtfImprovementPercent": 4.498599062726227,
+      "source": {
+        "engine": "NeMo-Speech.cpp",
+        "commit": "6a3ca369370782acee0dd155e34394ba60b920c4"
+      },
+      "opencc": {
+        "weightSha256": "93ce19c6d8244acbfea980eeaf970531d4f216171578ef8e041dcc2d070a45bd",
+        "librarySha256": "562a197d247f4e54b8f40b9ab6e90f77adbbed0e0b33687f31360ff137d15572",
+        "sdkManifestSha256": "19970d6f513ebb0e981e08d3704b43ae729072513786d5af4ef53b1a6ead3cd2"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 0.280787542,
+          "openccSeconds": 0.42023625,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.046439209,
+          "openccModelLoadSeconds": 0.0754975
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 0.256228,
+          "openccSeconds": 0.25842825,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.031379208,
+          "openccModelLoadSeconds": 0.034297667
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 0.271888333,
+          "openccSeconds": 0.259657167,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.031122667,
+          "openccModelLoadSeconds": 0.034287334
+        }
+      ],
+      "matchedOutput": true,
+      "inputMediaSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "privateLibrarySha256": "b45d79c7215a0d3c94e49e6690d6a13b0cf5e7a3ae58c42e9e694d6a31aaf159",
+      "sourceBinarySha256": "dbbac725b772777d4da59dd06b6bc32a5d2c4dbfaf166fde1b21d1d8d34bdd40",
+      "matchedWords": 68
+    },
+    {
+      "model": "qwen17",
+      "displayName": "Qwen3-ASR 1.7B",
+      "backend": "Metal",
+      "task": "asr",
+      "route": "incomplete.db8426a5110e7cdf",
+      "basis": "archived-identical-native-closure",
+      "numerator": "Seven matching ASR windows, grouped into three OpenCC calls",
+      "durationSeconds": 20,
+      "threads": 0,
+      "originalRtf": 0.12160375625,
+      "openccRtf": 0.09459561875,
+      "rtfImprovementPercent": 22.209953321240437,
+      "source": {
+        "engine": "Swift/MLX",
+        "commit": "cbcdfc6be5e723952d29ab6e32af5e22ad8e70fa"
+      },
+      "opencc": {
+        "weightSha256": "bf304b009cc7eca79283056f787b44c952d24ac22cec787b39732bba3c23c13c",
+        "librarySha256": "fcb54f713e3ccdf3427bd1db25146b07a53c739d00cbe8253b3fa4916f32b1c4",
+        "sdkManifestSha256": "070c2dcefc669ad2eaaee6b075109a5add000b7f1ef511353fc53508cef8904a"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 3.618045502,
+          "openccSeconds": 2.927440458,
+          "sourceCalls": 7,
+          "openccCalls": 3,
+          "sourceModelLoadSeconds": 0.413461333,
+          "openccModelLoadSeconds": 2.5909725,
+          "audioWindows": [
+            [
+              480,
+              158720
+            ],
+            [
+              166400,
+              190880
+            ],
+            [
+              195680,
+              228800
+            ],
+            [
+              231520,
+              247200
+            ],
+            [
+              257600,
+              282560
+            ],
+            [
+              285760,
+              305120
+            ],
+            [
+              309280,
+              317440
+            ]
+          ]
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 2.432075125,
+          "openccSeconds": 1.7374938749999997,
+          "sourceCalls": 7,
+          "openccCalls": 3,
+          "sourceModelLoadSeconds": 0.366027125,
+          "openccModelLoadSeconds": 0.354581292,
+          "audioWindows": [
+            [
+              480,
+              158720
+            ],
+            [
+              166400,
+              190880
+            ],
+            [
+              195680,
+              228800
+            ],
+            [
+              231520,
+              247200
+            ],
+            [
+              257600,
+              282560
+            ],
+            [
+              285760,
+              305120
+            ],
+            [
+              309280,
+              317440
+            ]
+          ]
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 2.078661708,
+          "openccSeconds": 1.891912375,
+          "sourceCalls": 7,
+          "openccCalls": 3,
+          "sourceModelLoadSeconds": 0.364389917,
+          "openccModelLoadSeconds": 0.356589792,
+          "audioWindows": [
+            [
+              480,
+              158720
+            ],
+            [
+              166400,
+              190880
+            ],
+            [
+              195680,
+              228800
+            ],
+            [
+              231520,
+              247200
+            ],
+            [
+              257600,
+              282560
+            ],
+            [
+              285760,
+              305120
+            ],
+            [
+              309280,
+              317440
+            ]
+          ]
+        }
+      ],
+      "matchedOutput": true,
+      "inputMediaSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "measuredInstallerSha256": "415d32fe626c33f2472c187fb64ef29dbb4b90c57e9d7abddfbd9afa5a31fe6b"
+    },
+    {
+      "model": "index9b",
+      "displayName": "Index-Translate 9B",
+      "backend": "Metal",
+      "task": "mt",
+      "route": "incomplete.6c48fac7b7b6ce55",
+      "basis": "selected-native-sdk-direct",
+      "numerator": "First native translation, including context creation",
+      "durationSeconds": 4.5,
+      "threads": 4,
+      "originalRtf": 0.144658574,
+      "openccRtf": 0.13510784266666664,
+      "rtfImprovementPercent": 6.6022573493178305,
+      "source": {
+        "engine": "llama.cpp",
+        "commit": "df18bee11e96557b07aa7b12db0976f3c7ac9165"
+      },
+      "opencc": {
+        "weightSha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "f652ddafa5d50703e198e70668b7a057ce540d3d43572748c6265ed23a1406d8"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 0.663689166,
+          "openccSeconds": 0.632065459,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.418096375,
+          "openccModelLoadSeconds": 0.391773084,
+          "promptTokens": 44,
+          "outputTokens": 10,
+          "endToken": 248046,
+          "outputSha256": "97555fce495014713593743c24b94d6f67cd7d3e43c49744f07ba4e1550e91e0"
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 0.646340416,
+          "openccSeconds": 0.607224875,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.347129541,
+          "openccModelLoadSeconds": 0.349291875,
+          "promptTokens": 44,
+          "outputTokens": 10,
+          "endToken": 248046,
+          "outputSha256": "97555fce495014713593743c24b94d6f67cd7d3e43c49744f07ba4e1550e91e0"
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 0.650963583,
+          "openccSeconds": 0.607985292,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.348657625,
+          "openccModelLoadSeconds": 0.3521375,
+          "promptTokens": 44,
+          "outputTokens": 10,
+          "endToken": 248046,
+          "outputSha256": "97555fce495014713593743c24b94d6f67cd7d3e43c49744f07ba4e1550e91e0"
+        }
+      ],
+      "matchedOutput": true,
+      "inputCueSha256": "148eb3fe5ebf82561cefeb31d4675d506a985cd44d53ba8c467d585ea308cd7c",
+      "recipeSha256": "cd6f25866a4418b0a18c1a8c3cad6e9dfe6f9aeeaf69b5568a382990b5166ff9",
+      "privateLibrarySha256": "c08464c6ea011f75478abdf7092203c7082ac12d593264d2c208ad8e2161ef59"
+    },
+    {
+      "model": "hy1.8b",
+      "displayName": "HY-MT2 1.8B",
+      "backend": "Metal",
+      "task": "mt",
+      "route": "incomplete.3daaa6261a5e52bf",
+      "basis": "selected-native-sdk-direct",
+      "numerator": "First native translation, including context creation",
+      "durationSeconds": 4.5,
+      "threads": 4,
+      "originalRtf": 0.05044368511111111,
+      "openccRtf": 0.04969943511111111,
+      "rtfImprovementPercent": 1.475407671665263,
+      "source": {
+        "engine": "llama.cpp",
+        "commit": "df18bee11e96557b07aa7b12db0976f3c7ac9165"
+      },
+      "opencc": {
+        "weightSha256": "5c3fe0b1408a5ceb0143184ef247b11b579c525f4b02b060e6c851bb76fef1a4",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "35856f6bd8af779c3be6f9a5efb21639d244ad06f77f7a9f705d7319794108f0"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 0.227449625,
+          "openccSeconds": 0.225056667,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.152514667,
+          "openccModelLoadSeconds": 0.188006084,
+          "promptTokens": 32,
+          "outputTokens": 10,
+          "endToken": 120020,
+          "outputSha256": "529e4d9679ca9f9d24bc6ee9f125175e9fc845d697430f1470b0cd8ac9b72d44"
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 0.226996583,
+          "openccSeconds": 0.222754584,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.139023291,
+          "openccModelLoadSeconds": 0.154433917,
+          "promptTokens": 32,
+          "outputTokens": 10,
+          "endToken": 120020,
+          "outputSha256": "529e4d9679ca9f9d24bc6ee9f125175e9fc845d697430f1470b0cd8ac9b72d44"
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 0.223870666,
+          "openccSeconds": 0.223647458,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.155146042,
+          "openccModelLoadSeconds": 0.139772,
+          "promptTokens": 32,
+          "outputTokens": 10,
+          "endToken": 120020,
+          "outputSha256": "529e4d9679ca9f9d24bc6ee9f125175e9fc845d697430f1470b0cd8ac9b72d44"
+        }
+      ],
+      "matchedOutput": true,
+      "inputCueSha256": "148eb3fe5ebf82561cefeb31d4675d506a985cd44d53ba8c467d585ea308cd7c",
+      "recipeSha256": "89d88f3589fddac2dd7ab9bf4b386d3e6e1641c51683ae19fe24f74b938ae337",
+      "privateLibrarySha256": "9248f2e230eba1398cdb5d06c2a1be2f7898b5360d9e285b88bc1cedfb64b6a6"
+    },
+    {
+      "model": "hy7b",
+      "displayName": "HY-MT2 7B",
+      "backend": "Metal",
+      "task": "mt",
+      "route": "incomplete.2b91910b09f65d45",
+      "basis": "selected-native-sdk-direct",
+      "numerator": "First native translation, including context creation",
+      "durationSeconds": 4.5,
+      "threads": 4,
+      "originalRtf": 0.20903179622222223,
+      "openccRtf": 0.18787375911111112,
+      "rtfImprovementPercent": 10.121922833509,
+      "source": {
+        "engine": "llama.cpp",
+        "commit": "df18bee11e96557b07aa7b12db0976f3c7ac9165"
+      },
+      "opencc": {
+        "weightSha256": "58b3ad55dd6f6fa08c695cddc34fb5f8f708a844f78ae10508071914b0ed67c0",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "c16757431b0b315ca190602f2eb2ec2f2ab99c0e8bc243221e85b48efdafe6c4"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 1.004043417,
+          "openccSeconds": 0.84919325,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 5.18416075,
+          "openccModelLoadSeconds": 0.411982916,
+          "promptTokens": 33,
+          "outputTokens": 10,
+          "endToken": 127960,
+          "outputSha256": "529e4d9679ca9f9d24bc6ee9f125175e9fc845d697430f1470b0cd8ac9b72d44"
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 0.940643083,
+          "openccSeconds": 0.84460875,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.370461292,
+          "openccModelLoadSeconds": 0.371647458,
+          "promptTokens": 33,
+          "outputTokens": 10,
+          "endToken": 127960,
+          "outputSha256": "529e4d9679ca9f9d24bc6ee9f125175e9fc845d697430f1470b0cd8ac9b72d44"
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 0.886795417,
+          "openccSeconds": 0.845431916,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.37113975,
+          "openccModelLoadSeconds": 0.375029,
+          "promptTokens": 33,
+          "outputTokens": 10,
+          "endToken": 127960,
+          "outputSha256": "529e4d9679ca9f9d24bc6ee9f125175e9fc845d697430f1470b0cd8ac9b72d44"
+        }
+      ],
+      "matchedOutput": true,
+      "inputCueSha256": "148eb3fe5ebf82561cefeb31d4675d506a985cd44d53ba8c467d585ea308cd7c",
+      "recipeSha256": "372d63f4a0bc9d30ebd516dc2d3537d7b7101161c43a415bd097de9e55a54b15",
+      "privateLibrarySha256": "026606b7a1d9cb9026649dd9bb7beebd59964b4d0f78bbf0d397a72524b34bf7"
+    },
+    {
+      "model": "tg4b",
+      "displayName": "TranslateGemma 4B",
+      "backend": "Metal",
+      "task": "mt",
+      "route": "incomplete.7173ae175de141e3",
+      "basis": "selected-native-sdk-direct",
+      "numerator": "First native translation, including context creation",
+      "durationSeconds": 4.5,
+      "threads": 4,
+      "originalRtf": 0.11096242577777778,
+      "openccRtf": 0.10970351866666667,
+      "rtfImprovementPercent": 1.1345345978937882,
+      "source": {
+        "engine": "llama.cpp",
+        "commit": "df18bee11e96557b07aa7b12db0976f3c7ac9165"
+      },
+      "opencc": {
+        "weightSha256": "3235e61dca7eff224c59becaa525cee28e0fb6d705b8af8d3fafdb12bcff6d34",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "1fb99e5714d6ab5a3da55b9f22811cfda9aae37e08cdf79b4a05dbd9e03eaa22"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 0.499330916,
+          "openccSeconds": 0.494463667,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.278069167,
+          "openccModelLoadSeconds": 0.284746042,
+          "promptTokens": 88,
+          "outputTokens": 11,
+          "endToken": 106,
+          "outputSha256": "b3f8665f493bd94510124a63813d6c848d564d4e7f27d5281f10a1740a41f3ee"
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 0.494855833,
+          "openccSeconds": 0.492491583,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.276364875,
+          "openccModelLoadSeconds": 0.279914667,
+          "promptTokens": 88,
+          "outputTokens": 11,
+          "endToken": 106,
+          "outputSha256": "b3f8665f493bd94510124a63813d6c848d564d4e7f27d5281f10a1740a41f3ee"
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 0.500075666,
+          "openccSeconds": 0.493665834,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.276058125,
+          "openccModelLoadSeconds": 0.27675,
+          "promptTokens": 88,
+          "outputTokens": 11,
+          "endToken": 106,
+          "outputSha256": "b3f8665f493bd94510124a63813d6c848d564d4e7f27d5281f10a1740a41f3ee"
+        }
+      ],
+      "matchedOutput": true,
+      "inputCueSha256": "148eb3fe5ebf82561cefeb31d4675d506a985cd44d53ba8c467d585ea308cd7c",
+      "recipeSha256": "8cb8585e8c6d01defc9b36d4ad0375f4e471a19299ac4514205c5ece54d122cb",
+      "privateLibrarySha256": "9248f2e230eba1398cdb5d06c2a1be2f7898b5360d9e285b88bc1cedfb64b6a6"
+    },
+    {
+      "model": "tg12b",
+      "displayName": "TranslateGemma 12B",
+      "backend": "Metal",
+      "task": "mt",
+      "route": "incomplete.85a40440e5261ce0",
+      "basis": "selected-native-sdk-direct",
+      "numerator": "First native translation, including context creation",
+      "durationSeconds": 4.5,
+      "threads": 4,
+      "originalRtf": 0.23261101866666667,
+      "openccRtf": 0.23227877777777778,
+      "rtfImprovementPercent": 0.1428311052474207,
+      "source": {
+        "engine": "llama.cpp",
+        "commit": "df18bee11e96557b07aa7b12db0976f3c7ac9165"
+      },
+      "opencc": {
+        "weightSha256": "f02d7086c23eedccf9ce2ca837bcea6055d9af3cbe8da18ea5f489b86fe680d1",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "1fb99e5714d6ab5a3da55b9f22811cfda9aae37e08cdf79b4a05dbd9e03eaa22"
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "sourceSeconds": 1.055723209,
+          "openccSeconds": 1.0452545,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.386765125,
+          "openccModelLoadSeconds": 0.374893584,
+          "promptTokens": 88,
+          "outputTokens": 11,
+          "endToken": 106,
+          "outputSha256": "44edc92545ef30d5bfefe50b0a81415300134420e7c6f504183ef4473a8b158a"
+        },
+        {
+          "round": 2,
+          "sourceSeconds": 1.046749584,
+          "openccSeconds": 1.042914458,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.377032375,
+          "openccModelLoadSeconds": 0.376032667,
+          "promptTokens": 88,
+          "outputTokens": 11,
+          "endToken": 106,
+          "outputSha256": "44edc92545ef30d5bfefe50b0a81415300134420e7c6f504183ef4473a8b158a"
+        },
+        {
+          "round": 3,
+          "sourceSeconds": 1.042128292,
+          "openccSeconds": 1.045384958,
+          "sourceCalls": 1,
+          "openccCalls": 1,
+          "sourceModelLoadSeconds": 0.378545625,
+          "openccModelLoadSeconds": 0.37397425,
+          "promptTokens": 88,
+          "outputTokens": 11,
+          "endToken": 106,
+          "outputSha256": "44edc92545ef30d5bfefe50b0a81415300134420e7c6f504183ef4473a8b158a"
+        }
+      ],
+      "matchedOutput": true,
+      "inputCueSha256": "148eb3fe5ebf82561cefeb31d4675d506a985cd44d53ba8c467d585ea308cd7c",
+      "recipeSha256": "48612bfde2fcf0af6919e92b38dc2e4262ce08cbe674591eff138bb7810202f5",
+      "privateLibrarySha256": "9248f2e230eba1398cdb5d06c2a1be2f7898b5360d9e285b88bc1cedfb64b6a6"
+    }
+  ]
+}

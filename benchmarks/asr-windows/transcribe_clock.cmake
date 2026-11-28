@@ -1,0 +1,28 @@
+# Set CMAKE_PROJECT_INCLUDE to this file in an external transcribe.cpp build.
+if(NOT PROJECT_NAME STREQUAL "transcribe" OR NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    return()
+endif()
+cmake_minimum_required(VERSION 3.19)
+
+function(opencc_enable_cli_clock)
+    if(NOT TARGET transcribe-cli)
+        message(FATAL_ERROR "Enable TRANSCRIBE_BUILD_EXAMPLES for the benchmark CLI")
+    endif()
+    set(cli_source "${CMAKE_SOURCE_DIR}/examples/cli/asr.cpp")
+    file(READ "${cli_source}" source_text)
+    string(REPLACE "\r\n" "\n" source_text "${source_text}")
+    string(SHA256 source_hash "${source_text}")
+    if(NOT source_hash STREQUAL "a22ffffe248a092a1d5ac510daa74d290ea533c6c68cc7be33c876cd9c74c7a5")
+        message(FATAL_ERROR "Use the recorded T189 or T372 version of examples/cli/asr.cpp")
+    endif()
+    set(clock_header "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/transcribe_clock.hpp")
+    if(MSVC)
+        set(clock_flags "/FI${clock_header}")
+    else()
+        set(clock_flags "-include" "${clock_header}")
+    endif()
+    set_property(SOURCE "${cli_source}" TARGET_DIRECTORY transcribe-cli
+                 APPEND PROPERTY COMPILE_OPTIONS ${clock_flags})
+endfunction()
+
+cmake_language(DEFER CALL opencc_enable_cli_clock)

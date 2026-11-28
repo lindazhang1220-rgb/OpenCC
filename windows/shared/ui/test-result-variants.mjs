@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {resultVariants} from './src/result-variants.mjs';
+const replay=JSON.parse(fs.readFileSync(process.argv[2],'utf8')).transcript;
+const source=structuredClone(replay);
+source.language='zh';source.originalSegments=source.originalSegments.map((row,i)=>({...row,text:`原文 ${i}`}));
+source.segments=source.originalSegments.map(row=>({...row}));
+const variants=resultVariants(replay,source);
+assert.deepEqual(Object.keys(variants),['output','source']);
+assert.deepEqual(variants.output,replay);
+assert.notEqual(variants.output,replay);
+assert.deepEqual(variants.source,source);
+assert.notEqual(variants.source,source);
+const different=structuredClone(source);different.inputIdentity.audioTrack++;
+assert.throws(()=>resultVariants(replay,different),/来源不一致/);
+assert.deepEqual(Object.keys(resultVariants(replay,null)),['output']);
+console.log('PASS: independent original, translation, and source identity.');

@@ -1,0 +1,14 @@
+OpenCC.cpp native LocalAgreement policy
+
+Adapted from WhisperLiveKit, commit
+363e4f6d029694d9c81ae548beddd9d3c88a3637:
+whisperlivekit/local_agreement/online_asr.py, HypothesisBuffer
+whisperlivekit/timed_objects.py, ASRToken metadata and with_offset behavior
+
+Repository: https://github.com/QuentinFuxa/WhisperLiveKit
+License: Apache License 2.0, copied in LICENSE.WhisperLiveKit.
+Upstream authors retain their copyrights.
+
+OpenCC.cpp modifications: native C++ token ownership, one linear prefix
+move/erase instead of repeated front removal, and a developer probe.
+No upstream Python runtime or ASR model is included in this policy module.

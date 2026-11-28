@@ -1,0 +1,398 @@
+{
+  "en": {
+    "waiting": "Preparing",
+    "tools": "Checking resources",
+    "media": "Preparing target media...",
+    "audio": "Checking resources · Audio track number",
+    "ready": "Stage complete. Continuing",
+    "applying": "Applying subtitles. Confirming display and save...",
+    "elapsed": "Elapsed"
+  },
+  "en-US": {
+    "waiting": "Preparing",
+    "tools": "Checking resources",
+    "media": "Preparing target media...",
+    "audio": "Checking resources · Audio track number",
+    "ready": "Stage complete. Continuing",
+    "applying": "Applying subtitles. Confirming display and save...",
+    "elapsed": "Elapsed"
+  },
+  "zh": {
+    "waiting": "准备处理",
+    "tools": "检查资源",
+    "media": "正在准备目标媒体…",
+    "audio": "检查资源 · 音轨编号",
+    "ready": "此阶段已完成，继续处理",
+    "applying": "正在送回字幕，确认显示与保存…",
+    "elapsed": "本次操作耗时"
+  },
+  "zh-Hans": {
+    "waiting": "准备处理",
+    "tools": "检查资源",
+    "media": "正在准备目标媒体…",
+    "audio": "检查资源 · 音轨编号",
+    "ready": "此阶段已完成，继续处理",
+    "applying": "正在送回字幕，确认显示与保存…",
+    "elapsed": "本次操作耗时"
+  },
+  "ar": {
+    "waiting": "جارٍ التحضير",
+    "tools": "فحص الموارد",
+    "media": "تحضير وسائط الوجهة...",
+    "audio": "فحص الموارد · رقم المسار الصوتي",
+    "ready": "اكتملت المرحلة. جارٍ المتابعة",
+    "applying": "تطبيق الترجمات. تأكيد العرض والحفظ...",
+    "elapsed": "الوقت المنقضي"
+  },
+  "az-AZ": {
+    "waiting": "Hazırlanır",
+    "tools": "Resurslar yoxlanılır",
+    "media": "Hədəf media hazırlanır...",
+    "audio": "Resurslar yoxlanılır · Səs izi nömrəsi",
+    "ready": "Mərhələ tamamlandı. Davam edilir",
+    "applying": "Altyazılar tətbiq edilir. Göstərilmə və saxlama təsdiqlənir...",
+    "elapsed": "Keçən vaxt"
+  },
+  "bg-BG": {
+    "waiting": "Подготовка",
+    "tools": "Проверка на ресурсите",
+    "media": "Подготовка на целевата медия...",
+    "audio": "Проверка на ресурсите · Номер на аудиописта",
+    "ready": "Етапът е завършен. Продължаване",
+    "applying": "Прилагане на субтитрите. Потвърждаване на показването и записа...",
+    "elapsed": "Изминало време"
+  },
+  "ca-ES": {
+    "waiting": "S'està preparant",
+    "tools": "S'estan comprovant els recursos",
+    "media": "S'està preparant el contingut multimèdia de destinació...",
+    "audio": "S'estan comprovant els recursos · Número de pista d'àudio",
+    "ready": "S'ha completat l'etapa. Es continua",
+    "applying": "S'estan aplicant els subtítols. S'estan confirmant la visualització i el desament...",
+    "elapsed": "Temps transcorregut"
+  },
+  "ckb-IQ": {
+    "waiting": "ئامادەکردن",
+    "tools": "پشکنینی سەرچاوەکان",
+    "media": "ئامادەکردنی میدیای ئامانج...",
+    "audio": "پشکنینی سەرچاوەکان · ژمارەی ڕێڕەوی دەنگ",
+    "ready": "قۆناغەکە تەواو بوو. بەردەوامبوون",
+    "applying": "جێبەجێکردنی ژێرنووس. پشتڕاستکردنەوەی پیشاندان و پاشەکەوتکردن...",
+    "elapsed": "کاتی تێپەڕیوو"
+  },
+  "zh-Hant": {
+    "waiting": "準備處理",
+    "tools": "檢查資源",
+    "media": "正在準備目標媒體…",
+    "audio": "檢查資源 · 音軌編號",
+    "ready": "此階段已完成，繼續處理",
+    "applying": "正在送回字幕，確認顯示與保存…",
+    "elapsed": "本次操作耗時"
+  },
+  "hr-HR": {
+    "waiting": "Priprema",
+    "tools": "Provjera resursa",
+    "media": "Priprema odredišnog medija...",
+    "audio": "Provjera resursa · Broj zvučnog zapisa",
+    "ready": "Faza je dovršena. Nastavak",
+    "applying": "Primjena titlova. Potvrđuje se prikaz i spremanje...",
+    "elapsed": "Proteklo vrijeme"
+  },
+  "cs-CZ": {
+    "waiting": "Příprava",
+    "tools": "Kontrola prostředků",
+    "media": "Příprava cílového média...",
+    "audio": "Kontrola prostředků · Číslo zvukové stopy",
+    "ready": "Fáze dokončena. Pokračování",
+    "applying": "Používání titulků. Potvrzuje se zobrazení a uložení...",
+    "elapsed": "Uplynulý čas"
+  },
+  "da-DK": {
+    "waiting": "Forbereder",
+    "tools": "Kontrollerer ressourcer",
+    "media": "Forbereder målmedie...",
+    "audio": "Kontrollerer ressourcer · Lydspornummer",
+    "ready": "Trin fuldført. Fortsætter",
+    "applying": "Anvender undertekster. Bekræfter visning og lagring...",
+    "elapsed": "Forløbet tid"
+  },
+  "nl-NL": {
+    "waiting": "Voorbereiden",
+    "tools": "Hulpbronnen controleren",
+    "media": "Doelmedia voorbereiden...",
+    "audio": "Hulpbronnen controleren · Audiospoornummer",
+    "ready": "Fase voltooid. Doorgaan",
+    "applying": "Ondertitels toepassen. Weergave en opslag bevestigen...",
+    "elapsed": "Verstreken"
+  },
+  "fi-FI": {
+    "waiting": "Valmistellaan",
+    "tools": "Tarkistetaan resursseja",
+    "media": "Valmistellaan kohdemediaa...",
+    "audio": "Tarkistetaan resursseja · Ääniraidan numero",
+    "ready": "Vaihe valmis. Jatketaan",
+    "applying": "Otetaan tekstityksiä käyttöön. Vahvistetaan näyttö ja tallennus...",
+    "elapsed": "Kulunut aika"
+  },
+  "fr-FR": {
+    "waiting": "Préparation",
+    "tools": "Vérification des ressources",
+    "media": "Préparation du média cible...",
+    "audio": "Vérification des ressources · Numéro de piste audio",
+    "ready": "Étape terminée. Suite du traitement",
+    "applying": "Application des sous-titres. Confirmation de l'affichage et de l'enregistrement...",
+    "elapsed": "Temps écoulé"
+  },
+  "de-DE": {
+    "waiting": "Vorbereitung",
+    "tools": "Ressourcen werden geprüft",
+    "media": "Zielmedium wird vorbereitet...",
+    "audio": "Ressourcen werden geprüft · Audiospurnummer",
+    "ready": "Phase abgeschlossen. Fortsetzung",
+    "applying": "Untertitel werden angewendet. Anzeige und Speichern werden bestätigt...",
+    "elapsed": "Verstrichen"
+  },
+  "el-GR": {
+    "waiting": "Προετοιμασία",
+    "tools": "Έλεγχος πόρων",
+    "media": "Προετοιμασία πολυμέσου προορισμού...",
+    "audio": "Έλεγχος πόρων · Αριθμός κομματιού ήχου",
+    "ready": "Το στάδιο ολοκληρώθηκε. Συνέχεια",
+    "applying": "Εφαρμογή υποτίτλων. Επιβεβαίωση εμφάνισης και αποθήκευσης...",
+    "elapsed": "Χρόνος που παρήλθε"
+  },
+  "he-IL": {
+    "waiting": "בהכנה",
+    "tools": "בדיקת משאבים",
+    "media": "הכנת מדיית היעד...",
+    "audio": "בדיקת משאבים · מספר רצועת שמע",
+    "ready": "השלב הושלם. ממשיכים",
+    "applying": "החלת הכתוביות. אימות התצוגה והשמירה...",
+    "elapsed": "זמן שחלף"
+  },
+  "hu-HU": {
+    "waiting": "Előkészítés",
+    "tools": "Erőforrások vizsgálata",
+    "media": "Célmédia előkészítése...",
+    "audio": "Erőforrások vizsgálata · Hangsávszám",
+    "ready": "A szakasz kész. Folytatás",
+    "applying": "Feliratok alkalmazása. Megjelenítés és mentés megerősítése...",
+    "elapsed": "Eltelt idő"
+  },
+  "id-ID": {
+    "waiting": "Menyiapkan",
+    "tools": "Memeriksa sumber daya",
+    "media": "Menyiapkan media tujuan...",
+    "audio": "Memeriksa sumber daya · Nomor trek audio",
+    "ready": "Tahap selesai. Melanjutkan",
+    "applying": "Menerapkan subtitel. Mengonfirmasi tampilan dan penyimpanan...",
+    "elapsed": "Waktu berlalu"
+  },
+  "it-IT": {
+    "waiting": "Preparazione",
+    "tools": "Controllo delle risorse",
+    "media": "Preparazione dei file multimediali di destinazione...",
+    "audio": "Controllo delle risorse · Numero della traccia audio",
+    "ready": "Fase completata. Proseguimento",
+    "applying": "Applicazione dei sottotitoli. Conferma della visualizzazione e del salvataggio...",
+    "elapsed": "Tempo trascorso"
+  },
+  "ja-JP": {
+    "waiting": "準備中",
+    "tools": "リソースを確認中",
+    "media": "対象メディアを準備中…",
+    "audio": "リソースを確認中 · 音声トラック番号",
+    "ready": "この段階が完了しました。処理を続行中",
+    "applying": "字幕を反映中。表示と保存を確認中…",
+    "elapsed": "経過時間"
+  },
+  "ko-KR": {
+    "waiting": "준비 중",
+    "tools": "리소스 확인 중",
+    "media": "대상 미디어 준비 중…",
+    "audio": "리소스 확인 중 · 오디오 트랙 번호",
+    "ready": "단계가 완료되었습니다. 계속 처리 중",
+    "applying": "자막 반영 중. 표시 및 저장 확인 중…",
+    "elapsed": "경과 시간"
+  },
+  "mk-MK": {
+    "waiting": "Подготовка",
+    "tools": "Проверка на ресурсите",
+    "media": "Подготовка на целниот медиум...",
+    "audio": "Проверка на ресурсите · Број на аудиотрака",
+    "ready": "Фазата е завршена. Продолжување",
+    "applying": "Применување на титловите. Потврдување на приказот и зачувувањето...",
+    "elapsed": "Изминато време"
+  },
+  "nb-NO": {
+    "waiting": "Forbereder",
+    "tools": "Kontrollerer ressurser",
+    "media": "Forbereder målmediet...",
+    "audio": "Kontrollerer ressurser · Lydspornummer",
+    "ready": "Trinn fullført. Fortsetter",
+    "applying": "Bruker undertekster. Bekrefter visning og lagring...",
+    "elapsed": "Medgått tid"
+  },
+  "fa-IR": {
+    "waiting": "در حال آماده‌سازی",
+    "tools": "در حال بررسی منابع",
+    "media": "در حال آماده‌سازی رسانهٔ مقصد...",
+    "audio": "در حال بررسی منابع · شمارهٔ مسیر صوتی",
+    "ready": "مرحله کامل شد. ادامه",
+    "applying": "در حال اعمال زیرنویس‌ها. تأیید نمایش و ذخیره‌سازی...",
+    "elapsed": "زمان سپری‌شده"
+  },
+  "pl-PL": {
+    "waiting": "Przygotowywanie",
+    "tools": "Sprawdzanie zasobów",
+    "media": "Przygotowywanie multimediów docelowych...",
+    "audio": "Sprawdzanie zasobów · Numer ścieżki dźwiękowej",
+    "ready": "Etap ukończony. Kontynuowanie",
+    "applying": "Stosowanie napisów. Potwierdzanie wyświetlenia i zapisu...",
+    "elapsed": "Upłynęło"
+  },
+  "pt-BR": {
+    "waiting": "Preparando",
+    "tools": "Verificando os recursos",
+    "media": "Preparando a mídia de destino...",
+    "audio": "Verificando os recursos · Número da faixa de áudio",
+    "ready": "Etapa concluída. Continuando",
+    "applying": "Aplicando as legendas. Confirmando a exibição e o salvamento...",
+    "elapsed": "Tempo decorrido"
+  },
+  "pt-PT": {
+    "waiting": "A preparar",
+    "tools": "A verificar os recursos",
+    "media": "A preparar os ficheiros multimédia de destino...",
+    "audio": "A verificar os recursos · Número da faixa de áudio",
+    "ready": "Etapa concluída. A continuar",
+    "applying": "A aplicar as legendas. A confirmar a apresentação e a gravação...",
+    "elapsed": "Tempo decorrido"
+  },
+  "ro-RO": {
+    "waiting": "Pregătire",
+    "tools": "Se verifică resursele",
+    "media": "Se pregătește fișierul media de destinație...",
+    "audio": "Se verifică resursele · Numărul pistei audio",
+    "ready": "Etapă finalizată. Se continuă",
+    "applying": "Se aplică subtitrările. Se confirmă afișarea și salvarea...",
+    "elapsed": "Timp scurs"
+  },
+  "ru-RU": {
+    "waiting": "Подготовка",
+    "tools": "Проверка ресурсов",
+    "media": "Подготовка целевого медиа…",
+    "audio": "Проверка ресурсов · Номер аудиодорожки",
+    "ready": "Этап завершён. Продолжение обработки",
+    "applying": "Применение субтитров. Подтверждение отображения и сохранения…",
+    "elapsed": "Прошло времени"
+  },
+  "es-ES": {
+    "waiting": "Preparando",
+    "tools": "Comprobando recursos",
+    "media": "Preparando el medio de destino...",
+    "audio": "Comprobando recursos · Número de pista de audio",
+    "ready": "Etapa completada. Continuando",
+    "applying": "Aplicando subtítulos. Confirmando la visualización y el guardado...",
+    "elapsed": "Tiempo transcurrido"
+  },
+  "sv-SE": {
+    "waiting": "Förbereder",
+    "tools": "Kontrollerar resurser",
+    "media": "Förbereder målmedia...",
+    "audio": "Kontrollerar resurser · Ljudspårsnummer",
+    "ready": "Steget är klart. Fortsätter",
+    "applying": "Tillämpar undertexter. Bekräftar visning och sparande...",
+    "elapsed": "Förfluten tid"
+  },
+  "th-TH": {
+    "waiting": "กำลังเตรียม",
+    "tools": "กำลังตรวจสอบทรัพยากร",
+    "media": "กำลังเตรียมสื่อปลายทาง...",
+    "audio": "กำลังตรวจสอบทรัพยากร · หมายเลขแทร็กเสียง",
+    "ready": "ขั้นตอนเสร็จแล้ว กำลังดำเนินการต่อ",
+    "applying": "กำลังนำคำบรรยายไปใช้ กำลังยืนยันการแสดงผลและการบันทึก...",
+    "elapsed": "เวลาที่ผ่านไป"
+  },
+  "tr-TR": {
+    "waiting": "Hazırlanıyor",
+    "tools": "Kaynaklar kontrol ediliyor",
+    "media": "Hedef medya hazırlanıyor...",
+    "audio": "Kaynaklar kontrol ediliyor · Ses izi numarası",
+    "ready": "Aşama tamamlandı. Devam ediliyor",
+    "applying": "Altyazılar uygulanıyor. Görüntüleme ve kaydetme doğrulanıyor...",
+    "elapsed": "Geçen süre"
+  },
+  "uk-UA": {
+    "waiting": "Підготовка",
+    "tools": "Перевірка ресурсів",
+    "media": "Підготовка цільового медіафайлу...",
+    "audio": "Перевірка ресурсів · Номер звукової доріжки",
+    "ready": "Етап завершено. Продовження",
+    "applying": "Застосування субтитрів. Підтвердження відображення та збереження...",
+    "elapsed": "Минуло"
+  },
+  "vi-VN": {
+    "waiting": "Đang chuẩn bị",
+    "tools": "Đang kiểm tra tài nguyên",
+    "media": "Đang chuẩn bị phương tiện đích...",
+    "audio": "Đang kiểm tra tài nguyên · Số rãnh âm thanh",
+    "ready": "Đã hoàn tất giai đoạn. Đang tiếp tục",
+    "applying": "Đang áp dụng phụ đề. Xác nhận hiển thị và lưu...",
+    "elapsed": "Thời gian đã trôi qua"
+  },
+  "de": {
+    "waiting": "Vorbereitung",
+    "tools": "Ressourcen werden geprüft",
+    "media": "Zielmedium wird vorbereitet...",
+    "audio": "Ressourcen werden geprüft · Audiospurnummer",
+    "ready": "Phase abgeschlossen. Fortsetzung",
+    "applying": "Untertitel werden angewendet. Anzeige und Speichern werden bestätigt...",
+    "elapsed": "Verstrichen"
+  },
+  "es": {
+    "waiting": "Preparando",
+    "tools": "Comprobando recursos",
+    "media": "Preparando el medio de destino...",
+    "audio": "Comprobando recursos · Número de pista de audio",
+    "ready": "Etapa completada. Continuando",
+    "applying": "Aplicando subtítulos. Confirmando la visualización y el guardado...",
+    "elapsed": "Tiempo transcurrido"
+  },
+  "fr": {
+    "waiting": "Préparation",
+    "tools": "Vérification des ressources",
+    "media": "Préparation du média cible...",
+    "audio": "Vérification des ressources · Numéro de piste audio",
+    "ready": "Étape terminée. Suite du traitement",
+    "applying": "Application des sous-titres. Confirmation de l'affichage et de l'enregistrement...",
+    "elapsed": "Temps écoulé"
+  },
+  "ja": {
+    "waiting": "準備中",
+    "tools": "リソースを確認中",
+    "media": "対象メディアを準備中…",
+    "audio": "リソースを確認中 · 音声トラック番号",
+    "ready": "この段階が完了しました。処理を続行中",
+    "applying": "字幕を反映中。表示と保存を確認中…",
+    "elapsed": "経過時間"
+  },
+  "ko": {
+    "waiting": "준비 중",
+    "tools": "리소스 확인 중",
+    "media": "대상 미디어 준비 중…",
+    "audio": "리소스 확인 중 · 오디오 트랙 번호",
+    "ready": "단계가 완료되었습니다. 계속 처리 중",
+    "applying": "자막 반영 중. 표시 및 저장 확인 중…",
+    "elapsed": "경과 시간"
+  },
+  "ru": {
+    "waiting": "Подготовка",
+    "tools": "Проверка ресурсов",
+    "media": "Подготовка целевого медиа…",
+    "audio": "Проверка ресурсов · Номер аудиодорожки",
+    "ready": "Этап завершён. Продолжение обработки",
+    "applying": "Применение субтитров. Подтверждение отображения и сохранения…",
+    "elapsed": "Прошло времени"
+  }
+}

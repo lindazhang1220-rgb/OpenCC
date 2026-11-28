@@ -1,0 +1,1150 @@
+{
+  "schema": "opencc.performance-summary/2",
+  "machines": {
+    ".4": {
+      "cpu": "Intel Core i7-14700KF, 20 cores / 28 logical processors",
+      "gpu": "NVIDIA GeForce RTX 4090, 24,564 MiB reported VRAM, driver 610.88",
+      "memory": "32 GiB RAM",
+      "os": "Windows 11 x64, build 26200",
+      "backends": [
+        "CPU",
+        "NVIDIA CUDA"
+      ]
+    },
+    ".21": {
+      "cpu": "Apple M5, 10-core CPU",
+      "gpu": "Apple M5, 10-core GPU",
+      "memory": "16 GiB unified memory",
+      "os": "macOS 26.6.2 (25G83), arm64",
+      "backends": [
+        "Metal"
+      ]
+    }
+  },
+  "clock": "median of three observations per side",
+  "timeReductionFormula": "100 * (source_native_seconds - opencc_native_seconds) / source_native_seconds",
+  "asrRtfFormula": "native_seconds / audio_seconds",
+  "translationRtfFormula": "native_seconds / ((cue_end_ms - cue_start_ms) / 1000)",
+  "modelsWithSideBySideObservations": 18,
+  "profilesWithMatchedNativeTiming": 52,
+  "profiles": [
+    {
+      "route": "macos-aarch64.whisper_cpp.large-v3.64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+      "sourceEngine": "whisper.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 2.518522541,
+        "openccSeconds": 2.496172875,
+        "timeReductionPercent": 0.8874117914833374,
+        "scope": "One native ASR window after model and state allocation",
+        "audioSeconds": 20,
+        "sourceRtf": 0.12592612705,
+        "openccRtf": 0.12480864375
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 2.518522541,
+        "openccNativeSeconds": 2.496172875
+      }
+    },
+    {
+      "route": "macos-aarch64.whisper_cpp.large-v3-turbo.m5-mel-beam",
+      "sourceEngine": "whisper.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.872489875,
+        "openccSeconds": 0.858570209,
+        "timeReductionPercent": 1.595395705881394,
+        "scope": "One complete native ASR call on the same 20-second clip, after model loading and session preparation.",
+        "audioSeconds": 20,
+        "sourceRtf": 0.04362449375,
+        "openccRtf": 0.04292851045
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 0.872489875,
+        "openccNativeSeconds": 0.858570209
+      }
+    },
+    {
+      "route": "macos-aarch64.metal.parakeet-t372.aeee01e000529979.m5-gates",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.308712875,
+        "openccSeconds": 0.308290081,
+        "timeReductionPercent": 0.13695379565883156,
+        "scope": "Seven identical input windows and native calls after model loading and session creation, with 284,000 PCM samples across the 20-second clip.",
+        "audioSeconds": 20,
+        "sourceRtf": 0.01543564375,
+        "openccRtf": 0.01541450405,
+        "recognizedAudioSeconds": 17.75,
+        "sourceRecognizedAudioRtf": 0.017392274647887323,
+        "openccRecognizedAudioRtf": 0.017368455267605633
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 0.308712875,
+        "openccNativeSeconds": 0.308290081
+      }
+    },
+    {
+      "route": "qwen17-language-v1.qwen17",
+      "sourceEngine": "audio.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 7.463077599999999,
+        "openccSeconds": 2.1772871,
+        "timeReductionPercent": 70.82588153712886,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.37315387999999994,
+        "openccRtf": 0.108864355
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 9.98399999999674,
+        "openccSeconds": 8.453999999997905,
+        "openccLoaderSeconds": 3.4369267,
+        "sourceNativeSeconds": 7.463077599999999,
+        "openccNativeSeconds": 2.1772871
+      }
+    },
+    {
+      "route": "asr-remaining-app1.parakeet",
+      "sourceEngine": "audio.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.9438668,
+        "openccSeconds": 0.3589175,
+        "timeReductionPercent": 61.97371281625755,
+        "scope": "One native ASR call per engine on identical audio and weights",
+        "audioSeconds": 20,
+        "sourceRtf": 0.04719334,
+        "openccRtf": 0.017945875
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": 0.2887175,
+        "sourceNativeSeconds": 0.9438668,
+        "openccNativeSeconds": 0.3589175
+      }
+    },
+    {
+      "route": "qwen-placement-v2.qwen06",
+      "sourceEngine": "audio.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 4.6533974,
+        "openccSeconds": 1.6027983,
+        "timeReductionPercent": 65.55638467499037,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.23266987,
+        "openccRtf": 0.08013991499999999
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 5.671999999991385,
+        "openccSeconds": 6.015999999974156,
+        "openccLoaderSeconds": 1.9470785,
+        "sourceNativeSeconds": 4.6533974,
+        "openccNativeSeconds": 1.6027983
+      }
+    },
+    {
+      "route": "orukeet-timing-v1.orukeet",
+      "sourceEngine": "NeMo-Speech.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.8802348,
+        "openccSeconds": 0.3007616,
+        "timeReductionPercent": 65.83166218831613,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.04401174,
+        "openccRtf": 0.01503808
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 0.9689999999827705,
+        "openccSeconds": 1.2030000000086147,
+        "openccLoaderSeconds": 0.2568252,
+        "sourceNativeSeconds": 0.8802348,
+        "openccNativeSeconds": 0.3007616
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.orukeet.4dc35491061e4141.rtx4090-cuda-shared-frontend",
+      "sourceEngine": "NeMo-Speech.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.2581881,
+        "openccSeconds": 0.257424,
+        "timeReductionPercent": 0.2959470246692198,
+        "scope": "One native offline ASR call per engine, English word timestamps on the RTX 4090",
+        "audioSeconds": 20,
+        "sourceRtf": 0.012909404999999999,
+        "openccRtf": 0.0128712
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 0.2581881,
+        "openccNativeSeconds": 0.257424
+      }
+    },
+    {
+      "route": "incomplete.7aa78959681e349f",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.55671275,
+        "openccSeconds": 0.551094958,
+        "timeReductionPercent": 1.0091006537931835,
+        "scope": "7 matched native ASR windows",
+        "audioSeconds": 20,
+        "sourceRtf": 0.0278356375,
+        "openccRtf": 0.0275547479,
+        "recognizedAudioSeconds": 17.75,
+        "sourceRecognizedAudioRtf": 0.031364098591549296,
+        "openccRecognizedAudioRtf": 0.031047603267605632
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 0.55671275,
+        "openccNativeSeconds": 0.551094958
+      }
+    },
+    {
+      "route": "incomplete.d7b77423f390f40c",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.438573084,
+        "openccSeconds": 0.433737167,
+        "timeReductionPercent": 1.1026479226436119,
+        "scope": "One native ASR window with alignment measured separately",
+        "audioSeconds": 20,
+        "sourceRtf": 0.0219286542,
+        "openccRtf": 0.021686858349999998
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 0.438573084,
+        "openccNativeSeconds": 0.433737167
+      }
+    },
+    {
+      "route": "incomplete.b2e1f490b0e29430",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.304106416,
+        "openccSeconds": 0.269486042,
+        "timeReductionPercent": 11.38429581834275,
+        "scope": "Native ASR call",
+        "audioSeconds": 11,
+        "sourceRtf": 0.027646037818181816,
+        "openccRtf": 0.02449873109090909
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 0.839844292,
+        "openccSeconds": 8.661910292000002,
+        "openccLoaderSeconds": 0.5554104179999999,
+        "sourceNativeSeconds": 0.304106416,
+        "openccNativeSeconds": 0.269486042
+      }
+    },
+    {
+      "route": "incomplete.7b08bfa47819ea4b",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.055129459000000006,
+        "openccSeconds": 0.052996625,
+        "timeReductionPercent": 3.868773680510826,
+        "scope": "2 matched native ASR windows",
+        "audioSeconds": 10.98,
+        "sourceRtf": 0.005020897905282332,
+        "openccRtf": 0.00482665072859745,
+        "recognizedAudioSeconds": 9.02,
+        "sourceRecognizedAudioRtf": 0.006111913414634147,
+        "openccRecognizedAudioRtf": 0.005875457317073171
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 0.055129459000000006,
+        "openccNativeSeconds": 0.052996625
+      }
+    },
+    {
+      "route": "incomplete.2694baef76ad571b.m5-qwen06-adaptive-kv",
+      "sourceEngine": "audio.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.990121417,
+        "openccSeconds": 0.86818675,
+        "timeReductionPercent": 12.31512266136548,
+        "scope": "One complete native ASR call on the same 20-second clip, after model loading and session preparation.",
+        "audioSeconds": 20,
+        "sourceRtf": 0.04950607085,
+        "openccRtf": 0.0434093375
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 0.990121417,
+        "openccNativeSeconds": 0.86818675
+      }
+    },
+    {
+      "route": "incomplete.4a96e8dd75481970.m5-orukeet-gates",
+      "sourceEngine": "NeMo-Speech.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.263612709,
+        "openccSeconds": 0.254198708,
+        "timeReductionPercent": 3.571148384958938,
+        "scope": "One complete native ASR call on the same 20-second clip, after model loading and session preparation.",
+        "audioSeconds": 20,
+        "sourceRtf": 0.01318063545,
+        "openccRtf": 0.0127099354
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 0.263612709,
+        "openccNativeSeconds": 0.254198708
+      }
+    },
+    {
+      "route": "asr-remaining-app1.canary",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 1.4369052,
+        "openccSeconds": 0.7320247,
+        "timeReductionPercent": 49.055463088309516,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.07184526,
+        "openccRtf": 0.036601234999999996
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 1.702999999979511,
+        "openccSeconds": 4.452999999979511,
+        "openccLoaderSeconds": 1.413802,
+        "sourceNativeSeconds": 1.4369052,
+        "openccNativeSeconds": 0.7320247
+      }
+    },
+    {
+      "route": "asr-remaining-app1.cohere_general",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 2.388561,
+        "openccSeconds": 0.9908776,
+        "timeReductionPercent": 58.51570883054692,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.11942805000000001,
+        "openccRtf": 0.04954388
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 3.172000000020489,
+        "openccSeconds": 5.26600000000326,
+        "openccLoaderSeconds": 1.8111615,
+        "sourceNativeSeconds": 2.388561,
+        "openccNativeSeconds": 0.9908776
+      }
+    },
+    {
+      "route": "incomplete.db8426a5110e7cdf",
+      "sourceEngine": "Swift/MLX",
+      "nativeTiming": {
+        "sourceSeconds": 2.0657147909999996,
+        "openccSeconds": 1.6968860829999999,
+        "timeReductionPercent": 17.854774028192537,
+        "scope": "Same seven 16 kHz audio windows and identical checkpoint, with separate model loading. The pinned Swift baseline decodes seven independent requests and OpenCC completes the same windows in groups of one, three, and three.",
+        "audioSeconds": 20,
+        "sourceRtf": 0.10328573954999998,
+        "openccRtf": 0.08484430415,
+        "recognizedAudioSeconds": 17.75,
+        "sourceRecognizedAudioRtf": 0.11637829808450702,
+        "openccRecognizedAudioRtf": 0.09559921594366197
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 2.0657147909999996,
+        "openccNativeSeconds": 1.6968860829999999
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.canary.ed8dd776c4790e22",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.7918024,
+        "openccSeconds": 0.7240783,
+        "timeReductionPercent": 8.553156696670793,
+        "scope": "7 matched native ASR windows",
+        "audioSeconds": 20,
+        "sourceRtf": 0.03959012,
+        "openccRtf": 0.036203914999999996,
+        "recognizedAudioSeconds": 17.75,
+        "sourceRecognizedAudioRtf": 0.04460858591549296,
+        "openccRecognizedAudioRtf": 0.04079314366197183
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 1.187999999994645,
+        "openccSeconds": 3.6089999999967404,
+        "openccLoaderSeconds": 1.4431876,
+        "sourceNativeSeconds": 0.7918024,
+        "openccNativeSeconds": 0.7240783
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.cohere.f4bdb0e34926048c",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.9458021,
+        "openccSeconds": 0.8826371000000001,
+        "timeReductionPercent": 6.678458421693071,
+        "scope": "7 matched native ASR windows",
+        "audioSeconds": 20,
+        "sourceRtf": 0.047290105,
+        "openccRtf": 0.044131855000000005,
+        "recognizedAudioSeconds": 17.75,
+        "sourceRecognizedAudioRtf": 0.053284625352112674,
+        "openccRecognizedAudioRtf": 0.049726033802816906
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 1.827999999979511,
+        "openccSeconds": 4.282000000006519,
+        "openccLoaderSeconds": 2.0444268,
+        "sourceNativeSeconds": 0.9458021,
+        "openccNativeSeconds": 0.8826371000000001
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.cohere-arabic.02bd1179c0c43fe2.rtx4090-cuda-graph",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.3896845,
+        "openccSeconds": 0.3400607,
+        "timeReductionPercent": 12.734353047144548,
+        "scope": "One native ASR call on RTX 4090, with alignment measured separately",
+        "audioSeconds": 11,
+        "sourceRtf": 0.03542586363636364,
+        "openccRtf": 0.030914609090909092
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 0.3896845,
+        "openccNativeSeconds": 0.3400607
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.gigaam-v3.fd972428f1280cd8",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.1416878,
+        "openccSeconds": 0.1371003,
+        "timeReductionPercent": 3.2377522976572397,
+        "scope": "Native ASR call",
+        "audioSeconds": 10.98,
+        "sourceRtf": 0.012904171220400728,
+        "openccRtf": 0.01248636612021858
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 0.46799999999348074,
+        "openccSeconds": 2.2339999999967404,
+        "openccLoaderSeconds": 1.1849399,
+        "sourceNativeSeconds": 0.1416878,
+        "openccNativeSeconds": 0.1371003
+      }
+    },
+    {
+      "route": "compare20.v2.cohere-arabic",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 1.4377125,
+        "openccSeconds": 0.7591595,
+        "timeReductionPercent": 47.196710051557595,
+        "scope": "Native ASR call",
+        "audioSeconds": 11,
+        "sourceRtf": 0.13070113636363637,
+        "openccRtf": 0.06901449999999999
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 2.4219999999913853,
+        "openccSeconds": 5.062999999994645,
+        "openccLoaderSeconds": 0.7722990000000001,
+        "sourceNativeSeconds": 1.4377125,
+        "openccNativeSeconds": 0.7591595
+      }
+    },
+    {
+      "route": "compare20.v2.gigaam-v3",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.3850083,
+        "openccSeconds": 0.1225637,
+        "timeReductionPercent": 68.16595901958478,
+        "scope": "Native ASR call",
+        "audioSeconds": 10.98,
+        "sourceRtf": 0.035064508196721314,
+        "openccRtf": 0.011162449908925318
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 0.4840000000258442,
+        "openccSeconds": 2.952999999979511,
+        "openccLoaderSeconds": 1.2538608,
+        "sourceNativeSeconds": 0.3850083,
+        "openccNativeSeconds": 0.1225637
+      }
+    },
+    {
+      "route": "whisper-app1.large-v3-turbo",
+      "sourceEngine": "whisper.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 6.5975743,
+        "openccSeconds": 2.3652525,
+        "timeReductionPercent": 64.14966482454012,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.329878715,
+        "openccRtf": 0.118262625
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 7.407000000006519,
+        "openccSeconds": 7.937999999994645,
+        "openccLoaderSeconds": 1.5572694999999999,
+        "sourceNativeSeconds": 6.5975743,
+        "openccNativeSeconds": 2.3652525
+      }
+    },
+    {
+      "route": "incomplete.windows-cpu.large-v3.a461cc4b935d1394",
+      "sourceEngine": "whisper.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 9.8182571,
+        "openccSeconds": 8.6781682,
+        "timeReductionPercent": 11.611927538544498,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.49091285500000004,
+        "openccRtf": 0.43390841
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 11.703000000008615,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 9.8182571,
+        "openccNativeSeconds": 8.6781682
+      }
+    },
+    {
+      "route": "compare20.v2.large-v3-turbo",
+      "sourceEngine": "whisper.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 5.2943986,
+        "openccSeconds": 4.2253818,
+        "timeReductionPercent": 20.19146801678287,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.26471993,
+        "openccRtf": 0.21126909
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 6.1710000000020955,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 5.2943986,
+        "openccNativeSeconds": 4.2253818
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.large-v3.a9e5a231be2e5b4e",
+      "sourceEngine": "whisper.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.95804,
+        "openccSeconds": 0.9410631,
+        "timeReductionPercent": 1.7720450085591375,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.047902,
+        "openccRtf": 0.047053155
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 2.7339999999967404,
+        "openccSeconds": 3.25,
+        "openccLoaderSeconds": 1.679608,
+        "sourceNativeSeconds": 0.95804,
+        "openccNativeSeconds": 0.9410631
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.large-v3-turbo.0d3afafe037c707a",
+      "sourceEngine": "whisper.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.5112042,
+        "openccSeconds": 0.5092438,
+        "timeReductionPercent": 0.3834866771438837,
+        "scope": "Seven matched native ASR windows",
+        "audioSeconds": 20,
+        "sourceRtf": 0.02556021,
+        "openccRtf": 0.025462190000000003,
+        "recognizedAudioSeconds": 17.75,
+        "sourceRecognizedAudioRtf": 0.02880023661971831,
+        "openccRecognizedAudioRtf": 0.028689791549295775
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": null,
+        "sourceNativeSeconds": 0.5112042,
+        "openccNativeSeconds": 0.5092438
+      }
+    },
+    {
+      "route": "asr-remaining-app1.funasr",
+      "sourceEngine": "audio.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 4.8868217,
+        "openccSeconds": 1.79523,
+        "timeReductionPercent": 63.263853068345014,
+        "scope": "First native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.24434108499999999,
+        "openccRtf": 0.08976150000000001
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 21.094000000011874,
+        "openccSeconds": 7.672000000020489,
+        "openccLoaderSeconds": 3.1941641999999995,
+        "sourceNativeSeconds": 4.8868217,
+        "openccNativeSeconds": 1.79523
+      }
+    },
+    {
+      "route": "asr-remaining-app1.sensevoice",
+      "sourceEngine": "audio.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.5233922,
+        "openccSeconds": 0.2679936,
+        "timeReductionPercent": 48.796791392764355,
+        "scope": "First native ASR call",
+        "audioSeconds": 25.68,
+        "sourceRtf": 0.020381316199376946,
+        "openccRtf": 0.01043588785046729
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 7.546999999991385,
+        "openccSeconds": 3.8280000000086147,
+        "openccLoaderSeconds": 1.2060205,
+        "sourceNativeSeconds": 0.5233922,
+        "openccNativeSeconds": 0.2679936
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.qwen06.a733487122733c0d",
+      "sourceEngine": "audio.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.4847946,
+        "openccSeconds": 0.4553123,
+        "timeReductionPercent": 6.0814002466199115,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.02423973,
+        "openccRtf": 0.022765615
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 1.6719999999913853,
+        "openccSeconds": 3.1089999999967404,
+        "openccLoaderSeconds": 1.7779151,
+        "sourceNativeSeconds": 0.4847946,
+        "openccNativeSeconds": 0.4553123
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.qwen17.729ac75ea63bc6b9",
+      "sourceEngine": "audio.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.6346096999999999,
+        "openccSeconds": 0.5746037,
+        "timeReductionPercent": 9.455575608125734,
+        "scope": "Native ASR call",
+        "audioSeconds": 20,
+        "sourceRtf": 0.031730484999999996,
+        "openccRtf": 0.028730185000000002
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 3.2030000000086147,
+        "openccSeconds": 5.014999999984866,
+        "openccLoaderSeconds": 3.4446246,
+        "sourceNativeSeconds": 0.6346096999999999,
+        "openccNativeSeconds": 0.5746037
+      }
+    },
+    {
+      "route": "incomplete.775c5e7793450039",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.240984,
+        "openccSeconds": 0.240537875,
+        "timeReductionPercent": 0.18512639843308754,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.053552,
+        "openccRtf": 0.05345286111111111,
+        "sourceTokensPerSecond": 41.496530890017596,
+        "openccTokensPerSecond": 41.57349440290848,
+        "throughputImprovementPercent": 0.18546975190496529
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 0.8986742920000002,
+        "openccLoaderSeconds": 0.235438458,
+        "sourceNativeSeconds": 0.240984,
+        "openccNativeSeconds": 0.240537875
+      }
+    },
+    {
+      "route": "incomplete.6c48fac7b7b6ce55",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.657915333,
+        "openccSeconds": 0.621558583,
+        "timeReductionPercent": 5.526053000500605,
+        "scope": "First context creation and first native translation on a loaded model.",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.14620340733333334,
+        "openccRtf": 0.13812412955555556,
+        "sourceTokensPerSecond": 15.199524161264682,
+        "openccTokensPerSecond": 16.088588064755275,
+        "throughputImprovementPercent": 5.8492877412329225
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": 4.216102416,
+        "sourceNativeSeconds": 0.657915333,
+        "openccNativeSeconds": 0.621558583
+      }
+    },
+    {
+      "route": "incomplete.3daaa6261a5e52bf",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.233580083,
+        "openccSeconds": 0.230264291,
+        "timeReductionPercent": 1.4195525395031152,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.05190668511111111,
+        "openccRtf": 0.05116984244444445,
+        "sourceTokensPerSecond": 42.81186936644765,
+        "openccTokensPerSecond": 43.42835772134551,
+        "throughputImprovementPercent": 1.4399940110557674
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 0.7769709579999997,
+        "openccLoaderSeconds": 0.1681315,
+        "sourceNativeSeconds": 0.233580083,
+        "openccNativeSeconds": 0.230264291
+      }
+    },
+    {
+      "route": "incomplete.2b91910b09f65d45",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.928206375,
+        "openccSeconds": 0.850613667,
+        "timeReductionPercent": 8.359424163618792,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.20626808333333335,
+        "openccRtf": 0.18902525933333333,
+        "sourceTokensPerSecond": 10.77346619171841,
+        "openccTokensPerSecond": 11.756218349122763,
+        "throughputImprovementPercent": 9.121968175477257
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 1.7353618330000025,
+        "openccLoaderSeconds": 0.3890885,
+        "sourceNativeSeconds": 0.928206375,
+        "openccNativeSeconds": 0.850613667
+      }
+    },
+    {
+      "route": "incomplete.7173ae175de141e3",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.497201041,
+        "openccSeconds": 0.49190825,
+        "timeReductionPercent": 1.0645172804455207,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.11048912022222222,
+        "openccRtf": 0.10931294444444445,
+        "sourceTokensPerSecond": 22.123847484060274,
+        "openccTokensPerSecond": 22.361893706804064,
+        "throughputImprovementPercent": 1.0759711795848226
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 1.1911559169999997,
+        "openccLoaderSeconds": 0.28086875,
+        "sourceNativeSeconds": 0.497201041,
+        "openccNativeSeconds": 0.49190825
+      }
+    },
+    {
+      "route": "incomplete.85a40440e5261ce0",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 1.0539425,
+        "openccSeconds": 1.048922458,
+        "timeReductionPercent": 0.4763108044319255,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.23420944444444444,
+        "openccRtf": 0.23309387955555558,
+        "sourceTokensPerSecond": 10.437002018611071,
+        "openccTokensPerSecond": 10.486952506454962,
+        "throughputImprovementPercent": 0.4785903821310056
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 1.8585059999999984,
+        "openccLoaderSeconds": 0.385154666,
+        "sourceNativeSeconds": 1.0539425,
+        "openccNativeSeconds": 1.048922458
+      }
+    },
+    {
+      "route": "mt-app1.compatibility.index2b",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 1.4326695,
+        "openccSeconds": 1.1051081,
+        "timeReductionPercent": 22.863710018256132,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.318371,
+        "openccRtf": 0.24557957777777778,
+        "sourceTokensPerSecond": 6.97997688929652,
+        "openccTokensPerSecond": 9.048888520498583,
+        "throughputImprovementPercent": 29.64066592218444
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 1.9849999999860302,
+        "openccLoaderSeconds": 0.3372702,
+        "sourceNativeSeconds": 1.4326695,
+        "openccNativeSeconds": 1.1051081
+      }
+    },
+    {
+      "route": "mt-app1.compatibility.index9b.q4k-vnni",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 2.5148412,
+        "openccSeconds": 2.4906882,
+        "timeReductionPercent": 0.9604184948139107,
+        "scope": "First context + translation on a loaded model (qualified Intel CPU)",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.5588536000000001,
+        "openccRtf": 0.5534862666666667,
+        "sourceTokensPerSecond": 3.97639421526894,
+        "openccTokensPerSecond": 4.014954581629286,
+        "throughputImprovementPercent": 0.9697319801009296
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": 1.7595364999999998,
+        "sourceNativeSeconds": 2.5148412,
+        "openccNativeSeconds": 2.4906882
+      }
+    },
+    {
+      "route": "mt-app1.compatibility.hy1.8b",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 1.2466737,
+        "openccSeconds": 0.9893336,
+        "timeReductionPercent": 20.642137553715944,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.2770386,
+        "openccRtf": 0.21985191111111113,
+        "sourceTokensPerSecond": 8.021345120218706,
+        "openccTokensPerSecond": 10.107813987112133,
+        "throughputImprovementPercent": 26.011458622248362
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 1.687000000005355,
+        "openccLoaderSeconds": 0.2003412,
+        "sourceNativeSeconds": 1.2466737,
+        "openccNativeSeconds": 0.9893336
+      }
+    },
+    {
+      "route": "mt-app1.compatibility.hy7b",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 5.5068358,
+        "openccSeconds": 3.7488874,
+        "timeReductionPercent": 31.923021928491135,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 1.223741288888889,
+        "openccRtf": 0.8330860888888889,
+        "sourceTokensPerSecond": 1.8159248547051283,
+        "openccTokensPerSecond": 2.6674580836970456,
+        "throughputImprovementPercent": 46.89253670302289
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 5.077999999979511,
+        "openccLoaderSeconds": 0.2415808,
+        "sourceNativeSeconds": 5.5068358,
+        "openccNativeSeconds": 3.7488874
+      }
+    },
+    {
+      "route": "mt-app2.photon.index2b",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 1.0099789999658242,
+        "openccSeconds": 0.7890644,
+        "timeReductionPercent": 21.873187459669907,
+        "scope": "Native translation on loaded models",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.22443977777018315,
+        "openccRtf": 0.17534764444444445,
+        "sourceTokensPerSecond": 12.871554755534419,
+        "openccTokensPerSecond": 16.47520785375693,
+        "throughputImprovementPercent": 27.997030402819355
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": 0.7007079,
+        "sourceNativeSeconds": 1.0099789999658242,
+        "openccNativeSeconds": 0.7890644
+      }
+    },
+    {
+      "route": "mt-app2.photon.hy1.8b",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.9048437000019476,
+        "openccSeconds": 0.6976926,
+        "timeReductionPercent": 22.893578194941483,
+        "scope": "Native translation call",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.20107637777821058,
+        "openccRtf": 0.1550428,
+        "sourceTokensPerSecond": 14.367122189138321,
+        "openccTokensPerSecond": 18.632847761320672,
+        "throughputImprovementPercent": 29.690883922510803
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 1.5,
+        "openccSeconds": 1.8440000000118744,
+        "openccLoaderSeconds": 0.5387095,
+        "sourceNativeSeconds": 0.9048437000019476,
+        "openccNativeSeconds": 0.6976926
+      }
+    },
+    {
+      "route": "mt-app2.photon.index9b",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 4.179785199987236,
+        "openccSeconds": 2.3366975,
+        "timeReductionPercent": 44.09527312534779,
+        "scope": "Native translation call",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.9288411555527192,
+        "openccRtf": 0.5192661111111111,
+        "sourceTokensPerSecond": 3.1102076728822565,
+        "openccTokensPerSecond": 5.563407330217112,
+        "throughputImprovementPercent": 78.87575092570759
+      },
+      "processDiagnostics": {
+        "sourceSeconds": 6.26600000000326,
+        "openccSeconds": 4.9060000000172295,
+        "openccLoaderSeconds": 1.305448,
+        "sourceNativeSeconds": 4.179785199987236,
+        "openccNativeSeconds": 2.3366975
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.index2b.e0cbe898d6d7bb2d",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.1101315,
+        "openccSeconds": 0.1042928,
+        "timeReductionPercent": 5.301571303396384,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.024473666666666664,
+        "openccRtf": 0.02317617777777778,
+        "sourceTokensPerSecond": 90.80054298724707,
+        "openccTokensPerSecond": 95.88389610788089,
+        "throughputImprovementPercent": 5.5983730420508415
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": 1.0743244,
+        "sourceNativeSeconds": 0.1101315,
+        "openccNativeSeconds": 0.1042928
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.index9b.55453202f77038c1",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.1649835,
+        "openccSeconds": 0.1496751,
+        "timeReductionPercent": 9.278746056423824,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.036663,
+        "openccRtf": 0.03326113333333333,
+        "sourceTokensPerSecond": 60.61212181824243,
+        "openccTokensPerSecond": 66.81138011599792,
+        "throughputImprovementPercent": 10.227753313677423
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 3.2030000000086147,
+        "openccLoaderSeconds": 2.1625751,
+        "sourceNativeSeconds": 0.1649835,
+        "openccNativeSeconds": 0.1496751
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.hy1.8b.5978e3397f81b01c",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.1014599,
+        "openccSeconds": 0.0998565,
+        "timeReductionPercent": 1.5803287801387589,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.022546644444444444,
+        "openccRtf": 0.022190333333333333,
+        "sourceTokensPerSecond": 98.56110640755608,
+        "openccTokensPerSecond": 100.14370621842343,
+        "throughputImprovementPercent": 1.605704185506207
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 1.547000000020489,
+        "openccLoaderSeconds": 0.8969834,
+        "sourceNativeSeconds": 0.1014599,
+        "openccNativeSeconds": 0.0998565
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.hy7b.c266082cbb353e43",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.21574945,
+        "openccSeconds": 0.2032765,
+        "timeReductionPercent": 5.7812198362498775,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.047944322222222224,
+        "openccRtf": 0.045172555555555556,
+        "sourceTokensPerSecond": 46.35174711677615,
+        "openccTokensPerSecond": 49.19509469949207,
+        "throughputImprovementPercent": 6.134283515899708
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": 3.00215985,
+        "sourceNativeSeconds": 0.21574945,
+        "openccNativeSeconds": 0.2032765
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.tg4b.7013f40eb3663903",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.1756387,
+        "openccSeconds": 0.1498562,
+        "timeReductionPercent": 14.67928195779177,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.039030822222222226,
+        "openccRtf": 0.03330137777777778,
+        "sourceTokensPerSecond": 62.628566483354746,
+        "openccTokensPerSecond": 73.40370301662527,
+        "throughputImprovementPercent": 17.204827027510383
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 2.672000000020489,
+        "openccLoaderSeconds": 1.7556818,
+        "sourceNativeSeconds": 0.1756387,
+        "openccNativeSeconds": 0.1498562
+      }
+    },
+    {
+      "route": "incomplete.windows-gpu.tg12b.de8315123b0d9024",
+      "sourceEngine": "llama.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.2415349,
+        "openccSeconds": 0.2245925,
+        "timeReductionPercent": 7.0144728567176,
+        "scope": "First native translation, including context creation",
+        "cueSpanSeconds": 4.5,
+        "sourceRtf": 0.05367442222222222,
+        "openccRtf": 0.049909444444444444,
+        "sourceTokensPerSecond": 45.542072801901504,
+        "openccTokensPerSecond": 48.97759275131627,
+        "throughputImprovementPercent": 7.5436178857263725
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": 4.328000000008615,
+        "openccLoaderSeconds": 2.751707,
+        "sourceNativeSeconds": 0.2415349,
+        "openccNativeSeconds": 0.2245925
+      }
+    },
+    {
+      "route": "windows-x86_64.cuda.parakeet-t372.df9dc3680e5162e6.rtx4090-sparse-mel",
+      "sourceEngine": "transcribe.cpp",
+      "nativeTiming": {
+        "sourceSeconds": 0.283135,
+        "openccSeconds": 0.2633093,
+        "timeReductionPercent": 7.002207427552228,
+        "scope": "One native CUDA ASR call per engine, automatic language on the RTX 4090",
+        "audioSeconds": 20,
+        "sourceRtf": 0.014156750000000001,
+        "openccRtf": 0.013165465000000001
+      },
+      "processDiagnostics": {
+        "sourceSeconds": null,
+        "openccSeconds": null,
+        "openccLoaderSeconds": 0.469352,
+        "sourceNativeSeconds": 0.283135,
+        "openccNativeSeconds": 0.2633093
+      }
+    }
+  ]
+}

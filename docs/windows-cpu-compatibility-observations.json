@@ -1,0 +1,77 @@
+{
+  "schema": "opencc.windows-cpu-compatibility-native-observations/1",
+  "scope": "Direct calls to the compatibility SDK shipped with OpenCC. Host dispatch is evaluated separately.",
+  "machine": "Intel Core i7-14700KF, Windows 11 x64 build 26200",
+  "releaseInstallerSha256": "81ed84d14572c8ef3d91d335314d7a38eb3ead9bbb6203617149091c3119878d",
+  "originalArchiveSha256": "9203180523ea243d93584c6122b1c84a8201dd5f27ba796c018830806e8cea07",
+  "results": [
+    {
+      "route": "compare20.v2.qwen06",
+      "model": "qwen06",
+      "sourceEngine": "audio.cpp",
+      "backend": "cpu",
+      "threads": 8,
+      "sampleCount": 320000,
+      "sampleRate": 16000,
+      "inputSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "weightSha256": "6c44ec2fb4cee513892d7863c1fcc3ea6b699ffa4d899b0ef4ab19956d9544f7",
+      "sourceCommit": "715108a8efde4bb9831dd19771dc3a5efbbdc953",
+      "sourceScope": "A715 offline->run after prepare",
+      "productScope": "Fresh ABI2 session_run after session create",
+      "sdkFacadeSha256": "2a337239aa1e41abcf68f5a2b8ebbe6bf4e6f42e14cc2b86140596ebc75e3d7e",
+      "sdkNativeSha256": "bf2e334a075ce7be0cf11be9f907e5724c6c0a8c89ba6ee382bc401e592ede38",
+      "matchingOutputs": "Text",
+      "sourceRtf": 0.24594411,
+      "openccRtf": 0.19793091000000002,
+      "rtfImprovementPercent": 19.521996277934843,
+      "nativeSecondsByPair": [
+        {
+          "source": 5.0923651,
+          "product": 3.9586182
+        },
+        {
+          "source": 4.665147299999999,
+          "product": 3.9692964
+        },
+        {
+          "source": 4.9188822,
+          "product": 3.9298867
+        }
+      ]
+    },
+    {
+      "route": "compare20.v2.orukeet",
+      "model": "orukeet",
+      "sourceEngine": "NeMo-Speech.cpp",
+      "backend": "cpu",
+      "threads": 8,
+      "sampleCount": 320000,
+      "sampleRate": 16000,
+      "inputSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "weightSha256": "93ce19c6d8244acbfea980eeaf970531d4f216171578ef8e041dcc2d070a45bd",
+      "sourceCommit": "6a3ca369370782acee0dd155e34394ba60b920c4",
+      "sourceScope": "R6 recognize_f32; result getters after clock",
+      "productScope": "Fresh ABI2 session_run after session create",
+      "sdkFacadeSha256": "80c4bbd78ca28c1237d400d547fa7098ffc9ea1218248ae7a5aa638a5f945e81",
+      "sdkNativeSha256": "660d8ebbcbd4b5eb68b92c299c0090c50e90142c1ea0a785a290040cb5adf2cd",
+      "matchingOutputs": "Text, 68 words and their native sample bounds",
+      "sourceRtf": 0.04433154,
+      "openccRtf": 0.043257815,
+      "rtfImprovementPercent": 2.4220340642350866,
+      "nativeSecondsByPair": [
+        {
+          "source": 0.886771,
+          "product": 0.9021592
+        },
+        {
+          "source": 0.8792593,
+          "product": 0.8651563
+        },
+        {
+          "source": 0.8866308,
+          "product": 0.8641742
+        }
+      ]
+    }
+  ]
+}

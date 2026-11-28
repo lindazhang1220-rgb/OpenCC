@@ -1,0 +1,36 @@
+{
+  "schema": "OpenCC.AutoSubs.MacHostIdentities/1",
+  "sourceSha256": "48e2b2579442eef949e24da7440b6cae272b552dae7e3e0f4ec2fc9ec2cb504c",
+  "hosts": {
+    "3.8.0": {
+      "officialHostSha256": "3ecd7472dbe8bf3b3921ff5a414689785d1aa09f26e2fd011c81f1c5f161cb03",
+      "bundleId": "com.autosubs",
+      "packageSha256": "14ab69934a085760334403e1ece1954f4518de2ee77a6fab3757f0d1f3e960f1",
+      "plistSha256": "46c5cade2e5b767c0232d6918764f901d8f8bbd06bb3b6c629c6f290f2b1e6f1"
+    },
+    "3.9.0": {
+      "officialHostSha256": "8e955631b1c17a49c16743989f9657ab541246227b97b9ce038e6604cc7d5ebd",
+      "bundleId": "com.autosubs",
+      "packageSha256": "04ad6504781f70ea7a2617ed86348c482dd0360faddd98b70514e7d0db761972",
+      "plistSha256": "14cb9422b0e5d90adcfdbec1b555fd86c58852a5a4fbf71cb37ecc7ace05b15f"
+    },
+    "3.10.0": {
+      "officialHostSha256": "0108f280148056b58d67277afb4692edf8c1623319addc27bbab7f36e41b8dc8",
+      "bundleId": "com.autosubs",
+      "packageSha256": "66a5c607ae1b09076192b048edcc00c2954f7a4365070dc4a18d0c9446738593",
+      "plistSha256": "0e421f56c83bfa58b2c2ef66dc22955c2bcd337d0a06c11bc6270e465d7c18e6"
+    },
+    "3.10.1": {
+      "officialHostSha256": "3e14a2cb8ceda1121ae8eddd6922010c69215ec8b25c548929a3a79cfd0e1f95",
+      "bundleId": "com.autosubs",
+      "packageSha256": "bde31a838228cc037e356c59dad8408c617a98ccbc7a9a12c17e1a38816f9188",
+      "plistSha256": "685974e11462aa07572288086d45c970968fbe7e8104675b1983d1f6b9ab8c3c"
+    },
+    "3.11.0": {
+      "officialHostSha256": "c8e877444e75b036c7811f7df3984d6888314f4828853126b25896166b3df33d",
+      "bundleId": "com.autosubs",
+      "packageSha256": "33722be115951d2247a09838db18bcc0751262de7adf4dc0682d84b74ff824e6",
+      "plistSha256": "863257ead8410c761258784df0a5b7df78a5213608c940a2dcc8377425d3e2e4"
+    }
+  }
+}

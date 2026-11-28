@@ -1,0 +1,121 @@
+{
+  "schema": "opencc.benchmark-mt-windows-binary/1",
+  "platform": "windows-x64",
+  "upstream": {
+    "project": "llama.cpp",
+    "commit": "df18bee11e96557b07aa7b12db0976f3c7ac9165"
+  },
+  "library": {
+    "path": "lib/windows-x64/opencc-benchmark-mt-source.dll",
+    "bytes": 179200,
+    "sha256": "0dba361e2c8559cc79cd64baac98a61152ae03ddd18e3472afbdf6d0c9cd8e6e"
+  },
+  "dependencies": {
+    "cpu": [
+      {
+        "name": "ggml.dll",
+        "bytes": 60928,
+        "sha256": "afe1c8b8dfd85cb13e75c9c2ffa997efb952a840916252e16b4dd210ec38881e"
+      },
+      {
+        "name": "ggml-base.dll",
+        "bytes": 677376,
+        "sha256": "78710d2d34833eb08bfce684321ccd2899f993e4d6b3615168c515e7db32b582"
+      },
+      {
+        "name": "ggml-cpu.dll",
+        "bytes": 1068032,
+        "sha256": "9382618219514f6789a9173a61763ef572cb2aca397444794603cab914e95bb3"
+      },
+      {
+        "name": "llama.dll",
+        "bytes": 2948096,
+        "sha256": "8031a39c6ba155222b7c5418d2b12f271a72639d745a4adacf64b14280688771"
+      },
+      {
+        "name": "llama-common.dll",
+        "bytes": 8644608,
+        "sha256": "077cbbe51310f8fab885f29e1afb3b37db5e343a8aa53101952d016017db3636"
+      }
+    ],
+    "cuda": [
+      {
+        "name": "cublas64_13.dll",
+        "bytes": 51561584,
+        "sha256": "6abcf26071ff69bb01346613f05abac085778efb8a7a9f91e23da478e3938562"
+      },
+      {
+        "name": "cublasLt64_13.dll",
+        "bytes": 480401520,
+        "sha256": "fdcaca4277a72f87607f9804bf845ea8bb77785c97abb74179bdab058028c046"
+      },
+      {
+        "name": "ggml.dll",
+        "bytes": 60928,
+        "sha256": "3ed355c1ab553a0c2ef9ab5fc49e978125b0dda6062f749de814920877293457"
+      },
+      {
+        "name": "ggml-base.dll",
+        "bytes": 677376,
+        "sha256": "8a7b25acc28d65a5699351802698579073313db14100330a06da3588ce0eb178"
+      },
+      {
+        "name": "ggml-cpu.dll",
+        "bytes": 1068032,
+        "sha256": "5b682e193b6fbb550ddc6361f123a87afea5602b7948421c21daec820c8ab67f"
+      },
+      {
+        "name": "ggml-cuda.dll",
+        "bytes": 32882688,
+        "sha256": "91e0c47139ab5442f73f44e84f4fafc53daee45a47cec996e688940ac822175e"
+      },
+      {
+        "name": "llama.dll",
+        "bytes": 2948096,
+        "sha256": "d3c25c2ca6cb2f59bc5f471973848a7c75eba12061bf017eca25b2509d58ee26"
+      },
+      {
+        "name": "llama-common.dll",
+        "bytes": 8644608,
+        "sha256": "4d16b483200741b5735cd36bf8262577b2f7cd6f46fbe19ee5996b26fdd197f5"
+      }
+    ]
+  },
+  "recipes": {
+    "28408723c72caa8c7b09918d9f245924edb5478ce092028b82353a94ace66190": {
+      "path": "recipes/index2b.json",
+      "sha256": "3cd0662249aef2ab8885f49185fbe534bed89bc2ae444b1b178a97c1632a0a13",
+      "recordedRecipeSha256": "28408723c72caa8c7b09918d9f245924edb5478ce092028b82353a94ace66190"
+    },
+    "cd6f25866a4418b0a18c1a8c3cad6e9dfe6f9aeeaf69b5568a382990b5166ff9": {
+      "path": "recipes/index9b.json",
+      "sha256": "87e889c2cf54eda7465847cad7c13a3e6f878984748b3d408bd392278f5ebe15",
+      "recordedRecipeSha256": "cd6f25866a4418b0a18c1a8c3cad6e9dfe6f9aeeaf69b5568a382990b5166ff9"
+    },
+    "89d88f3589fddac2dd7ab9bf4b386d3e6e1641c51683ae19fe24f74b938ae337": {
+      "path": "recipes/hy1.8b.json",
+      "sha256": "7c6c8695174889f04090413f935dedcfe28682bc142382a2c48526129036ee47",
+      "recordedRecipeSha256": "89d88f3589fddac2dd7ab9bf4b386d3e6e1641c51683ae19fe24f74b938ae337"
+    },
+    "5449730c0b4e52dde56674ce784eb9e2ee6f714a962a94be76bd9127d874b20b": {
+      "path": "recipes/hy7b.json",
+      "sha256": "61e0277cd179de69ea05bc6c560588c452669470046584569519087094ff09c3",
+      "recordedRecipeSha256": "5449730c0b4e52dde56674ce784eb9e2ee6f714a962a94be76bd9127d874b20b"
+    },
+    "c75d1e60e7bb4728a94d443c1c9cbec67ab2d6cc0be5fbb619bacf1dbea71def": {
+      "path": "recipes/index9b-photon-source.json",
+      "sha256": "315f7eabb285b0fa65e9f66ced6b5320ddd91e289c5b99a57b64166ad93b5d19",
+      "recordedRecipeSha256": "c75d1e60e7bb4728a94d443c1c9cbec67ab2d6cc0be5fbb619bacf1dbea71def"
+    },
+    "8cb8585e8c6d01defc9b36d4ad0375f4e471a19299ac4514205c5ece54d122cb": {
+      "path": "recipes/tg4b.json",
+      "sha256": "00f27deb64215a08b137c4666e66f335cb142c21cf313aa5db50f48ee04af36e",
+      "recordedRecipeSha256": "8cb8585e8c6d01defc9b36d4ad0375f4e471a19299ac4514205c5ece54d122cb"
+    },
+    "48612bfde2fcf0af6919e92b38dc2e4262ce08cbe674591eff138bb7810202f5": {
+      "path": "recipes/tg12b.json",
+      "sha256": "586260ee35599121be508d0677b9dc7a30e0e55ced8e175ccb7d5795c66d003d",
+      "recordedRecipeSha256": "48612bfde2fcf0af6919e92b38dc2e4262ce08cbe674591eff138bb7810202f5"
+    }
+  }
+}

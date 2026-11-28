@@ -1,0 +1,143 @@
+{
+  "schema": "opencc.companion-source-basis/1",
+  "release": "1.0.0",
+  "members": [
+    {
+      "path": "subtitle-edit-beta14/beta-source/macos/se/Adapter/SeSession.cs",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "beta-source/macos/se/Adapter/SeSession.cs",
+      "bytes": 61348,
+      "sha256": "2a5fa2a01ff8b72b7397c643d6e5e0606b6bcbdb70672b086897173903279234"
+    },
+    {
+      "path": "subtitle-edit-beta14/beta-source/macos/se-backend/Resources/SE/Assemble.mjs",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "beta-source/macos/se-backend/Resources/SE/Assemble.mjs",
+      "bytes": 7463,
+      "sha256": "6d9ed5e2c1dd54a98181685e455dfd7d4880c5c518416a6dbf0bccac91ab5bf8"
+    },
+    {
+      "path": "subtitle-edit-beta14/beta-source/macos/se-backend/Resources/SE/HOSTS.json",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "beta-source/macos/se-backend/Resources/SE/HOSTS.json",
+      "bytes": 3497,
+      "sha256": "8f14d10a79fd53b41286045cf3e94dd8e12d4012921b67b7c5acb0454d5f5c01"
+    },
+    {
+      "path": "subtitle-edit-beta14/beta-source/macos/se-backend/SE51-Patcher/Make-Mac550Beta14Overlay.cjs",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "beta-source/macos/se-backend/SE51-Patcher/Make-Mac550Beta14Overlay.cjs",
+      "bytes": 2903,
+      "sha256": "64cd0c5af50cc5959716b2f6eed7b18840b5d166890d00fa0e0b53dfa87cc628"
+    },
+    {
+      "path": "subtitle-edit-beta14/beta-source/macos/se-backend/SE51-Patcher/Program.cs",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "beta-source/macos/se-backend/SE51-Patcher/Program.cs",
+      "bytes": 15184,
+      "sha256": "d4eaae762ea401e2fea33d4a88ff24a0e10f0c9ce9833c415d575d9f5163fe39"
+    },
+    {
+      "path": "subtitle-edit-beta14/beta-source/windows/installer/Common.ps1",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "beta-source/windows/installer/Common.ps1",
+      "bytes": 13923,
+      "sha256": "1c6f296841e2b117e2c1add896d416ba37d71f619667b6cab2330980cefee3a9"
+    },
+    {
+      "path": "subtitle-edit-beta14/beta-source/windows/installer/Support/adapters/se/SeInstallBridge.5.5.ps1",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "beta-source/windows/installer/Support/adapters/se/SeInstallBridge.5.5.ps1",
+      "bytes": 6641,
+      "sha256": "046f7ed2575aba9636b8be5e1ba5bae3eb7348f542e382294400530231c1b680"
+    },
+    {
+      "path": "subtitle-edit-beta14/beta-source/windows/installer/Support/adapters/se/SeInstallBridge.ps1",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "beta-source/windows/installer/Support/adapters/se/SeInstallBridge.ps1",
+      "bytes": 5215,
+      "sha256": "967a93f3bf27f10b3d2de373897940ce56dc08f0398bacc54fcceb61cfb56f04"
+    },
+    {
+      "path": "subtitle-edit-beta14/beta-source/windows/se/OpenCC.SE.Adapter/SeSession.cs",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "beta-source/windows/se/OpenCC.SE.Adapter/SeSession.cs",
+      "bytes": 62203,
+      "sha256": "09377f1f97332dcf72ba4c0d42fc7558f4342faf88db135c92dd78cabc95011c"
+    },
+    {
+      "path": "subtitle-edit-beta14/beta-source/windows/se-native-tools/SE51-Patcher/Program.cs",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "beta-source/windows/se-native-tools/SE51-Patcher/Program.cs",
+      "bytes": 16136,
+      "sha256": "6f8481dee1a9dc3f560110c68fbfa6d87e2fe4544020574af33afdfe47d4aa94"
+    },
+    {
+      "path": "subtitle-edit-beta14/Installer.beta-base.m",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "Installer.beta-base.m",
+      "bytes": 32084,
+      "sha256": "0f02350aa827b9a3d2b86edf93dad19f20b42d5e6669a6db1e5387f87815a779"
+    },
+    {
+      "path": "subtitle-edit-beta14/Installer.m",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "Installer.m",
+      "bytes": 32124,
+      "sha256": "8d442ea0375fe4eb13166444b5e2a5e136dd753a4b9552c33e408e8461699d80",
+      "stagedSha256": "27afcdd4b6119158f083effa518c6ec6d0bb89a4ffa0c59e28b608b930610d5a",
+      "stagedBytes": 32067,
+      "stagingReason": "OpenCC is the sole product name; internal host compatibility and app-local runtime are retained."
+    },
+    {
+      "path": "subtitle-edit-beta14/Read-MacReleaseVersion.py",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "Read-MacReleaseVersion.py",
+      "bytes": 1556,
+      "sha256": "7fb895c7ed3883197797bafcef492f62ceb0234378de87d9aa53696af43017ab"
+    },
+    {
+      "path": "subtitle-edit-beta14/RELEASE-NOTES.md",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "RELEASE-NOTES.md",
+      "bytes": 1293,
+      "sha256": "400a9788fe995be57c1a015cdae47d4847f4d0397c29aec4872052c292c20783"
+    },
+    {
+      "path": "subtitle-edit-beta14/tauri.conf.json",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "tauri.conf.json",
+      "bytes": 431,
+      "sha256": "fb4b809ae0b2f975b5dc9a05331bb403b56ebcf18484d8ca4397dc3beaf06b55"
+    },
+    {
+      "path": "subtitle-edit-beta14/WindowsNormalSetupEnglish.nsi",
+      "originalArchiveSha256": "3c53128c479dd449db478edf4b970bd58aade3a4bf96c6b525a33b36e5078af4",
+      "originalMember": "WindowsNormalSetupEnglish.nsi",
+      "bytes": 13695,
+      "sha256": "6ddcc8102a0712a49f074a278b85dd13bd8b53dae9f3189a896f795889947ef8",
+      "stagedSha256": "89978554ede5d276d27de0ecb888d00b974236e053182a784d31e4b8e8b21d46",
+      "stagedBytes": 13638,
+      "stagingReason": "OpenCC is the sole product name; internal host compatibility and app-local runtime are retained."
+    }
+  ],
+  "sanitizedPolicies": [
+    {
+      "source": "buzz-windows/windows/shared/ui/src/shared-policy.mjs",
+      "destination": "integrations/buzz/window/buzz-windows/windows/shared/ui/src/shared-policy.mjs",
+      "originalSha256": "9e492f4b5cd25f14a887859ed390d829f348b81013f031bf71ee131f5df9f20d",
+      "stagedSha256": "ffccec5ed341bb91839813a08c612b5c50cfbe9b7ccacb23342ae1851824d425",
+      "change": "Use the verified policy with internal provenance paths replaced by digests."
+    },
+    {
+      "source": "buzz-macos/macos/shared/ui/src/shared-policy.mjs",
+      "destination": "integrations/buzz/window/buzz-macos/macos/shared/ui/src/shared-policy.mjs",
+      "originalSha256": "9e492f4b5cd25f14a887859ed390d829f348b81013f031bf71ee131f5df9f20d",
+      "stagedSha256": "ffccec5ed341bb91839813a08c612b5c50cfbe9b7ccacb23342ae1851824d425",
+      "change": "Use the verified policy with internal provenance paths replaced by digests."
+    }
+  ],
+  "stagedRevisions": [
+    "OpenCC single product name"
+  ]
+}

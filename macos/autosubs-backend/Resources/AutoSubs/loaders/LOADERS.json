@@ -1,0 +1,62 @@
+{
+  "schema": "OpenCC.MacAutoSubsLoaders/1",
+  "originalSourceSha256": "8073002cd0169124f0f06e0dd7264de1597e4f77b25ba5db1c63731afad1c572",
+  "templateSha256": "89bb3078cc086093554a79def7d4a6cf63174b3c7b825580da6152acaff53a64",
+  "files": [
+    {
+      "version": "3.8.0",
+      "path": "3.8.0/libOpenCCLoader.dylib",
+      "bytes": 97856,
+      "sha256": "e6736a395874101307fd464ad07bed19ca6955e2ceb46cb52340e8dfa0fb508d",
+      "bundleId": "com.autosubs",
+      "releaseGuard": "3.8.0",
+      "architecture": "arm64",
+      "officialHostSha256": "3ecd7472dbe8bf3b3921ff5a414689785d1aa09f26e2fd011c81f1c5f161cb03",
+      "sourceSha256": "159f0793ad309b236afcb764004d362c4aefe7e031f63607f3fe84c164ae32a6"
+    },
+    {
+      "version": "3.9.0",
+      "path": "3.9.0/libOpenCCLoader.dylib",
+      "bytes": 97856,
+      "sha256": "17fb5aed5c9429131b1146cb1761b73fbd8f29ed0d91b1253b68ce96076065f2",
+      "bundleId": "com.autosubs",
+      "releaseGuard": "3.9.0",
+      "architecture": "arm64",
+      "officialHostSha256": "8e955631b1c17a49c16743989f9657ab541246227b97b9ce038e6604cc7d5ebd",
+      "sourceSha256": "4b2eb713a865d4f323409cf498e6dcf6b7021c99e714cc971ad3e6b80f73b360"
+    },
+    {
+      "version": "3.10.0",
+      "path": "3.10.0/libOpenCCLoader.dylib",
+      "bytes": 97856,
+      "sha256": "86c1496544be97f814a96fa781a68a0506557085e01b305c78e66a37f34792cd",
+      "bundleId": "com.autosubs",
+      "releaseGuard": "3.10.0",
+      "architecture": "arm64",
+      "officialHostSha256": "0108f280148056b58d67277afb4692edf8c1623319addc27bbab7f36e41b8dc8",
+      "sourceSha256": "938ad1ca1357a95c93ec744329c5743646bccda0e2b1ca59a4f0a4689e664ac9"
+    },
+    {
+      "version": "3.10.1",
+      "path": "3.10.1/libOpenCCLoader.dylib",
+      "bytes": 97856,
+      "sha256": "90cc41ae8fcae5eb576078dc43875108fa8a68645d1fbe4bfebc256fe0ad7a81",
+      "bundleId": "com.autosubs",
+      "releaseGuard": "3.10.1",
+      "architecture": "arm64",
+      "officialHostSha256": "3e14a2cb8ceda1121ae8eddd6922010c69215ec8b25c548929a3a79cfd0e1f95",
+      "sourceSha256": "3c712c912ec743e73f8268d5a298e0c9c0ecf9b2b9e0132b8f4f9efd84e975d8"
+    },
+    {
+      "version": "3.11.0",
+      "path": "3.11.0/libOpenCCLoader.dylib",
+      "bytes": 97856,
+      "sha256": "30dccd41d9cb5f8fa2a79cbedf9c173f7e236c2a912defd51f209c4071597cce",
+      "bundleId": "com.autosubs",
+      "releaseGuard": "3.11.0",
+      "architecture": "arm64",
+      "officialHostSha256": "c8e877444e75b036c7811f7df3984d6888314f4828853126b25896166b3df33d",
+      "sourceSha256": "93b631b7cc3a77d7e9e976c31413c06b7b8fb4f51564ef7c8e267029b1df028f"
+    }
+  ]
+}

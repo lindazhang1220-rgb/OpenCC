@@ -1,0 +1,92 @@
+{
+  "schema": "opencc.benchmark-mt-binary/1",
+  "platform": "macos-arm64",
+  "upstream": {
+    "project": "llama.cpp",
+    "commit": "df18bee11e96557b07aa7b12db0976f3c7ac9165",
+    "archiveSha256": "f16165d51515e4c495bee4042093174991da729c1f980e85eb07c8e6712e91e8"
+  },
+  "library": {
+    "path": "lib/macos-arm64/libbenchmark-mt-source.dylib",
+    "sha256": "bec39f27f5b8d127e79e3eb47e4ed59f487b6e6efff69041ea88cffdcd3c6ea9",
+    "bytes": 190912
+  },
+  "linkedLibraries": [
+    {
+      "name": "libggml-base.0.dylib",
+      "sha256": "bb9e7c5ef3cfb72edef95364342fe8982228f3d41fb351c2400e63b9761c38c1",
+      "bytes": 753752
+    },
+    {
+      "name": "libggml-cpu.0.dylib",
+      "sha256": "0baf280a73254935e0e51d23a998eae8b7a7d953b2380628a8113ef2f2cef7e1",
+      "bytes": 1007200
+    },
+    {
+      "name": "libggml-blas.0.dylib",
+      "sha256": "d1803b4f17f79d0d5d9f91905483d3e409a4e9d48cec0eb0b781d742e26637ab",
+      "bytes": 58776
+    },
+    {
+      "name": "libggml-metal.0.dylib",
+      "sha256": "d075a2b11aac14a57513aa9c28863895709f49cbec216c78d5b621fac0db3992",
+      "bytes": 5538136
+    },
+    {
+      "name": "libggml.0.dylib",
+      "sha256": "06aab77f7edf060208974a72053949548b5f425c8326ae12042bd495af4ca72c",
+      "bytes": 60096
+    },
+    {
+      "name": "libllama.0.dylib",
+      "sha256": "ef184838217521db3a173c4ee2c10ab64adc586719f7cba98c6de68481bf4261",
+      "bytes": 3577184
+    },
+    {
+      "name": "libllama-common.0.dylib",
+      "sha256": "3b9626cc7e1afca3078048044a428746833057cade803bd1163278708dcf3f01",
+      "bytes": 5162296
+    }
+  ],
+  "recipes": {
+    "index2b": {
+      "path": "recipes/metal/index2b.json",
+      "sha256": "5124a6665ce97427ac66fa25de52fd59dc52ba7e6e72ecf9d2a92e59c3e829dd",
+      "recordedRecipeSha256": "28408723c72caa8c7b09918d9f245924edb5478ce092028b82353a94ace66190"
+    },
+    "index9b": {
+      "path": "recipes/metal/index9b.json",
+      "sha256": "2b6c290834e4656d1f4031912ebffa89e8f46cfda86c690a716f776454f9ca20",
+      "recordedRecipeSha256": "cd6f25866a4418b0a18c1a8c3cad6e9dfe6f9aeeaf69b5568a382990b5166ff9",
+      "referenceTokenizerPromptSha256": "1f7f5f9077e1acfc48e69529a7ab1b0f0dd35b7f1df94aee8ddab510b147ea98",
+      "referenceTokenizerPromptSource": "Earlier replay of the same upstream input, recipe, weights, tokens and matching output"
+    },
+    "hy1.8b": {
+      "path": "recipes/metal/hy1.8b.json",
+      "sha256": "89d88f3589fddac2dd7ab9bf4b386d3e6e1641c51683ae19fe24f74b938ae337",
+      "recordedRecipeSha256": "89d88f3589fddac2dd7ab9bf4b386d3e6e1641c51683ae19fe24f74b938ae337"
+    },
+    "hy7b": {
+      "path": "recipes/metal/hy7b.json",
+      "sha256": "372d63f4a0bc9d30ebd516dc2d3537d7b7101161c43a415bd097de9e55a54b15",
+      "recordedRecipeSha256": "372d63f4a0bc9d30ebd516dc2d3537d7b7101161c43a415bd097de9e55a54b15"
+    },
+    "tg4b": {
+      "path": "recipes/metal/tg4b.json",
+      "sha256": "8cb8585e8c6d01defc9b36d4ad0375f4e471a19299ac4514205c5ece54d122cb",
+      "recordedRecipeSha256": "8cb8585e8c6d01defc9b36d4ad0375f4e471a19299ac4514205c5ece54d122cb"
+    },
+    "tg12b": {
+      "path": "recipes/metal/tg12b.json",
+      "sha256": "48612bfde2fcf0af6919e92b38dc2e4262ce08cbe674591eff138bb7810202f5",
+      "recordedRecipeSha256": "48612bfde2fcf0af6919e92b38dc2e4262ce08cbe674591eff138bb7810202f5"
+    }
+  },
+  "recordedBridgeSha256": "ddbeb3e4192ff70d77ab4a9c06f1cf6c181c5c7de500b379de9f5122168d4a35",
+  "bridgeRelocation": {
+    "matchedFileBackedSections": 9,
+    "textSha256": "84a77fcf67d6a232c899676452f17e32fb1f35974db8215604dcb3696ecf7b85",
+    "installName": "@rpath/libbenchmark-mt-source.dylib",
+    "runpath": "@loader_path"
+  }
+}

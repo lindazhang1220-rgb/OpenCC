@@ -1,0 +1,34 @@
+{
+  "en": {
+    "cancel": "Cancel",
+    "settings": "Settings"
+  },
+  "de": {
+    "cancel": "Abbrechen",
+    "settings": "Einstellungen"
+  },
+  "es": {
+    "cancel": "Cancelar",
+    "settings": "Ajustes"
+  },
+  "fr": {
+    "cancel": "Annuler",
+    "settings": "Paramètres"
+  },
+  "ja": {
+    "cancel": "キャンセル",
+    "settings": "設定"
+  },
+  "ko": {
+    "cancel": "취소",
+    "settings": "설정"
+  },
+  "zh": {
+    "cancel": "取消",
+    "settings": "设置"
+  },
+  "ru": {
+    "cancel": "Отмена",
+    "settings": "Настройки"
+  }
+}
