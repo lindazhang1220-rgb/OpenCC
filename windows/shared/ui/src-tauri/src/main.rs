@@ -1,7 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 use std::{ffi::c_void, ptr};
-use tauri::{Emitter, State};
+use tauri::{Emitter, Manager, State};
 mod bridge;
+mod buzz_host;
 mod native_media_choice;
 mod native_media_focus;
 mod audio;
@@ -56,7 +57,7 @@ fn get_source_context(context: State<'_,SourceContext>) -> Option<serde_json::Va
 
 #[tauri::command]
 async fn choose_input_media(window:tauri::WebviewWindow,bridge:State<'_,BridgeState>,context:State<'_,SourceContext>,title:String,operation_id:Option<String>)->Result<serde_json::Value,String>{
-    if context.0.snapshot().as_ref().and_then(|v|v.get("source")).and_then(serde_json::Value::as_str).is_none_or(|v|!matches!(v,"Subtitle Edit"|"AutoSubs")){return Err("Media selection is not available for this host".into());}
+    if context.0.snapshot().as_ref().and_then(|v|v.get("source")).and_then(serde_json::Value::as_str).is_none_or(|v|!matches!(v,"Subtitle Edit"|"AutoSubs"|"Buzz")){return Err("Media selection is not available for this host".into());}
     if context.0.snapshot().as_ref().and_then(|v|v.get("source")).and_then(serde_json::Value::as_str)==Some("AutoSubs"){
         let channel=bridge.0.clone().ok_or("host bridge unavailable")?;let operation=operation_id.ok_or("Native media choice operation is missing")?;
         return native_media_focus::choose(window,channel,operation,title).await;
@@ -182,7 +183,8 @@ async fn cancel_generation(manager:State<'_,WorkerManager>,request_id:String)->R
     let worker=manager.0.clone();tauri::async_runtime::spawn_blocking(move||worker.cancel(request_id)).await.map_err(|_|"取消任务失败".to_string())?
 }
 #[tauri::command]
-async fn start_text_translation(app:tauri::AppHandle,manager:State<'_,WorkerManager>,request_id:String,options:serde_json::Value,cues:serde_json::Value)->Result<(),String>{
+async fn start_text_translation(app:tauri::AppHandle,manager:State<'_,WorkerManager>,buzz_source:State<'_,SourceContext>,request_id:String,options:serde_json::Value,cues:serde_json::Value)->Result<(),String>{
+    if buzz_source.0.snapshot().as_ref().is_some_and(|source|source["source"]=="Buzz"){return Err("Buzz only accepts new file tasks".into());}
     let worker=manager.0.clone();tauri::async_runtime::spawn_blocking(move||worker.translate(app,request_id,options,cues)).await.map_err(|_|"翻译任务启动失败".to_string())?
 }
 #[tauri::command]
@@ -224,10 +226,48 @@ fn main() {
             }
         }
     }
+    let buzz=match buzz_host::read_launch(){
+        Some(Ok(launch))=>Some(launch),
+        Some(Err(error))=>{eprintln!("OpenCC could not connect to Buzz: {error}");return;},
+        None=>None,
+    };
+    let is_buzz=buzz.is_some();
+    let (context,bridge)=if let Some((context,bridge))=buzz{
+        (Some(context),Some(bridge))
+    }else{
+        read_native_host()
+    };
+    build_application(context,bridge,is_buzz);
+}
+
+fn read_native_host()->(Option<serde_json::Value>,Option<std::sync::Arc<bridge::HostBridge>>){
+
     let (context,handles)=read_launch();
     let session=context.as_ref().and_then(|v|v.get("sessionId")).and_then(serde_json::Value::as_str).filter(|s|!s.is_empty()&&s.len()<=128).map(str::to_owned);
     let bridge=match (handles,session){(Some((r,w)),Some(s))=>Some(unsafe{bridge::HostBridge::from_handles(r,w,s)}),(Some((r,w)),None)=>{unsafe{CloseHandle(r as _);CloseHandle(w as _);}None},_=>None};
+    (context,bridge)
+}
+
+fn build_application(context:Option<serde_json::Value>,bridge:Option<std::sync::Arc<bridge::HostBridge>>,is_buzz:bool){
+    let closing_bridge=if is_buzz{bridge.clone()}else{None};
     tauri::Builder::default().manage(SourceContext(std::sync::Arc::new(current_media::SourceState::new(context)))).manage(BridgeState(bridge)).manage(WorkerManager(std::sync::Arc::new(worker::WorkerState::default()))).manage(UrlMediaManager(std::sync::Arc::new(url_media::State::default())))
+        .setup(move|app|{
+            if let Some(channel)=closing_bridge{
+                if let Some(window)=app.get_webview_window("main"){window.set_title("OpenCC")?;}
+                let handle=app.handle().clone();
+                channel.on_close(Box::new(move||handle.exit(0)));
+            }
+            Ok(())
+        })
+        .on_window_event(move |_, event| {
+            if is_buzz {
+                match event {
+                    tauri::WindowEvent::CloseRequested { .. } => eprintln!("OpenCC Buzz window: close requested"),
+                    tauri::WindowEvent::Destroyed => eprintln!("OpenCC Buzz window: destroyed"),
+                    _ => {}
+                }
+            }
+        })
         .invoke_handler(tauri::generate_handler![get_source_context,choose_input_media,host_request,get_runtime_status,resource_sources,fetch_url_media,cancel_url_media,release_url_media,start_generation,start_text_translation,cancel_generation,retry_generation,record_apply,record_cancel,record_state_probe,verify_prepared,verify_direct,verify_last_direct,release_media,save_result_srt,ensure_media_tool,release_media_tool,cancel_media_tool,record_start])
         .run(tauri::generate_context!()).expect("OpenCC prototype failed");
 }

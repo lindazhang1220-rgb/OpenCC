@@ -1,5 +1,6 @@
 import {uiMessage} from './ui-message.mjs';
 export function hostName(source) {
+  if (source === 'Buzz') return 'Buzz';
   return source === 'AutoSubs' ? 'AutoSubs' : source === 'Subtitle Edit' ? 'Subtitle Edit' : '宿主应用';
 }
 
@@ -18,14 +19,15 @@ export function hostErrorDetail(reply) {
 }
 
 export function describeApply(source, reply, operationId, target=null) {
-  const identityValid=['Subtitle Edit','AutoSubs'].includes(source) && typeof operationId==='string' && operationId.length>0 && reply?.payload?.operationId===operationId;
+  const identityValid=['Subtitle Edit','AutoSubs','Buzz'].includes(source) && typeof operationId==='string' && operationId.length>0 && reply?.payload?.operationId===operationId;
   const currentDocument=source==='Subtitle Edit'&&target==='current-new-document';
   const currentVerified=currentDocument&&['ok','unknown'].includes(reply?.status)&&identityValid&&reply.payload.status==='applied'&&reply.payload.displayed===true&&reply.payload.persisted===false&&reply.payload.saveAsRequired===true&&reply.payload.undoAvailable===true&&typeof reply.payload.afterRevision==='string'&&!!reply.payload.afterRevision&&typeof reply.payload.afterDocumentId==='string'&&!!reply.payload.afterDocumentId;
-  const displayed=currentDocument?currentVerified?true:null:identityValid && typeof reply?.payload?.displayed==='boolean' ? reply.payload.displayed : null;
+  const buzzSaved=source==='Buzz'&&target==='new-document'&&identityValid&&reply.status==='ok'&&reply.payload.status==='applied'&&reply.payload.displayed===true&&reply.payload.persisted===true&&typeof reply.payload.afterDocumentId==='string'&&Boolean(reply.payload.afterDocumentId);
+  const displayed=source==='Buzz'?buzzSaved?true:null:currentDocument?currentVerified?true:null:identityValid && typeof reply?.payload?.displayed==='boolean' ? reply.payload.displayed : null;
   const persisted=identityValid && typeof reply?.payload?.persisted==='boolean' ? reply.payload.persisted : null;
   const status=reply?.status==='ok'?'ok':reply?.status==='conflict'?'conflict':'unknown';
   const seIdentity=source==='Subtitle Edit' && identityValid && reply?.payload?.status==='applied';
-  const saved=status==='ok'&&displayed===true&&persisted===true&&(source!=='Subtitle Edit'||seIdentity);
+  const saved=status==='ok'&&displayed===true&&persisted===true&&(source!=='Subtitle Edit'||seIdentity)&&(source!=='Buzz'||reply.payload.status==='applied');
   const shownUnsaved=status==='unknown'&&seIdentity&&displayed===true&&persisted===false;
   let message='结果已生成，送回状态需要核实。';
   if(status==='conflict') message='来源已变化，结果未覆盖原文档。';

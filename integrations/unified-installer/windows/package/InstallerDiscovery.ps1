@@ -156,14 +156,19 @@ function Get-OpenCCApplications([string]$InstallRoot,[string[]]$PreviouslyRunnin
 function Write-OpenCCDiscovery([string]$Path,[string]$InstallRoot){
   $result=Get-OpenCCApplications $InstallRoot
   $detectedBuzz=@(Get-OpenCCBuzzInstallations -IncludeUnsupported)
-  $buzz=@($detectedBuzz|Where-Object compatible)
+  $buzz=@($detectedBuzz|Where-Object compatible|Sort-Object @{Expression={$_.version -ceq '1.4.5'};Descending=$true},path)
   $record=Get-OpenCCInstallationJournal $InstallRoot
   $buzzOwned=$null -ne $record -and $record.buzzConnection -eq $true
+  $stockAvailable=$buzz.Count -gt 0 -and $buzz[0].version -ceq '1.4.5' -and !$record.stockBuzz
   Add-Member -InputObject $result -NotePropertyName buzz -NotePropertyValue $buzz
   $ready=@($result.applications|Where-Object {$_.supported -and !$_.owned -and $_.version -cne '5.5.0-beta14'}).Count
   $preview=@($result.applications|Where-Object {$_.supported -and !$_.owned -and $_.version -ceq '5.5.0-beta14'}).Count
   $owned=@($result.applications|Where-Object owned).Count
-  $lines=@('[Hosts]','Count=3',('Ready='+$ready),('PreviewReady='+$preview),('Owned='+($owned+[int]$buzzOwned)),('BuzzReady='+$buzz.Count))
+  $canAppend=$null -ne $record -and $record.status -eq 'installed' -and !$record.pendingHostAppend -and $record.stockBuzz.status -ne 'pending' -and
+    @($record.hostTransactions|Where-Object status -ne 'committed').Count -eq 0
+  $lines=@('[Hosts]','Count=3',('Ready='+$ready),('PreviewReady='+$preview),('Owned='+($owned+[int]$buzzOwned)),
+    ('BuzzReady='+$(if(!$buzzOwned -or $stockAvailable){$buzz.Count}else{0})),('AppendBlocked='+[int]($null -ne $record -and !$canAppend)),
+    ('ModelCache='+$(if($record){$record.modelCache}else{''})))
   $hosts=@(@{kind='AutoSubs';label='AutoSubs'},@{kind='SubtitleEdit';label='Subtitle Edit'})
   for($i=0;$i -lt $hosts.Count;$i++){
     $hostEntry=$hosts[$i]
@@ -184,7 +189,12 @@ function Write-OpenCCDiscovery([string]$Path,[string]$InstallRoot){
     $lines+=('Label'+$i+'='+$label+' -- '+$summary)
   }
   $lines+=if($buzz.Count){
-    'Label2=Buzz '+$buzz[0].version+' -- '+$(if($buzzOwned){'OpenCC connection installed.'}else{'Ready to connect.'})
+    'Label2=Buzz '+$buzz[0].version+' -- '+$(
+      if($record.stockBuzz.status -eq 'pending'){'Toolbar setup needs Repair.'}
+      elseif($record.stockBuzz.status -eq 'committed' -and $buzz[0].version -ceq '1.4.5'){'OpenCC is available in the Buzz toolbar.'}
+      elseif($stockAvailable){'Ready to add OpenCC to the Buzz toolbar.'}
+      elseif($buzzOwned){'OpenCC connection installed.'}
+      else{'Ready to connect.'})
   }elseif($detectedBuzz.Count){
     'Label2=Buzz '+$detectedBuzz[0].version+' -- Found. OpenCC supports Buzz 1.4.2-1.4.5.'
   }else{'Label2=Buzz 1.4.2-1.4.5 -- Not detected on this computer.'}
@@ -198,7 +208,11 @@ function Resolve-OpenCCApplications([string]$Path,[string]$InstallRoot,[string]$
     throw 'The application list is stale. Return and click Rescan.'
   }
   if($Action -eq 'install'){
-    if(Get-OpenCCInstallationJournal $InstallRoot){throw 'This plugin location is already in use. Choose Repair, Uninstall, or a new plugin location.'}
+    $owned=Get-OpenCCInstallationJournal $InstallRoot
+    if($owned -and ($owned.status -ne 'installed' -or $owned.pendingHostAppend -or $owned.stockBuzz.status -eq 'pending' -or
+       @($owned.hostTransactions|Where-Object status -ne 'committed').Count)){
+      throw 'This installation needs attention. Use Repair or Uninstall before adding applications.'
+    }
     if($SkipNative){if(!$AllowEmpty){throw 'Choose one or more integrations.'};return}
     $formerly=@($displayed.applications|Where-Object {$_.supported -and !$_.owned -and ($IncludePreview -or $_.version -cne '5.5.0-beta14')})
     $previouslyRunningSubtitleEdit=@($formerly|Where-Object {$_.kind -eq 'SubtitleEdit' -and $_.origin -eq 'Running application'}|ForEach-Object path)

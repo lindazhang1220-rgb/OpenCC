@@ -47,6 +47,7 @@ Var BuzzReady
 Var BuzzStartButton
 Var IncludeBeta
 Var OwnedCount
+Var AppendBlocked
 Var CachedSetup
 Var NativePowerShell
 Var OperationStartedTick
@@ -70,7 +71,6 @@ Function .onInit
   ReadRegStr $0 HKCU "Software\OpenCC\Plugin" "InstallRoot"
   ${If} $0 != ""
     StrCpy $InstallRoot $0
-    StrCpy $Action "Repair"
   ${EndIf}
   InitPluginsDir
   SetOutPath "$PLUGINSDIR\Discovery"
@@ -142,7 +142,7 @@ Function UpdateActionButton
   ${NSD_SetText} $0 "&$Action"
   ${If} $Action == "Install"
     Call CountNativeTargets
-    ${If} $OwnedCount > 0
+    ${If} $AppendBlocked == 1
       EnableWindow $0 0
     ${ElseIf} $1 == 0
       EnableWindow $0 0
@@ -160,10 +160,12 @@ FunctionEnd
 Function ShowApplicationScope
   Call UpdateActionButton
   ${If} $Action == "Install"
-    ${If} $OwnedCount > 0
-      ${NSD_SetText} $Status "This location has an installation record. Choose Repair to recover an interrupted copy, or Uninstall."
+    ${If} $AppendBlocked == 1
+      ${NSD_SetText} $Status "This installation needs attention. Choose Repair or Uninstall."
     ${ElseIf} $1 == 0
       ${NSD_SetText} $Status "Install a supported app separately, then click Rescan."
+    ${ElseIf} $OwnedCount > 0
+      ${NSD_SetText} $Status "Ready to add OpenCC to $1 new locations. Existing integrations and the model cache are retained."
     ${Else}
       ${NSD_SetText} $Status "Ready to add OpenCC to $1 compatible locations. Close those apps first."
     ${EndIf}
@@ -179,6 +181,7 @@ Function ScanApplications
   StrCpy $PreviewReadyCount 0
   StrCpy $BuzzReady 0
   StrCpy $OwnedCount 0
+  StrCpy $AppendBlocked 0
   StrCpy $DiscoveryRoot ""
   Call UpdateActionButton
   ${NSD_SetText} $Status "Scanning registered applications, shortcuts and standard folders..."
@@ -197,6 +200,11 @@ Function ScanApplications
     ReadINIStr $PreviewReadyCount "$PLUGINSDIR\discovered.ini" "Hosts" "PreviewReady"
     ReadINIStr $BuzzReady "$PLUGINSDIR\discovered.ini" "Hosts" "BuzzReady"
     ReadINIStr $OwnedCount "$PLUGINSDIR\discovered.ini" "Hosts" "Owned"
+    ReadINIStr $AppendBlocked "$PLUGINSDIR\discovered.ini" "Hosts" "AppendBlocked"
+    ReadINIStr $2 "$PLUGINSDIR\discovered.ini" "Hosts" "ModelCache"
+    ${If} $2 != ""
+      ${NSD_SetText} $CacheEdit $2
+    ${EndIf}
     StrCpy $DiscoveryRoot $InstallRoot
     StrCpy $3 0
     ${DoWhile} $3 < $HostCount
@@ -258,6 +266,11 @@ Function ChoicesLeave
   WriteINIStr "$PLUGINSDIR\choices.ini" "Settings" "InstallBuzz" "$InstallBuzz"
   WriteINIStr "$PLUGINSDIR\choices.ini" "Settings" "IncludeBeta" "$IncludeBeta"
   Call CountNativeTargets
+  ${If} $Action == "Install"
+  ${AndIf} $AppendBlocked == 1
+    MessageBox MB_OK|MB_ICONEXCLAMATION "This installation needs attention. Choose Repair or Uninstall."
+    Abort
+  ${EndIf}
   ${If} $Action == "Install"
   ${AndIf} $1 == 0
     MessageBox MB_OK|MB_ICONEXCLAMATION "No compatible installed apps were found. Install one separately, then click Rescan."

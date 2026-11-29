@@ -73,6 +73,7 @@ export function App() {
   const [saveFormatWarning, setSaveFormatWarning] = useState([]);
   const [autoApply, setAutoApply] = useState(true),[heldResult, setHeldResult] = useState(null);
   const [outputChoice, setOutputChoice] = useState('output');
+  const isBuzz = context?.source === 'Buzz';
   const canChooseOutput = !!context && (mode === 'existing' || settings.translate);
   const requestedOutput = singleTrackChoice(canChooseOutput ? outputChoice : null);
   const safeExistingAuto = context?.source === 'Subtitle Edit' && hostSnapshot?.capabilities?.safeAutoTranslate === true
@@ -202,6 +203,7 @@ export function App() {
     setStatus(observation.presentation);return {current,observation};
   }
   async function sendHeld(item, target, automatic = false) {
+    if (isBuzz && (automatic || target !== 'new-document')) return;
     if (!item || item.alignmentError || item.applied || singleTrackChoice(item.choice) !== item.choice || !item.variants[item.choice]) return;
     if (!busy || progressRun.current?.requestId !== item.requestId) beginProgress(item.requestId, 'apply');
     setBusy(true);setStatus('正在核对结果与宿主…');
@@ -212,7 +214,7 @@ export function App() {
         const query = await invoke('host_request', { action: 'query-apply', payload: { targetOperationId: current.operationId, sourceSessionId: current.sourceSessionId } });
         const state = queryApplyState(query, current.operationId);
         if (state === 'applied') {
-          if(current.target==='current-new-document'){await acceptApply(current,{status:query.status,payload:query.payload.receipt??query.payload.reply?.payload});return;}
+          if(current.target==='current-new-document'||isBuzz){await acceptApply(current,{status:query.status,payload:query.payload.receipt??query.payload.reply?.payload});return;}
           current = { ...current, applied: true };setHeldResult(current);setStatus('此前已送回，无需重复创建。');return;
         }
         if (state !== 'not_found') throw Error(state === 'in_progress' ? '上次送回仍在进行' : `上次送回状态未知，请保留结果并核实宿主${hostErrorDetail(query) ? `。原因：${hostErrorDetail(query)}` : ''}`);
@@ -246,7 +248,7 @@ export function App() {
           payload = { target: 'translate', scope: current.scope, ...(context.source === 'Subtitle Edit' && automatic ? { automatic: true } : {}), ...(context.source === 'AutoSubs' && current.scope === 'selected' ? { selectedIndices: [...source.selectedIndices] } : {}), documentId: source.documentId, documentRevision: source.documentRevision, sourceLanguage: current.options.sourceLanguage, targetLanguage: current.choice === 'source' ? current.options.sourceLanguage : current.options.targetLanguage, changes, resultDigest: await documentDigest(changes) };
         } else {
           const transcript = current.variants[current.choice];
-          payload = { target, documentId: source.documentId, documentRevision: source.documentRevision, transcript, resultDigest: await documentDigest(transcript), sourceMediaPath: source.visible.media.filePath, ...(current.preparedAudio ? { preparedAudio: current.preparedAudio } : {}) };
+          payload = { target, documentId: source.documentId, documentRevision: source.documentRevision, transcript, resultDigest: await documentDigest(transcript), sourceMediaPath: source.visible.media.filePath, ...(isBuzz ? { outputTranslated: current.translated === true && current.choice !== 'source' } : {}), ...(current.preparedAudio ? { preparedAudio: current.preparedAudio } : {}) };
         }
         current = { ...current, target, payload };
       }
@@ -270,7 +272,7 @@ export function App() {
         if (latest.status !== 'ok' || latest.payload?.documentId !== source.documentId || latest.payload?.documentRevision !== source.documentRevision) throw Error('准备期间来源已变化');
         current = { ...current, payload: { ...current.payload, mediaTool } };
       }
-      if (context?.source === 'AutoSubs' && current.kind !== 'translate') {
+      if (['AutoSubs', 'Buzz'].includes(context?.source) && current.kind !== 'translate') {
         if (current.preparedAudio) await invoke('verify_prepared', { prepared: current.preparedAudio });else
         await invoke('verify_direct', { identity: current.variants[current.choice].inputIdentity });
       }
@@ -297,7 +299,7 @@ export function App() {
     try {
       const reply = await invoke('host_request', { action: 'query-apply', payload: { targetOperationId: item.operationId, sourceSessionId: item.sourceSessionId } });
       const state = queryApplyState(reply, item.operationId);
-      if (state === 'applied') {if(item.target==='current-new-document')await acceptApply(item,{status:reply.status,payload:reply.payload.receipt??reply.payload.reply?.payload});else{setHeldResult({ ...item, applied: true });setStatus('此前已送回，无需重复创建。');}} else
+      if (state === 'applied') {if(item.target==='current-new-document'||isBuzz)await acceptApply(item,{status:reply.status,payload:reply.payload.receipt??reply.payload.reply?.payload});else{setHeldResult({ ...item, applied: true });setStatus('此前已送回，无需重复创建。');}} else
       if (state === 'not_found') {setHeldResult({ ...item, attempted: false, operationId: newId(), payload: null, target: null });setStatus('确认未送回，可重新选择结果与目标。');} else
       setStatus(state === 'in_progress' ? '上次送回仍在进行，结果已保留。' : `上次送回状态未知，结果已保留。${hostErrorDetail(reply) ? ` 原因：${hostErrorDetail(reply)}` : ''}`);
     } catch {setStatus('无法核实上次送回，结果已保留。');} finally {setBusy(false);}
@@ -382,7 +384,7 @@ export function App() {
     }
   }
   async function chooseMediaInput(){
-    if(busy||pendingMedia||choosingMedia||mediaChoiceActive.current)return;
+    if(busy||pendingMedia||choosingMedia||mediaChoiceActive.current||isBuzz&&heldResult)return;
     // Returning focus from the original picker must not launch a background
     // snapshot while this same choice is reading/associating its media source.
     mediaChoiceActive.current=true;setChoosingMedia(true);
@@ -390,6 +392,24 @@ export function App() {
       if(snapshotRefresh.current)await snapshotRefresh.current;
       const reply=await chooseAndPrepareInputMedia({invoke,state:mediaInput.current,context,title:t('选择媒体文件…'),makeId:newId,windows:runtime?.profiles?.some(p=>p.platform==='windows-x86_64')});
       if(reply.status==='selected'){
+        if (isBuzz) {
+          const current = await invoke('host_request', { action: 'snapshot', payload: {} });
+          if (current.status !== 'ok' || !current.payload) throw Error('无法读取当前来源');
+          const { documentId, documentRevision } = current.payload;
+          const selected = await invoke('host_request', { action: 'select-buzz-media', operationId: newId(),
+            payload: { path: reply.path, documentId, documentRevision } });
+          if (selected.status !== 'ok' || selected.payload.visible?.media?.mode !== 'file') {
+            mediaInput.current.selectedPath = current.payload.visible?.media?.filePath ?? null;
+            throw Error(hostErrorDetail(selected) ?? '无法读取当前来源');
+          }
+          const source = selected.payload;
+          mediaInput.current.selectedPath = source.visible.media.filePath;
+          setChosenMediaPath(source.visible.media.filePath);
+          setHostSnapshot(source);
+          setContext(await invoke('get_source_context'));
+          setStatus('来源状态已刷新。');
+          return;
+        }
         setChosenMediaPath(reply.path);
         if(reply.preparation){
           const ready=reply.preparation;
@@ -601,7 +621,7 @@ export function App() {
       : safeAuto && autoApply;
   const needsManualPreview = heldResult || hasSubmittedGeneration ? !displayedAutoApply : !safeAuto;
   const resultCaps = heldResult && hostSnapshot?.documentId === heldResult.source?.documentId && hostSnapshot?.documentRevision === heldResult.source?.documentRevision ? hostSnapshot.capabilities : null;
-  const sourceChanged = context?.source === 'Subtitle Edit' && resultSourceChanged(heldResult, hostSnapshot);
+  const sourceChanged = ['Subtitle Edit', 'Buzz'].includes(context?.source) && resultSourceChanged(heldResult, hostSnapshot);
   const resultStatus = sourceChanged && status === '结果已生成，请预览并选择送回方式。'
     ? '来源已变化，结果未覆盖原文档。' : status;
   const previewRows = heldResult?.variants[heldResult.choice]?.segments;
@@ -612,6 +632,7 @@ export function App() {
   return <main lang={localization.locale} dir={localization.dir} data-host-ui-locale={presentation?.uiLocale??'unresolved'}><header><div className="mark">O</div><div><h1>OpenCC</h1><p>{t(hostName(context?.source))}{' · '}{t("\u6765\u6E90\u4E0A\u4E0B\u6587")}</p></div></header>
     <ProcessingPanel t={t} status={resultStatus} busy={busy} progress={progress} elapsedMs={elapsedMs} elapsedLabel={progressClock.current === null ? t("\u6700\u8FD1\u5904\u7406\u8017\u65F6") : t("\u672C\u6B21\u64CD\u4F5C\u8017\u65F6")} onCancel={busy && runState.current ? cancel : null} cancelling={!!runState.current?.cancelled} onCancelTool={preparingTool ? cancelToolPreparation : null} />
     {context && mode === 'generate' && <section><h2>{t('输入媒体')}</h2>
+      {isBuzz && <div className="actions"><button className="secondary" disabled={busy || choosingMedia || !!heldResult} onClick={chooseMediaInput}>{t('选择媒体文件…')}</button>{chosenMediaPath && <p><bdi dir="auto">{chosenMediaPath}</bdi></p>}</div>}
       {['Subtitle Edit','AutoSubs'].includes(context.source)&&<>
         <label>{t('输入文件')}<select value={inputKind} disabled={busy || pendingMedia || choosingMedia} onChange={e => setInputKind(e.target.value)}>
           <option value="file">{t('本地文件')}</option><option value="url">{t('视频 URL')}</option>
@@ -648,7 +669,7 @@ export function App() {
             <option value="source">{t('原文')}</option>
           </select>
         </label>}
-        {(mode === 'generate' || context.source === 'Subtitle Edit' && mode === 'existing') && <><label><input type="checkbox" checked={displayedAutoApply} disabled={busy || !!heldResult || !safeAuto} onChange={(e) => setAutoApply(e.target.checked)} />{t("\u5B89\u5168\u65F6\u81EA\u52A8\u9001\u56DE")}</label>{needsManualPreview && <p className="note">{t("\u5F53\u524D\u6765\u6E90\u9700\u5148\u9884\u89C8\u7ED3\u679C\uFF0C\u518D\u9009\u62E9\u5B89\u5168\u7684\u4FDD\u5B58\u6216\u9001\u56DE\u65B9\u5F0F\u3002")}</p>}</>}
+        {!isBuzz && (mode === 'generate' || context.source === 'Subtitle Edit' && mode === 'existing') && <><label><input type="checkbox" checked={displayedAutoApply} disabled={busy || !!heldResult || !safeAuto} onChange={(e) => setAutoApply(e.target.checked)} />{t("\u5B89\u5168\u65F6\u81EA\u52A8\u9001\u56DE")}</label>{needsManualPreview && <p className="note">{t("\u5F53\u524D\u6765\u6E90\u9700\u5148\u9884\u89C8\u7ED3\u679C\uFF0C\u518D\u9009\u62E9\u5B89\u5168\u7684\u4FDD\u5B58\u6216\u9001\u56DE\u65B9\u5F0F\u3002")}</p>}</>}
         {showPreviewGuidance && <p className="note" id="held-result-blocks-start" role="status">
           {t('上次结果仍在预览中。请先保存需要保留的结果，再关闭预览以开始新任务。')} <a href="#held-result-preview">{t('生成结果预览')}</a>
         </p>}
@@ -665,7 +686,7 @@ export function App() {
         <div className="actions"><button aria-describedby={startGuidance} disabled={busy || choosingMedia || pendingMedia || !listenerReady || !!heldResult || (mode === 'existing' ? !plan.options || selectedScopeBlocked : !plan.selection || (inputKind === 'url' ? !videoUrl.trim() || urlListener.status !== 'ready' : !inputMediaPath))} onClick={mode === 'existing' ? startTranslation : start}>{mode === 'existing' ? existingTranslationLabel : settings.translate ? t("\u8BC6\u522B\u5E76\u7FFB\u8BD1") : t("\u751F\u6210\u5B57\u5E55")}</button>{canRetry && !busy && mode === 'generate' && <button className="secondary" onClick={retry}>{t("\u4EC5\u91CD\u8BD5\u7FFB\u8BD1")}</button>}{undoCandidate && !busy && <button className="secondary" onClick={undo}>{t("\u64A4\u9500\u56DE\u586B")}</button>}</div>
         {saveFormatWarning.length > 0 && <p role="alert">{localizeFormatWarnings(saveFormatWarning, localization).join(" ")}</p>}{observationWarning && <p>{t("\u9636\u6BB5\u89C2\u6D4B\u8BB0\u5F55\u672A\u4FDD\u5B58\uFF0C\u65E0\u6CD5\u7528\u672C\u6B21\u7ED3\u679C\u6838\u9A8C\u6027\u80FD\u3002")}</p>}</section>
       {visible?.subtitles?.length > 0 && <section><h2>{t("\u5B57\u5E55\u9884\u89C8")}</h2><ol>{visible.subtitles.slice(0, 12).map((cue, i) => <li key={i}><span className="preview-time" dir="ltr">{previewTime(cue.start)}–{previewTime(cue.end)}</span><div className="preview-text" dir="auto">{cue.text}</div></li>)}</ol></section>}
-      {heldResult && <section id="held-result-preview" tabIndex={-1} aria-labelledby="held-result-title"><h2 id="held-result-title">{t("\u751F\u6210\u7ED3\u679C\u9884\u89C8")}</h2><label>{t("\u7ED3\u679C\u5185\u5BB9")}<select value={heldResult.choice} disabled={busy || heldResult.attempted && !heldResult.applied} onChange={(e) => setHeldResult({ ...heldResult, choice: generatedResultChoice(heldResult.variants, e.target.value) })}>{heldResult.variants.output && <option value="output">{heldResult.translated ? t("\u8BD1\u6587") : t("\u8BC6\u522B\u7ED3\u679C")}</option>}{heldResult.variants.source && <option value="source">{t("\u539F\u6587")}</option>}</select></label>{sourceChanged && <p className="note" role="status">{t('来源已变化，结果未覆盖原文档。')}{' '}{t('上次结果仍在预览中。请先保存需要保留的结果，再关闭预览以开始新任务。')}</p>}{currentDocumentResult && <>{!heldResult.applied && resultCaps && !resultCaps.currentNewDocument && <p className="note current-document-note">{t("回填当前窗口（可撤销，需另存）")}{" "}{t("（当前宿主不支持）")}</p>}{heldResult.applied && heldResult.saveAsRequired && heldResult.suggestedFileName && <p className="note current-document-note">{t("建议文件名：")}{" "}<bdi dir="auto">{heldResult.suggestedFileName}</bdi></p>}</>}<p className="note">{t("SRT \u6587\u4EF6\u4FDD\u7559\u6587\u5B57\u548C\u65F6\u95F4\uFF0C\u4E0D\u80FD\u4FDD\u5B58\u8BF4\u8BDD\u4EBA\u6807\u7B7E\u53CA\u6837\u5F0F\u3002")}</p><div className={currentDocumentResult?"actions result-preview-actions current-document-actions":"actions result-preview-actions"}>{!heldResult.applied && resultTarget && <button className={currentDocumentResult?"current-document-action":undefined} disabled={busy || !!heldResult.alignmentError} onClick={() => sendHeld(heldResult, heldResult.attempted ? heldResult.target : resultTarget)}>{heldResult.attempted ? t("\u6838\u5BF9\u5E76\u91CD\u8BD5") : currentDocumentResult ? t("回填当前窗口（可撤销，需另存）") : t("\u9001\u56DE\u5B57\u5E55")}</button>}<button className="secondary" disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => saveResult(heldResult)}>{t("\u4FDD\u5B58\u4E3A\u65B0\u5B57\u5E55\u6587\u4EF6")}</button>{heldResult.attempted && !heldResult.applied && <button className="secondary" disabled={busy} onClick={() => checkPrevious(heldResult)}>{t("\u6838\u5BF9\u4E0A\u6B21\u9001\u56DE")}</button>}<button className="secondary" disabled={busy} onClick={async () => {const fresh = await refreshHostSnapshot();setStatus(fresh ? context?.source === 'Subtitle Edit' && resultSourceChanged(heldResult, fresh)
+      {heldResult && <section id="held-result-preview" tabIndex={-1} aria-labelledby="held-result-title"><h2 id="held-result-title">{t("\u751F\u6210\u7ED3\u679C\u9884\u89C8")}</h2><label>{t("\u7ED3\u679C\u5185\u5BB9")}<select value={heldResult.choice} disabled={busy || heldResult.attempted && !heldResult.applied} onChange={(e) => setHeldResult({ ...heldResult, choice: generatedResultChoice(heldResult.variants, e.target.value) })}>{heldResult.variants.output && <option value="output">{heldResult.translated ? t("\u8BD1\u6587") : t("\u8BC6\u522B\u7ED3\u679C")}</option>}{heldResult.variants.source && <option value="source">{t("\u539F\u6587")}</option>}</select></label>{sourceChanged && <p className="note" role="status">{t('来源已变化，结果未覆盖原文档。')}{' '}{t('上次结果仍在预览中。请先保存需要保留的结果，再关闭预览以开始新任务。')}</p>}{currentDocumentResult && <>{!heldResult.applied && resultCaps && !resultCaps.currentNewDocument && <p className="note current-document-note">{t("回填当前窗口（可撤销，需另存）")}{" "}{t("（当前宿主不支持）")}</p>}{heldResult.applied && heldResult.saveAsRequired && heldResult.suggestedFileName && <p className="note current-document-note">{t("建议文件名：")}{" "}<bdi dir="auto">{heldResult.suggestedFileName}</bdi></p>}</>}<p className="note">{t("SRT \u6587\u4EF6\u4FDD\u7559\u6587\u5B57\u548C\u65F6\u95F4\uFF0C\u4E0D\u80FD\u4FDD\u5B58\u8BF4\u8BDD\u4EBA\u6807\u7B7E\u53CA\u6837\u5F0F\u3002")}</p><div className={currentDocumentResult?"actions result-preview-actions current-document-actions":"actions result-preview-actions"}>{!heldResult.applied && resultTarget && <button className={currentDocumentResult?"current-document-action":undefined} disabled={busy || !!heldResult.alignmentError} onClick={() => sendHeld(heldResult, heldResult.attempted ? heldResult.target : resultTarget)}>{heldResult.attempted ? t("\u6838\u5BF9\u5E76\u91CD\u8BD5") : isBuzz ? (localization.locale.toLowerCase().startsWith("zh") ? "保存到 Buzz 历史" : "Save to Buzz History") : currentDocumentResult ? t("回填当前窗口（可撤销，需另存）") : t("\u9001\u56DE\u5B57\u5E55")}</button>}<button className="secondary" disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => saveResult(heldResult)}>{t("\u4FDD\u5B58\u4E3A\u65B0\u5B57\u5E55\u6587\u4EF6")}</button>{heldResult.attempted && !heldResult.applied && <button className="secondary" disabled={busy} onClick={() => checkPrevious(heldResult)}>{t("\u6838\u5BF9\u4E0A\u6B21\u9001\u56DE")}</button>}<button className="secondary" disabled={busy} onClick={async () => {const fresh = await refreshHostSnapshot();setStatus(fresh ? context?.source === 'Subtitle Edit' && resultSourceChanged(heldResult, fresh)
       ? '来源已变化，结果未覆盖原文档。' : '来源状态已刷新。' : '无法刷新来源，结果仍保留。');}}>{t("\u5237\u65B0\u6765\u6E90\u72B6\u6001")}</button><button className="secondary" disabled={busy} onClick={() => {void invoke('release_media').catch(() => setObservationWarning(true));setHeldResult(null);setStatus('已关闭结果预览。');}}>{t("\u5173\u95ED\u7ED3\u679C\u9884\u89C8")}</button></div><ResultPreview key={heldResult.requestId + ":" + heldResult.choice} rows={previewRows} t={t} /></section>}
     </>}
   </main>;

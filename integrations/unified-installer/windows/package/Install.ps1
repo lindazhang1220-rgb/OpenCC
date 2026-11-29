@@ -3,6 +3,7 @@
 . "$PSScriptRoot/HostTransactions.ps1"
 . "$PSScriptRoot/InstallerDiscovery.ps1"
 . "$PSScriptRoot/BuzzConnection.ps1"
+. "$PSScriptRoot/StockBuzzSetup.ps1"
 function Assert-NewInstallRoot([string]$Path){
   if([IO.Path]::GetFullPath($Path).TrimEnd('\') -ieq [IO.Path]::GetPathRoot($Path).TrimEnd('\')){throw 'Choose a plugin subdirectory, not a volume or share root.'}
   try{$item=Get-FSItem -LiteralPath $Path -Force -ErrorAction Stop}catch [Management.Automation.ItemNotFoundException]{return}
@@ -32,6 +33,7 @@ if(Test-FSPath -LiteralPath $cache -PathType Container){Assert-DirectoryChain $c
 else {Assert-DirectoryChain (Split-Path $cache -Parent)}
 if([IO.Path]::GetPathRoot($cache) -ieq 'C:\'){throw 'Resolved model cache is on C.'}
 $buzzBridge=$null
+$stockBuzz=$null
 if($BuzzSelection){
   $path=$BuzzSelection.path
   $dir=Split-Path $path -Parent
@@ -43,10 +45,11 @@ if($BuzzSelection){
      $dir.StartsWith($install.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase) -or $dir -ieq $install){
     throw 'Choose a separate OpenCC installation folder.'
   }
-  $buzzBridge=Get-OpenCCBuzzBridge $PSScriptRoot
+  if($BuzzSelection.version -ceq '1.4.5'){$stockBuzz=New-OpenCCStockBuzzEntry $BuzzSelection $install $PSScriptRoot}
+  else{$buzzBridge=Get-OpenCCBuzzBridge $PSScriptRoot}
 }
-if(!$Target.Count -and !$buzzBridge){$Target=@(Discover-Hosts)}
-if(!$Target.Count -and !$buzzBridge){throw 'No supported host was detected.'}
+if(!$Target.Count -and !$BuzzSelection){$Target=@(Discover-Hosts)}
+if(!$Target.Count -and !$BuzzSelection){throw 'No supported host was detected.'}
 $hosts=@();$seen=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
 Set-InstallerProgress 'check-hosts' '核对宿主与运行库'
 foreach($path in $Target){
@@ -68,12 +71,13 @@ foreach($h in $hosts){
   if($null -ne $TargetProgress){$TargetProgress.Remove($h.path)}
 }
 foreach($relative in @($manifest.files|ForEach-Object path)+@('Common.ps1','Recover.ps1','Repair.ps1','Uninstall.ps1','install-state.json')){if(Test-FSPath -LiteralPath (Join-Path $install $relative)){throw "Preserve existing file at the new installation destination: $relative"}}
-if($PlanOnly){foreach($h in $hosts){Assert-OpenCCHostIntegrationReady $h $PSScriptRoot};[pscustomobject]@{mode='plan';installRoot=$install;modelCache=$cache;hosts=$hosts;buzzConnection=[bool]$buzzBridge;payloadFiles=$manifest.files.Count;uiSha256=$uiHash}|ConvertTo-Json -Depth 6;return}
+if($PlanOnly){foreach($h in $hosts){Assert-OpenCCHostIntegrationReady $h $PSScriptRoot};[pscustomobject]@{mode='plan';installRoot=$install;modelCache=$cache;hosts=$hosts;buzzConnection=[bool]$BuzzSelection;stockBuzzToolbar=[bool]$stockBuzz;payloadFiles=$manifest.files.Count;uiSha256=$uiHash}|ConvertTo-Json -Depth 6;return}
 Assert-NewInstallRoot $install
 New-FSDirectory $cache|Out-Null;Assert-DirectoryChain $cache
 New-FSDirectory $install|Out-Null
 $state=@{schema='OpenCC.UnifiedPrototypeInstall/1';status='installing';installRoot=$install;modelCache=$cache;hosts=$hosts;files=[Collections.Generic.List[object]]::new();hostDirectories=@();se=@()}
-if($buzzBridge){$state.buzzConnection=$true}
+if($BuzzSelection){$state.buzzConnection=$true}
+if($stockBuzz){$state.stockBuzz=$stockBuzz}
 $statePath=Join-Path $install 'install-state.json'
 $observations=Join-Path $install 'observations'
 $hadObservations=Test-FSPath -LiteralPath $observations
@@ -158,7 +162,7 @@ try {
   try{Save-InstallState}catch{[void]$state.Remove('hostTransactions');$state.fileIntentLog=$pendingLog;throw}
   $hostPhasePublished=$true
   $complete=Invoke-OpenCCHostTransactions $state install $PSScriptRoot $TargetProgress
-  if($complete){"Installed OpenCC at $install"}
+  if($complete){Complete-OpenCCStockBuzzEntry $state $PSScriptRoot;"Installed OpenCC at $install"}
   else {
     if($null -eq $OperationResult){throw 'Some application locations failed. Use normal Repair to retry their integration.'}
     $OperationResult.partial=$true

@@ -27,6 +27,8 @@ if($PSCmdlet.ParameterSetName -eq 'Discover'){
 }
 . "$PSScriptRoot/InstallerResults.ps1"
 . "$PSScriptRoot/HostTransactions.ps1"
+. "$PSScriptRoot/HostAppend.ps1"
+. "$PSScriptRoot/StockBuzzSetup.ps1"
 $openccProgressOwned=$false;$openccProgressSucceeded=$false
 $mutex=$null;$held=$false
 $resultRows=@();$targetProgress=@{};$operation=@{partial=$false};$installStarted=$false;$maintenanceStarted=$false;$recovery=$null;$resultError=$null
@@ -48,25 +50,48 @@ if(!$held){
 }
 $existing=Get-OpenCCInstallationJournal $root
 $buzz=$null
-$installBuzz=$values.Action -eq 'install' -and $values.InstallBuzz -eq '1'
 $existingBuzz=$null -ne $existing -and $existing.buzzConnection -eq $true
+$installBuzz=$values.Action -eq 'install' -and !$existing.stockBuzz -and $values.InstallBuzz -eq '1'
 if($installBuzz -or ($existingBuzz -and $values.Action -eq 'repair' -and $existing.status -in @('installing','recovery-required'))){
   $buzz=Resolve-OpenCCBuzzSelection $values.DiscoveryFile $root
+  if($existingBuzz -and $values.Action -eq 'install' -and $buzz.version -cne '1.4.5'){$buzz=$null;$installBuzz=$false}
 }
 $skipNative=$values.Action -eq 'install' -and $values.InstallNative -eq '0'
-$applications=@(Resolve-OpenCCApplications $values.DiscoveryFile $root $values.Action -IncludePreview:($values.IncludeBeta -eq '1') -SkipNative:$skipNative -AllowEmpty:($installBuzz -or $existingBuzz))
+$applications=@(Resolve-OpenCCApplications $values.DiscoveryFile $root $values.Action -IncludePreview:($values.IncludeBeta -eq '1') -SkipNative:$skipNative -AllowEmpty:($installBuzz -or $existingBuzz -or ($existing -and $values.Action -eq 'install')))
 Assert-OpenCCSelectedIdle $applications $root
-if($values.Action -ne 'uninstall' -and !(Test-FSPath -LiteralPath (Join-Path $PSScriptRoot 'Core/PAYLOAD.json'))){& "$PSScriptRoot/Extract-Core.ps1"}
+if($values.Action -ne 'uninstall' -and ($values.Action -ne 'install' -or !$existing -or $applications.Count -or $buzz) -and
+   !(Test-FSPath -LiteralPath (Join-Path $PSScriptRoot 'Core/PAYLOAD.json'))){& "$PSScriptRoot/Extract-Core.ps1"}
 Set-InstallerProgress 'dispatch' 'Checking installed applications and action'
 if($values.Action -eq 'install'){
-  $targets=@($applications|ForEach-Object {$_.path})
   $installStarted=$true
-  & "$PSScriptRoot/Install.ps1" -InstallRoot $root -ModelCacheRoot $values.ModelCacheRoot -Target $targets -PlanOnly:$PlanOnly -TargetProgress $targetProgress -OperationResult $operation -BuzzSelection $buzz
+  if($existing){
+    foreach($row in $existing.hosts){$targetProgress[$row.path]='retained'}
+    Add-OpenCCApplications $existing $applications $buzz $PSScriptRoot $targetProgress $operation -PlanOnly:$PlanOnly
+  }else{
+    $targets=@($applications|ForEach-Object {$_.path})
+    & "$PSScriptRoot/Install.ps1" -InstallRoot $root -ModelCacheRoot $values.ModelCacheRoot -Target $targets -PlanOnly:$PlanOnly -TargetProgress $targetProgress -OperationResult $operation -BuzzSelection $buzz
+  }
 }else{
   Assert-DirectoryChain $root
   $journalHash=Hash (Join-Path $root 'install-state.json')
   $journal=Get-OpenCCInstallationJournal $root
   if(!$journal){throw 'This folder is not an owned OpenCC installation.'}
+  Confirm-OpenCCStockBuzzEntry $journal
+  if($journal.pendingHostAppend){
+    foreach($name in @('Common.ps1','Recover.ps1','Repair.ps1','Uninstall.ps1')){
+      if((Hash (Join-Path $root $name)) -ne (Hash (Join-Path $PSScriptRoot $name))){throw "Installed maintenance file changed; preserve it: $name"}
+    }
+    Confirm-OpenCCHostTransactions $journal
+    $maintenanceStarted=$true
+    Undo-OpenCCAppendPreparation $journal -PlanOnly:$PlanOnly
+    if($PlanOnly){[pscustomobject]@{action=$values.Action;installRoot=$root;pendingApplicationAddition=$true}|ConvertTo-Json;return}
+    if($values.Action -eq 'repair'){
+      foreach($row in $journal.hosts){$targetProgress[$row.path]='retained'}
+      $openccProgressSucceeded=$true
+      'The interrupted application addition was cleaned up. Reopen the installer, click Rescan and choose Install to add the application.'
+      return
+    }
+  }
   $prefix=$root.TrimEnd('\')+'\'
   $external=@($journal.files|Where-Object {!([IO.Path]::GetFullPath($_.path).StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase))})
   if(($journal.hostTransactions -or ($journal.buzzConnection -and $journal.status -in @('installed','partial'))) -and ($values.Action -eq 'uninstall' -or $journal.status -eq 'partial')){
@@ -78,7 +103,10 @@ if($values.Action -eq 'install'){
     $maintenanceStarted=$true
     $complete=Invoke-OpenCCHostTransactions $journal $values.Action $PSScriptRoot $targetProgress
     if($complete -and $values.Action -eq 'uninstall'){
-      & (Join-Path $root 'Recover.ps1') -InstallRoot $journal.installRoot
+      Restore-OpenCCStockBuzzEntry $journal
+      & (Join-Path $root 'Recover.ps1') -InstallRoot $journal.installRoot -StockBuzzRestored
+    }elseif($complete -and $values.Action -eq 'repair'){
+      Complete-OpenCCStockBuzzEntry $journal $PSScriptRoot -Repair
     }
     $operation.partial=!$complete
   }elseif($journal.status -in @('installing','recovery-required') -and !$journal.se.Count -and !$journal.hostDirectories.Count -and !$external.Count){
@@ -99,9 +127,11 @@ if($values.Action -eq 'install'){
     $maintenanceStarted=$true
     if($values.Action -eq 'repair'){
       & (Join-Path $root 'Repair.ps1') -PackageRoot $PSScriptRoot
+      Complete-OpenCCStockBuzzEntry $journal $PSScriptRoot -Repair
     }
     else {
-      & (Join-Path $root 'Recover.ps1') -InstallRoot $journal.installRoot
+      Restore-OpenCCStockBuzzEntry $journal
+      & (Join-Path $root 'Recover.ps1') -InstallRoot $journal.installRoot -StockBuzzRestored
       if($journal.status -in @('installing','recovery-required')){$recovery=[pscustomobject]@{action='recovered-interrupted'}}
     }
   }
