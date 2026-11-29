@@ -10,7 +10,7 @@
 - Add direct comparisons with the original inference engines, including audio.cpp, transcribe.cpp, whisper.cpp, NeMo-Speech.cpp, and llama.cpp.
 - Browse 20 subtitle cues per page and jump directly to a timecode. Send or save the full track from any page.
 - Return results to the current Subtitle Edit window, or the original AutoSubs view or history.
-- Integrate with AutoSubs 3.8.0 through 3.11.0, Subtitle Edit 5.1.0 through 5.5.0 beta14, and Buzz 1.4.2 through 1.4.5. OpenCC Setup adds an [OpenCC toolbar entry](integrations/buzz-local/) to a separately installed Buzz. Buzz 1.4.5 on Apple Silicon has passed transcription, history, export, and restoration checks.
+- Integrate with AutoSubs 3.8.0 through 3.11.0, Subtitle Edit 5.1.0 through 5.5.0 beta14, and Buzz 1.4.2 through 1.4.5. OpenCC Setup adds an [OpenCC toolbar entry](integrations/buzz-local/) to a separately installed Buzz 1.4.5. Buzz 1.4.2–1.4.4 use the local OpenCC connection. Buzz 1.4.5 on Apple Silicon has passed transcription, history, export, and restoration checks.
 - Use the single OpenCC installer for your platform to set up supported integrations and restore hosts during maintenance.
 
 **Full Changelog** · [v1.0.0](#whats-changed)

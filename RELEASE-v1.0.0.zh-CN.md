@@ -22,7 +22,7 @@
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.2、1.4.3、1.4.4、1.4.5。先自行安装原版 Buzz，再用 [OpenCC 安装器](integrations/buzz-local/) 接入。Apple Silicon 上已实测 Buzz 1.4.5 的转写、历史重开、导出和卸载还原。
+- Buzz 1.4.2、1.4.3、1.4.4、1.4.5。先独立安装原版 Buzz，再用 [OpenCC 安装器](integrations/buzz-local/) 接入。1.4.5 从 Buzz 工具栏打开 OpenCC，1.4.2–1.4.4 在 Buzz 中设置本机连接。Apple Silicon 上已实测 Buzz 1.4.5 的转写、历史重开、导出和卸载还原。
 
 Apple Silicon 安装器要求 macOS 15 或更高版本。部分按需下载的推理库要求 macOS 26 或更高版本。macOS 15–25 上的推理仍待实机验证。 [按模型查看 macOS 要求](docs/macos-requirements.md)
 

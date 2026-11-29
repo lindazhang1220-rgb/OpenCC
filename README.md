@@ -91,7 +91,7 @@ Verify the download against `SHA256SUMS.txt`. On a Mac, open the DMG in Finder, 
 | Subtitle Edit | 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14 |
 | [Buzz](integrations/buzz-local/) | 1.4.2, 1.4.3, 1.4.4, 1.4.5 |
 
-AutoSubs and Subtitle Edit support media transcription, transcription with translation, and translation of existing subtitles. In Buzz, open OpenCC from the toolbar and save the result to Buzz History. You can reopen and export saved subtitles from Buzz. This workflow has been verified in original Buzz 1.4.5 on Apple Silicon. See the [Buzz setup guide](integrations/buzz-local/) for platform and version status.
+AutoSubs and Subtitle Edit support media transcription, transcription with translation, and translation of existing subtitles. Buzz 1.4.5 opens OpenCC from the Buzz toolbar and saves results to Buzz History. Buzz 1.4.2–1.4.4 use the local OpenCC connection through Buzz's OpenAI API preferences. The toolbar, history and export workflow has been verified in original Buzz 1.4.5 on Apple Silicon. See the [Buzz setup guide](integrations/buzz-local/) for the steps for each version.
 
 Windows requires x64. The Windows installer uses a model directory on a drive other than C:. Apple Silicon builds use the Metal runtime. The Mac installer targets macOS 15.0 or later. Check the system requirements for your model and any speech helpers before relying on macOS 15–25. [macOS requirements by model](docs/macos-requirements.md)
 
@@ -101,8 +101,8 @@ Windows requires x64. The Windows installer uses a model directory on a drive ot
 2. Install your host application separately if needed, then close it and run OpenCC Setup.
 3. If macOS requests authorization, follow the system prompt and enter your Mac password.
 4. Click **Next** to review application status. **Install** adds OpenCC to all detected compatible applications, including the Subtitle Edit 5.5 beta14 compatibility preview when present.
-5. Open **OpenCC** from the host menu or toolbar. Select a file, choose recognition or translation, and generate a preview.
-6. Send the full result to the current Subtitle Edit document or save it to the host’s subtitle history. In Buzz, choose **Save to Buzz History** when the preview is ready.
+5. Open **OpenCC** from the AutoSubs or Subtitle Edit menu or the Buzz 1.4.5 toolbar. For older Buzz versions, [set up the local connection](integrations/buzz-local/#buzz-142144-local-connection). Select a file and start the task.
+6. Send the full result to the current Subtitle Edit document or save it to the host’s subtitle history. In the Buzz 1.4.5 OpenCC window, choose **Save to Buzz History** when the preview is ready.
 
 See the [OpenCC 1.0.0 release notes in English and 20 translations](RELEASE-v1.0.0.md) for downloads, compatibility, and maintenance.
 

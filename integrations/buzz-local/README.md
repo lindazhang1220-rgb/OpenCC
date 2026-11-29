@@ -1,6 +1,8 @@
 # Use OpenCC in an existing Buzz installation
 
-Install Buzz from its publisher. Close it and run OpenCC Setup for Windows x64 or Apple Silicon. Setup detects supported Buzz versions and adds the OpenCC toolbar entry when you install OpenCC. You can run the same setup after installing Buzz.
+Install Buzz from its publisher. Close it and run the same OpenCC Setup for Windows x64 or Apple Silicon. You can run Setup again after installing Buzz.
+
+## Buzz 1.4.5 toolbar
 
 1. Open Buzz and select **OpenCC** from its toolbar.
 2. Select the recording, choose a device and model, then generate the subtitle preview.
@@ -10,9 +12,13 @@ OpenCC runs the inference locally. The first use of a model may require a downlo
 
 The downloaded Apple Silicon package has passed this workflow in stock Buzz 1.4.5, including restoration of the original app and preservation of saved history. Windows installer transactions have passed in an isolated fixture. The downloaded Windows desktop workflow and full desktop checks for Buzz 1.4.2–1.4.4 are pending.
 
-## Compatibility bridge source
+## Buzz 1.4.2–1.4.4 local connection
 
-This directory also contains the local OpenAI-compatible bridge used by earlier integration builds. Setup's toolbar entry runs OpenCC through the installed host integration. The steps below are for building the bridge component.
+1. After installation, choose **Start OpenCC connection** and keep the connection running while using Buzz.
+2. In Buzz's OpenAI API preferences, use the local address and access key shown by OpenCC. [Buzz preferences](https://chidiwilliams.github.io/buzz/docs/preferences#openai-api-preferences)
+3. Choose **OpenAI Whisper API** in Buzz when starting a transcription. Use `opencc` as the model if Buzz asks. Reopen completed work in Buzz History.
+
+Setup includes this bridge for compatible older versions. The older desktop workflows are still being verified.
 
 ## Build the compatibility bridge
 
