@@ -45,24 +45,24 @@ The benchmark page identifies the reference installers used to assemble these re
 
 | Model | Task | Windows CPU | Windows CUDA | Mac Metal |
 | --- | --- | --- | --- | --- |
-| Qwen3-ASR 0.6B | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| Qwen3-ASR 0.6B | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
 | Qwen3-ASR 1.7B | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Orukeet | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
-| Whisper large-v3 | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
-| Whisper large-v3-turbo | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| Orukeet | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| Whisper large-v3 | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| Whisper large-v3-turbo | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
 | Canary 1B v2 | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
 | Cohere general | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Cohere Arabic | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| Cohere Arabic | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
 | SenseVoice-Small | ASR | Yes | Unavailable | Unavailable |
 | GigaAM v3 | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
 | Fun-ASR-Nano | ASR | Yes | Unavailable | Unavailable |
-| Parakeet TDT 0.6B v3 | ASR | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
-| Index-Translate 2B | Translation | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| Parakeet TDT 0.6B v3 | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| Index-Translate 2B | Translation | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
 | Index-Translate 9B | Translation | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| HY-MT2 1.8B | Translation | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
-| HY-MT2 7B | Translation | Yes | Yes | [macOS 26.0+](docs/macos-requirements.md) |
-| TranslateGemma 4B | Translation | Disabled in 1.0.0 | Yes | [macOS 26.0+](docs/macos-requirements.md) |
-| TranslateGemma 12B | Translation | Disabled in 1.0.0 | Yes | [macOS 26.0+](docs/macos-requirements.md) |
+| HY-MT2 1.8B | Translation | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| HY-MT2 7B | Translation | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| TranslateGemma 4B | Translation | Disabled in 1.0.0 | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
+| TranslateGemma 12B | Translation | Disabled in 1.0.0 | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
 
 See [Engine benchmarks](docs/benchmarks.md#coverage) for the exact tested recipes and route status.
 
