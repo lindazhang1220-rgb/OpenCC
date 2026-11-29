@@ -72,23 +72,28 @@
     {
       "platform": "windows-x64",
       "file": "OpenCC-1.0.0-Windows-x64.exe",
-      "sha256": "46b04ad90349f315b215e4c4f62b00203ab914b08fdc077c8d993292a58ac90e",
-      "bytes": 298205636,
-      "catalogueSha256": "51fe93df2cd4aaac401f14c8acf6b61b4fc37800915734500e81414486e47e1c",
-      "workerSha256": "3f2f21759001448ac9e784108e5d31945b8eac0782b529ab76c4108bb32f429b",
-      "downloadVerifiedWithInternetMark": true,
-      "stockBuzz145DownloadedDesktopWorkflowVerified": false
+      "sha256": "6b76143b0ba12a64cd2d5169114887f490c68b0ecbd848d7e334097c280af577",
+      "bytes": 298187294,
+      "catalogueSha256": "c96df40a560cc62d9581c1c8070daac5c04d2ddbb1e65dade0ba40db6c8fb7f1",
+      "normalDownloadedDesktopVerified": false,
+      "packagedTaskHostProfilesVerified": 49
     },
     {
       "platform": "macos-arm64",
       "file": "OpenCC-1.0.0-macOS-arm64.dmg",
-      "sha256": "a4bb748e1b953eb15dd48ea68d69cd9a3b9f96ad0c8847832041d3edfb14a522",
-      "bytes": 243941827,
-      "catalogueSha256": "0b24e7b91de021cc8819607af502395458983ade92fa74315fb982a70bb5b43d",
-      "workerSha256": "929a211564168816b59e1125092e411cb7b3e47ae958dc383905498f7b52a792",
-      "downloadedFinderStartAfterSystemAuthorizationVerified": true,
-      "stockBuzz145DownloadedDesktopWorkflowVerified": true
+      "sha256": "94233865911dda8e56bc585d70b9c9c568bd0e383f75725f9b74d8a9d004a7e6",
+      "bytes": 243960595,
+      "catalogueSha256": "6edf73a12d5810035ff0f99a0297dc0a9d2f0482689af76c77129b6bb92e8fe8",
+      "normalDownloadedDesktopVerified": false,
+      "localDesktopInstallAndRestoreVerified": true,
+      "localStockBuzz145SubtitleRoundTripVerified": true
     }
   ],
-  "engineeringCandidatesPublished": false
+  "engineeringCandidatesPublished": false,
+  "engineeringCandidateBuildInputsCommit": "6df3d1c1bdbfbe040fe1546f978c50a68a966537",
+  "engineeringCandidateModelNotices": {
+    "file": "OpenCC-1.0.0-MODEL-NOTICES.txt",
+    "sha256": "b513a98705210d38e6e65635afb6824279c4e3fc624efa360f171b1b7df9ae08",
+    "bytes": 33999
+  }
 }
