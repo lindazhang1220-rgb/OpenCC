@@ -1,40 +1,13 @@
-# macOS requirements by model
+# macOS requirements
 
-OpenCC 1.0.0 uses Metal on Apple Silicon. The DMG installer targets macOS 15.0 or later. Some inference libraries downloaded on first use require macOS 26.0 or later.
+OpenCC 1.0.0 uses Metal on Apple Silicon. The installer and all checked native libraries in the current DMG declare a minimum macOS version of 15.0 or earlier. The check includes libraries shipped in the DMG and the six native libraries the installer catalogue can fetch when needed.
 
-The table describes the native library requirements of the tested model configurations in this release. The Metal comparisons ran on an Apple M5 with macOS 26.6.2. For rows marked **macOS 15–25 unverified**, the checked primary libraries have no declared minimum above macOS 15.0. Inference on macOS 15–25 remains unverified. Individual hardware can have additional constraints.
+**Tested system.** Metal benchmarks and the tested host workflows ran on Apple M5 with macOS 26.6.2. Running on macOS 15–25 still needs verification. The version declared by a library describes its load target.
 
-| Model | Task | Primary library requirement |
-| --- | --- | --- |
-| Whisper large-v3 | Speech recognition | macOS 26.0+ |
-| Whisper large-v3-turbo | Speech recognition | macOS 26.0+ |
-| Parakeet TDT 0.6B v3 | Speech recognition | macOS 26.0+ |
-| Canary 1B v2 | Speech recognition | macOS 15–25 unverified |
-| Cohere general | Speech recognition | macOS 15–25 unverified |
-| Cohere Arabic | Speech recognition | macOS 26.0+ |
-| GigaAM v3 | Speech recognition | macOS 15–25 unverified |
-| Qwen3-ASR 0.6B | Speech recognition | macOS 26.0+ |
-| Orukeet | Speech recognition | macOS 26.0+ |
-| Qwen3-ASR 1.7B | Speech recognition | macOS 15–25 unverified |
-| Index-Translate 2B | Subtitle translation | macOS 26.0+ |
-| Index-Translate 9B | Subtitle translation | macOS 15–25 unverified |
-| HY-MT2 1.8B | Subtitle translation | macOS 26.0+ |
-| HY-MT2 7B | Subtitle translation | macOS 26.0+ |
-| TranslateGemma 4B | Subtitle translation | macOS 26.0+ |
-| TranslateGemma 12B | Subtitle translation | macOS 26.0+ |
+| Task | Models covered by the library check |
+| --- | --- |
+| Speech recognition | Whisper large-v3 and large-v3-turbo, Parakeet TDT 0.6B v3, Canary 1B v2, Cohere general and Arabic, GigaAM v3, Qwen3-ASR 0.6B and 1.7B, Orukeet |
+| Subtitle translation | Index-Translate 2B and 9B, HY-MT2 1.8B and 7B, TranslateGemma 4B and 12B |
+| Speech helpers | Silero VAD, MMS Forced Aligner, Qwen3 Forced Aligner, wav2vec2 English alignment, Nemotron 3 Diarization, Speaker Diarize |
 
-## Additional speech features
-
-Check these requirements when a transcription uses speech detection, forced word alignment or speaker diarization. The selected features and model determine which helpers run.
-
-| Feature | Helper | Library requirement |
-| --- | --- | --- |
-| Speech detection | Silero VAD | macOS 26.0+ |
-| Forced alignment | MMS Forced Aligner | macOS 26.0+ |
-| Forced alignment | Qwen3 Forced Aligner 0.6B | macOS 26.0+ |
-| Forced alignment | wav2vec2 English | macOS 26.0+ |
-| Speaker diarization | Nemotron 3 Diarization | macOS 26.0+ |
-| Speaker diarization | Speaker Diarize | macOS 26.0+ |
-
-The table applies to the release DMG with SHA-256 starting `e5bb4806b72e`.
-Use the full SHA-256 in the release assets when checking a download. [Engine benchmarks](benchmarks.md)
+The library check applies to the DMG whose SHA-256 is `94233865911dda8e56bc585d70b9c9c568bd0e383f75725f9b74d8a9d004a7e6`. [Engine benchmarks](benchmarks.md)
