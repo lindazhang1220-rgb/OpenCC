@@ -35,6 +35,8 @@ Apple Silicon 安装器要求 macOS 15 或更高版本。部分按需下载的�
 
 ## 模型与性能
 
+下表沿用原始基准记录。[基准说明](docs/benchmarks.md#results-for-the-benchmark-reference-installers)列出测量所用的参考安装包，实际下载件以发布附件的 SHA-256 为准。
+
 - **语音识别** · Qwen3-ASR 0.6B, Qwen3-ASR 1.7B, Orukeet, Whisper large-v3, Whisper large-v3-turbo, Canary 1B v2, Cohere general, Cohere Arabic, SenseVoice-Small, GigaAM v3, Fun-ASR-Nano, Parakeet TDT 0.6B v3
 - **字幕翻译** · Index-Translate 2B, Index-Translate 9B, HY-MT2 1.8B, HY-MT2 7B, TranslateGemma 4B, TranslateGemma 12B
 

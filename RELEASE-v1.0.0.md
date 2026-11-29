@@ -4,7 +4,7 @@
 
 - Improve ASR RTF by 47.2% to 70.8% across ten measured Windows CPU optimization routes. Orukeet improves RTF by 65.8% against NeMo-Speech.cpp, with matching transcript words.
 - Reduce native RTF on the RTX 4090 by 12.73% for Cohere Arabic and 7.00% for Parakeet TDT v3. Both comparisons used transcribe.cpp on the same GPU.
-- On Apple M5, Whisper large-v3 reduced native RTF by 0.89% against whisper.cpp.
+- In the recorded Apple M5 benchmark, Whisper large-v3 reduced native RTF by 0.89% against whisper.cpp.
 - Add local speech recognition, transcription with translation, and translation of existing subtitles in compatible editors.
 - Run 12 speech recognition models and 6 subtitle translation models across Windows CPU, NVIDIA CUDA, and Apple Silicon Metal.
 - Add direct comparisons with the original inference engines, including audio.cpp, transcribe.cpp, whisper.cpp, NeMo-Speech.cpp, and llama.cpp.
@@ -25,6 +25,8 @@
 [Model and backend matrix](README.md#supported-models) · [Model weight terms](MODEL-WEIGHTS.md)
 
 ## Performance
+
+These tables report the recorded benchmark runs. The [benchmark methodology](docs/benchmarks.md#results-for-the-benchmark-reference-installers) identifies the reference installers. Verify the downloadable installers using the release attachment checksums.
 
 | Machine | CPU / GPU | Memory | Operating system | Backends |
 | --- | --- | --- | --- | --- |

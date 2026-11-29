@@ -2,17 +2,17 @@
 
 The OpenCC 1.0.0 matrix covers every released ASR and text translation model. The frozen catalogue identifies 18 model IDs across 56 entries, including two Windows CPU translation entries disabled by the release runtime. Windows CPU and NVIDIA CUDA use the same i7-14700KF and RTX 4090 system. Apple Silicon Metal uses an M5 MacBook Air.
 
-The native benchmark evidence covers 18 models and 52 catalogue routes. The tables show 44 faster model and backend comparisons, including 12 of the 16 Apple Silicon Metal routes. The Metal results use the selected native libraries or archived runs with identical model, native libraries and request settings. Model loading, installation and the host application workflow have separate measurements or acceptance checks.
+The native benchmark evidence covers 18 models and 52 catalogue routes. The tables show 44 faster model and backend comparisons, including 12 of the 16 Apple Silicon Metal routes. The Metal per-run data identifies the model, runtime and settings used for each recorded comparison. Model loading, installation and the host application workflow have separate measurements or acceptance checks.
 
 <!-- OPENCC-MACHINE-METRICS START -->
 
 <!-- benchmark-evidence 2afd50ec699d8ed440da725b6d7e61435a626b490f87b15ed1afa51ac3c1b91b 2026-11-28 -->
 
-## Results for the selected installers
+## Results for the benchmark reference installers
 
 On the Core i7-14700KF, the eight-thread Qwen3-ASR 1.7B profile lowered RTF from **0.3732** with audio.cpp to **0.1089** with OpenCC, a **70.83%** improvement on the recorded English audio.
 
-**44 faster native RTF comparisons across 18 models.** The selected installers are Windows x64 `d7965b4c4522` and macOS arm64 `e5bb4806b72e` (SHA-256 prefixes). Full installer checksums accompany the release.
+**44 faster native RTF comparisons across 18 models.** The benchmark reference installers are Windows x64 `d7965b4c4522` and macOS arm64 `e5bb4806b72e` (SHA-256 prefixes). The per-run JSON records each measured model and runtime. Use the release attachment checksums to identify the downloadable installers.
 
 | Backend | Catalogue routes with matched native evidence | Faster model and backend comparisons shown |
 | --- | ---: | ---: |
@@ -201,7 +201,7 @@ python3 benchmarks/replay_taskhost.py prepare "$ROUTE" replay-01 \
 python3 benchmarks/replay_taskhost.py run replay-01
 ~~~
 
-Set `ROUTE` to a route ID from the list. Add `--wav "$BENCHMARK_WAV"` for ASR. Choose `TaskHostRunner.exe` on Windows or `TaskHostRunner` on macOS. Keep the four [pinned TaskHost files for your platform](../benchmarks/taskhost-runtime-identities.json) together. `RESOURCES` is the expanded resource directory containing `distribution.json`. Each run uses a new output directory. The default `prepare` command verifies the selected installer's runtime and the exact profile for the route. For the 15 selected Metal replay routes, the tool uses the installer-bound profile identities. The historical measurements retain their original SDK identities. [Selected Metal profiles](../benchmarks/taskhost-selected-metal-profiles.json) Use `--recorded` with the historical runtime identified in the row when reproducing an earlier build.
+Set `ROUTE` to a route ID from the list. Add `--wav "$BENCHMARK_WAV"` for ASR. Choose `TaskHostRunner.exe` on Windows or `TaskHostRunner` on macOS. Keep the four [pinned TaskHost files for your platform](../benchmarks/taskhost-runtime-identities.json) together. `RESOURCES` is the expanded resource directory containing `distribution.json`. Each run uses a new output directory. The default `prepare` command verifies the pinned benchmark runtime and the exact profile for the route. For the 15 selected Metal replay routes, the tool uses the installer-bound profile identities. The historical measurements retain their original SDK identities. [Selected Metal profiles](../benchmarks/taskhost-selected-metal-profiles.json) Use `--recorded` with the historical runtime identified in the row when reproducing an earlier build.
 
 `run` writes the request, terminal frames, raw Worker receipts and a result with native RTF, native call count and loading by role. It checks the actual native library, SDK manifest, weights, threads, backend and device selection before accepting a measurement. It also rejects receipts that report downloads and checks translated cue timing and text hashes where the observations supply a hash. Compare ASR text and timestamps with the upstream output before treating a result as an equivalent inference run.
 
