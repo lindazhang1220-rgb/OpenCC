@@ -1,10 +1,20 @@
-# OpenCC connection for a separately installed Buzz
+# Use OpenCC in an existing Buzz installation
 
-Buzz 1.4.2–1.4.5 can use a custom OpenAI-compatible speech endpoint. This component serves that protocol on IPv4 loopback and runs OpenCC's existing TaskHost. Buzz sends the audio task and receives timed subtitles through its transcription flow. [Buzz preferences](https://chidiwilliams.github.io/buzz/docs/preferences#openai-api-preferences)
+Install Buzz from its publisher. Close it and run OpenCC Setup for Windows x64 or Apple Silicon. Setup detects supported Buzz versions and adds the OpenCC toolbar entry when you install OpenCC. You can run the same setup after installing Buzz.
 
-Install Buzz from its publisher before running OpenCC Setup. On Windows and Apple Silicon Mac, Setup adds the local connection automatically when it detects a compatible Buzz installation and you click Install. The bridge tests cover transcription, translation, and Buzz's response mapping. Running a task in original Buzz and reopening it from History still needs desktop verification.
+1. Open Buzz and select **OpenCC** from its toolbar.
+2. Select the recording, choose a device and model, then generate the subtitle preview.
+3. Select **Save to Buzz History**. Reopen the result in Buzz History to view it or export it as SRT.
 
-## Build
+OpenCC runs the inference locally. The first use of a model may require a download. Buzz keeps its own history and exports. In Buzz 1.4.5, the Model column of a saved entry may show Buzz's **OpenAI Whisper API** label even when OpenCC performed the task locally.
+
+The downloaded Apple Silicon package has passed this workflow in stock Buzz 1.4.5, including restoration of the original app and preservation of saved history. Windows installer transactions have passed in an isolated fixture. The downloaded Windows desktop workflow and full desktop checks for Buzz 1.4.2–1.4.4 are pending.
+
+## Compatibility bridge source
+
+This directory also contains the local OpenAI-compatible bridge used by earlier integration builds. Setup's toolbar entry runs OpenCC through the installed host integration. The steps below are for building the bridge component.
+
+## Build the compatibility bridge
 
 Use the .NET 10 SDK with the win-x64 or osx-arm64 runtime identifier.
 
@@ -24,6 +34,3 @@ The bridge reads an absolute JSON configuration path and uses the installed Open
 | modelId, backend, device | OpenCC ASR model, CPU/CUDA/Metal backend and device |
 | sourceLanguage | Source language code, or auto when the model supports it |
 | translationModelId | OpenCC translation model used by Buzz's English translation mode |
-
-After setup, start the OpenCC connection from the installer or the installed OpenCC Connection shortcut. Keep that window open while using Buzz. In Buzz's OpenAI API preferences, enter the local API address and key displayed by OpenCC. Select the OpenAI API transcription backend when starting a task. Use `opencc` as the model identifier if Buzz asks for one.
-

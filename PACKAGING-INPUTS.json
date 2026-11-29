@@ -66,5 +66,29 @@
       "sha256": "f6ba8d35e150ef130abef986d12d89bda0102db151fa9f9aec3f1e255bb7de2e",
       "bytes": 651886098
     }
-  ]
+  ],
+  "platformsPurpose": "Frozen installer identities consumed by the benchmark replay tools.",
+  "engineeringCandidates": [
+    {
+      "platform": "windows-x64",
+      "file": "OpenCC-1.0.0-Windows-x64.exe",
+      "sha256": "46b04ad90349f315b215e4c4f62b00203ab914b08fdc077c8d993292a58ac90e",
+      "bytes": 298205636,
+      "catalogueSha256": "51fe93df2cd4aaac401f14c8acf6b61b4fc37800915734500e81414486e47e1c",
+      "workerSha256": "3f2f21759001448ac9e784108e5d31945b8eac0782b529ab76c4108bb32f429b",
+      "downloadVerifiedWithInternetMark": true,
+      "stockBuzz145DownloadedDesktopWorkflowVerified": false
+    },
+    {
+      "platform": "macos-arm64",
+      "file": "OpenCC-1.0.0-macOS-arm64.dmg",
+      "sha256": "a4bb748e1b953eb15dd48ea68d69cd9a3b9f96ad0c8847832041d3edfb14a522",
+      "bytes": 243941827,
+      "catalogueSha256": "0b24e7b91de021cc8819607af502395458983ade92fa74315fb982a70bb5b43d",
+      "workerSha256": "929a211564168816b59e1125092e411cb7b3e47ae958dc383905498f7b52a792",
+      "downloadedFinderStartAfterSystemAuthorizationVerified": true,
+      "stockBuzz145DownloadedDesktopWorkflowVerified": true
+    }
+  ],
+  "engineeringCandidatesPublished": false
 }

@@ -4,4 +4,4 @@ Install the host application from its publisher before adding OpenCC. The OpenCC
 
 [Unified setup](unified-installer/README.md) identifies the Windows and Apple Silicon installation entry points. Subtitle Edit 5.5.0 beta14 uses the separately versioned [preview adapter](subtitle-edit-beta14/).
 
-The [Buzz connection guide](buzz-local/) describes the optional connection to an existing Buzz installation and its current verification status.
+The [Buzz setup guide](buzz-local/) explains how to open OpenCC from the toolbar of an existing Buzz installation and save a result to Buzz History.
