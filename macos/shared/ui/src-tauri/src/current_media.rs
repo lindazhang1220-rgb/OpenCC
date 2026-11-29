@@ -104,6 +104,21 @@ impl SourceState {
  }
 
  pub fn request(&self,action:String,payload:Value,op:Option<String>,mut send:impl FnMut(String,Value,Option<String>)->Result<Value,String>)->Result<Value,String>{
+  if let Some(context)=self.snapshot().filter(|value|value["source"]=="Buzz"){
+   crate::buzz_host::validate_request(&context,&action,&payload,op.as_deref())?;
+   let selected=if action=="select-buzz-media"{payload["path"].as_str().map(str::to_owned)}else{None};
+   let mut reply=send(action.clone(),payload,op)?;
+   if reply["status"]=="ok"&&matches!(action.as_str(),"snapshot"|"select-buzz-media"){
+    let path=crate::buzz_host::checked_snapshot(&context,&reply["payload"],selected.as_deref())?;
+    reply["payload"]["capabilities"]=crate::buzz_host::manual_capabilities();
+    if selected.is_some(){
+     let mut data=self.0.lock().map_err(|_|"Buzz source context is unavailable")?;
+     let source=data.source.as_mut().ok_or("Buzz source context is unavailable")?;
+     source["media"]=json!({"mode":"file","filePath":path});
+    }
+   }
+   return Ok(reply);
+  }
   let intent=self.authorize(&action,&payload,op.as_deref())?;
   let reply=send(action,payload,op)?;
   if let Some((intent,query))=intent{if let Some(receipt)=Self::ready(&reply,query)?{

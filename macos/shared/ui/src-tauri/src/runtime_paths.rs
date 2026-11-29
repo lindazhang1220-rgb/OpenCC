@@ -25,7 +25,8 @@ pub fn configuration()->Result<Value,String>{
     let exe=std::env::current_exe().map_err(|e|e.to_string())?;
     let ui_directory=fs::canonicalize(exe.parent().ok_or("应用目录不可用")?).map_err(|e|e.to_string())?;
     let base=ui_directory.ancestors().find(|dir|dir.file_name().and_then(|v|v.to_str())==Some("Contents")&&dir.parent().and_then(Path::extension).and_then(|v|v.to_str())==Some("app")).ok_or("应用必须位于已安装的 app 包中")?.to_path_buf();
-    let layout_path=ui_directory.join("runtime-layout.json");
+    let adjacent=ui_directory.join("runtime-layout.json");
+    let layout_path=if adjacent.is_file(){adjacent}else{inside_bundle(&base,"Resources/OpenCC/runtime-layout.json")?};
     if fs::metadata(&layout_path).map_err(|_|"运行资源清单不可用")?.len()>256*1024{return Err("运行资源清单过大".into());}
     let layout:Value=serde_json::from_slice(&fs::read(layout_path).map_err(|_|"运行资源清单不可用")?).map_err(|_|"运行资源清单无效")?;
     if layout.get("schema").and_then(Value::as_str)!=Some("OpenCC.MacRuntimeLayout/1")||layout.get("anchor").and_then(Value::as_str)!=Some("bundle-contents"){return Err("运行资源清单版本或锚点无效".into());}

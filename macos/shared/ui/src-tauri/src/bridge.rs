@@ -7,11 +7,12 @@ const MAX_FRAME:usize=16*1024*1024;
 
 pub struct HostBridge {
     session:String,
-    writer:Mutex<File>,
+    writer:Mutex<Box<dyn Write + Send>>,
+    is_buzz:bool,
     pending:Mutex<Option<(String,mpsc::SyncSender<Result<Value,String>>)>>,
     sequence:AtomicU64,
     closed:Mutex<bool>,
-    #[cfg(target_os="macos")] on_close:Mutex<Option<Box<dyn Fn()+Send+Sync>>>,
+    on_close:Mutex<Option<Box<dyn Fn()+Send+Sync>>>,
 }
 
 impl HostBridge {
@@ -19,17 +20,16 @@ impl HostBridge {
     #[cfg(windows)] pub unsafe fn from_handles(read:usize,write:usize,session:String)->Arc<Self>{
         let reader=unsafe{File::from_raw_handle(read as _)};
         let writer=unsafe{File::from_raw_handle(write as _)};
-        let bridge=Arc::new(Self{session,writer:Mutex::new(writer),pending:Mutex::new(None),sequence:AtomicU64::new(1),closed:Mutex::new(false)});
-        let receiver=Arc::clone(&bridge);thread::spawn(move||receiver.read_loop(reader));bridge
+        let bridge=Arc::new(Self{session,writer:Mutex::new(Box::new(writer)),is_buzz:false,pending:Mutex::new(None),sequence:AtomicU64::new(1),closed:Mutex::new(false),on_close:Mutex::new(None)});
+        let receiver=Arc::clone(&bridge);thread::spawn(move||receiver.read_loop(BufReader::new(reader)));bridge
     }
     #[cfg(target_os="macos")]
     pub fn from_unix_stream(stream:std::os::unix::net::UnixStream,session:String)->std::io::Result<Arc<Self>>{
         let reader=unsafe{File::from_raw_fd(stream.try_clone()?.into_raw_fd())};
         let writer=unsafe{File::from_raw_fd(stream.into_raw_fd())};
-        let bridge=Arc::new(Self{session,writer:Mutex::new(writer),pending:Mutex::new(None),sequence:AtomicU64::new(1),closed:Mutex::new(false),on_close:Mutex::new(None)});
-        let receiver=Arc::clone(&bridge);thread::spawn(move||receiver.read_loop(reader));Ok(bridge)
+        let bridge=Arc::new(Self{session,writer:Mutex::new(Box::new(writer)),is_buzz:false,pending:Mutex::new(None),sequence:AtomicU64::new(1),closed:Mutex::new(false),on_close:Mutex::new(None)});
+        let receiver=Arc::clone(&bridge);thread::spawn(move||receiver.read_loop(BufReader::new(reader)));Ok(bridge)
     }
-    #[cfg(target_os="macos")]
     pub fn on_close(&self,callback:Box<dyn Fn()+Send+Sync>){
         let closed=self.closed.lock().map(|v|*v).unwrap_or(true);
         if closed{callback();return;}
@@ -39,17 +39,27 @@ impl HostBridge {
     fn fail(&self,message:&str){
         if let Ok(mut closed)=self.closed.lock(){*closed=true;}
         if let Ok(mut slot)=self.pending.lock(){if let Some((_,sender))=slot.take(){let _=sender.send(Err(message.into()));}}
-        #[cfg(target_os="macos")] if let Ok(mut slot)=self.on_close.lock(){if let Some(cb)=slot.take(){cb();}}
+        if let Ok(mut slot)=self.on_close.lock(){if let Some(cb)=slot.take(){cb();}}
     }
-    fn read_loop(&self,file:File){
-        let mut reader=BufReader::new(file);
+    pub fn from_tcp_stream(stream:std::net::TcpStream,reader:BufReader<std::net::TcpStream>,session:String)->Arc<Self>{
+        let bridge=Arc::new(Self{session,writer:Mutex::new(Box::new(stream)),is_buzz:true,pending:Mutex::new(None),
+            sequence:AtomicU64::new(1),closed:Mutex::new(false),on_close:Mutex::new(None)});
+        let receiver=Arc::clone(&bridge);
+        thread::spawn(move||receiver.read_loop(reader));
+        bridge
+    }
+    fn frame_limit(&self)->usize {
+        if self.is_buzz {crate::buzz_host::MAX_FRAME} else {MAX_FRAME}
+    }
+    fn read_loop(&self,mut reader:impl BufRead){
+        let max_frame=self.frame_limit();
         loop {
             let mut frame=Vec::new();
-            match (&mut reader).take((MAX_FRAME+1) as u64).read_until(b'\n',&mut frame){
+            match (&mut reader).take((max_frame+1) as u64).read_until(b'\n',&mut frame){
                 Ok(0)=>{self.fail("host disconnected");return;},
                 Ok(_)=>{},Err(_)=>{self.fail("host channel read failed");return;}
             }
-            if frame.len()>MAX_FRAME||frame.last()!=Some(&b'\n'){self.fail("invalid host frame length");return;}
+            if frame.len()>max_frame||frame.last()!=Some(&b'\n'){self.fail("invalid host frame length");return;}
             let value:Value=match serde_json::from_slice(&frame){Ok(v)=>v,Err(_)=>{self.fail("invalid host JSON");return;}};
             if value.get("protocolVersion").and_then(Value::as_u64)!=Some(1)||value.get("kind").and_then(Value::as_str)!=Some("response")||
                value.get("sessionId").and_then(Value::as_str)!=Some(self.session.as_str()){
@@ -63,14 +73,18 @@ impl HostBridge {
         }
     }
     pub fn request(&self,action:String,payload:Value,operation:Option<String>)->Result<Value,String>{
-        if !matches!(action.as_str(),"snapshot"|"apply"|"undo"|"query-apply"|"media-tool-probe"|"prepare-current-media"|"query-current-media"|"select-input-media"|"query-input-media"|"begin-native-media-choice"|"query-native-media-choice"){return Err("unsupported host action".into());}
-        if matches!(action.as_str(),"apply"|"undo"|"prepare-current-media"|"query-current-media"|"select-input-media"|"query-input-media"|"begin-native-media-choice"|"query-native-media-choice")&&operation.as_ref().is_none_or(String::is_empty){return Err("missing operation identity".into());}
+        if !self.is_buzz && action=="select-buzz-media"{return Err("Unsupported host action".into());}
+        if self.is_buzz && !matches!(action.as_str(),"snapshot"|"apply"|"query-apply"|"select-buzz-media"){
+            return Err("Unsupported Buzz host action".into());
+        }
+        if !matches!(action.as_str(),"select-buzz-media"|"snapshot"|"apply"|"undo"|"query-apply"|"media-tool-probe"|"prepare-current-media"|"query-current-media"|"select-input-media"|"query-input-media"|"begin-native-media-choice"|"query-native-media-choice"){return Err("unsupported host action".into());}
+        if matches!(action.as_str(),"select-buzz-media"|"apply"|"undo"|"prepare-current-media"|"query-current-media"|"select-input-media"|"query-input-media"|"begin-native-media-choice"|"query-native-media-choice")&&operation.as_ref().is_none_or(String::is_empty){return Err("missing operation identity".into());}
         if *self.closed.lock().map_err(|_|"host channel state failed")?{return Err("host disconnected".into());}
         let id=format!("m{}",self.sequence.fetch_add(1,Ordering::Relaxed));
         let mut frame=json!({"protocolVersion":1,"kind":"request","sessionId":self.session,"messageId":id,"action":action,"payload":payload});
         if let Some(op)=operation{frame["operationId"]=Value::String(op);}
         let mut encoded=serde_json::to_vec(&frame).map_err(|_|"invalid host request")?;encoded.push(b'\n');
-        if encoded.len()>MAX_FRAME{return Err("host request too large".into());}
+        if encoded.len()>self.frame_limit(){return Err("host request too large".into());}
         let (sender,receiver)=mpsc::sync_channel(1);
         {
             let mut slot=self.pending.lock().map_err(|_|"host channel state failed")?;

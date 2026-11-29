@@ -7,7 +7,7 @@ const patterns=Object.keys(english).filter(key=>/\{[0-9]+\}/.test(key)).map(key=
  return {key,indices,regex:new RegExp('^'+source+'$'),specificity:key.replace(/\{[0-9]+\}/g,'').length};
 }).sort((a,b)=>b.specificity-a.specificity);
 export function resolveUiLocale(presentation){
- if(!presentation||!['native-culture','host-i18next'].includes(presentation.resolution)||!['subtitle-edit','autosubs'].includes(presentation.source)||typeof presentation.uiLocale!=='string')return null;
+ if(!presentation||!['native-culture','host-i18next'].includes(presentation.resolution)||!['subtitle-edit','autosubs','buzz'].includes(presentation.source)||typeof presentation.uiLocale!=='string')return null;
  try{
   const locale=Intl.getCanonicalLocales(presentation.uiLocale)[0];
   if(presentation.source==='autosubs')return ['en','de','es','fr','ja','ko','ru','zh'].includes(locale)?locale:null;

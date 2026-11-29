@@ -403,7 +403,8 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
     NSInteger index=self.action.indexOfSelectedItem;
     BOOL installed=[self.buzzStatus[@"status"] isEqual:@"installed"];
     id candidate=self.buzzStatus[@"data"][@"candidate"];
-    if(index==0 && !installed && [candidate isKindOfClass:NSDictionary.class]) return @"install";
+    BOOL nativeInstallAvailable=[self.buzzStatus[@"data"][@"nativeInstallAvailable"] boolValue];
+    if(index==0 && (!installed || nativeInstallAvailable) && [candidate isKindOfClass:NSDictionary.class]) return @"install";
     if(index==1 && installed) return @"repair";
     if(index==2 && installed) return @"restore";
     return nil;
@@ -426,7 +427,10 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
     self.execute.title=index==1?@"Repair":index==2?@"Uninstall":index==3?@"Recover":@"Install OpenCC";
     self.execute.enabled=self.layout!=nil && !self.busy && count>0;
     if(self.busy) return;
-    self.startConnection.enabled=[self.buzzStatus[@"status"] isEqual:@"installed"];
+    id launcher=self.buzzStatus[@"data"][@"launcher"];
+    BOOL nativeBuzz=[self.buzzStatus[@"data"][@"nativeInstalled"] boolValue];
+    self.startConnection.title=nativeBuzz?@"Open Buzz":@"Start OpenCC connection";
+    self.startConnection.enabled=[launcher isKindOfClass:NSString.class] && [launcher isAbsolutePath];
     if(!self.layout) self.status.stringValue=@"Installation resources are incomplete. Obtain the complete installer again.";
     else if(index==0) {
         if(count) self.status.stringValue=[NSString stringWithFormat:@"Ready to add OpenCC to %lu compatible locations. Close those apps first.",(unsigned long)count];
@@ -497,6 +501,8 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
         buzzLine=@"Buzz 1.4.2–1.4.5 — Could not check this Mac. Click Rescan.";
     else if([buzz[@"candidate"] isKindOfClass:NSDictionary.class])
         buzzLine=[NSString stringWithFormat:@"Buzz %@ — %@",buzz[@"candidate"][@"version"],
+            [buzz[@"nativeInstalled"] boolValue]?@"OpenCC is available in the Buzz toolbar.":
+            [buzz[@"nativeInstallAvailable"] boolValue]?@"Ready to add OpenCC to the Buzz toolbar.":
             [self.buzzStatus[@"status"] isEqual:@"installed"]?@"OpenCC connection installed.":@"Ready to connect."];
     else if([buzz[@"unsupportedVersion"] isKindOfClass:NSString.class])
         buzzLine=[NSString stringWithFormat:@"Buzz %@ — Found. OpenCC supports Buzz 1.4.2–1.4.5.",buzz[@"unsupportedVersion"]];

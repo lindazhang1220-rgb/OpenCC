@@ -5,12 +5,14 @@ import net from 'node:net';
 import { createHash, randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { stockRuntime } from './MacBuzzRuntime.mjs';
 
 const contents = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const resources = path.join(contents, 'Resources');
 const home = fs.realpathSync(os.homedir());
 const product = path.join(home, 'Library/Application Support/org.openstems.opencc');
 const destination = path.join(product, 'BuzzConnection');
+const native = stockRuntime({resourceRoot:resources, product});
 const recordName = 'owner.json';
 const manifestSchema = 'OpenCC.BuzzMacConnection/1';
 const bridgeName = 'OpenCC.BuzzBridge';
@@ -145,31 +147,43 @@ async function install(selected) {
 
 export async function run(request) {
     if (request.action === 'probe') {
-        const installed = !!ownRoot();
+        const legacyInstalled = !!ownRoot();
+        const stockInstalled = native.installed();
         const candidates = Array.isArray(request.candidates) ? request.candidates : [];
         const found = candidates.slice(0, 32).map(candidate => {
             try { return host(candidate, true); } catch { return null; }
         }).filter(Boolean);
         const candidate = found.find(app => supported.has(app.version));
         return {
-            status: installed ? 'installed' : 'not-installed',
+            status: stockInstalled || legacyInstalled ? 'installed' : 'not-installed',
             candidate,
+            nativeInstallAvailable: candidate?.version === '1.4.5' && !stockInstalled,
+            nativeInstalled: stockInstalled,
             unsupportedVersion: candidate ? undefined : found[0]?.version,
-            launcher: installed ? path.join(destination, launcherName) : null,
+            launcher: stockInstalled ? candidate?.version === '1.4.5' ? candidate.path : null
+                : legacyInstalled ? path.join(destination, launcherName) : null,
         };
     }
     if (request.action === 'install') {
         const current = host(request.selectedApp);
         if (!current || current.identity !== request.identity || current.version !== request.version)
             throw Error('The installed Buzz application changed. Click Rescan.');
-        return await install(request.selectedApp);
+        return current.version === '1.4.5' ? {status:native.install()} : await install(request.selectedApp);
     }
+    if (!['repair','restore'].includes(request.action)) throw Error('Unknown OpenCC action.');
     const record = ownRoot();
-    if (!record) return { status: 'not-installed' };
-    noActiveConnection();
-    verifyOwned(record);
-    if (request.action === 'repair') return { status: 'verified' };
-    if (request.action !== 'restore') throw Error('Unknown OpenCC action.');
+    const stock = native.installed();
+    if (!record && !stock) return { status: 'not-installed' };
+    if (record) {
+        noActiveConnection();
+        verifyOwned(record);
+    }
+    if (request.action === 'repair') {
+        if (stock) native.install();
+        return {status:'verified'};
+    }
+    if (stock) native.restore();
+    if (!record) return {status:'restored'};
     const retired = fs.mkdtempSync(path.join(product, '.buzz-removal-'));
     try {
         fs.renameSync(destination, path.join(retired, 'owned'));
