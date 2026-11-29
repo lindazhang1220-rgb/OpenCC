@@ -1,0 +1,499 @@
+{
+  "schema": "OpenCC.CurrentReleaseTaskHostReplay/1",
+  "windows-x64": {
+    "releaseAssetSha256": "6b76143b0ba12a64cd2d5169114887f490c68b0ecbd848d7e334097c280af577",
+    "catalogueSha256": "c96df40a560cc62d9581c1c8070daac5c04d2ddbb1e65dade0ba40db6c8fb7f1",
+    "files": {
+      "TaskHostRunner.exe": "2f9cb52db7cb38ec541cb134a6adc9349dcbf77913c64ee8b52f4b41e4feba46",
+      "TaskHostRunner.dll": "13bf02e17d997ff581c326f3b0fe3904f84811bc7044dd2f4d28f3c6e73aca31",
+      "TaskHostRunner.deps.json": "6258260ba1c047ade0ef58a96886511cb44ffcd07571fcf638e6265fbadf074b",
+      "TaskHostRunner.runtimeconfig.json": "089a03f26e7e7601a28dc9278a2c8f742e35e1312640b2cd6ef2fe9c58429dab"
+    },
+    "runnerSha256": "2f9cb52db7cb38ec541cb134a6adc9349dcbf77913c64ee8b52f4b41e4feba46",
+    "workerSha256": "3f2f21759001448ac9e784108e5d31945b8eac0782b529ab76c4108bb32f429b",
+    "profiles": {
+      "asr-remaining-app1.canary": {
+        "model": "canary",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "224f83d1bc487b3303b495a7d6874912fdece93de19d1a04b550829c30a5d289",
+        "librarySha256": "62eb479ebd6dedb26cc1f867be0dc07b4d2f2f748f2c2488e2499109f5eeac6c",
+        "sdkManifestSha256": "a7fbf3bb7f179a559e5945403a6c010d78ec2bbfa8e475c11226ed6031ce5e8e"
+      },
+      "asr-remaining-app1.cohere_general": {
+        "model": "cohere",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "931916663432fd895423a4291a8400221802b288967ca2d435fc5e3141c9e71e",
+        "librarySha256": "62eb479ebd6dedb26cc1f867be0dc07b4d2f2f748f2c2488e2499109f5eeac6c",
+        "sdkManifestSha256": "a7fbf3bb7f179a559e5945403a6c010d78ec2bbfa8e475c11226ed6031ce5e8e"
+      },
+      "asr-remaining-app1.funasr": {
+        "model": "funasr",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "4d727357574b079b7f43336b2930f39da086ca02f5d8d50872090b4c1c3d5e0a",
+        "librarySha256": "6f40cb831ad2d36e14a2484d8968744713372953b480d277dbc74011ddb3fa54",
+        "sdkManifestSha256": "a075639935f1b03851a988fe0070d518fe5982b67ddeb4b022ce17c4f1a0b551"
+      },
+      "asr-remaining-app1.parakeet": {
+        "model": "parakeet",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "6fa498f10f8cb606f041aa9512733cfee842a932359b00b0c45b9b723c4f4f4b",
+        "librarySha256": "895fa550000d2bd7a51fc522ba71a9d4c01e22dd14a6d7a14130e457ec60bc81",
+        "sdkManifestSha256": "82c939d0aa349cc282f6f66c9914ca91cf53388b11bcb0ccd6e449e087dfdd1d"
+      },
+      "asr-remaining-app1.sensevoice": {
+        "model": "sensevoice",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "b00f0ad6df9dbd1a5fe5bc6ccb6131a77f0bfad2ebec3ff36286c3006539caa8",
+        "librarySha256": "62eb479ebd6dedb26cc1f867be0dc07b4d2f2f748f2c2488e2499109f5eeac6c",
+        "sdkManifestSha256": "a7fbf3bb7f179a559e5945403a6c010d78ec2bbfa8e475c11226ed6031ce5e8e"
+      },
+      "compare20.v2.cohere-arabic": {
+        "model": "cohere-arabic",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "910de5c9c57f9fd8a280e1701f9cd96f63768878c1ca9e4ecf23638a5e0fef16",
+        "librarySha256": "0bc6ad4ac34ef11f9baac0f1e2860ea70b8d8a3541e9bde2ee92795f9e88acda",
+        "sdkManifestSha256": "a773c87d055253821953cfa2677486d555c58f69a02cb599f4b538250deba649"
+      },
+      "compare20.v2.gigaam-v3": {
+        "model": "gigaam-v3",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "9ccce4750dc813a493d96ca15ee251712bedec15ac9a02fa3d2bd732f08ae5eb",
+        "librarySha256": "0bc6ad4ac34ef11f9baac0f1e2860ea70b8d8a3541e9bde2ee92795f9e88acda",
+        "sdkManifestSha256": "a773c87d055253821953cfa2677486d555c58f69a02cb599f4b538250deba649"
+      },
+      "compare20.v2.large-v3-turbo": {
+        "model": "large-v3-turbo",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 20,
+        "weightSha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+        "librarySha256": "1ef54af4d0a95af94c8d09952bfed755326041d42f476983016a75cd9fab0749",
+        "sdkManifestSha256": "518e4545ed9f0a37a48d0af3679c009122d7cf33081b89b8bc8fb51e24eec6e9"
+      },
+      "incomplete.windows-cpu.large-v3.a461cc4b935d1394": {
+        "model": "large-v3",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 20,
+        "weightSha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+        "librarySha256": "6dce3fe7a7f5c94ef14e387a4afbc670b32b929bed333f2ec440ab7b50b78f36",
+        "sdkManifestSha256": "0dbc4e57d22ff6575f8513994b031e28599da084c3d3a5a67468463ad1477a47"
+      },
+      "incomplete.windows-gpu.canary.ed8dd776c4790e22": {
+        "model": "canary",
+        "task": "asr",
+        "backend": "cuda",
+        "threads": 8,
+        "weightSha256": "224f83d1bc487b3303b495a7d6874912fdece93de19d1a04b550829c30a5d289",
+        "librarySha256": "bc9d3ed861a7005381492285abcc88f8f0e8e20a4b31dbdd11f4786057b82a26",
+        "sdkManifestSha256": "8f17b60e96076f818c60f4a1aabe49f9fab339193cf3b7adb42b1007f1e7aa7d"
+      },
+      "incomplete.windows-gpu.cohere-arabic.02bd1179c0c43fe2.rtx4090-cuda-graph": {
+        "model": "cohere-arabic",
+        "task": "asr",
+        "backend": "cuda",
+        "threads": 8,
+        "weightSha256": "910de5c9c57f9fd8a280e1701f9cd96f63768878c1ca9e4ecf23638a5e0fef16",
+        "librarySha256": "01e955fe72964933dd7f74041ed12e774bd559938ce94234dd5c884810d4c68d",
+        "sdkManifestSha256": "9300f9cf33b66e7e3cb0a30546f66d7e6fb6186aabc747feb1afbbaa8012c6cd"
+      },
+      "incomplete.windows-gpu.cohere.f4bdb0e34926048c": {
+        "model": "cohere",
+        "task": "asr",
+        "backend": "cuda",
+        "threads": 8,
+        "weightSha256": "931916663432fd895423a4291a8400221802b288967ca2d435fc5e3141c9e71e",
+        "librarySha256": "01e955fe72964933dd7f74041ed12e774bd559938ce94234dd5c884810d4c68d",
+        "sdkManifestSha256": "b3bf2678fb141209ba80e83dbf4c5a6e6d3b2361145b5c3fb8bba7b3021c218b"
+      },
+      "incomplete.windows-gpu.gigaam-v3.fd972428f1280cd8": {
+        "model": "gigaam-v3",
+        "task": "asr",
+        "backend": "cuda",
+        "threads": 8,
+        "weightSha256": "9ccce4750dc813a493d96ca15ee251712bedec15ac9a02fa3d2bd732f08ae5eb",
+        "librarySha256": "055a2d8b58b591cd3ac456e2d28cc685857cf2a052be605e34f6b6b8cf579b9b",
+        "sdkManifestSha256": "4d3e0c38109ae3477c1135bfe99b39ecb954a71343188c1d42f25c5e4a92c29f"
+      },
+      "incomplete.windows-gpu.hy1.8b.5978e3397f81b01c": {
+        "model": "hy1.8b",
+        "task": "mt",
+        "backend": "cuda",
+        "threads": 4,
+        "weightSha256": "5c3fe0b1408a5ceb0143184ef247b11b579c525f4b02b060e6c851bb76fef1a4",
+        "librarySha256": "978fc9d2f2aea9cda9895fd3775aa2ccdd004692770eb7267c6d04e5a74651a9",
+        "sdkManifestSha256": "197a7ca187467b1a766e260afe214c94e1b6bc76fff09d7e58f3ae8cc7c1b824"
+      },
+      "incomplete.windows-gpu.hy7b.c266082cbb353e43": {
+        "model": "hy7b",
+        "task": "mt",
+        "backend": "cuda",
+        "threads": 4,
+        "weightSha256": "58b3ad55dd6f6fa08c695cddc34fb5f8f708a844f78ae10508071914b0ed67c0",
+        "librarySha256": "978fc9d2f2aea9cda9895fd3775aa2ccdd004692770eb7267c6d04e5a74651a9",
+        "sdkManifestSha256": "197a7ca187467b1a766e260afe214c94e1b6bc76fff09d7e58f3ae8cc7c1b824"
+      },
+      "incomplete.windows-gpu.index2b.e0cbe898d6d7bb2d": {
+        "model": "index2b",
+        "task": "mt",
+        "backend": "cuda",
+        "threads": 4,
+        "weightSha256": "a09d287f41d297206947a2e51acc29dd03c8b22356111fdb1e289c0c97c173f3",
+        "librarySha256": "978fc9d2f2aea9cda9895fd3775aa2ccdd004692770eb7267c6d04e5a74651a9",
+        "sdkManifestSha256": "b92241ec80505070961e895a9e44a827622b7288b6c1a21e3f8033fea977407d"
+      },
+      "incomplete.windows-gpu.index9b.55453202f77038c1": {
+        "model": "index9b",
+        "task": "mt",
+        "backend": "cuda",
+        "threads": 4,
+        "weightSha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+        "librarySha256": "978fc9d2f2aea9cda9895fd3775aa2ccdd004692770eb7267c6d04e5a74651a9",
+        "sdkManifestSha256": "b92241ec80505070961e895a9e44a827622b7288b6c1a21e3f8033fea977407d"
+      },
+      "incomplete.windows-gpu.large-v3-turbo.0d3afafe037c707a": {
+        "model": "large-v3-turbo",
+        "task": "asr",
+        "backend": "cuda",
+        "threads": 8,
+        "weightSha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+        "librarySha256": "a2c66c7b0f488fe15150ddbca40dbb546ac4a8b2df3f6b92cdaade9960eefe1d",
+        "sdkManifestSha256": "2cf939f667ebcda4264d431245cc9485d862d4cd156333f2023f539c76d9a470"
+      },
+      "incomplete.windows-gpu.large-v3.a9e5a231be2e5b4e": {
+        "model": "large-v3",
+        "task": "asr",
+        "backend": "cuda",
+        "threads": 8,
+        "weightSha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+        "librarySha256": "7dc01357654d3f7c977773df0a7f087de1f136a94b443562d0e6bf3358785974",
+        "sdkManifestSha256": "413d0255a8502ad312ea85fe9d34b0a6e30e1ad1499bd82a9d158b2e19119e59"
+      },
+      "incomplete.windows-gpu.orukeet.4dc35491061e4141.rtx4090-cuda-shared-frontend": {
+        "model": "orukeet",
+        "task": "asr",
+        "backend": "cuda",
+        "threads": 8,
+        "weightSha256": "93ce19c6d8244acbfea980eeaf970531d4f216171578ef8e041dcc2d070a45bd",
+        "librarySha256": "3f9d425ea081cb84bac59372d72260ddae3c048435d92fddbc9d1bd176f8daf6",
+        "sdkManifestSha256": "3c398d416d68c3d9d38cc5580a623d36e9ed3219eb1e49ee3fb8ba25c183a529"
+      },
+      "incomplete.windows-gpu.qwen06.a733487122733c0d": {
+        "model": "qwen06",
+        "task": "asr",
+        "backend": "cuda",
+        "threads": 8,
+        "weightSha256": "6c44ec2fb4cee513892d7863c1fcc3ea6b699ffa4d899b0ef4ab19956d9544f7",
+        "librarySha256": "84f08b1432115f3493aac9bc147c6f7b514dad8a01d2e58c51062d4fa0178d18",
+        "sdkManifestSha256": "8eefc6ca3b31b35bc3b8bff4babe88d610d9066b738a6241b4cfb8fd36118c46"
+      },
+      "incomplete.windows-gpu.qwen17.729ac75ea63bc6b9": {
+        "model": "qwen17",
+        "task": "asr",
+        "backend": "cuda",
+        "threads": 8,
+        "weightSha256": "da4fc2ac7f24dee784d1684eb1f35836cdbf559519452ae11777670734c0a4f8",
+        "librarySha256": "84f08b1432115f3493aac9bc147c6f7b514dad8a01d2e58c51062d4fa0178d18",
+        "sdkManifestSha256": "e7fa735d3ee21afbbade39e89b028abdb0ff2d797ce29ead00be43aefc30514e"
+      },
+      "incomplete.windows-gpu.tg12b.de8315123b0d9024": {
+        "model": "tg12b",
+        "task": "mt",
+        "backend": "cuda",
+        "threads": 4,
+        "weightSha256": "f02d7086c23eedccf9ce2ca837bcea6055d9af3cbe8da18ea5f489b86fe680d1",
+        "librarySha256": "978fc9d2f2aea9cda9895fd3775aa2ccdd004692770eb7267c6d04e5a74651a9",
+        "sdkManifestSha256": "857bfb4d69631c06cf67c5c7fa88c8a55dcc7bb5af56454a4f523ad5aa4a3bb3"
+      },
+      "incomplete.windows-gpu.tg4b.7013f40eb3663903": {
+        "model": "tg4b",
+        "task": "mt",
+        "backend": "cuda",
+        "threads": 4,
+        "weightSha256": "3235e61dca7eff224c59becaa525cee28e0fb6d705b8af8d3fafdb12bcff6d34",
+        "librarySha256": "978fc9d2f2aea9cda9895fd3775aa2ccdd004692770eb7267c6d04e5a74651a9",
+        "sdkManifestSha256": "857bfb4d69631c06cf67c5c7fa88c8a55dcc7bb5af56454a4f523ad5aa4a3bb3"
+      },
+      "mt-app1.compatibility.hy1.8b": {
+        "model": "hy1.8b",
+        "task": "mt",
+        "backend": "cpu",
+        "threads": 4,
+        "weightSha256": "5c3fe0b1408a5ceb0143184ef247b11b579c525f4b02b060e6c851bb76fef1a4",
+        "librarySha256": "11aeeadd664887b65bc33f609451d1140b47e35712d2589534c29abbf9fd099e",
+        "sdkManifestSha256": "63b875d4dad45688ad261732dd29a46916b997c4620423737f28221014b3d670"
+      },
+      "mt-app1.compatibility.hy7b": {
+        "model": "hy7b",
+        "task": "mt",
+        "backend": "cpu",
+        "threads": 4,
+        "weightSha256": "58b3ad55dd6f6fa08c695cddc34fb5f8f708a844f78ae10508071914b0ed67c0",
+        "librarySha256": "11aeeadd664887b65bc33f609451d1140b47e35712d2589534c29abbf9fd099e",
+        "sdkManifestSha256": "63b875d4dad45688ad261732dd29a46916b997c4620423737f28221014b3d670"
+      },
+      "mt-app1.compatibility.index2b": {
+        "model": "index2b",
+        "task": "mt",
+        "backend": "cpu",
+        "threads": 4,
+        "weightSha256": "a09d287f41d297206947a2e51acc29dd03c8b22356111fdb1e289c0c97c173f3",
+        "librarySha256": "11aeeadd664887b65bc33f609451d1140b47e35712d2589534c29abbf9fd099e",
+        "sdkManifestSha256": "63b875d4dad45688ad261732dd29a46916b997c4620423737f28221014b3d670"
+      },
+      "mt-app1.compatibility.index9b.q4k-vnni": {
+        "model": "index9b",
+        "task": "mt",
+        "backend": "cpu",
+        "threads": 4,
+        "weightSha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+        "librarySha256": "11aeeadd664887b65bc33f609451d1140b47e35712d2589534c29abbf9fd099e",
+        "sdkManifestSha256": "af64eee8e46272b0c9b50d4d7a73617eb1799fc0426e192f3ba1d000efc77361"
+      },
+      "mt-app2.photon.hy1.8b": {
+        "model": "hy1.8b",
+        "task": "mt",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "7a4d2621396697f665ac92cb6b6be22e68fa92d26d3e160c5b8c9f504430b6d3",
+        "librarySha256": "b88f0799817f32fb066b92c6bb247f97e907c3cefba8f034abfbde238371adcb",
+        "sdkManifestSha256": "fadb1c7e05c06da2b4a89e7cff16353b3a565a48078d16a73db8d7862066e5de"
+      },
+      "mt-app2.photon.index2b": {
+        "model": "index2b",
+        "task": "mt",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "a441f12e4898b48637c912b599c9b745bb28275742f81978812db85aa445f7d8",
+        "librarySha256": "b88f0799817f32fb066b92c6bb247f97e907c3cefba8f034abfbde238371adcb",
+        "sdkManifestSha256": "fadb1c7e05c06da2b4a89e7cff16353b3a565a48078d16a73db8d7862066e5de"
+      },
+      "mt-app2.photon.index9b": {
+        "model": "index9b",
+        "task": "mt",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "4871a857751027401dd0dfc8736804904cd42950f5f1a2946cc60dff79313a3b",
+        "librarySha256": "b88f0799817f32fb066b92c6bb247f97e907c3cefba8f034abfbde238371adcb",
+        "sdkManifestSha256": "fadb1c7e05c06da2b4a89e7cff16353b3a565a48078d16a73db8d7862066e5de"
+      },
+      "orukeet-timing-v1.orukeet": {
+        "model": "orukeet",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "93ce19c6d8244acbfea980eeaf970531d4f216171578ef8e041dcc2d070a45bd",
+        "librarySha256": "858622598e6f397813701b64fe9fb6c090c93e16b9ec8191e6470bbcda02cd7c",
+        "sdkManifestSha256": "573f44c790febdc791c661cd15119f4044b679919785f914fa1d49002c0bfcc5"
+      },
+      "qwen-placement-v2.qwen06": {
+        "model": "qwen06",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "6c44ec2fb4cee513892d7863c1fcc3ea6b699ffa4d899b0ef4ab19956d9544f7",
+        "librarySha256": "d522cfce80be2f4c1578cb4994aab0ef4fb84349f8d5d98434059ddf92dcdb20",
+        "sdkManifestSha256": "8ac78feae06a0529047c1fdea105c962609fd5c6925d4c31f3538201bb0301c6"
+      },
+      "qwen17-language-v1.qwen17": {
+        "model": "qwen17",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "da4fc2ac7f24dee784d1684eb1f35836cdbf559519452ae11777670734c0a4f8",
+        "librarySha256": "0d0cfc1cf3064742329dc1587003711269ba9a6d4c799e914599418162d33435",
+        "sdkManifestSha256": "4de8099d9f997124ce5a5d20ad487bff932cb0fdb0bb84a27756cc7e66f682c4"
+      },
+      "whisper-app1.large-v3-turbo": {
+        "model": "large-v3-turbo",
+        "task": "asr",
+        "backend": "cpu",
+        "threads": 8,
+        "weightSha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+        "librarySha256": "6b7a896569a492a22456c199c465c92dd6ec2d906016ba09051b8a08fa03b50c",
+        "sdkManifestSha256": "12e985b45d0b21575f4dbace89cc61279fc0e63c7bdc604578a6f2d56c49f748"
+      },
+      "windows-x86_64.cuda.parakeet-t372.df9dc3680e5162e6.rtx4090-sparse-mel": {
+        "model": "parakeet",
+        "task": "asr",
+        "backend": "cuda",
+        "threads": 8,
+        "weightSha256": "5859f77944efcd8eafa23a6350731960b2b55b2203df51f319665c807d802cc7",
+        "librarySha256": "0890b7a5798dbffe208c8d0c657f7949d5342dffe8509bc20e8df265ea135346",
+        "sdkManifestSha256": "25c4478651e3ff0ee04dfedba1bbaf4b277e1a2a5a7af4ccddec04e42c1b0f40"
+      }
+    }
+  },
+  "macos-arm64": {
+    "releaseAssetSha256": "94233865911dda8e56bc585d70b9c9c568bd0e383f75725f9b74d8a9d004a7e6",
+    "catalogueSha256": "6edf73a12d5810035ff0f99a0297dc0a9d2f0482689af76c77129b6bb92e8fe8",
+    "files": {
+      "TaskHostRunner": "83f9c8db1ce4968895708430cc1cf22581d91e425830e50f9dbd07dd4f5db095",
+      "TaskHostRunner.dll": "5de8daa71638ced967856603b721ea167d1506ad236b0b277f315035c383ca4d",
+      "TaskHostRunner.deps.json": "d2e5ad42aeedd38741e45d723c76cb5bcd76295b5e017e356b6a92b15c70fbff",
+      "TaskHostRunner.runtimeconfig.json": "44ad76310b14c3f71b834491619bb2c7763471776600f013fb484fd73962b82c"
+    },
+    "runnerSha256": "83f9c8db1ce4968895708430cc1cf22581d91e425830e50f9dbd07dd4f5db095",
+    "workerSha256": "929a211564168816b59e1125092e411cb7b3e47ae958dc383905498f7b52a792",
+    "profiles": {
+      "incomplete.2694baef76ad571b.m5-qwen06-adaptive-kv": {
+        "model": "qwen06",
+        "task": "asr",
+        "backend": "metal",
+        "threads": 8,
+        "weightSha256": "6c44ec2fb4cee513892d7863c1fcc3ea6b699ffa4d899b0ef4ab19956d9544f7",
+        "librarySha256": "09b8e8ebd1014f2585438d4ba176ca5dbca9d91e607961ac8633273aa8d23e38",
+        "sdkManifestSha256": "d9ffd925b4765ac919bb91d81e07cf3ba97fe232de0cecda3a6bc4654ea52253"
+      },
+      "incomplete.2b91910b09f65d45": {
+        "model": "hy7b",
+        "task": "mt",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "58b3ad55dd6f6fa08c695cddc34fb5f8f708a844f78ae10508071914b0ed67c0",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "329145295bae89a9ee7112cd44abeba9de51d2afc79d6966e9097052f404b483"
+      },
+      "incomplete.3daaa6261a5e52bf": {
+        "model": "hy1.8b",
+        "task": "mt",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "5c3fe0b1408a5ceb0143184ef247b11b579c525f4b02b060e6c851bb76fef1a4",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "104146bbb108780d0c723e624a4b160ccd0a0c1282a6e50081f21bdedcce7705"
+      },
+      "incomplete.4a96e8dd75481970.m5-orukeet-gates": {
+        "model": "orukeet",
+        "task": "asr",
+        "backend": "metal",
+        "threads": 8,
+        "weightSha256": "93ce19c6d8244acbfea980eeaf970531d4f216171578ef8e041dcc2d070a45bd",
+        "librarySha256": "fc9e780247ce3b48fdba6782021252cf216d363d7ce900cccc2e0ace9e8c423a",
+        "sdkManifestSha256": "8d28edf5691f9f6d47520bb2c29a98dc15447822e3f8e72e85bbfb3b7e2edb9b"
+      },
+      "incomplete.6c48fac7b7b6ce55": {
+        "model": "index9b",
+        "task": "mt",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "f652ddafa5d50703e198e70668b7a057ce540d3d43572748c6265ed23a1406d8"
+      },
+      "incomplete.7173ae175de141e3": {
+        "model": "tg4b",
+        "task": "mt",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "3235e61dca7eff224c59becaa525cee28e0fb6d705b8af8d3fafdb12bcff6d34",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "fb8222db4fed3e07a3416817b44e6ed92783c248c73aea095057f71bec06ad62"
+      },
+      "incomplete.775c5e7793450039": {
+        "model": "index2b",
+        "task": "mt",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "a09d287f41d297206947a2e51acc29dd03c8b22356111fdb1e289c0c97c173f3",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "879d9437cd949accc2cc0befbd4510872bc78e85a7160983edae0ec1871aa2b3"
+      },
+      "incomplete.7aa78959681e349f": {
+        "model": "canary",
+        "task": "asr",
+        "backend": "metal",
+        "threads": 8,
+        "weightSha256": "224f83d1bc487b3303b495a7d6874912fdece93de19d1a04b550829c30a5d289",
+        "librarySha256": "a4ff2128574034b5c3704cc39dafa87cf495e1965cfebfd3219178d11b545cc5",
+        "sdkManifestSha256": "8a39ce478a908fe534cd4d5212bf1f1691728d41671789d79b688efae121bc19"
+      },
+      "incomplete.7b08bfa47819ea4b": {
+        "model": "gigaam-v3",
+        "task": "asr",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "9ccce4750dc813a493d96ca15ee251712bedec15ac9a02fa3d2bd732f08ae5eb",
+        "librarySha256": "cbd95e8e555a0ac1e4df6004a4abd8301bf0851eae7c2b0e5189592d7bd95c93",
+        "sdkManifestSha256": "99ef0264fa413a258bfb7ef915bd57578e80a996a903382785af6796aeddc669"
+      },
+      "incomplete.85a40440e5261ce0": {
+        "model": "tg12b",
+        "task": "mt",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "f02d7086c23eedccf9ce2ca837bcea6055d9af3cbe8da18ea5f489b86fe680d1",
+        "librarySha256": "f608daf901e0677ba3dffb1ead6f63681ffadfdfd2caf5ee91ea7257fec6fa84",
+        "sdkManifestSha256": "fb8222db4fed3e07a3416817b44e6ed92783c248c73aea095057f71bec06ad62"
+      },
+      "incomplete.b2e1f490b0e29430": {
+        "model": "cohere-arabic",
+        "task": "asr",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "910de5c9c57f9fd8a280e1701f9cd96f63768878c1ca9e4ecf23638a5e0fef16",
+        "librarySha256": "6c5aaeaf1a91bba27751f1daa1bc0ad736a49af7bf666475fc5b90c18035c9dc",
+        "sdkManifestSha256": "bec128b66f484799beadee85a2295722bacaf02a4a5cb0a4d5de3afe3db0f99d"
+      },
+      "incomplete.d7b77423f390f40c": {
+        "model": "cohere",
+        "task": "asr",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "931916663432fd895423a4291a8400221802b288967ca2d435fc5e3141c9e71e",
+        "librarySha256": "6c5aaeaf1a91bba27751f1daa1bc0ad736a49af7bf666475fc5b90c18035c9dc",
+        "sdkManifestSha256": "2a508f52c3873dd35b13bc1273a3a095411c920404e4b4d1d5ed015aa9518913"
+      },
+      "incomplete.db8426a5110e7cdf": {
+        "model": "qwen17",
+        "task": "asr",
+        "backend": "metal",
+        "threads": 0,
+        "weightSha256": "bf304b009cc7eca79283056f787b44c952d24ac22cec787b39732bba3c23c13c",
+        "librarySha256": "fcb54f713e3ccdf3427bd1db25146b07a53c739d00cbe8253b3fa4916f32b1c4",
+        "sdkManifestSha256": "070c2dcefc669ad2eaaee6b075109a5add000b7f1ef511353fc53508cef8904a"
+      },
+      "macos-aarch64.metal.parakeet-t372.aeee01e000529979.m5-gates": {
+        "model": "parakeet",
+        "task": "asr",
+        "backend": "metal",
+        "threads": 8,
+        "weightSha256": "5859f77944efcd8eafa23a6350731960b2b55b2203df51f319665c807d802cc7",
+        "librarySha256": "d801ef44b29ee981a9a81e9cd07248bc489c75fb1c10ff8b7a9e54b3ba7a45de",
+        "sdkManifestSha256": "d5fa63dba439559d2324f7e2da29b25e1a866a41dc854335b05e7607978fbdc7"
+      },
+      "macos-aarch64.whisper_cpp.large-v3-turbo.m5-mel-beam": {
+        "model": "large-v3-turbo",
+        "task": "asr",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+        "librarySha256": "a2ef5c981a97d66b236b1e03c45ba88330dc8fc2ef2f8d204b1db7cfa7056db9",
+        "sdkManifestSha256": "acf00b8ea905a1db7e93e1145181b95eed0ff42a02dd12e4c3de0de409f270a1"
+      },
+      "macos-aarch64.whisper_cpp.large-v3.64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2": {
+        "model": "large-v3",
+        "task": "asr",
+        "backend": "metal",
+        "threads": 4,
+        "weightSha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+        "librarySha256": "a2ef5c981a97d66b236b1e03c45ba88330dc8fc2ef2f8d204b1db7cfa7056db9",
+        "sdkManifestSha256": "161e521dc377a2c422c70368359039d53a86eda59e894b68bccfc8fefdab030a"
+      }
+    }
+  }
+}

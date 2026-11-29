@@ -66,9 +66,20 @@ def profile_matches(profile, row):
     return all(profile.get(key) == row[field] for key, field in PROFILE_KEYS.items())
 
 
-def selected_identity(row):
+def selected_identity(row, catalogue_sha256=None):
     packing = read(ROOT / "PACKAGING-INPUTS.json")
     platform = "macos-arm64" if row["backend"] == "metal" else "windows-x64"
+    current = read(ROOT / "benchmarks/taskhost-current-release.json")
+    require(current["schema"] == "OpenCC.CurrentReleaseTaskHostReplay/1",
+            "Unexpected current release replay format")
+    candidate = current[platform]
+    if candidate["catalogueSha256"] == catalogue_sha256:
+        installer = exact_one((p for p in packing["engineeringCandidates"] if p["platform"] == platform),
+                              f"Missing current installer for {platform}")
+        require(candidate["releaseAssetSha256"] == installer["sha256"] and
+                candidate["catalogueSha256"] == installer["catalogueSha256"],
+                f"TaskHost identity does not match the current {platform} installer")
+        return candidate
     installer = exact_one((p for p in packing["platforms"] if p["platform"] == platform),
                           f"Missing installer for {platform}")
     runtime = read(ROOT / "benchmarks/taskhost-runtime-identities.json")[platform]
@@ -82,22 +93,27 @@ def duration(row):
     return row["inputSeconds"] if row["task"] == "asr" else (row["input"]["endMs"] - row["input"]["startMs"]) / 1000
 
 
-def runtime_profile(profile, row, recorded):
-    if recorded or row["backend"] != "metal":
+def runtime_profile(profile, row, recorded, catalogue_sha256=None):
+    if recorded:
         return profile
-    selected = read(ROOT / "benchmarks/taskhost-selected-metal-profiles.json")
-    identity = selected_identity(row)
-    require(selected["schema"] == "OpenCC.SelectedMetalTaskHostProfiles/1" and
-            selected["installerSha256"] == identity["releaseAssetSha256"] and
-            selected["catalogueSha256"] == identity["catalogueSha256"],
-            "Selected Metal profile bindings belong to a different installer")
-    bound = selected["profiles"].get(row["route"])
-    if bound is None:
+    identity = selected_identity(row, catalogue_sha256)
+    if "profiles" in identity:
+        bound = identity["profiles"].get(row["route"])
+        require(bound is not None, "Route is not pinned for the current installer")
+    elif row["backend"] == "metal":
+        selected = read(ROOT / "benchmarks/taskhost-selected-metal-profiles.json")
+        require(selected["schema"] == "OpenCC.SelectedMetalTaskHostProfiles/1" and
+                selected["installerSha256"] == identity["releaseAssetSha256"] and
+                selected["catalogueSha256"] == identity["catalogueSha256"],
+                "Selected Metal profile bindings belong to a different installer")
+        bound = selected["profiles"].get(row["route"])
+        if bound is None:
+            return profile
+    else:
         return profile
     require(all(bound[key] == profile[key] for key in ("model", "task", "backend", "threads", "weightSha256")),
-            "Selected Metal profile changes the recorded request or weight")
+            "Pinned profile changes the recorded request or weight")
     return {**profile, **bound}
-
 
 def check_wav(path, row):
     pin(path, row["inputSha256"])
@@ -125,17 +141,17 @@ def check_runner(runner, identity, row, recorded):
 
 def prepare(args, profile, row):
     recorded = row["opencc"]
-    identity = recorded if args.recorded else selected_identity(row)
     runner, worker, resources, cache = (p.resolve(strict=True) for p in
                                        (args.runner, args.worker, args.resources, args.cache))
     require(cache.is_dir(), "Expected a prepared local model cache")
     catalog = resources / "distribution.json"
+    identity = recorded if args.recorded else selected_identity(row, sha(catalog))
     runner_files = check_runner(runner, identity, row, args.recorded)
     pin(worker, identity["workerSha256"])
     pin(catalog, identity["catalogueSha256"])
     entries = read(catalog)["entries"]
     if not args.recorded:
-        profile = runtime_profile(profile, row, False)
+        profile = runtime_profile(profile, row, False, identity["catalogueSha256"])
         entry = exact_one((e for e in entries if e["id"] == profile["entry"]), "Route is absent from selected catalogue")
         require(entry["delivery_ready"] and entry["profile"]["accepted"] and profile_matches(entry["profile"], profile),
                 "Selected catalogue profile differs from the measured recipe")
@@ -258,7 +274,7 @@ def run(args, profile, row):
     matches_recipe(row["opencc"]["request"], request, "request")
     runner, worker, observations = (Path(item) for item in launch["argv"])
     require(observations == output / "observations" and not observations.exists(), "Use a fresh prepared run")
-    identity = row["opencc"] if launch["recorded"] else selected_identity(row)
+    identity = row["opencc"] if launch["recorded"] else selected_identity(row, launch["identity"]["catalogueSha256"])
     check_runner(runner, identity, row, launch["recorded"])
     pin(worker, identity["workerSha256"])
     task = request["task"]
@@ -292,7 +308,7 @@ def run(args, profile, row):
                     host.kill()
                     host.wait()
     require(host.returncode == 0, f"TaskHost exited with code {host.returncode}. See {output}.")
-    profile = runtime_profile(profile, row, launch["recorded"])
+    profile = runtime_profile(profile, row, launch["recorded"], identity["catalogueSha256"])
     transcript = verify_trace(SimpleNamespace(request=request_path, frames=frames, observations=observations),
                               profile, row)
     write(output / "result.json", transcript)
@@ -342,7 +358,7 @@ def main():
             if launch.is_file():
                 metadata = read(launch)
                 require(metadata["route"] == args.route, "Launch route differs")
-                profile = runtime_profile(profile, row, metadata["recorded"])
+                profile = runtime_profile(profile, row, metadata["recorded"], metadata["identity"]["catalogueSha256"])
             print(json.dumps(verify_trace(args, profile, row), ensure_ascii=False, indent=2))
     except (OSError, ValueError, KeyError, TypeError, wave.Error, subprocess.SubprocessError) as exc:
         parser.exit(1, f"{exc}\n")
