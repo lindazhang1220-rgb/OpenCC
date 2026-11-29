@@ -1,8 +1,8 @@
 # Model and weight terms
 
-The installers in this release draft are Windows `d7965b4c4522` and Apple Silicon `e5bb4806b72e` (SHA-256 prefixes). Their delivery-ready catalogues contain 100 platform records for 48 distinct first-use payloads. All 100 records name on-demand assets. None of those exact weight payloads appears in Windows Core or the Mac engine resource archive.
+The installers in this release draft are Windows `6b76143b0ba1` and Apple Silicon `94233865911d` (SHA-256 prefixes). Their delivery-ready catalogues contain 100 platform records for 48 distinct first-use payloads. All 100 records name on-demand assets. None of those exact weight payloads appears in Windows Core or the Mac engine resource archive.
 
-[MODEL-WEIGHT-INVENTORY.tsv](MODEL-WEIGHT-INVENTORY.tsv) binds 100 platform records to the full installer, catalog and payload SHA-256 values. Each record identifies its routes, bytes, delivery mode and catalog notice references. A notice target is listed when its file record resolves in the corresponding platform catalog. The HTTP column counts declared download objects whose size and digest match the payload. Actual mirror responses and terms for the exact conversions require separate verification.
+[MODEL-WEIGHT-INVENTORY.tsv](MODEL-WEIGHT-INVENTORY.tsv) binds 100 platform records to the full installer, catalog and payload SHA-256 values. Each record identifies its routes, bytes, delivery mode and catalog notice references. A notice target is listed when its file record resolves in the corresponding platform catalog. The HTTP column counts declared download objects whose size and digest match the payload. The release asset OpenCC-1.0.0-MODEL-RECIPIENT-TERMS.zip contains the same inventory, the applicable notices and a notice-reference table. The inventory lists 63 Windows and 37 Apple Silicon records. Actual mirror responses and terms for the exact conversions require separate verification.
 
 | Family | Upstream source and terms |
 | --- | --- |

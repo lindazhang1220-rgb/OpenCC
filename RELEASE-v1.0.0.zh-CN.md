@@ -44,4 +44,6 @@ Apple Silicon 安装器及现选推理库的最低编译目标是 macOS 15 或�
 
 ## 源码和许可
 
+模型权重按需下载。发布附件中的 OpenCC-1.0.0-MODEL-RECIPIENT-TERMS.zip 包含模型清单、声明和适用条款。 [模型说明](MODEL-WEIGHTS.md)
+
 OpenCC 自有代码采用 Apache-2.0。宿主、依赖与模型各自适用相应的授权条款。[构建说明](BUILD.md) · [OpenCC 许可证](LICENSE) · [第三方说明](THIRD_PARTY_NOTICES.md) · [模型条款](MODEL-WEIGHTS.md)
