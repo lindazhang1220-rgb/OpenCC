@@ -17,7 +17,7 @@ const recordName = 'owner.json';
 const manifestSchema = 'OpenCC.BuzzMacConnection/1';
 const bridgeName = 'OpenCC.BuzzBridge';
 const launcherName = 'OpenCC Connection.command';
-const supported = new Set(['1.4.2', '1.4.3', '1.4.4', '1.4.5']);
+const supported = new Set(['1.4.3', '1.4.4', '1.4.5']);
 const sha = p => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const plist = (p, key) => execFileSync('/usr/libexec/PlistBuddy', ['-c', 'Print :' + key, p], { encoding: 'utf8', timeout: 5000 }).trim();

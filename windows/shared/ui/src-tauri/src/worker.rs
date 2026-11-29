@@ -264,7 +264,10 @@ impl WorkerState{
             .current_dir(runner.parent().ok_or("Missing task host directory")?).creation_flags(0x08000000).output().map_err(|e|e.to_string())?;
         if !output.status.success(){return Err(format!("模型目录读取失败：{}",String::from_utf8_lossy(&output.stderr)));}
         if output.stdout.len()>MAX_FRAME{return Err("模型目录过大".into());}
-        let result:Value=serde_json::from_slice(&output.stdout).map_err(|e|e.to_string())?;
+        let mut result:Value=serde_json::from_slice(&output.stdout).map_err(|e|e.to_string())?;
+        if let Ok(distribution)=fs::read(resources.join("distribution.json")) {
+            annotate_photon_delivery(&mut result, &distribution);
+        }
         let catalog=result.get("status").filter(|v|v.get("configured").and_then(Value::as_bool)==Some(true) && v.get("profiles").and_then(Value::as_array).is_some()).ok_or("模型目录不可用")?.clone();
         *self.catalog.lock().map_err(|_|error("模型目录状态不可用"))?=Some(catalog);
         Ok(result)
@@ -336,6 +339,108 @@ impl WorkerState{
         send(process,json!({"kind":kind,"requestId":id,"input":input,"options":options,"modelId":model,"targetLanguage":target,"backend":options["backend"],"device":options["device"]}))
     }
 }
+// The Worker remains authoritative for choosing and preparing the actual provider.
+// A grouped inspection row describes the compatibility provider at the top level.
+fn annotate_photon_delivery(result: &mut Value, distribution: &[u8]) {
+    use sha2::{Digest, Sha256};
+
+    let cpu = &result["cpuHardware"];
+    if cpu["architecture"] != "x86_64" {
+        return;
+    }
+    let baseline = cpu["avx2"] == true && cpu["fma"] == true;
+    let dflash = cpu["avx_vnni"] == true && cpu["f16c"] == true;
+    let hardware_can_run = |provider: &str| {
+        baseline && (!matches!(provider, "photon-native-v1-qwen17" | "photon-native-v1-qwen17_lang_v1") || dflash)
+    };
+    if let Some(profiles) = result["status"]["profiles"].as_array_mut() {
+        for row in profiles {
+            let provider = row["provider"].as_str().unwrap_or("");
+            if row["platform"] == "windows-x86_64" && row["backend"] == "cpu"
+                && row["accepted"] == true && row["product_available"] != false
+                && provider.starts_with("photon-native-v1-") && !hardware_can_run(provider)
+            {
+                row["product_available"] = json!(false);
+                row["product_unavailable_reason"] = json!("cpu_instruction_set");
+            }
+        }
+    }
+    if !baseline {
+        return;
+    }
+    if result["status"]["catalog_sha256"] != format!("{:x}", Sha256::digest(distribution)) {
+        return;
+    }
+    let Ok(distribution) = serde_json::from_slice::<Value>(distribution) else { return };
+    let Some(entries) = distribution["entries"].as_array() else { return };
+    let Some(profiles) = result["status"]["profiles"].as_array_mut() else { return };
+    for row in profiles {
+        if row["accepted"] != true || row["product_available"] == false
+            || row["platform"] != "windows-x86_64" || row["backend"] != "cpu"
+            || row["delivery_ready"] != false || row["input_metadata_complete"] != true
+            || (row["task"] != "asr" && row["task"] != "mt")
+        {
+            continue;
+        }
+        let Some(variants) = row["provider_variants"].as_array() else { continue };
+        let Some(photon) = variants.iter().find(|v| v["variant"] == "photon" && v["delivery_ready"] == true) else { continue };
+        let Some(provider) = photon["provider"].as_str() else { continue };
+        let Some(engine) = provider.strip_prefix("photon-native-v1-") else { continue };
+        if !hardware_can_run(provider) {
+            continue;
+        }
+        let supported = if row["task"] == "asr" {
+            match engine {
+                "qwen17_lang_v1" | "qwen06_lang_v1" | "whisper_turbo" | "orukeet_timing_v1" | "canary"
+                    | "cohere_general" | "cohere_arabic" | "gigaam" => true,
+                _ => false,
+            }
+        } else {
+            true
+        };
+        if !supported {
+            continue;
+        }
+        let mut matching = entries.iter().map(|entry| &entry["profile"]).filter(|p| {
+            p["accepted"] == true && p["platform"] == row["platform"] && p["backend"] == row["backend"]
+                && p["device"] == row["device"] && p["task"] == row["task"] && p["model_id"] == row["model_id"]
+                && p["provider_variant"] == "photon" && p["provider"] == provider
+                && p["library_sha256"] == photon["library_sha256"]
+        });
+        let Some(profile) = matching.next() else { continue };
+        if matching.next().is_some() {
+            continue;
+        }
+        let language_keys = |key| profile[key].as_object().map(|map| map.keys().cloned().collect::<Vec<_>>()).unwrap_or_default();
+        row["photon_delivery"] = json!({
+            "sources": language_keys("language_values"),
+            "targets": language_keys("target_language_values"),
+            "auto_language": profile["auto_language"] == true,
+            "prepared": photon["prepared"] == true
+        });
+    }
+}
+
+fn request_delivery_available(profile: &Value, options: &Value, source: &str, target: Option<&str>) -> bool {
+    if profile["delivery_ready"] != false {
+        return true;
+    }
+    let route = &profile["photon_delivery"];
+    let contains = |field: &str, language: &str| route[field].as_array().is_some_and(|values| values.iter().any(|v| v == language));
+    if profile["task"] == "mt" {
+        return source == "zh" && target == Some("en") && contains("sources", "zh") && contains("targets", "en");
+    }
+    if profile["task"] != "asr" || !options["advanced"].is_null() {
+        return false;
+    }
+    let decoder = options["decoderLanguage"].as_str().unwrap_or(source);
+    if decoder == "auto" {
+        route["auto_language"] == true
+    } else {
+        contains("sources", decoder)
+    }
+}
+
 fn selection_string<'a>(v:&'a Value,k:&str)->Result<&'a str,String>{v.get(k).and_then(Value::as_str).filter(|s|!s.is_empty()).ok_or_else(||format!("缺少{k}"))}
 fn mt_support(profile:&Value,key:&str,language:&str)->bool{
         let Some(codes)=profile.get(key).and_then(Value::as_array) else{return false};
@@ -347,7 +452,7 @@ fn validate_text_selection(catalog:&Value,options:&Value)->Result<(),String>{
     let model=selection_string(options,"modelId")?;let source=selection_string(options,"sourceLanguage")?;let target=selection_string(options,"targetLanguage")?;let backend=selection_string(options,"backend")?;
     let device=options.get("device").and_then(Value::as_u64).ok_or("设备无效")?;
     let profiles=catalog["profiles"].as_array().ok_or("模型目录无效")?;
-    let rows:Vec<&Value>=profiles.iter().filter(|p|p["task"]=="mt"&&p["model_id"]==model&&p["backend"]==backend&&p["device"].as_u64()==Some(device)&&p["accepted"]==true&&p.get("delivery_ready").and_then(Value::as_bool)!=Some(false)&&p.get("product_available").and_then(Value::as_bool)!=Some(false)).collect();
+    let rows:Vec<&Value>=profiles.iter().filter(|p|p["task"]=="mt"&&p["model_id"]==model&&p["backend"]==backend&&p["device"].as_u64()==Some(device)&&p["accepted"]==true&&request_delivery_available(p,options,source,Some(target))&&p["product_available"]!=false).collect();
     if rows.len()!=1||source=="auto"||source==target||!mt_support(rows[0],"sources",source)||!mt_support(rows[0],"targets",target)||rows[0]["target_language_scopes"][target]["resolved"]==false{return Err("翻译模型、设备或语言组合不可用".into());}
     Ok(())
 }
@@ -355,7 +460,7 @@ fn validate_selection(catalog:&Value,options:&Value,translation:&Value)->Result<
     let model=selection_string(options,"modelId")?;let language=selection_string(options,"sourceLanguage")?;let backend=selection_string(options,"backend")?;
     let device=options.get("device").and_then(Value::as_u64).ok_or("设备无效")?;
     let profiles=catalog.get("profiles").and_then(Value::as_array).ok_or("模型目录无效")?;
-    let find=|task:&str,id:&str|->Result<&Value,String>{let rows:Vec<&Value>=profiles.iter().filter(|p|p["task"]==task&&p["model_id"]==id&&p["backend"]==backend&&p["device"].as_u64()==Some(device)&&p["accepted"]==true&&p.get("delivery_ready").and_then(Value::as_bool)!=Some(false)&&p.get("product_available").and_then(Value::as_bool)!=Some(false)).collect();if rows.len()!=1{Err("所选模型或设备不可用".into())}else{Ok(rows[0])}};
+    let find=|task:&str,id:&str|->Result<&Value,String>{let rows:Vec<&Value>=profiles.iter().filter(|p|p["task"]==task&&p["model_id"]==id&&p["backend"]==backend&&p["device"].as_u64()==Some(device)&&p["accepted"]==true&&request_delivery_available(p,options,language,translation["targetLanguage"].as_str())&&p["product_available"]!=false).collect();if rows.len()!=1{Err("所选模型或设备不可用".into())}else{Ok(rows[0])}};
     let asr=find("asr",model)?;
     if language=="auto" {if asr["auto_language"]!=true||asr["source_language_required"]==true{return Err("该模型不支持自动识别语言".into());}}
     else if !asr["sources"].as_array().is_some_and(|v|v.iter().any(|x|x==language)) {
@@ -363,7 +468,7 @@ fn validate_selection(catalog:&Value,options:&Value,translation:&Value)->Result<
         if !hint||options["decoderLanguage"]!="auto"||options["sourceLanguageHint"]["language"]!=language||options["sourceLanguageHint"]["provenance"]!="user"{return Err("该模型不支持所选语言".into());}
     }
     if options.get("enableDiarize").and_then(Value::as_bool)==Some(true){
-        if let Some(id)=options.get("diarModel").and_then(Value::as_str){let candidates:Vec<&Value>=profiles.iter().filter(|p|p["task"]=="diar"&&p["model_id"]==id&&p["accepted"]==true&&(p["backend"]!="cpu")== (backend!="cpu")&&p.get("delivery_ready").and_then(Value::as_bool)!=Some(false)).collect();if candidates.len()!=1{return Err("说话人模型不可用".into());}}
+        if let Some(id)=options.get("diarModel").and_then(Value::as_str){let candidates:Vec<&Value>=profiles.iter().filter(|p|p["task"]=="diar"&&p["model_id"]==id&&p["accepted"]==true&&p["product_available"]!=false&&(p["backend"]!="cpu")== (backend!="cpu")&&p.get("delivery_ready").and_then(Value::as_bool)!=Some(false)).collect();if candidates.len()!=1{return Err("说话人模型不可用".into());}}
     }
     if let Some(sources)=asr.get("subtitle_sources").and_then(Value::as_array){
         if (language=="auto"&&sources.is_empty())||(language!="auto"&&!sources.iter().any(|x|x==language)){return Err("该模型不支持所选语言的字幕时间轴".into());}

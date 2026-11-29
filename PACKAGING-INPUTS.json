@@ -72,6 +72,33 @@
     {
       "platform": "windows-x64",
       "file": "OpenCC-1.0.0-Windows-x64.exe",
+      "sha256": "e56026c9423e05b7d6eaadca4f7861f29b4e1aeda5c272c39a77c5751933cd35",
+      "bytes": 298201426,
+      "catalogueSha256": "c96df40a560cc62d9581c1c8070daac5c04d2ddbb1e65dade0ba40db6c8fb7f1",
+      "normalDownloadedDesktopVerified": false,
+      "buzzInstallerVersionGateVerified": true
+    },
+    {
+      "platform": "macos-arm64",
+      "file": "OpenCC-1.0.0-macOS-arm64.dmg",
+      "sha256": "0b20ce9a40fe8b6200703e1001a47c73fa043798278cb201af9be7460fae514c",
+      "bytes": 243945415,
+      "catalogueSha256": "6edf73a12d5810035ff0f99a0297dc0a9d2f0482689af76c77129b6bb92e8fe8",
+      "normalDownloadedDesktopVerified": false,
+      "buzzInstallerVersionGateVerified": true
+    }
+  ],
+  "engineeringCandidatesPublished": false,
+  "engineeringCandidateBuildInputsCommit": "6df3d1c1bdbfbe040fe1546f978c50a68a966537",
+  "engineeringCandidateModelNotices": {
+    "file": "OpenCC-1.0.0-MODEL-NOTICES.txt",
+    "sha256": "b513a98705210d38e6e65635afb6824279c4e3fc624efa360f171b1b7df9ae08",
+    "bytes": 33999
+  },
+  "priorEngineeringCandidates": [
+    {
+      "platform": "windows-x64",
+      "file": "OpenCC-1.0.0-Windows-x64.exe",
       "sha256": "6b76143b0ba12a64cd2d5169114887f490c68b0ecbd848d7e334097c280af577",
       "bytes": 298187294,
       "catalogueSha256": "c96df40a560cc62d9581c1c8070daac5c04d2ddbb1e65dade0ba40db6c8fb7f1",
@@ -89,11 +116,17 @@
       "localStockBuzz145SubtitleRoundTripVerified": true
     }
   ],
-  "engineeringCandidatesPublished": false,
-  "engineeringCandidateBuildInputsCommit": "6df3d1c1bdbfbe040fe1546f978c50a68a966537",
-  "engineeringCandidateModelNotices": {
-    "file": "OpenCC-1.0.0-MODEL-NOTICES.txt",
-    "sha256": "b513a98705210d38e6e65635afb6824279c4e3fc624efa360f171b1b7df9ae08",
-    "bytes": 33999
+  "engineeringCandidateReleaseScope": {
+    "macos": {
+      "tested": "26.6.2",
+      "supportedMajor": 26,
+      "architecture": "arm64",
+      "backend": "Metal"
+    },
+    "buzz": [
+      "1.4.3",
+      "1.4.4",
+      "1.4.5"
+    ]
   }
 }

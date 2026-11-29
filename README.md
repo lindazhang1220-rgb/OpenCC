@@ -2,12 +2,97 @@
 
 **Spend less time waiting for subtitles.** OpenCC accelerates local speech recognition and subtitle translation on the CPU or GPU you already have. On an Intel Core i7-14700KF, Orukeet lowered the native RTF from **0.0440** with NeMo-Speech.cpp to **0.0150** with OpenCC, a **65.8% RTF improvement** with matching transcript words. Preview, jump to a timecode, and send the full subtitle track back to your editor.
 
-## 1.0.0 highlights
+**Backends:** Windows x64 CPU and NVIDIA CUDA · Apple Silicon macOS 26 Metal.
+
+[Downloads](#prebuilt-binaries) · [Quick Start](#quick-start) · [Models](#supported-models) · [Benchmarks](#performance) · [Build](#build-from-source)
+
+## 1.0.0 Highlights
 
 - **Three native compute routes.** Windows x64 supports CPU and NVIDIA CUDA. Apple Silicon supports Metal. Available routes depend on the model and the release configuration.
 - **Long subtitle previews.** Browse 20 subtitles per page or jump directly to a timecode. Saving and sending back can use the full result from any page.
-- **Works with the apps you already use.** Send subtitles into the current Subtitle Edit editor, save them in AutoSubs, or use the local connection to Buzz 1.4.2–1.4.5.
+- **Works with the apps you already use.** Send subtitles into the current Subtitle Edit editor, save them in AutoSubs, or use the local connection to Buzz 1.4.3–1.4.5.
 - **Local models.** Run recognition and translation locally. The first use of a model may download assets into the configured model directory.
+
+## Prebuilt Binaries
+
+Install a supported host from its publisher first. Then download the OpenCC installer for your platform to add the plugin. The installer contains OpenCC components only.
+
+| Platform | Compute backends | Installer |
+| --- | --- | --- |
+| Windows x64 | CPU, NVIDIA CUDA | `OpenCC-1.0.0-Windows-x64.exe` |
+| macOS 26 arm64 | Metal | `OpenCC-1.0.0-macOS-arm64.dmg` |
+
+On a Mac, open the DMG in Finder, then open `OpenCC.app` on the mounted volume.
+
+Compare the installer hash with its entry in `SHA256SUMS.txt` from the same release.
+
+**Windows PowerShell**
+
+```powershell
+Get-FileHash -Algorithm SHA256 ./OpenCC-1.0.0-Windows-x64.exe
+```
+
+**macOS Terminal**
+
+```sh
+shasum -a 256 OpenCC-1.0.0-macOS-arm64.dmg
+```
+
+## Quick Start
+
+1. In Releases, download the OpenCC installer for your platform and check it against `SHA256SUMS.txt`.
+2. Install your host application separately if needed, then close it and run OpenCC Setup.
+3. If macOS requests authorization, follow the system prompt and enter your Mac password.
+4. Click **Next** to review application status. **Install** adds OpenCC to all detected compatible applications, including the Subtitle Edit 5.5 beta14 compatibility preview when present.
+5. Open **OpenCC** from the AutoSubs or Subtitle Edit menu or the Buzz 1.4.5 toolbar. For older Buzz versions, [set up the local connection](integrations/buzz-local/#buzz-143144-local-connection). Select a file and start the task.
+6. Send the full result to the current Subtitle Edit document or save it to the host’s subtitle history. In the Buzz 1.4.5 OpenCC window, choose **Save to Buzz History** when the preview is ready.
+
+See the [OpenCC 1.0.0 release notes in English and 20 translations](RELEASE-v1.0.0.md) for downloads, compatibility, and maintenance.
+
+## Supported Hosts
+
+| Host | Versions in 1.0.0 |
+| --- | --- |
+| AutoSubs | 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0 |
+| Subtitle Edit | 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14 |
+| [Buzz](integrations/buzz-local/) | 1.4.3, 1.4.4, 1.4.5 |
+
+AutoSubs and Subtitle Edit support media transcription, transcription with translation, and translation of existing subtitles. Buzz 1.4.5 opens OpenCC from the Buzz toolbar and saves results to Buzz History. Buzz 1.4.3–1.4.4 use the local OpenCC connection through Buzz's OpenAI API preferences. The Buzz 1.4.5 toolbar, history and SRT export were verified on Windows and Apple Silicon. See the [Buzz setup guide](integrations/buzz-local/) for the steps for each version.
+
+Windows requires x64. The Windows installer uses a model directory on a drive other than C:. OpenCC 1.0.0 supports macOS 26 on Apple Silicon with Metal. Desktop workflows and benchmarks were verified on macOS 26.6.2. [macOS requirements by model](docs/macos-requirements.md)
+
+## Screenshots
+
+![OpenCC configured to transcribe English with Qwen3-ASR and translate to Chinese with Index Translate](docs/screenshots/opencc-model-selection.png)
+
+![OpenCC result preview after jumping to 01:22 on page 3](docs/screenshots/opencc-subtitle-preview.png)
+
+Screenshots show the OpenCC interface populated with sample media and subtitles.
+
+## Supported Models
+
+| Model | Task | Windows CPU | Windows CUDA | Mac Metal (macOS 26) |
+| --- | --- | --- | --- | --- |
+| Qwen3-ASR 0.6B | ASR | Yes | Yes | Yes |
+| Qwen3-ASR 1.7B | ASR | Yes | Yes | Yes |
+| Orukeet | ASR | Yes | Yes | Yes |
+| Whisper large-v3 | ASR | Yes | Yes | Yes |
+| Whisper large-v3-turbo | ASR | Yes | Yes | Yes |
+| Canary 1B v2 | ASR | Yes | Yes | Yes |
+| Cohere general | ASR | Yes | Yes | Yes |
+| Cohere Arabic | ASR | Yes | Yes | Yes |
+| SenseVoice-Small | ASR | Yes | Unavailable | Unavailable |
+| GigaAM v3 | ASR | Yes | Yes | Yes |
+| Fun-ASR-Nano | ASR | Yes | Unavailable | Unavailable |
+| Parakeet TDT 0.6B v3 | ASR | Yes | Yes | Yes |
+| Index-Translate 2B | Translation | Yes | Yes | Yes |
+| Index-Translate 9B | Translation | Yes | Yes | Yes |
+| HY-MT2 1.8B | Translation | Yes | Yes | Yes |
+| HY-MT2 7B | Translation | Yes | Yes | Yes |
+| TranslateGemma 4B | Translation | Disabled in 1.0.0 | Yes | Yes |
+| TranslateGemma 12B | Translation | Disabled in 1.0.0 | Yes | Yes |
+
+See [Engine benchmarks](docs/benchmarks.md#coverage) for the exact tested recipes and route status.
 
 ## Performance
 
@@ -41,78 +126,45 @@ The benchmark page identifies the reference installers used to assemble these re
 
 [Full model and route tables](docs/benchmarks.md) · [Selected Metal per-run data](docs/benchmark-selected-metal.json) · [Per-run data](docs/benchmark-observations.json) · [Calculated metrics](docs/benchmark-metrics.json) · [Model loading and inference](docs/benchmark-phases.json)
 
-## Supported Models
-
-| Model | Task | Windows CPU | Windows CUDA | Mac Metal |
-| --- | --- | --- | --- | --- |
-| Qwen3-ASR 0.6B | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Qwen3-ASR 1.7B | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Orukeet | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Whisper large-v3 | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Whisper large-v3-turbo | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Canary 1B v2 | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Cohere general | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Cohere Arabic | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| SenseVoice-Small | ASR | Yes | Unavailable | Unavailable |
-| GigaAM v3 | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Fun-ASR-Nano | ASR | Yes | Unavailable | Unavailable |
-| Parakeet TDT 0.6B v3 | ASR | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Index-Translate 2B | Translation | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| Index-Translate 9B | Translation | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| HY-MT2 1.8B | Translation | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| HY-MT2 7B | Translation | Yes | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| TranslateGemma 4B | Translation | Disabled in 1.0.0 | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-| TranslateGemma 12B | Translation | Disabled in 1.0.0 | Yes | [macOS 15–25 unverified](docs/macos-requirements.md) |
-
-See [Engine benchmarks](docs/benchmarks.md#coverage) for the exact tested recipes and route status.
-
-## Screenshots
-
-![OpenCC configured to transcribe English with Qwen3-ASR and translate to Chinese with Index Translate](docs/screenshots/opencc-model-selection.png)
-
-![OpenCC result preview after jumping to 01:22 on page 3](docs/screenshots/opencc-subtitle-preview.png)
-
-Screenshots show the OpenCC interface populated with sample media and subtitles.
-
-## Prebuilt Binaries
-
-Install a supported host from its publisher first. Then download the OpenCC installer for your platform to add the plugin. The installer contains OpenCC components only.
-
-| Platform | Compute backends | Installer |
-| --- | --- | --- |
-| Windows x64 | CPU, NVIDIA CUDA | `OpenCC-1.0.0-Windows-x64.exe` |
-| macOS arm64 | Metal | `OpenCC-1.0.0-macOS-arm64.dmg` |
-
-Verify the download against `SHA256SUMS.txt`. On a Mac, open the DMG in Finder, then open `OpenCC.app` on the mounted volume.
-
-## Supported hosts
-
-| Host | Versions in 1.0.0 |
-| --- | --- |
-| AutoSubs | 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0 |
-| Subtitle Edit | 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14 |
-| [Buzz](integrations/buzz-local/) | 1.4.2, 1.4.3, 1.4.4, 1.4.5 |
-
-AutoSubs and Subtitle Edit support media transcription, transcription with translation, and translation of existing subtitles. Buzz 1.4.5 opens OpenCC from the Buzz toolbar and saves results to Buzz History. Buzz 1.4.2–1.4.4 use the local OpenCC connection through Buzz's OpenAI API preferences. The toolbar, history and export workflow has been verified in original Buzz 1.4.5 on Apple Silicon. See the [Buzz setup guide](integrations/buzz-local/) for the steps for each version.
-
-Windows requires x64. The Windows installer uses a model directory on a drive other than C:. Apple Silicon builds use the Metal runtime. The Mac installer targets macOS 15.0 or later. Check the system requirements for your model and any speech helpers before relying on macOS 15–25. [macOS requirements by model](docs/macos-requirements.md)
-
-## Quick start
-
-1. In Releases, download the OpenCC installer for your platform and check it against `SHA256SUMS.txt`.
-2. Install your host application separately if needed, then close it and run OpenCC Setup.
-3. If macOS requests authorization, follow the system prompt and enter your Mac password.
-4. Click **Next** to review application status. **Install** adds OpenCC to all detected compatible applications, including the Subtitle Edit 5.5 beta14 compatibility preview when present.
-5. Open **OpenCC** from the AutoSubs or Subtitle Edit menu or the Buzz 1.4.5 toolbar. For older Buzz versions, [set up the local connection](integrations/buzz-local/#buzz-142144-local-connection). Select a file and start the task.
-6. Send the full result to the current Subtitle Edit document or save it to the host’s subtitle history. In the Buzz 1.4.5 OpenCC window, choose **Save to Buzz History** when the preview is ready.
-
-See the [OpenCC 1.0.0 release notes in English and 20 translations](RELEASE-v1.0.0.md) for downloads, compatibility, and maintenance.
-
 ## Build from source
 
-See [Build OpenCC](BUILD.md) for toolchain requirements and the UI build commands. The installer build also needs the platform inputs listed in that guide.
+From the repository root, install the locked JavaScript dependencies and list the build targets.
 
-See the [integration source guide](integrations/README.md) for the installer and host adapters.
+```sh
+npm ci --no-audit --no-fund
+node build/current.mjs --component list
+```
+
+Build the native OpenCC window on the matching platform.
+
+<details>
+<summary>Windows x64</summary>
+
+```powershell
+node build/current.mjs --component windows-ui --execute
+```
+
+</details>
+
+<details>
+<summary>Apple Silicon macOS</summary>
+
+```sh
+node build/current.mjs --component macos-ui --execute
+```
+
+</details>
+
+These commands build the UI component. The [build guide](BUILD.md) lists the compiler versions and the verified platform inputs used for installer assembly.
+
+## Documentation
+
+| Topic | Guide |
+| --- | --- |
+| Installer setup and maintenance | [OpenCC 1.0.0 release notes](RELEASE-v1.0.0.md) and [installer sources](integrations/unified-installer/) |
+| AutoSubs, Subtitle Edit and Buzz | [Host integrations](integrations/README.md) and [Buzz setup](integrations/buzz-local/) |
+| Performance data and replay | [Benchmark methods, model routes and raw measurements](docs/benchmarks.md) |
+| System and model requirements | [macOS requirements](docs/macos-requirements.md) and [model weight terms](MODEL-WEIGHTS.md) |
 
 ## Third-party software and models
 

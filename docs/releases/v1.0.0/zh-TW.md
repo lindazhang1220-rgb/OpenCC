@@ -20,9 +20,9 @@
 
 AutoSubs 支援 3.8.0、3.9.0、3.10.0、3.10.1 與 3.11.0。Subtitle Edit 支援 5.1.0、5.2.0、5.3.0、5.4.0 與 5.5.0 beta14。
 
-- Buzz 1.4.2–1.4.5 · 先自行安裝原版 Buzz，再設定 OpenCC 本機連線。
+- Buzz 1.4.3–1.4.5 · 先自行安裝原版 Buzz，再設定 OpenCC 本機連線。
 
-Apple Silicon 安裝程式需要 macOS 15 或更新版本。部分按需下載的推論程式庫仍需要 macOS 26 或更新版本。
+Apple Silicon · [macOS 26 · Metal](../../macos-requirements.md)
 
 ## 使用方式
 

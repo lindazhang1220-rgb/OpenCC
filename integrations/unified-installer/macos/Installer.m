@@ -496,18 +496,18 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
     }
     NSDictionary *buzz=self.buzzStatus[@"data"];
     NSString *buzzLine;
-    if(!self.buzzStatus) buzzLine=[@"Buzz 1.4.2–1.4.5 — " stringByAppendingString:waiting];
+    if(!self.buzzStatus) buzzLine=[@"Buzz 1.4.3–1.4.5 — " stringByAppendingString:waiting];
     else if(![self.buzzStatus[@"ok"] boolValue])
-        buzzLine=@"Buzz 1.4.2–1.4.5 — Could not check this Mac. Click Rescan.";
+        buzzLine=@"Buzz 1.4.3–1.4.5 — Could not check this Mac. Click Rescan.";
     else if([buzz[@"candidate"] isKindOfClass:NSDictionary.class])
         buzzLine=[NSString stringWithFormat:@"Buzz %@ — %@",buzz[@"candidate"][@"version"],
             [buzz[@"nativeInstalled"] boolValue]?@"OpenCC is available in the Buzz toolbar.":
             [buzz[@"nativeInstallAvailable"] boolValue]?@"Ready to add OpenCC to the Buzz toolbar.":
             [self.buzzStatus[@"status"] isEqual:@"installed"]?@"OpenCC connection installed.":@"Ready to connect."];
     else if([buzz[@"unsupportedVersion"] isKindOfClass:NSString.class])
-        buzzLine=[NSString stringWithFormat:@"Buzz %@ — Found. OpenCC supports Buzz 1.4.2–1.4.5.",buzz[@"unsupportedVersion"]];
+        buzzLine=[NSString stringWithFormat:@"Buzz %@ — Found. OpenCC supports Buzz 1.4.3–1.4.5.",buzz[@"unsupportedVersion"]];
     else
-        buzzLine=@"Buzz 1.4.2–1.4.5 — Not detected on this Mac.";
+        buzzLine=@"Buzz 1.4.3–1.4.5 — Not detected on this Mac.";
     [lines addObject:buzzLine];
     self.installedList.string=[lines componentsJoinedByString:@"\n"];
 }

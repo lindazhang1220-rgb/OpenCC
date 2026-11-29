@@ -10,7 +10,7 @@
 - Add direct comparisons with the original inference engines, including audio.cpp, transcribe.cpp, whisper.cpp, NeMo-Speech.cpp, and llama.cpp.
 - Browse 20 subtitle cues per page and jump directly to a timecode. Send or save the full track from any page.
 - Return results to the current Subtitle Edit window, or the original AutoSubs view or history.
-- Integrate with AutoSubs 3.8.0 through 3.11.0, Subtitle Edit 5.1.0 through 5.5.0 beta14, and Buzz 1.4.2 through 1.4.5. OpenCC Setup adds an [OpenCC toolbar entry](integrations/buzz-local/) to a separately installed Buzz 1.4.5. Buzz 1.4.2–1.4.4 use the local OpenCC connection. Buzz 1.4.5 on Apple Silicon has passed transcription, history, export, and restoration checks.
+- Integrate with AutoSubs 3.8.0 through 3.11.0, Subtitle Edit 5.1.0 through 5.5.0 beta14, and Buzz 1.4.3 through 1.4.5. OpenCC Setup adds an [OpenCC toolbar entry](integrations/buzz-local/) to a separately installed Buzz 1.4.5. Buzz 1.4.3–1.4.4 use the local OpenCC connection. Buzz 1.4.5 on Apple Silicon has passed transcription, history, export, and restoration checks.
 - Use the single OpenCC installer for your platform to set up supported integrations and restore hosts during maintenance.
 
 **Full Changelog** · [v1.0.0](#whats-changed)
@@ -162,7 +162,7 @@ Model weights are retrieved when needed. The release assets include OpenCC-1.0.0
 
 ## Downloads
 
-Install your host application from its publisher first. Then download the OpenCC installer for your platform under **Assets** and add the plugin. The installer contains OpenCC components only. On a Mac, open the DMG in Finder, then open `OpenCC.app` on the mounted volume. Verify the download against `SHA256SUMS.txt`. [Supported platforms](README.md#prebuilt-binaries) · [Quick start](README.md#quick-start) · [macOS requirements by model](docs/macos-requirements.md)
+Install your host application from its publisher first. Then download the OpenCC installer for your platform under **Assets** and add the plugin. The installer contains OpenCC components only. OpenCC 1.0.0 supports macOS 26 on Apple Silicon. Open the DMG in Finder, then open `OpenCC.app` on the mounted volume. Verify the download against `SHA256SUMS.txt`. [Supported platforms](README.md#prebuilt-binaries) · [Quick start](README.md#quick-start) · [macOS requirements by model](docs/macos-requirements.md)
 
 
 ## Languages

@@ -196,8 +196,8 @@ function Write-OpenCCDiscovery([string]$Path,[string]$InstallRoot){
       elseif($buzzOwned){'OpenCC connection installed.'}
       else{'Ready to connect.'})
   }elseif($detectedBuzz.Count){
-    'Label2=Buzz '+$detectedBuzz[0].version+' -- Found. OpenCC supports Buzz 1.4.2-1.4.5.'
-  }else{'Label2=Buzz 1.4.2-1.4.5 -- Not detected on this computer.'}
+    'Label2=Buzz '+$detectedBuzz[0].version+' -- Found. OpenCC supports Buzz 1.4.3-1.4.5.'
+  }else{'Label2=Buzz 1.4.3-1.4.5 -- Not detected on this computer.'}
   [IO.File]::WriteAllLines($Path,$lines,[Text.Encoding]::Unicode)
   [IO.File]::WriteAllText(($Path+'.json'),($result|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
 }

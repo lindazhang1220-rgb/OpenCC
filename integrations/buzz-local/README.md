@@ -10,15 +10,15 @@ Install Buzz from its publisher. Close it and run the same OpenCC Setup for Wind
 
 OpenCC runs the inference locally. The first use of a model may require a download. Buzz keeps its own history and exports. In Buzz 1.4.5, the Model column of a saved entry may show Buzz's **OpenAI Whisper API** label even when OpenCC performed the task locally.
 
-The downloaded Apple Silicon package has passed this workflow in stock Buzz 1.4.5, including restoration of the original app and preservation of saved history. Windows installer transactions have passed in an isolated fixture. The downloaded Windows desktop workflow and full desktop checks for Buzz 1.4.2–1.4.4 are pending.
+This workflow passed on Windows and Apple Silicon with stock Buzz 1.4.5, including saving and reopening subtitles, exporting SRT, and restoring the original Buzz installation.
 
-## Buzz 1.4.2–1.4.4 local connection
+## Buzz 1.4.3–1.4.4 local connection
 
 1. After installation, choose **Start OpenCC connection** and keep the connection running while using Buzz.
 2. In Buzz's OpenAI API preferences, use the local address and access key shown by OpenCC. [Buzz preferences](https://chidiwilliams.github.io/buzz/docs/preferences#openai-api-preferences)
 3. Choose **OpenAI Whisper API** in Buzz when starting a transcription. Use `opencc` as the model if Buzz asks. Reopen completed work in Buzz History.
 
-Setup includes this bridge for compatible older versions. The older desktop workflows are still being verified.
+Setup includes this local connection for Buzz 1.4.3 and 1.4.4.
 
 ## Build the compatibility bridge
 

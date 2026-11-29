@@ -14,9 +14,9 @@ OpenCC は端末上で音声や動画を文字起こしし、字幕を翻訳し�
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.2–1.4.5 · 先に公式の Buzz をインストールし、OpenCC のローカル接続を設定してください。
+- Buzz 1.4.3–1.4.5 · 先に公式の Buzz をインストールし、OpenCC のローカル接続を設定してください。
 
-Apple Silicon 用のインストーラには macOS 15 以降が必要です。必要に応じてダウンロードする推論ライブラリの一部には macOS 26 以降が必要です。
+Apple Silicon · [macOS 26 · Metal](../../macos-requirements.md)
 
 ## インストールと使い方
 

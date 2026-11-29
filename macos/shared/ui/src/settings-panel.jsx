@@ -5,17 +5,25 @@ const rating = (name, score) => Number.isFinite(score) ? ` · ${name} ${stars(sc
 const modelRatingDetail=(m,t)=>`${m.label}${rating(t('质量'),m.accuracy)}${rating(t('速度'),m.speed)} · ${t('质量与速度使用原目录的参考评分。模型首次使用时按已配置的资源路径准备。')}`;
 const modelRatingAccessible=(m,t)=>`${m.label}, ${t('质量')}: ${m.accuracy??'—'} / 5, ${t('速度')}: ${m.speed??'—'} / 5`;
 const modelLabel = (m, t) => `${m.label}${rating(t('质量'), m.accuracy)}${rating(t('速度'), m.speed)}${m.state === 'unavailable' || m.eligible === false ? t(' · 不可用') : ''}`;
+const unavailableSelection = 'unavailable-model';
+const pickerValue = (modelId, output) =>
+  modelId && output && !output.models.some(model => model.id === modelId) ? unavailableSelection : modelId;
+
 export function SettingsPanel({ t = value=>value, runtime, settings, setSettings, plan, busy, mode, setMode, hostSnapshot, scope, setScope, source }) {
   const update = (key, value) => setSettings((s) => patchSettings(s, key, value));
   const choice = (key, value) => update(key, value ? policy({ kind: 'choice', action: 'manual', modelId: value }) : { modelId: null, origin: 'automatic' });
   const selectModel = (label, key, output) => {
-    const value = settings[key]?.origin === 'automatic' ? '' : settings[key]?.modelId ?? '';
+    const savedId = (output?.resolution?.eligible && output.resolution.origin === 'automatic') || settings[key]?.origin === 'automatic' ? '' : settings[key]?.modelId ?? '';
+    const value = pickerValue(savedId, output);
     const selected = output?.models.find(model => model.id === (value || output.resolution?.modelId || output.defaultId));
     const activeRatings = [['质量', selected?.accuracy], ['速度', selected?.speed]]
       .filter(([, score]) => Number.isFinite(score));
     return <div>
       <label>{t(label)}<select value={value} onChange={e => choice(key, e.target.value)} disabled={busy || !output}>
         <option value="">{t('推荐（')}{output?.defaultId ?? t('尚无可用推荐')}）</option>
+        {value === unavailableSelection && <option value={unavailableSelection} disabled>
+          {t(key === 'asrChoice' ? '请选择当前语言和设备可用的识别模型' : '请选择当前语言组合和设备可用的翻译模型')}
+        </option>}
         {output?.models.map(model => <option key={model.id} value={model.id} disabled={model.state === 'unavailable' || model.eligible === false}
           title={modelRatingDetail(model, t)} aria-label={modelRatingAccessible(model, t)}>
           {modelLabel(model, t)}
@@ -26,7 +34,7 @@ export function SettingsPanel({ t = value=>value, runtime, settings, setSettings
       </div>}
     </div>;
   };
-  const backends = [...new Set((runtime?.profiles ?? []).filter((p) => p.accepted === true && p.task === 'asr' && p.delivery_ready !== false).map((p) => p.backend))];
+  const backends = [...new Set((runtime?.profiles ?? []).filter((p) => p.accepted === true && p.task === 'asr' && p.delivery_ready !== false && p.product_available !== false).map((p) => p.backend))];
   const renderDependency = (label, key, dependency) => {
     const mode = dependency?.mode ?? 'optional';
     if (mode === 'optional') return <label className="check"><input type="checkbox" checked={settings[key]}
@@ -38,6 +46,7 @@ export function SettingsPanel({ t = value=>value, runtime, settings, setSettings
   };
   const scopes = translationScopes(hostSnapshot);
   const selectedAvailability = selectedTranslationAvailability(hostSnapshot, source);
+  const diarValue = pickerValue(settings.auxiliaryChoices.diar.origin === 'automatic' ? '' : settings.auxiliaryChoices.diar.modelId ?? '', plan.diar);
   return <section className="settings"><h2>{t("\u6A21\u578B\u4E0E\u5904\u7406\u8BBE\u7F6E")}</h2><div className="fields">
     <label>{t("\u5904\u7406\u65B9\u5F0F")}<select value={mode === 'existing' ? 'existing' : settings.translate ? 'both' : 'asr'} onChange={(e) => {if (e.target.value === 'existing') setMode('existing');else {setMode('generate');update('translate', e.target.value === 'both');}}} disabled={busy}>
       <option value="asr">{t("\u4EC5\u8BC6\u522B")}</option><option value="both">{t("\u8BC6\u522B\u540E\u7FFB\u8BD1")}</option>{source !== 'Buzz' && <option value="existing" disabled={!hostSnapshot?.capabilities?.translate}>{t("\u7FFB\u8BD1\u5DF2\u6709\u5B57\u5E55")}{!hostSnapshot?.capabilities?.translate ? t("\uFF08\u5F53\u524D\u6587\u6863\u4E0D\u53EF\u7528\uFF09") : source === 'AutoSubs' ? t("\uFF08\u521B\u5EFA\u65B0\u6587\u6863\uFF0C\u539F\u6587\u6863\u4FDD\u7559\uFF09") : ''}</option>}
@@ -59,7 +68,7 @@ export function SettingsPanel({ t = value=>value, runtime, settings, setSettings
     {renderDependency('语音活动检测','enableVad',plan.subtitleDependencies?.vad)}
     {renderDependency('强制对齐','enableForcedAlignment',plan.subtitleDependencies?.alignment)}
     <label className="check"><input type="checkbox" checked={settings.enableDiarize} onChange={(e) => update('enableDiarize', e.target.checked)} disabled={busy || !hostSnapshot?.capabilities?.diarization && !settings.enableDiarize} />{t("\u8BF4\u8BDD\u4EBA\u5206\u79BB")}{hostSnapshot?.capabilities?.diarization ? '' : t("\uFF08\u5F53\u524D\u5BBF\u4E3B\u4E0D\u53EF\u7528\uFF09")}</label>
-    {settings.enableDiarize && <><label>{t("\u8BF4\u8BDD\u4EBA\u6A21\u578B")}<select value={settings.auxiliaryChoices.diar.origin === 'automatic' ? '' : settings.auxiliaryChoices.diar.modelId ?? ''} onChange={(e) => update('auxiliaryChoices', { ...settings.auxiliaryChoices, diar: e.target.value ? policy({ kind: 'choice', action: 'manual', modelId: e.target.value }) : { modelId: null, origin: 'automatic' } })} disabled={busy || !plan.diar}><option value="">{t("\u63A8\u8350\uFF08")}{plan.diar?.defaultId ?? t("\u6682\u4E0D\u53EF\u7528")}）</option>{plan.diar?.models.map((m) => <option key={m.id} value={m.id} disabled={m.state === 'unavailable'} title={modelRatingDetail(m,t)} aria-label={modelRatingAccessible(m,t)}>{modelLabel(m,t)}</option>)}</select></label><label>{t("\u6700\u591A\u8BF4\u8BDD\u4EBA\u6570\uFF080 \u4E3A\u81EA\u52A8\uFF09")}<input type="number" min="0" max="20" value={settings.maxSpeakers ?? 0} onChange={(e) => update('maxSpeakers', Number(e.target.value) || null)} disabled={busy} /></label></>}
+    {settings.enableDiarize && <><label>{t("\u8BF4\u8BDD\u4EBA\u6A21\u578B")}<select value={diarValue} onChange={(e) => update('auxiliaryChoices', { ...settings.auxiliaryChoices, diar: e.target.value ? policy({ kind: 'choice', action: 'manual', modelId: e.target.value }) : { modelId: null, origin: 'automatic' } })} disabled={busy || !plan.diar}><option value="">{t("\u63A8\u8350\uFF08")}{plan.diar?.defaultId ?? t("\u6682\u4E0D\u53EF\u7528")}）</option>{diarValue === unavailableSelection && <option value={unavailableSelection} disabled>{t('请选择当前设备可用的说话人模型')}</option>}{plan.diar?.models.map((m) => <option key={m.id} value={m.id} disabled={m.state === 'unavailable'} title={modelRatingDetail(m,t)} aria-label={modelRatingAccessible(m,t)}>{modelLabel(m,t)}</option>)}</select></label><label>{t("\u6700\u591A\u8BF4\u8BDD\u4EBA\u6570\uFF080 \u4E3A\u81EA\u52A8\uFF09")}<input type="number" min="0" max="20" value={settings.maxSpeakers ?? 0} onChange={(e) => update('maxSpeakers', Number(e.target.value) || null)} disabled={busy} /></label></>}
     <label className="check"><input type="checkbox" checked={settings.removePunctuation} onChange={(e) => update('removePunctuation', e.target.checked)} disabled={busy} />{t("\u79FB\u9664\u6807\u70B9")}</label>
     <label className="check"><input type="checkbox" checked={settings.enableCensor} onChange={(e) => update('enableCensor', e.target.checked)} disabled={busy} />{t("\u5C4F\u853D\u6307\u5B9A\u8BCD")}</label>
     {settings.enableCensor && <label>{t("\u5C4F\u853D\u8BCD\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF09")}<textarea rows="3" value={(settings.censoredWords ?? []).join('\n')} onChange={(e) => update('censoredWords', e.target.value.split('\n'))} disabled={busy} /></label>}

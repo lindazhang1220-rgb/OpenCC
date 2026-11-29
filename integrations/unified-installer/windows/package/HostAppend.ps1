@@ -82,6 +82,9 @@ function Add-OpenCCApplications($State,[object[]]$Apps,$BuzzSelection,[string]$P
      @($State.hostTransactions|Where-Object status -ne 'committed').Count){
     throw 'This installation needs attention. Use Repair or Uninstall before adding applications.'
   }
+  if($BuzzSelection -and !(Test-OpenCCBuzzSupportedVersion $BuzzSelection.version)){
+    throw 'Install a supported Buzz release, then click Rescan.'
+  }
   if(!$Apps.Count -and !$BuzzSelection){return}
   $root=$State.installRoot
   $runtime=Get-OpenCCAppendRuntime $State $PackageRoot

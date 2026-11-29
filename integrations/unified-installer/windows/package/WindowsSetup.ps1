@@ -52,8 +52,9 @@ $existing=Get-OpenCCInstallationJournal $root
 $buzz=$null
 $existingBuzz=$null -ne $existing -and $existing.buzzConnection -eq $true
 $installBuzz=$values.Action -eq 'install' -and !$existing.stockBuzz -and $values.InstallBuzz -eq '1'
-if($installBuzz -or ($existingBuzz -and $values.Action -eq 'repair' -and $existing.status -in @('installing','recovery-required'))){
-  $buzz=Resolve-OpenCCBuzzSelection $values.DiscoveryFile $root
+$recoverInterruptedBuzz=$existingBuzz -and $values.Action -eq 'repair' -and $existing.status -in @('installing','recovery-required')
+if($installBuzz -or $recoverInterruptedBuzz){
+  $buzz=Resolve-OpenCCBuzzSelection $values.DiscoveryFile $root -AllowMissing:$recoverInterruptedBuzz
   if($existingBuzz -and $values.Action -eq 'install' -and $buzz.version -cne '1.4.5'){$buzz=$null;$installBuzz=$false}
 }
 $skipNative=$values.Action -eq 'install' -and $values.InstallNative -eq '0'
@@ -116,6 +117,11 @@ if($values.Action -eq 'install'){
     if($recovery.preservedCount){Write-Output "Preserved interrupted or changed files at $($recovery.preservedDirectory)"}
     if($values.Action -eq 'repair'){
       $targets=@($applications|ForEach-Object {$_.path})
+      if($recoverInterruptedBuzz -and !$buzz -and !$targets.Count){
+        $openccProgressSucceeded=$true
+        'The interrupted installation was cleaned up. Install a supported Buzz release to add OpenCC again.'
+        return
+      }
       $installStarted=$true
       & "$PSScriptRoot/Install.ps1" -InstallRoot $root -ModelCacheRoot $journal.modelCache -Target $targets -TargetProgress $targetProgress -OperationResult $operation -BuzzSelection $buzz
     }

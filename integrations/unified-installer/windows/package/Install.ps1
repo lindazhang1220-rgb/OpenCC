@@ -38,7 +38,7 @@ if($BuzzSelection){
   $path=$BuzzSelection.path
   $dir=Split-Path $path -Parent
   if([IO.Path]::GetFileName($path) -ine 'Buzz.exe' -or !$dir -or
-     (Get-OpenCCFileIdentity $path) -cne $BuzzSelection.identity -or $BuzzSelection.version -notin @('1.4.2','1.4.3','1.4.4','1.4.5')){
+     (Get-OpenCCFileIdentity $path) -cne $BuzzSelection.identity -or !(Test-OpenCCBuzzSupportedVersion $BuzzSelection.version)){
     throw 'The installed Buzz executable changed. Return and click Rescan.'
   }
   if($install.StartsWith($dir.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase) -or

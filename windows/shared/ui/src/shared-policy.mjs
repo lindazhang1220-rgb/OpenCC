@@ -1,3 +1,4 @@
+import { machineProfileVisible, modelCatalogueForRequest } from "./catalog-profile-readiness.mjs";
 var __defProp = Object.defineProperty;
 var __export = (target, all) => {
   for (var name in all)
@@ -165728,14 +165729,17 @@ function toModel(id, engine, ui, keyBase) {
     isDownloaded: false
   };
 }
+function availableNativeProfile(profile) {
+  return profile.accepted === true && profile.product_available !== false && profile.delivery_ready !== false;
+}
 function sourceAlignerCandidates(profile, profiles, requireDelivery) {
   const allowed = /* @__PURE__ */ new Set([profile.subtitle_aligner, "qwen3-forced-aligner-0.6b", "crisp-wav2vec2-en", "crisp-wav2vec2-cs", "crisp-wav2vec2-uk"]);
-  const candidates = profiles.filter((p) => p.task === "align" && allowed.has(p.model_id) && p.accepted === true && (!requireDelivery || p.delivery_ready !== false) && p.backend === profile.backend && Number.isInteger(p.device) && p.device === profile.device && p.native_subtitle_intervals === true);
+  const candidates = profiles.filter((p) => p.task === "align" && allowed.has(p.model_id) && p.accepted === true && (!requireDelivery || availableNativeProfile(p)) && p.backend === profile.backend && Number.isInteger(p.device) && p.device === profile.device && p.native_subtitle_intervals === true);
   return candidates.filter((p) => candidates.filter((other) => other.model_id === p.model_id).length === 1);
 }
 function bindNativeAsrModel(model, profiles, gpu) {
-  const matching = profiles.filter((p) => p.task === "asr" && p.model_id === model.value && p.backend !== "cpu" === gpu);
-  const profile = matching.length === 1 && matching[0].accepted === true && matching[0].delivery_ready !== false ? matching[0] : void 0;
+  const matching = profiles.filter((p) => machineProfileVisible(p) && p.task === "asr" && p.model_id === model.value && p.backend !== "cpu" === gpu);
+  const profile = matching.length === 1 && availableNativeProfile(matching[0]) ? matching[0] : void 0;
   const reference = matching.length === 1 && matching[0].accepted === true ? matching[0] : void 0;
   return {
     ...model,
@@ -165868,8 +165872,8 @@ function legacyAsrSemanticallyIneligible(runtime, gpu, modelId, language, output
   if (!aligners.length) return profile.subtitle_aligner ? false : true;
   return language === "auto" ? !profile.sources.some((code) => aligners.some((aligner) => aligner.sources.includes(code))) : !aligners.some((aligner) => aligner.sources.includes(language));
 }
-function currentAsrModels(seeds, profiles, gpu, retainedId) {
-  const current = profiles.filter((p) => p.accepted === true && p.task === "asr" && p.backend !== "cpu" === gpu);
+function currentAsrModels(seeds, profiles, gpu) {
+  const current = profiles.filter((p) => machineProfileVisible(p) && p.task === "asr" && p.backend !== "cpu" === gpu);
   const ids = [...new Set(current.map((p) => p.model_id))];
   const seed = (id) => seeds.find((m) => m.value === id) ?? {
     value: id,
@@ -165898,10 +165902,6 @@ function currentAsrModels(seeds, profiles, gpu, retainedId) {
       size: bytes && bytes > 0 ? `${(bytes / 1e9).toFixed(2)} GB` : ""
     };
   });
-  if (retainedId && !ids.includes(retainedId)) {
-    const retained = bindNativeAsrModel(seed(retainedId), profiles, gpu);
-    pool.push({ ...retained, retainedSelectionOnly: true, size: "", accuracy: null, speed: null, ramMb: null, isDownloaded: false });
-  }
   return pool;
 }
 
@@ -166860,7 +166860,7 @@ var mt_evidence_default = {
 };
 
 function platformProfiles(runtime, gpu) {
-  return runtime.profiles.filter((p) => p.accepted === true && p.backend !== "cpu" === gpu).map((p) => p.task !== "mt" ? p : { ...p, sources: expandMtLanguages(p.sources), targets: expandMtLanguages(p.targets) });
+  return runtime.profiles.filter((p) => machineProfileVisible(p) && p.backend !== "cpu" === gpu).map((p) => p.task !== "mt" ? p : { ...p, sources: expandMtLanguages(p.sources), targets: expandMtLanguages(p.targets) });
 }
 function expandMtLanguages(codes) {
   return [.../* @__PURE__ */ new Set([...codes, ...mt_language_aliases_default.filter((group) => group.some((code) => codes.includes(code))).flat()])];
@@ -166879,13 +166879,13 @@ function translationPlan(runtime, gpu, asrId, source2, target, selectedId, outpu
   const backends = [...new Set(translators.map((p) => p.backend))];
   const priority = backends.length === 1 ? approvedContextPriority({ task: "mt", source: source2, target, backend: backends[0], output }) : [];
   const policyId = orderedTranslationModels(translationModels(translators, source2, target, priority), "recommended").find((model) => model.nativeState === "ready" || model.nativeState === "needs-preparation")?.value ?? null;
-  const requestedTranslatorId = selectedId ?? policyId ?? runtime.translation_model;
+  const requestedTranslatorId = selectedId ?? policyId;
   const matches = translators.filter((p) => p.model_id === requestedTranslatorId);
   const translator = matches.length === 1 ? matches[0] : void 0;
   const method = source2 === target ? "unavailable" : getTranslationMethod("", source2, target, selectedId ? void 0 : asr, translator?.product_available === false || translator?.delivery_ready === false || translator?.target_language_scopes?.[target]?.resolved === false ? void 0 : translator);
   const resolvedId = method === "native" ? asr?.model_id ?? null : requestedTranslatorId;
   const unavailableReason = method !== "unavailable" ? void 0 : matches.length > 1 ? "ambiguous" : !translator ? "route" : translator.product_available === false ? translator.product_unavailable_reason : translator.delivery_ready === false ? "release" : "language-task";
-  return { asr, translators, translator, priority, contextDefaultId: policyId ?? runtime.translation_model, requestedTranslatorId, resolvedId, requestModelId: method === "offline" ? translator?.model_id ?? null : null, method, valid: method !== "unavailable", unavailableReason };
+  return { asr, translators, translator, priority, contextDefaultId: policyId, requestedTranslatorId, resolvedId, requestModelId: method === "offline" ? translator?.model_id ?? null : null, method, valid: method !== "unavailable", unavailableReason };
 }
 function translationTargets(runtime, gpu, asrId, source2) {
   const profiles = platformProfiles(runtime, gpu);
@@ -166996,7 +166996,7 @@ function restoreAuxiliaryChoices(value) {
   return choices;
 }
 function routeAsr(context) {
-  const rows = context.runtime.profiles.filter((p) => p.accepted === true && p.task === "asr" && p.model_id === context.asrId && p.backend !== "cpu" === context.gpu);
+  const rows = context.runtime.profiles.filter((p) => availableNativeProfile(p) && p.task === "asr" && p.model_id === context.asrId && p.backend !== "cpu" === context.gpu);
   return rows.length === 1 ? rows[0] : void 0;
 }
 function candidateMatches(p, ref) {
@@ -167007,7 +167007,7 @@ function auxiliaryModelPlan(kind, choice, context) {
   const refs = asr?.source_aligner_candidates ?? [];
   const sourceReady = (p) => context.source === "auto" ? p.sources.length > 0 : p.sources.includes(context.source);
   const wantedGpu = kind === "vad" && asr?.platform?.startsWith("macos-") ? false : context.gpu;
-  const pool = context.runtime.profiles.filter((p) => p.accepted === true && p.task === kind && (kind === "align" ? refs.some((ref) => candidateMatches(p, ref)) || p.backend === asr?.backend && p.device === asr.device : p.backend !== "cpu" === wantedGpu));
+  const pool = context.runtime.profiles.filter((p) => asr && availableNativeProfile(p) && p.task === kind && (kind === "align" ? refs.some((ref) => candidateMatches(p, ref)) || p.backend === asr?.backend && p.device === asr.device : p.backend !== "cpu" === wantedGpu));
   const allowed = (p) => !!asr && (kind === "align" ? refs.some((ref) => candidateMatches(p, ref)) && sourceReady(p) : kind === "diar" ? p.model_id === "speaker-diarize" && p.family === "pyannote_wespeaker" && p.provider === "diar_c98_ort" || p.model_id === "nemotron-3-diarization" && p.family === "nemotron_3_diar" && ["diar_a715", "diar_n6a"].includes(p.provider ?? "") && [0, 8].includes(context.maxSpeakers ?? 0) : p.model_id === "silero-vad" && p.family === "silero_vad" && p.provider === "silero_whisper");
   let defaultId = kind === "align" ? asr?.native_timing_sufficient ? null : asr?.source_aligner_defaults?.[context.source] ?? null : asr?.auxiliary_defaults?.[kind] ?? null;
   let resolvedId = choice.origin === "automatic" ? defaultId : choice.modelId;
@@ -167028,27 +167028,8 @@ function auxiliaryModelPlan(kind, choice, context) {
     model.policyRank = model.value === defaultId ? 0 : 1;
     return model;
   });
-  if (defaultId) defaultId = orderedAuxiliaryModels(models2, "recommended").find((m) => m.nativeState !== "unavailable")?.value ?? defaultId;
+  if (defaultId) defaultId = orderedAuxiliaryModels(models2, "recommended").find((m) => m.nativeState !== "unavailable")?.value ?? null;
   resolvedId = choice.origin === "automatic" ? defaultId : choice.modelId;
-  if (resolvedId && !models2.some((m) => m.value === resolvedId)) models2.push({
-    value: resolvedId,
-    label: originalModelName(resolvedId),
-    description: "opencc.localModel",
-    details: "opencc.localModel",
-    badge: "",
-    size: "",
-    ramMb: null,
-    image: "",
-    engine: kind,
-    languageSupport: { kind: "restricted", languages: [] },
-    accuracy: null,
-    speed: null,
-    bestFor: [],
-    isDownloaded: false,
-    retainedSelectionOnly: true,
-    nativeState: "unavailable",
-    nativeUnavailableReason: "route"
-  });
   const selected = models2.find((m) => m.value === resolvedId);
   const notNeeded = kind === "align" && (context.outputMode === "text" || asr?.native_timing_sufficient === true);
   return {
@@ -167380,11 +167361,12 @@ function evaluate(input) {
   if (input.kind === "languages") return { source: languages, target: translateLanguages };
   if (input.kind === "censor") return input.action === "lists" ? BUILT_IN_CENSOR_LISTS.map((list) => ({ id: list.id, name: list.name, count: list.words.length })) : getActiveCensorWords(input.settings);
   if (input.kind === "settings") return processingSettings(input);
-  const { runtime, gpu = false, language = "auto", output = "subtitles", sort = "recommended" } = input;
+  const { gpu = false, language = "auto", output = "subtitles", sort = "recommended" } = input;
+  const runtime = modelCatalogueForRequest(input.runtime, language, input.customPrompt);
   const base = { policyRevision: selectionPolicyRevision, catalogSha256: runtime?.catalog_sha256 };
   if (input.kind === "asr") {
     const choice = bindLegacyAsrChoice(input.choice ?? { modelId: null, origin: "automatic" }, legacy_asr_index_r306_default);
-    const pool = currentAsrModels(models, runtime.profiles, gpu, choice.modelId).map((model) => model.referenceSpeed?.runtime && input.customPrompt?.trim() ? { ...model, referenceSpeed: { ...model.referenceSpeed, runtime: { ...model.referenceSpeed.runtime, custom_prompt: true } } } : model);
+    const pool = currentAsrModels(models, runtime.profiles, gpu).map((model) => model.referenceSpeed?.runtime && input.customPrompt?.trim() ? { ...model, referenceSpeed: { ...model.referenceSpeed, runtime: { ...model.referenceSpeed.runtime, custom_prompt: true } } } : model);
     const ordered = orderedAsrPickerModels(language, sort, pool, output);
     const defaultId = asrContextDefault(language, output, pool);
     const resolution = resolveModelChoice(

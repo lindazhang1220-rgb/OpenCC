@@ -14,9 +14,9 @@ Hãy cài ứng dụng chủ từ nhà phát hành trước. Sau đó tải trì
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.2–1.4.5 · Hãy cài ứng dụng Buzz chính thức trước, rồi thiết lập kết nối OpenCC cục bộ.
+- Buzz 1.4.3–1.4.5 · Hãy cài ứng dụng Buzz chính thức trước, rồi thiết lập kết nối OpenCC cục bộ.
 
-Trình cài đặt cho Apple Silicon cần macOS 15 trở lên. Một số thư viện suy luận tải theo nhu cầu cần macOS 26 trở lên.
+Apple Silicon · [macOS 26 · Metal](../../macos-requirements.md)
 
 ## Cài đặt và sử dụng
 

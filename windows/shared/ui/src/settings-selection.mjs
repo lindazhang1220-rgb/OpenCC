@@ -1,3 +1,4 @@
+import {modelCatalogueForRequest} from './catalog-profile-readiness.mjs';
 import {OpenCcPolicy} from './shared-policy.mjs';
 export const policy=input=>OpenCcPolicy.evaluate(input);
 export const languages=policy({kind:'languages'});
@@ -33,6 +34,7 @@ export function usesWhisperNativeTimestamps(runtime, asr) {
     && profile.load_options?.dtw_preset === 'none';
 }
 export function buildPlan(runtime,settings,hostSnapshot){
+  runtime=modelCatalogueForRequest(runtime,settings.language,settings.customPrompt);
   if(!runtime?.configured||!Array.isArray(runtime.profiles))return {error:'正在读取模型目录'};
   const gpu=settings.enableGpu,language=settings.language,target=settings.targetLanguage;
   const common={runtime,gpu,language,output:'subtitles',sort:'recommended'};
@@ -40,20 +42,17 @@ export function buildPlan(runtime,settings,hostSnapshot){
   const choice=settings.asrChoice;
   const explicit=choice?.origin==='manual'||choice?.origin==='restored-manual';
   const picked=explicit?asr.models.find(model=>model.id===choice.modelId):null;
-  if(picked&&!picked.eligible){
-    const listedForGpu=gpu&&runtime.profiles.some(p=>p.task==='asr'&&p.model_id===picked.id&&p.backend!=='cpu');
-    const cpu=gpu&&!listedForGpu?matches(runtime,'asr',picked.id,false):[];
+  if(explicit&&(!picked||!picked.eligible)){
+    const cpu=gpu&&!picked?matches(runtime,'asr',choice.modelId,false):[];
     const cpuOnly=cpu.length===1&&Number.isInteger(cpu[0].device);
-    // A language change can recommend another model on a valid device route.
-    // It cannot recover a manual model that the current device cannot run.
-    const deviceBlockedFallback=asr.resolution.modelId!==picked.id&&(!picked.asrRoute||matches(runtime,'asr',picked.id,gpu).length!==1);
+    const deviceBlockedFallback=asr.resolution.modelId!==choice.modelId&&
+      (!picked?.asrRoute||matches(runtime,'asr',choice.modelId,gpu).length!==1);
     if(cpuOnly||deviceBlockedFallback){
-      const unavailable={...asr,nextChoice:choice,resolution:{modelId:picked.id,origin:choice.origin,
+      const unavailable={...asr,nextChoice:choice,resolution:{modelId:choice.modelId,origin:choice.origin,
         eligible:false,reason:'manual-unavailable'}};
       if(!cpuOnly)return {asr:unavailable,error:'请选择当前语言和设备可用的识别模型'};
-      const reason=picked.label+' 当前仅支持 CPU。';
-      const recovery='请切回 CPU，或选择支持 GPU 的识别模型。';
-      return {asr:unavailable,asrDeviceHint:{reason,recovery},error:reason};
+      const reason='请切回 CPU，或选择支持 GPU 的识别模型。';
+      return {asr:unavailable,asrDeviceHint:{reason},error:reason};
     }
   }
   const id=asr.resolution.modelId,row=asr.models.find(x=>x.id===id);
@@ -95,6 +94,7 @@ export function buildPlan(runtime,settings,hostSnapshot){
   return {asr,mt,diar,selection:{options,translation,formatting},error:null};
 }
 export function buildTextPlan(runtime,settings){
+  runtime=modelCatalogueForRequest(runtime,settings.language,settings.customPrompt);
   if(!runtime?.configured||!Array.isArray(runtime.profiles))return {error:'正在读取模型目录'};
   const language=settings.language,target=settings.targetLanguage,gpu=settings.enableGpu;
   const mt=policy({kind:'mt',runtime,gpu,language,target,output:'subtitles',sort:'recommended',choice:settings.translationChoice});

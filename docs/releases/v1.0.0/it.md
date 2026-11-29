@@ -14,9 +14,9 @@ Installa prima l’applicazione host dal suo editore. Poi scarica il programma d
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.2–1.4.5 · Installa prima l’app Buzz originale, poi configura la connessione locale di OpenCC.
+- Buzz 1.4.3–1.4.5 · Installa prima l’app Buzz originale, poi configura la connessione locale di OpenCC.
 
-Il programma di installazione per Apple Silicon richiede macOS 15 o successivo. Alcune librerie di inferenza scaricate su richiesta richiedono macOS 26 o successivo.
+Apple Silicon · [macOS 26 · Metal](../../macos-requirements.md)
 
 ## Installazione e utilizzo
 

@@ -14,9 +14,9 @@ OpenCC는 기기에서 미디어를 전사하고 자막을 번역합니다. 한 
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.2–1.4.5 · 공식 Buzz 앱을 먼저 설치한 다음 OpenCC 로컬 연결을 설정하세요.
+- Buzz 1.4.3–1.4.5 · 공식 Buzz 앱을 먼저 설치한 다음 OpenCC 로컬 연결을 설정하세요.
 
-Apple Silicon용 설치 프로그램은 macOS 15 이상이 필요합니다. 필요할 때 다운로드되는 일부 추론 라이브러리는 macOS 26 이상이 필요합니다.
+Apple Silicon · [macOS 26 · Metal](../../macos-requirements.md)
 
 ## 설치 및 사용
 

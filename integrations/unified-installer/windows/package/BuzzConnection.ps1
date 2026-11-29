@@ -1,3 +1,7 @@
+function Test-OpenCCBuzzSupportedVersion([string]$Version){
+  return $Version -cin @('1.4.3','1.4.4','1.4.5')
+}
+
 function Get-OpenCCBuzzInstallations {
   param([switch]$IncludeUnsupported)
   $known=@{}
@@ -11,7 +15,7 @@ function Get-OpenCCBuzzInstallations {
     $info=$entry.VersionInfo
     $version=if($info.ProductVersion -match '^([0-9]+\.[0-9]+\.[0-9]+)(?:\.0)?$'){$Matches[1]}elseif($RegisteredVersion -match '^([0-9]+\.[0-9]+\.[0-9]+)(?:\.0)?$'){$Matches[1]}
     if($info.ProductName -notmatch '^\s*Buzz\b' -and !$RegisteredVersion){return}
-    $compatible=$version -in @('1.4.2','1.4.3','1.4.4','1.4.5')
+    $compatible=Test-OpenCCBuzzSupportedVersion $version
     if(!$compatible -and !$IncludeUnsupported){return}
     if(!$version){$version='unknown version'}
     $known[$file]=[pscustomobject]@{path=$file;version=$version;identity=(Get-OpenCCFileIdentity $file);compatible=$compatible}
@@ -31,7 +35,7 @@ function Get-OpenCCBuzzInstallations {
   return @($known.Values|Sort-Object path)
 }
 
-function Resolve-OpenCCBuzzSelection([string]$DiscoveryFile,[string]$InstallRoot){
+function Resolve-OpenCCBuzzSelection([string]$DiscoveryFile,[string]$InstallRoot,[switch]$AllowMissing){
   $displayed=Get-Content -LiteralPath $DiscoveryFile -Raw -Encoding UTF8|ConvertFrom-Json
   if($displayed.schema -ne 'OpenCC.InstallerApplicationDiscovery/2' -or $displayed.installRoot -ine $InstallRoot){throw 'The application list is stale. Return and click Rescan.'}
   $confirmed=@(Get-OpenCCBuzzInstallations)
@@ -40,6 +44,7 @@ function Resolve-OpenCCBuzzSelection([string]$DiscoveryFile,[string]$InstallRoot
     $matching=@($confirmed|Where-Object {$_.path -ieq $row.path -and $_.version -ceq $row.version -and $_.identity -ceq $row.identity})
     if($matching.Count -eq 1){return $matching[0]}
   }
+  if($AllowMissing){return}
   throw 'Install Buzz separately or click Rescan if you have already installed it.'
 }
 

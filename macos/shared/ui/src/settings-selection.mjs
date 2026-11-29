@@ -1,3 +1,4 @@
+import {modelCatalogueForRequest} from './catalog-profile-readiness.mjs';
 import {OpenCcPolicy} from './shared-policy.mjs';
 export const policy=input=>OpenCcPolicy.evaluate(input);
 export const languages=policy({kind:'languages'});
@@ -18,21 +19,25 @@ export function selectedTranslationAvailability(snapshot, host) {
   return 'unsupported';
 }
 const matches=(runtime,task,id,gpu)=>runtime.profiles.filter(p=>p.task===task&&p.model_id===id&&p.accepted===true&&gpu&&p.backend==='metal'&&p.delivery_ready!==false&&p.product_available!==false);
-export function subtitleDependencyControls(profile, settings) {
+export function subtitleDependencyControls(profile, settings, runtime) {
+  const availableModel = (task, id) => id && policy({
+    kind:'auxiliary',task,runtime,gpu:settings.enableGpu,asrId:profile.model_id,language:settings.language,
+  }).models.some(model=>model.id===id) ? id : null;
   const segmentation = profile?.subtitle_segmentation;
   const baseVad = segmentation?.mode;
   const vad = !['required','native','automatic'].includes(baseVad)
     ? { mode: 'optional' }
     : settings.customPrompt?.trim() ? { mode: 'automatic' }
     : settings.enableDiarize && segmentation.speakers_can_replace === true ? { mode: 'native' }
-    : { mode: baseVad, model: baseVad === 'required' ? segmentation.default_model : null };
+    : { mode: baseVad, model: baseVad === 'required' ? availableModel('vad', segmentation.default_model) : null };
   const alignment = segmentation?.alignment_mode === 'native' ? { mode: 'native' }
     : segmentation?.alignment_mode === 'required'
-      ? { mode: 'required', model: profile.source_aligner_defaults?.[settings.language] }
+      ? { mode: 'required', model: availableModel('align', profile.source_aligner_defaults?.[settings.language]) }
       : { mode: 'optional' };
   return { vad, alignment };
 }
 export function buildPlan(runtime,settings,hostSnapshot){
+  runtime=modelCatalogueForRequest(runtime,settings.language,settings.customPrompt);
   if(!runtime?.configured||!Array.isArray(runtime.profiles))return {error:'正在读取模型目录'};
   const gpu=settings.enableGpu,language=settings.language,target=settings.targetLanguage;
   const common={runtime,gpu,language,output:'subtitles',sort:'recommended'};
@@ -74,10 +79,11 @@ export function buildPlan(runtime,settings,hostSnapshot){
     if(mp.backend!==profile.backend||mp.device!==profile.device)return {asr,mt,error:'识别和翻译设备不匹配'};
     translation={modelId:mt.plan.requestModelId,targetLanguage:target};
   }
-  return {asr,mt,diar,subtitleDependencies:subtitleDependencyControls(profile,settings),
+  return {asr,mt,diar,subtitleDependencies:subtitleDependencyControls(profile,settings,runtime),
     selection:{options,translation,formatting},error:null};
 }
 export function buildTextPlan(runtime,settings){
+  runtime=modelCatalogueForRequest(runtime,settings.language,settings.customPrompt);
   if(!runtime?.configured||!Array.isArray(runtime.profiles))return {error:'正在读取模型目录'};
   const language=settings.language,target=settings.targetLanguage,gpu=settings.enableGpu;
   const mt=policy({kind:'mt',runtime,gpu,language,target,output:'subtitles',sort:'recommended',choice:settings.translationChoice});
