@@ -217,6 +217,16 @@ python3 benchmarks/rebuild_asr_fixture.py verified-source.mkv English-20s.wav
 
 The script verifies the source before extracting audio. For the full recording it stream-copies the same 2,601 AAC packets starting at 268.655 seconds. After decoding at 16 kHz it selects samples 320,000 through 639,999. Both archived source videos produce the same WAV bytes with SHA-256 `ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30`. The TED page identifies the recording. The byte-exact reconstruction uses the archived encoding identified above.
 
+### English AAC in other containers
+
+The recording can also be supplied as a local MP4/M4A or Matroska file containing the same AAC encoding. Use `ffprobe` and the verified FFmpeg build:
+
+```sh
+python3 benchmarks/english_aac.py recording.m4a English-20s.wav
+```
+
+The tool locates the same 2,601 compressed audio packets by hash, prepares the original sample window and checks the final WAV fingerprint. Container metadata and packet timestamps may differ. A re-encoded copy requires the original AAC encoding or a separate benchmark run. The release source includes the tool and fingerprints. Supply the media locally.
+
 ### Public FLEURS recordings
 
 The exact Arabic, Russian and SenseVoice English WAVs are included in the source archive. Use these files for the corresponding recorded routes.
