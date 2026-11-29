@@ -33,6 +33,34 @@ cmake --build /path/to/clock-build --target audiocpp_cli
 
 Run the pinned command in the observation with eight CPU threads, the complete WAV and the exact GGUF. Use the `OPENCC_BENCH_AUDIO_NATIVE` reading. Compare the transcript and each word's start sample. For non-final word ends use the next word's start on both outputs. Keep the original word-end values in the run records. [Upstream](https://github.com/0xShug0/audio.cpp) · [Recorded command and hashes](../../docs/benchmark-observations.json)
 
+## Fun-ASR-Nano and SenseVoice-Small on Windows CPU
+
+The [pinned source controls](audio_cpp_source_controls.json) reproduce the archived transcripts using the public [audio.cpp revision 715108a8](https://github.com/0xShug0/audio.cpp/commit/715108a8efde4bb9831dd19771dc3a5efbbdc953). The i7-14700KF ran three independent single-window calls per model at eight threads. The timer encloses only the first offline inference call. These are source-only controls. The published comparison table uses the original paired measurements.
+
+Apply `audio_cpp_native_clock.patch` from this directory in the upstream checkout. On Windows x64, configure with MinGW-w64 UCRT GCC and Ninja. Use the model specifications from the pinned checkout's `model_specs` directory and start the CLI from that checkout.
+
+```sh
+cmake -S /path/to/audio.cpp -B /path/to/clock-build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_SHARED_LIBS=OFF -DAUDIOCPP_MODEL_SET=custom -DAUDIOCPP_MODELS=fun_asr_nano,sense_asr \
+  -DAUDIOCPP_BUILD_C_API=OFF -DAUDIOCPP_BUILD_NATIVE_MODEL_MANAGER=OFF -DAUDIOCPP_BUILD_SERVER_FRONTENDS=OFF \
+  -DAUDIOCPP_STATIC_ESPEAK=OFF -DAUDIOCPP_USE_SYSTEM_OPENSSL=OFF \
+  -DGGML_NATIVE=ON -DGGML_OPENMP=ON -DGGML_BLAS=OFF -DGGML_CUDA=OFF -DGGML_METAL=OFF -DGGML_VULKAN=OFF
+cmake --build /path/to/clock-build --target audiocpp_cli
+```
+
+Run the following commands using the exact WAV and upstream GGUF checksums in the controls file. SenseVoice uses the [bundled FLEURS fixture](../fixtures/fleurs-en-us-sensevoice.wav). Fun-ASR uses the archived [English fixture recipe](../../docs/benchmarks.md#replay-a-process-observation).
+
+```sh
+audiocpp_cli --task asr --family fun_asr_nano --model "$FUN_ASR_GGUF" --backend cpu --threads 8 \
+  --audio "$ENGLISH_WAV" --language auto --metrics --request-option audio_chunk_mode=none \
+  --request-option enable_itn=true --request-option max_tokens=512
+audiocpp_cli --task asr --family sense_asr --model "$SENSEVOICE_GGUF" --backend cpu --threads 8 \
+  --audio "$FLEURS_WAV" --language auto --metrics --request-option audio_chunk_mode=none \
+  --request-option enable_itn=true --request-option keep_tags=false
+```
+
+For each process, read the single `OPENCC_BENCH_AUDIO_NATIVE` measurement from standard error. Verify the `text_output` fingerprint before comparing timings. The CLI's separate wall-clock figure includes request preparation.
+
 ## Whisper and Qwen3-ASR
 
 The Whisper CUDA command printed by the script includes one input and one output prefix per window. The Qwen3-ASR 1.7B Metal profile uses the recorded Swift benchmark driver and generates its seven-item `requests.json` with English, empty context and 448 maximum tokens. The transcribe.cpp clock applies only to that engine. Substitute the driver, model and library paths from the Qwen observation and use the recorded completion-call boundary for all seven inputs. [Commands and timer identities](../../docs/benchmark-observations.json)

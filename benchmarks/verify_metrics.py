@@ -396,6 +396,30 @@ def check_bundled_fleurs(observations):
     print(f"{len(files)} bundled FLEURS benchmark WAVs checked")
 
 
+
+def check_pinned_audio_controls(observations):
+    path = ROOT / "benchmarks/asr-windows/audio_cpp_source_controls.json"
+    pack = json.loads(path.read_bytes())
+    cases = {row["route"]: row for row in pack["cases"]}
+    if (pack["schema"] != "OpenCC.PinnedAudioCppSourceControls/1"
+            or pack["sourceCommit"] != "715108a8efde4bb9831dd19771dc3a5efbbdc953"
+            or pack["machine"] != ".4" or pack["openccRerunPerformed"]
+            or set(cases) != {"asr-remaining-app1.funasr", "asr-remaining-app1.sensevoice"}):
+        raise ValueError("Unexpected scope for the pinned audio.cpp controls")
+    for route, case in cases.items():
+        observed = observations[route]
+        if (case["model"] != observed["model"] or case["wavSha256"] != observed["inputSha256"]
+                or case["weightSha256"] != observed["upstream"]["weightSha256"]
+                or case["threads"] != observed["threads"] or not case["matchesArchivedText"]):
+            raise ValueError(f"{route}: pinned audio.cpp control input differs")
+        times = [run["nativeSeconds"] for run in case["rounds"]]
+        if len(times) != 3 or any(run["nativeCalls"] != 1 for run in case["rounds"]) or not all(
+                isfinite(seconds) and seconds > 0 for seconds in times):
+            raise ValueError(f"{route}: expected three valid audio.cpp source calls")
+        equal(route, "pinned audio.cpp source RTF", case["sourceRtf"], median(times) / observed["inputSeconds"])
+    print("2 pinned audio.cpp source controls checked")
+
+
 def main():
     data = load("benchmark-observations.json")
     summary = load("benchmark-metrics.json")
@@ -418,6 +442,7 @@ def main():
         pairs += len(samples)
         comparable += check_profile(row, metrics[key])
     check_bundled_fleurs(observations)
+    check_pinned_audio_controls(observations)
     check_window_recipes(observations)
     check_phases(observations, metrics)
     check_compatibility_libraries(routes, observations)

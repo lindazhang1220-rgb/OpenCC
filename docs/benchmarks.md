@@ -166,6 +166,8 @@ An audio.cpp reference built from the archived P185 core and the P232 measuremen
 
 The source arm calls [llama.cpp at commit df18bee](https://github.com/ggml-org/llama.cpp/commit/df18bee11e96557b07aa7b12db0976f3c7ac9165). Matched rows used the same translated text and generated token count. The Windows CUDA and Apple Metal translation figures measure the first native call on each engine, including context creation. Both arms load the model before timing. The tests used batches of 512 tokens. HY-MT2 7B used an 8192-token context, and the other five models used 2048 tokens. The [per-run data](benchmark-observations.json) includes prompt fingerprints, generation counts, and stop conditions. [Replay the Windows CPU, Windows CUDA or Metal source arm](../benchmarks/mt-source/README.md).
 
+Independent first-call controls from the public audio.cpp commit reproduce the Fun-ASR-Nano and SenseVoice transcripts. The archived paired measurements remain the basis of the comparison table. [Source controls and command](../benchmarks/asr-windows/README.md#fun-asr-nano-and-sensevoice-small-on-windows-cpu)
+
 The Windows Photon short-cue comparisons reuse the archived TaskHost timings. Independent native replays verified the corresponding original GGUF and portable weight identities, and matched the rendered prompt, translated text, generated token counts and EOS. Each engine ran in its own process.
 
 ### Photon translation engine replay

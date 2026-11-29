@@ -1,0 +1,99 @@
+{
+  "schema": "OpenCC.PinnedAudioCppSourceControls/1",
+  "machine": ".4",
+  "cpu": "Intel Core i7-14700KF",
+  "os": "Windows 11 x64 build 26200",
+  "sourceRepository": "https://github.com/0xShug0/audio.cpp",
+  "sourceCommit": "715108a8efde4bb9831dd19771dc3a5efbbdc953",
+  "sourceExecutableSha256": "14ebbae89228514d52c50fabc6f02760afd75940115408c5bea4ea5debf7387d",
+  "sourceSpecSha256": {
+    "funasr": "5321ee2c5f88654ef55e27a9712a62fd2b744a3133ced1d6d6e890c60f0a8c5e",
+    "sensevoice": "5c08a32a705cbf74c81c9ce3990fec48765b41a605e6f5e02d3dfe18d4128c5c"
+  },
+  "backend": "cpu",
+  "clock": "one offline inference call after model load and request preparation",
+  "openccRerunPerformed": false,
+  "archivedPairsReplaced": false,
+  "cases": [
+    {
+      "route": "asr-remaining-app1.funasr",
+      "model": "funasr",
+      "family": "fun_asr_nano",
+      "wavSha256": "ad84c9b281a28e94e36b959978e8e0df86632a8d61f1e298cf4201e76f897e30",
+      "weightSha256": "4d727357574b079b7f43336b2930f39da086ca02f5d8d50872090b4c1c3d5e0a",
+      "samples": 320000,
+      "threads": 8,
+      "archivedUpstreamRecordSha256": [
+        "01dc18a520623ccbd0d9c7094cb703987decd977012d973bb0a580eb9e2ae410",
+        "b4aaac44f4303214e2515dc94f07c811fa82ba2f932c56bad312a26869021a83",
+        "dea1dec8be49ce3833e1f6f7875d023bdc5cb2eb4c39e651d02083a183958467"
+      ],
+      "transcriptSha256": "eb3e598c38e4a1302c381efe9119452f3fb701b9cb13c3a494e093e012b2a0e1",
+      "matchesArchivedText": true,
+      "rounds": [
+        {
+          "number": 1,
+          "nativeCalls": 1,
+          "nativeSeconds": 4.658077100000001,
+          "stdoutSha256": "07c69c0384b8c98d112abe9f2166e762110753e630f6e5eb93f231acb4f89086",
+          "stderrSha256": "505435f9c211af44d2f5d15408a720e6f0918ab54a76daffcf35ae487aea4617"
+        },
+        {
+          "number": 2,
+          "nativeCalls": 1,
+          "nativeSeconds": 4.6949346,
+          "stdoutSha256": "edc972058fdc1678e4ca7f0aad99ad19cb1091df18575cbecd2ada0a35ff7c99",
+          "stderrSha256": "093c7531603de9a558d4a96b01139347257415a183e25eefab9a9773e08f612b"
+        },
+        {
+          "number": 3,
+          "nativeCalls": 1,
+          "nativeSeconds": 4.6703261000000005,
+          "stdoutSha256": "5c513714ae1e23a2267d272f33d5e508f1a569721d52f724440cd7faf5177069",
+          "stderrSha256": "718d04734e434a796c8b0f587d71a56952c551616c564e3e2ca0a6a008d70113"
+        }
+      ],
+      "sourceRtf": 0.23351630500000004
+    },
+    {
+      "route": "asr-remaining-app1.sensevoice",
+      "model": "sensevoice",
+      "family": "sense_asr",
+      "wavSha256": "767d6da1b7a7b48afa8db67eff8dbd59beab919add03fde16055fb72e76cfe74",
+      "weightSha256": "4dedf169f625437fb336f2959674f399819729a765e184128c0e25a6e16ff0ec",
+      "samples": 410880,
+      "threads": 8,
+      "archivedUpstreamRecordSha256": [
+        "a11b30680e5c4017953b2d682163593f5db18e91709e31aebb4fc5d97b39a29d",
+        "c2ce825615b66de54a7bb93fd024a5f0a49ae25dd3a13a7bcdef30b0928d192e",
+        "c7826634633dde25d553c491910043ba79846b045e65858ed533d0c5ad071a8d"
+      ],
+      "transcriptSha256": "cf0055ad4fcdd3863301975ac35737a08a7692f17876b2de6d17863715feccc5",
+      "matchesArchivedText": true,
+      "rounds": [
+        {
+          "number": 1,
+          "nativeCalls": 1,
+          "nativeSeconds": 0.5110382,
+          "stdoutSha256": "ff2a50f0f8734d73f973df64b3b49c7527639351418aba5a2928067bca91a6d9",
+          "stderrSha256": "fe139fe0b1f59db40a057335f5e191f3f4f1e7504149855dd47f23c04dd15cdf"
+        },
+        {
+          "number": 2,
+          "nativeCalls": 1,
+          "nativeSeconds": 0.5030249999999999,
+          "stdoutSha256": "e1ac7a4bd21549d2fba9804469fd0150c5b878baec673c878ab642f011e23fba",
+          "stderrSha256": "800dfc58f02af679feb58a7ac9b5338c574db8306dcff95d8cf0800f2bc548b4"
+        },
+        {
+          "number": 3,
+          "nativeCalls": 1,
+          "nativeSeconds": 0.7631634,
+          "stdoutSha256": "cb7b40a2ae923cb205c5215cfaf129f30a74b3f88742b0d0b8f97b359c274cb5",
+          "stderrSha256": "379c731ede795118a0f0e370f627ba3263d39619da6718d6ba993247bb21f5ee"
+        }
+      ],
+      "sourceRtf": 0.01990024143302181
+    }
+  ]
+}
