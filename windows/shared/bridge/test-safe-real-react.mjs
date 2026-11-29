@@ -5,7 +5,7 @@ import {createHostRuntime} from './host-runtime.mjs';
 import {documentDigest} from '../document/translate-transaction.mjs';
 const require=createRequire(import.meta.url);let context=null;
 const observer=installContextObserver(globalThis,v=>{context=v});
-const React=require('react'),Renderer=require('../vendor/react-test-renderer'),{act}=Renderer,Ctx=React.createContext(null);
+const React=require('react'),Renderer=require('react-test-renderer'),{act}=Renderer,Ctx=React.createContext(null);
 let history=[],saved=null,commits=0;
 function Provider(){
   const [subtitles,setSubtitles]=React.useState([]),[speakers,setSpeakers]=React.useState([]),[markIn]=React.useState(0),[currentSubtitleDocumentFilename,setCurrentSubtitleDocumentFilename]=React.useState(null),[currentSubtitleDocumentSourceName]=React.useState(null);

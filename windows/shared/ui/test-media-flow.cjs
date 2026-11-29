@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),Module=require('node:module'),esbuild=require('esbuild');
-const React=require('react'),Renderer=require('../vendor/react-test-renderer'),{act}=Renderer;
+const React=require('react'),Renderer=require('react-test-renderer'),{act}=Renderer;
 async function main(){
   const runtime=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
   const virtual={name:'event-fixture',setup(b){b.onResolve({filter:/^@tauri-apps\/api\/event$/},()=>({path:'event',namespace:'fixture'}));b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:'export const listen=async(_name,cb)=>{globalThis.__mediaListener=cb;return ()=>{};}',loader:'js'}));}};

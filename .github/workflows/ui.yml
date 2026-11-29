@@ -40,6 +40,8 @@ jobs:
           node-version: '24.14.1'
       - name: Install JavaScript packages from the lockfile
         run: npm ci --no-audit --no-fund
+      - name: Verify Subtitle Edit current-window return
+        run: node ${{ matrix.platform }}/shared/ui/test-auto-apply.cjs
       - name: Verify the generated AutoSubs bridges
         shell: bash
         run: |

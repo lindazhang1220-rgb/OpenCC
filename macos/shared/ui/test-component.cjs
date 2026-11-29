@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),path=require('node:path'),Module=require('node:module'),esbuild=require('esbuild');
-const React=require('react');const Renderer=require('../../vendor/react-test-renderer');const {act}=Renderer;
+const React=require('react');const Renderer=require('react-test-renderer');const {act}=Renderer;
 // Replace the Tauri event import with the same asynchronous callback contract.
 const virtualPlugin={name:'fixture-event',setup(b){b.onResolve({filter:/^@tauri-apps\/api\/event$/},()=>({path:'event',namespace:'fixture'}));b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:'export const listen=(name,cb)=>globalThis.__fixtureListen(name,cb);',loader:'js'}));}};
 // buildSync does not support plugins, so compile asynchronously below.

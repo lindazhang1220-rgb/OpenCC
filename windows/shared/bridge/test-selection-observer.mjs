@@ -4,7 +4,7 @@ import {installContextObserver} from './context-observer.mjs';
 const require=createRequire(import.meta.url);let context=null,pick;
 const hostRelease=process.argv[2]??'3.11.0';
 const observer=installContextObserver(globalThis,c=>{context=c},{hostRelease});
-const React=require('react'),Renderer=require('../vendor/react-test-renderer'),{act}=Renderer,Ctx=React.createContext(null);
+const React=require('react'),Renderer=require('react-test-renderer'),{act}=Renderer,Ctx=React.createContext(null);
 function SubtitleList(){return React.createElement('div',null,'source selection');}
 function Selection(){const [selectedIndex,setSelectedIndex]=React.useState(null);pick=setSelectedIndex;
   // Exact official 3.8 SubtitleContent call has no onMatchCountChange.

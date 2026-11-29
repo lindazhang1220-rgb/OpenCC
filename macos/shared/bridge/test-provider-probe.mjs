@@ -4,7 +4,7 @@ import {installContextObserver} from './context-observer.mjs';
 const require=createRequire(import.meta.url);
 let probe=null,context=null,expectedSourceDispatch=null,pendingRef=null;
 const observer=installContextObserver(globalThis,v=>{context=v},{onProbe:v=>{probe=v}});
-const React=require('react'),Renderer=require('../vendor/react-test-renderer');
+const React=require('react'),Renderer=require('react-test-renderer');
 const Ctx=React.createContext(null),fn=()=>{};
 function Provider({forged=false,missing=false}){
   const [subtitles,setSubtitles]=React.useState([]),[speakers,setSpeakers]=React.useState([]),[markIn]=React.useState(missing?undefined:0),

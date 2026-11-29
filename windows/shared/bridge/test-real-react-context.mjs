@@ -5,7 +5,7 @@ const require=createRequire(import.meta.url);
 let found=null,media=null,panel=null;
 const observer=installContextObserver(globalThis,value=>{found=value},{onMedia:value=>{media=value},onPanel:value=>{panel=value}});
 const React=require('react');
-const Renderer=require('../vendor/react-test-renderer');
+const Renderer=require('react-test-renderer');
 const fn=()=>{};
 const value={subtitles:[],speakers:[],currentSubtitleDocumentFilename:null,processTranscriptionResults:fn,updateSubtitles:fn,setSubtitles:fn,setSpeakers:fn,flushPendingSubtitleSave:fn};
 const Context=React.createContext(null);

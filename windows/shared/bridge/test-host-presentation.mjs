@@ -5,7 +5,7 @@ import {installContextObserver} from './context-observer.mjs';
 import {readI18nextPresentation} from './host-presentation.mjs';
 import {createHostRuntime} from './host-runtime.mjs';
 const require=createRequire(import.meta.url),observer=installContextObserver(globalThis,()=>{});
-const React=require('react'),Renderer=require('../vendor/react-test-renderer'),i18next=require('i18next'),{initReactI18next,useTranslation}=require('react-i18next');
+const React=require('react'),Renderer=require('react-test-renderer'),i18next=require('i18next'),{initReactI18next,useTranslation}=require('react-i18next');
 const fn=()=>{},context={currentSubtitleDocumentFilename:'kept.json',currentSubtitleDocumentSourceName:'keep.wav',markIn:0,subtitles:[{start:0,end:1,text:'取消处理 · user subtitle'}],speakers:[],processTranscriptionResults:fn,updateSubtitles:fn,setSubtitles:fn,setSpeakers:fn,flushPendingSubtitleSave:fn};
 const media={mode:'file',filePath:'fixture.wav'},panel={};
 const runtime=createHostRuntime({sessionId:'locale-fixture',getContext:()=>context,getMedia:()=>media,getPanel:()=>panel,getPresentation:()=>observer.presentation(),invoke:fn});

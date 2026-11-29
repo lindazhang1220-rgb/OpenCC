@@ -4,7 +4,7 @@ const path = require('node:path');
 const Module = require('node:module');
 const esbuild = require('esbuild');
 const React = require('react');
-const { act, create } = require('../vendor/react-test-renderer');
+const { act, create } = require('react-test-renderer');
 
 async function loadApp() {
   const events = {
@@ -30,13 +30,7 @@ async function loadApp() {
   return mod.exports.App;
 }
 
-const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../sdk/macos/worker/engine/opencc-engine/tests/fixtures/distribution.json'), 'utf8'));
-const runtime = {
-  configured: true,
-  profiles: catalog.entries.filter(row => row.platform === 'macos-aarch64' && row.delivery_ready && row.profile).map(row => ({
-    ...row.profile, sources: Object.keys(row.profile.language_values ?? {}), targets: Object.keys(row.profile.target_language_values ?? {}),
-  })),
-};
+const runtime = require('./test-runtime-status.fixture.json');
 const presentation = { uiLocale: 'zh-Hans', configuredLanguage: 'Chinese', source: 'subtitle-edit', resolution: 'native-culture' };
 const movie = { mode: 'file', filePath: '/opencc-fixture/sample.wav', sha256: 'a'.repeat(64) };
 const mediaMissing = { mode: 'none' };

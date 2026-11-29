@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),Module=require('node:module'),esbuild=require('esbuild');
-const React=require('react'),Renderer=require('../vendor/react-test-renderer'),{act}=Renderer;
+const React=require('react'),Renderer=require('react-test-renderer'),{act}=Renderer;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function main(){
  const originalPerformance=global.performance;let displayOffset=0;global.performance={now:()=>originalPerformance.now()+displayOffset};

@@ -3,7 +3,7 @@ import {createRequire} from 'node:module';
 import {installContextObserver} from './context-observer.mjs';
 const require=createRequire(import.meta.url);let context=null,pick;
 const observer=installContextObserver(globalThis,c=>{context=c});
-const React=require('react'),Renderer=require('../vendor/react-test-renderer'),{act}=Renderer,Ctx=React.createContext(null);
+const React=require('react'),Renderer=require('react-test-renderer'),{act}=Renderer,Ctx=React.createContext(null);
 function SubtitleList(){return React.createElement('div',null,'source selection');}
 function Selection(){const [selectedIndex,setSelectedIndex]=React.useState(null);pick=setSelectedIndex;
   return React.createElement(SubtitleList,{selectedIndex,onSelectedIndexChange:setSelectedIndex,onJumpToTime(){},onMatchCountChange(){},itemClassName:'host-row',searchQuery:'',searchCaseSensitive:false,searchWholeWord:false});}
