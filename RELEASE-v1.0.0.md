@@ -158,11 +158,11 @@ The OpenCC preview is shown with sample subtitles.
 
 ## Model downloads and terms
 
-Model weights are retrieved when needed. The release assets include OpenCC-1.0.0-MODEL-RECIPIENT-TERMS.zip with the model inventory, notices and applicable terms. [Model weight terms](MODEL-WEIGHTS.md)
+Model weights are retrieved when needed. [Model weight terms](MODEL-WEIGHTS.md)
 
 ## Downloads
 
-Install your host application from its publisher first. Then download the OpenCC installer for your platform under **Assets** and add the plugin. The installer contains OpenCC components only. OpenCC 1.0.0 supports macOS 26 on Apple Silicon. Open the DMG in Finder, then open `OpenCC.app` on the mounted volume. Verify the download against `SHA256SUMS.txt`. [Supported platforms](README.md#prebuilt-binaries) · [Quick start](README.md#quick-start) · [macOS requirements by model](docs/macos-requirements.md)
+Install your host application from its publisher first. Then download the OpenCC installer for your platform under **Assets** and add the plugin. The installer contains OpenCC components only. OpenCC 1.0.0 supports macOS 26 on Apple Silicon. Open the DMG in Finder, then open `OpenCC.app` on the mounted volume. See the [release page](https://github.com/lindazhang1220-rgb/OpenCC/releases) for installer SHA-256 values. [Supported platforms](README.md#prebuilt-binaries) · [Quick start](README.md#quick-start) · [macOS requirements by model](docs/macos-requirements.md)
 
 
 ## Languages

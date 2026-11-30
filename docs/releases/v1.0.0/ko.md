@@ -10,7 +10,7 @@ OpenCC는 기기에서 미디어를 전사하고 자막을 번역합니다. 한 
 
 - Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
 - macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
-- SHA-256 · `SHA256SUMS.txt`
+- [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases)
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
@@ -34,4 +34,3 @@ Windows x64는 CPU 및 NVIDIA CUDA를, Apple Silicon은 Metal을 사용합니다
 ## 소스와 라이선스
 
 OpenCC 자체 소스에는 Apache-2.0이 적용됩니다. 호스트, 종속성, 모델 가중치는 각각의 이용 조건을 따릅니다. [빌드 안내](../../../BUILD.md) · [Apache-2.0](../../../LICENSE) · [타사 고지](../../../THIRD_PARTY_NOTICES.md) · [모델 이용 조건](../../../MODEL-WEIGHTS.md)
-

@@ -10,7 +10,7 @@ Instal aplikasi host dari penerbitnya terlebih dahulu. Kemudian unduh penginstal
 
 - Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
 - macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
-- SHA-256 · `SHA256SUMS.txt`
+- [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases)
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
@@ -34,4 +34,3 @@ Windows x64 mendukung CPU dan NVIDIA CUDA, sedangkan Apple Silicon menggunakan M
 ## Kode sumber dan lisensi
 
 Kode sumber milik OpenCC menggunakan Apache-2.0. Aplikasi induk, dependensi, dan bobot model mengikuti ketentuannya masing-masing. [Petunjuk build](../../../BUILD.md) · [Apache-2.0](../../../LICENSE) · [Pemberitahuan pihak ketiga](../../../THIRD_PARTY_NOTICES.md) · [Ketentuan model](../../../MODEL-WEIGHTS.md)
-

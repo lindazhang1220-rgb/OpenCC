@@ -10,7 +10,7 @@ OpenCC は端末上で音声や動画を文字起こしし、字幕を翻訳し�
 
 - Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
 - macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
-- SHA-256 · `SHA256SUMS.txt`
+- [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases)
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
@@ -34,4 +34,3 @@ Windows x64 は CPU と NVIDIA CUDA に、Apple Silicon は Metal に対応し�
 ## ソースコードとライセンス
 
 OpenCC 独自のソースコードには Apache-2.0 が適用されます。ホスト、依存関係、モデルの重みにはそれぞれの条件が適用されます。 [ビルド手順](../../../BUILD.md) · [Apache-2.0](../../../LICENSE) · [サードパーティの通知](../../../THIRD_PARTY_NOTICES.md) · [モデルの利用条件](../../../MODEL-WEIGHTS.md)
-

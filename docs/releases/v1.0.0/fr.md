@@ -10,7 +10,7 @@ Installez d’abord l’application hôte depuis le site de son éditeur. Télé
 
 - Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
 - macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
-- SHA-256 · `SHA256SUMS.txt`
+- [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases)
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
@@ -34,4 +34,3 @@ Windows x64 prend en charge le CPU et NVIDIA CUDA. Apple Silicon utilise Metal. 
 ## Code source et licences
 
 Le code propre à OpenCC est sous Apache-2.0. Les applications hôtes, les dépendances et les poids des modèles conservent leurs conditions respectives. [Instructions de compilation](../../../BUILD.md) · [Apache-2.0](../../../LICENSE) · [Mentions des tiers](../../../THIRD_PARTY_NOTICES.md) · [Conditions des modèles](../../../MODEL-WEIGHTS.md)
-

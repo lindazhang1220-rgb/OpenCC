@@ -16,7 +16,7 @@
 
 - Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
 - macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
-- SHA-256 校驗 · `SHA256SUMS.txt`
+- [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases)
 
 AutoSubs 支援 3.8.0、3.9.0、3.10.0、3.10.1 與 3.11.0。Subtitle Edit 支援 5.1.0、5.2.0、5.3.0、5.4.0 與 5.5.0 beta14。
 

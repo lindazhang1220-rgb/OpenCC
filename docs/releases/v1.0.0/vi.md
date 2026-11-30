@@ -10,7 +10,7 @@ Hãy cài ứng dụng chủ từ nhà phát hành trước. Sau đó tải trì
 
 - Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
 - macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
-- SHA-256 · `SHA256SUMS.txt`
+- [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases)
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
@@ -34,4 +34,3 @@ Windows x64 hỗ trợ CPU và NVIDIA CUDA. Apple Silicon dùng Metal. Bảng gh
 ## Mã nguồn và giấy phép
 
 Mã nguồn do OpenCC phát triển dùng giấy phép Apache-2.0. Ứng dụng chủ, các thành phần phụ thuộc và trọng số mô hình tuân theo điều khoản riêng. [Hướng dẫn biên dịch](../../../BUILD.md) · [Apache-2.0](../../../LICENSE) · [Thông báo bên thứ ba](../../../THIRD_PARTY_NOTICES.md) · [Điều khoản mô hình](../../../MODEL-WEIGHTS.md)
-

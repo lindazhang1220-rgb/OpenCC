@@ -1,5 +1,7 @@
 # OpenCC
 
+**English** · [简体中文](docs/readme/zh-CN.md) · [繁體中文](docs/readme/zh-TW.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Deutsch](docs/readme/de.md) · [Italiano](docs/readme/it.md) · [Português do Brasil](docs/readme/pt-BR.md) · [Русский](docs/readme/ru.md) · [Українська](docs/readme/uk.md) · [العربية](docs/readme/ar.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md) · [ไทย](docs/readme/th.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Svenska](docs/readme/sv.md)
+
 **Accelerated speech recognition and subtitle translation on Windows CPU.** OpenCC brings local models to AutoSubs, Subtitle Edit, and Buzz. You can generate and translate subtitles on a CPU-only Windows PC.
 
 ## Windows CPU acceleration
@@ -37,7 +39,7 @@ Install a supported host from its publisher first. Then download the OpenCC inst
 
 On a Mac, open the DMG in Finder, then open `OpenCC.app` on the mounted volume.
 
-Compare the installer hash with its entry in `SHA256SUMS.txt` from the same release.
+Compare the installer hash with the SHA-256 value in the [release notes](https://github.com/lindazhang1220-rgb/OpenCC/releases).
 
 **Windows PowerShell**
 
@@ -53,7 +55,7 @@ shasum -a 256 OpenCC-1.0.0-macOS-arm64.dmg
 
 ## Quick Start
 
-1. In Releases, download the OpenCC installer for your platform and check it against `SHA256SUMS.txt`.
+1. Download the OpenCC installer for your platform and check its SHA-256 on the [release page](https://github.com/lindazhang1220-rgb/OpenCC/releases).
 2. Install your host application separately if needed, then close it and run OpenCC Setup.
 3. If macOS requests authorization, follow the system prompt and enter your Mac password.
 4. Click **Next** to review application status. **Install** adds OpenCC to all detected compatible applications, including the Subtitle Edit 5.5 beta14 compatibility preview when present.
@@ -135,7 +137,7 @@ For speech recognition, RTF is native inference duration divided by input audio 
 
 Speed comparisons require the same inference work. When the source runs a full clip and OpenCC processes several audio windows, the per-run data keeps both timings and the call counts without a percentage.
 
-The benchmark page identifies the reference installers used to assemble these results. The release attachment checksums identify the downloadable installers.
+The benchmark page identifies the reference installers used to assemble these results. The SHA-256 values on the release page identify the downloadable installers.
 
 [Full model and route tables](docs/benchmarks.md) · [Selected Metal per-run data](docs/benchmark-selected-metal.json) · [Per-run data](docs/benchmark-observations.json) · [Calculated metrics](docs/benchmark-metrics.json) · [Model loading and inference](docs/benchmark-phases.json)
 
@@ -168,7 +170,7 @@ node build/current.mjs --component macos-ui --execute
 
 </details>
 
-These commands build the UI component. The [build guide](BUILD.md) lists the compiler versions and the verified platform inputs used for installer assembly.
+These commands build the UI component. The repository provides selected [compiled engine SDK libraries](engines/). The [build guide](BUILD.md) lists the compiler versions and the verified platform inputs used for installer assembly.
 
 ## Documentation
 

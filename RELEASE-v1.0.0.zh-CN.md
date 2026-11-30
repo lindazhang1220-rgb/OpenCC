@@ -16,7 +16,7 @@
 
 - Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
 - macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
-- SHA-256 · `SHA256SUMS.txt`
+- [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases)
 
 在 Finder 打开 DMG，再打开挂载卷中的 `OpenCC.app`。
 
@@ -35,7 +35,7 @@ OpenCC 1.0.0 支持 Apple Silicon 上的 macOS 26。Metal 和桌面流程已在 
 
 ## 模型与性能
 
-下表沿用原始基准记录。[基准说明](docs/benchmarks.md#results-for-the-benchmark-reference-installers)列出测量所用的参考安装包，实际下载件以发布附件的 SHA-256 为准。
+下表沿用原始基准记录。[基准说明](docs/benchmarks.md#results-for-the-benchmark-reference-installers)列出测量所用的参考安装包，安装包的 SHA-256 校验值见发布说明。
 
 - **语音识别** · Qwen3-ASR 0.6B, Qwen3-ASR 1.7B, Orukeet, Whisper large-v3, Whisper large-v3-turbo, Canary 1B v2, Cohere general, Cohere Arabic, SenseVoice-Small, GigaAM v3, Fun-ASR-Nano, Parakeet TDT 0.6B v3
 - **字幕翻译** · Index-Translate 2B, Index-Translate 9B, HY-MT2 1.8B, HY-MT2 7B, TranslateGemma 4B, TranslateGemma 12B
@@ -44,6 +44,6 @@ OpenCC 1.0.0 支持 Apple Silicon 上的 macOS 26。Metal 和桌面流程已在 
 
 ## 源码和许可
 
-模型权重按需下载。发布附件中的 OpenCC-1.0.0-MODEL-RECIPIENT-TERMS.zip 包含模型清单、声明和适用条款。 [模型说明](MODEL-WEIGHTS.md)
+模型权重按需下载。 [模型说明](MODEL-WEIGHTS.md)
 
 OpenCC 自有代码采用 Apache-2.0。宿主、依赖与模型各自适用相应的授权条款。[构建说明](BUILD.md) · [OpenCC 许可证](LICENSE) · [第三方说明](THIRD_PARTY_NOTICES.md) · [模型条款](MODEL-WEIGHTS.md)

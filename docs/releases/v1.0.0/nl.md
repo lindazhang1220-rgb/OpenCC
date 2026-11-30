@@ -10,7 +10,7 @@ Installeer eerst de hostapp bij de uitgever. Download daarna het OpenCC-installa
 
 - Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
 - macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
-- SHA-256 · `SHA256SUMS.txt`
+- [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases)
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
@@ -34,4 +34,3 @@ Windows x64 ondersteunt CPU en NVIDIA CUDA. Apple Silicon gebruikt Metal. De tab
 ## Broncode en licenties
 
 De eigen OpenCC-broncode gebruikt Apache-2.0. Hosttoepassingen, afhankelijkheden en modelgewichten behouden hun eigen voorwaarden. [Bouwinstructies](../../../BUILD.md) · [Apache-2.0](../../../LICENSE) · [Meldingen van derden](../../../THIRD_PARTY_NOTICES.md) · [Modelvoorwaarden](../../../MODEL-WEIGHTS.md)
-

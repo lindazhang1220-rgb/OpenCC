@@ -10,7 +10,7 @@ Najpierw zainstaluj aplikację hosta od jej wydawcy. Następnie pobierz instalat
 
 - Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
 - macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
-- SHA-256 · `SHA256SUMS.txt`
+- [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases)
 
 - AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
 - Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
@@ -34,4 +34,3 @@ Windows x64 obsługuje CPU i NVIDIA CUDA, a Apple Silicon używa Metal. Tabele o
 ## Kod źródłowy i licencje
 
 Własny kod OpenCC jest dostępny na licencji Apache-2.0. Aplikacje hosta, zależności i wagi modeli podlegają własnym warunkom. [Instrukcja kompilacji](../../../BUILD.md) · [Apache-2.0](../../../LICENSE) · [Informacje o składnikach zewnętrznych](../../../THIRD_PARTY_NOTICES.md) · [Warunki korzystania z modeli](../../../MODEL-WEIGHTS.md)
-
