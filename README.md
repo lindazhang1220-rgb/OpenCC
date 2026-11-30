@@ -1,6 +1,19 @@
 # OpenCC
 
-**Spend less time waiting for subtitles.** OpenCC accelerates local speech recognition and subtitle translation on the CPU or GPU you already have. On an Intel Core i7-14700KF, Orukeet lowered the native RTF from **0.0440** with NeMo-Speech.cpp to **0.0150** with OpenCC, a **65.8% RTF improvement** with matching transcript words. Preview, jump to a timecode, and send the full subtitle track back to your editor.
+**Accelerated speech recognition and subtitle translation on Windows CPU.** OpenCC brings local models to AutoSubs, Subtitle Edit, and Buzz. You can generate and translate subtitles on a CPU-only Windows PC.
+
+## Windows CPU acceleration
+
+On the same Intel Core i7-14700KF, OpenCC reduced native inference RTF by **47.20–70.83% across 10 optimized speech recognition routes** compared with their original engines. The CPU translation tests also showed **22.89% lower RTF for HY-MT2 1.8B** and **21.87% for Index-Translate 2B**.
+
+| Model | Task | Backend | Original engine | Original RTF | OpenCC RTF | RTF improvement |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| Qwen3-ASR 1.7B | Speech recognition | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
+| Orukeet | Speech recognition | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
+| HY-MT2 1.8B | Subtitle translation | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
+| Index-Translate 2B | Subtitle translation | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
+
+Lower RTF means faster inference on the same input. The comparison measures native inference on loaded models. [Benchmark methods and full results](docs/benchmarks.md)
 
 **Backends:** Windows x64 CPU and NVIDIA CUDA · Apple Silicon macOS 26 Metal.
 
