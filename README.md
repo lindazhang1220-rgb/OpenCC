@@ -4,7 +4,7 @@
 
 OpenCC turns local audio, video, and supported media URLs into timed subtitles using models on your device. Open it on its own or from a supported editor or player. Review and translate subtitles, save an SRT, or send the result to the host window you choose.
 
-[**Download OpenCC**](#prebuilt-binaries) · [Quick start](#quick-start) · [User manual](#user-manual) · [CPU benchmarks](#native-inference-performance)
+[**Download OpenCC**](#prebuilt-binaries) · [Quick start](#quick-start) · [Supported hosts](#supported-hosts) · [User manual](#user-manual) · [CPU benchmarks](#native-inference-performance)
 
 <table>
   <tbody>
@@ -59,19 +59,19 @@ Check the 1.1.0 release entry for installer availability. [OpenCC 1.0.0 release 
 ### Windows installation
 
 1. Run the EXE. OpenCC Setup scans for compatible apps already installed.
-2. Save your work and close the apps listed by Setup, then complete installation. Open **OpenCC** from the Start menu or the host's OpenCC command.
+2. Save your work and close the apps listed by Setup, then complete installation. Launch **OpenCC** from the desktop shortcut, the Start menu, or a supported host's **OpenCC** command.
 
 ### Mac installation
 
 1. Open the DMG in Finder and double-click **OpenCC Setup**. Save your work and close the apps listed by Setup before installing.
 2. If macOS blocks the first launch, verify the download and dismiss the alert. Open **Apple menu → System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the blocked app. Confirm in the macOS dialog. If a password is requested, enter your Mac login password in that system dialog. If no button appears, try opening the app again and return to Settings.
-3. Open **OpenCC** from Applications. If macOS also blocks the installed app on first launch, repeat the same steps for **OpenCC**. [Apple's Open Anyway instructions](https://support.apple.com/en-us/102445)
+3. Launch **OpenCC** from the desktop shortcut or Applications. If macOS also blocks the installed app on first launch, repeat the same steps for **OpenCC**. [Apple's Open Anyway instructions](https://support.apple.com/en-us/102445)
 
 If you add a supported host later, choose **Scan for hosts** in OpenCC and close the host before Setup adds the integration.
 
 ## Quick start
 
-1. Choose a local audio or video file, or paste a supported media URL such as an accessible public YouTube link. When opening from a host, check the current media in OpenCC.
+1. Choose a local audio or video file, or paste a supported media URL such as an accessible public YouTube link. When OpenCC opens with media from a host, check that it is the source you want.
 2. Select the language spoken in the media. Use the recommended model for your hardware and language, or choose another available model. Pick **Transcribe only** or choose a target language when translation is supported.
 3. Click **Generate**. URLs and first-time resource downloads require internet access. Once the required resources are in place, local files can be processed offline.
 4. Open **Result preview** to check the subtitle text and timecodes. Use **Save as a new subtitle file** to keep an SRT, or use **Send to host** above the subtitle list. Confirm the **Receiving window**. If several windows match, choose the intended app and window title.
