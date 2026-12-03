@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · **Português do Brasil** · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**Reconhecimento de fala e tradução de legendas locais com aceleração na CPU do Windows.**
-
-O OpenCC integra modelos locais ao AutoSubs, Subtitle Edit e Buzz. Você pode gerar e traduzir legendas em um PC com Windows sem GPU dedicada.
-
-O OpenCC transcreve mídia e traduz legendas no seu dispositivo. Visualize 20 legendas por página, vá até um código de tempo e envie ou salve toda a faixa selecionada a partir de qualquer página.
+O OpenCC é um aplicativo de desktop que gera legendas com marcações de tempo. Abra-o diretamente ou por um editor ou reprodutor compatível. Depois de baixar os modelos, os arquivos locais são processados no seu dispositivo.
 
 ## Aceleração por CPU no Windows
 
@@ -31,32 +27,45 @@ Com a mesma entrada, um RTF menor indica inferência mais rápida. O carregament
 
 ## Downloads
 
-Instale primeiro o aplicativo hospedeiro a partir da fonte oficial. Em seguida, baixe o instalador do OpenCC para adicionar o plugin. O instalador contém apenas componentes do OpenCC.
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · Instale primeiro o aplicativo original do Buzz e depois configure a conexão local do OpenCC.
+## Instalação
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[Downloads da versão](https://github.com/lindazhang1220-rgb/OpenCC/releases) · Os valores SHA-256 dos instaladores estão na página da versão.
+Execute o EXE no Windows x64. Após instalar, abra o OpenCC pelo menu Iniciar ou por um aplicativo compatível.
 
-## Instalação e uso
+### macOS 26 · Apple Silicon
 
-1. Feche o aplicativo, abra o instalador do OpenCC e siga as instruções.
-2. Selecione a mídia, execute o processamento e confira a prévia. No Subtitle Edit, envie o resultado ao editor atual para poder desfazer ou salvar com outro nome. No AutoSubs, envie para a janela original ou para o histórico.
-3. Para remover o complemento, restaure o aplicativo hospedeiro pela manutenção do OpenCC no Windows ou pelo instalador no macOS. As legendas e o cache de modelos são preservados.
+Em um Mac com chip da Apple e macOS 26, abra o DMG arm64 e depois o OpenCC Setup. Após instalar, abra o OpenCC em Aplicativos.
 
-No Buzz 1.4.5, abra o OpenCC pela barra de ferramentas e salve o resultado no histórico do Buzz. O Buzz 1.4.3–1.4.4 usa uma conexão local. [Buzz](../../integrations/buzz-local/)
+O instalador detecta os aplicativos instalados. Salve seu trabalho e feche os aplicativos quando solicitado. Para conectar um aplicativo instalado depois, use Scan for hosts.
 
-## Capturas de tela
+**Open Anyway** · Tente abrir o app. Se o macOS bloquear, feche o alerta com Concluído. Abra menu Apple → Ajustes do Sistema → Privacidade e Segurança e role até Segurança. Clique em Abrir Mesmo Assim junto a OpenCC Setup ou OpenCC e confirme. Quando solicitado, digite a senha de início de sessão do Mac na janela do macOS e clique em OK. Se o botão não aparecer, tente abrir o app novamente. [Apple Support](https://support.apple.com/en-us/102445)
 
-![Configurações de reconhecimento e tradução](../screenshots/opencc-model-selection.png)
+## Criar legendas
 
-![Prévia das legendas](../screenshots/opencc-subtitle-preview.png)
+Escolha um arquivo ou cole uma URL compatível. Confira o idioma falado, o modelo recomendado e as estrelas de qualidade e velocidade. Clique em Generate. O progresso identifica o recurso baixado. Arquivos locais funcionam offline depois que os recursos forem instalados.
+
+## Enviar e salvar
+
+Na prévia, selecione Receiving window acima da lista e clique em Send to host. A janela de origem vem selecionada. Ao abrir OpenCC diretamente, o destino precisa ter aberto o mesmo arquivo, incluindo o caminho do download da URL. Use Save as a new subtitle file para salvar o SRT e abrir depois. Ao usar uma URL, copie o caminho do arquivo baixado mostrado na seção de mídia de entrada e abra esse arquivo no aplicativo de destino.
+
+![OpenCC 1.1.0 · Prévia de texto e horários](../screenshots/opencc-1.1.0-result-preview.png)
+
+## Usar OpenCC em outro aplicativo
+
+- **Windows x64** · AutoSubs 3.11.0, Subtitle Edit 5.4.0, Buzz 1.4.5, Aegisub 3.5.1, VLC 3.0.24, PotPlayer 261021 x64
+- **macOS 26** · AutoSubs 3.11.0, Subtitle Edit 5.4.0, Buzz 1.4.5, Aegisub 3.5.1, VLC 3.0.24, IINA 1.5.2
+
+[Manual do usuário · HTML · 21](../OpenCC-1.1.0-User-Manual-GitHub-Pages.zip?raw=1)
+
+## Solução de problemas
+
+Se a janela não aparecer, confira a integração e o caminho do arquivo. Para enviar ao Buzz, abra a janela de histórico. Você também pode exportar SRT ou gerar de novo para outra janela.
 
 ## Modelos e desempenho
 

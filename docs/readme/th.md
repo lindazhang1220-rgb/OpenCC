@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · **ไทย** · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**รู้จำเสียงพูดและแปลคำบรรยายในเครื่องได้เร็วขึ้นด้วย CPU บน Windows**
-
-OpenCC นำโมเดลที่ทำงานในเครื่องมาใช้กับ AutoSubs, Subtitle Edit และ Buzz คุณสามารถสร้างและแปลคำบรรยายบนพีซี Windows ที่ไม่มี GPU แยกได้
-
-OpenCC ถอดเสียงจากสื่อและแปลคำบรรยายบนอุปกรณ์ของคุณ แสดงตัวอย่างคำบรรยาย 20 รายการต่อหน้าและข้ามไปยังรหัสเวลาได้โดยตรง คุณสามารถส่งกลับหรือบันทึกแทร็กคำบรรยายที่เลือกทั้งหมดได้จากทุกหน้า
+OpenCC เป็นแอปเดสก์ท็อปสำหรับสร้างคำบรรยายพร้อมรหัสเวลา เปิดได้โดยตรงหรือจากโปรแกรมตัดต่อหรือเครื่องเล่นที่รองรับ เมื่อดาวน์โหลดโมเดลแล้ว แอปจะประมวลผลไฟล์ในเครื่องของคุณ
 
 ## การเร่งความเร็วด้วย CPU บน Windows
 
@@ -31,32 +27,45 @@ OpenCC ถอดเสียงจากสื่อและแปลคำบ�
 
 ## ดาวน์โหลด
 
-ติดตั้งแอปโฮสต์จากผู้เผยแพร่ก่อน จากนั้นดาวน์โหลดตัวติดตั้ง OpenCC เพื่อเพิ่มปลั๊กอิน ตัวติดตั้งมีเฉพาะส่วนประกอบของ OpenCC
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · ติดตั้งแอป Buzz ต้นฉบับก่อน แล้วตั้งค่าการเชื่อมต่อ OpenCC ในเครื่อง
+## การติดตั้ง
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[ดาวน์โหลดรุ่นเผยแพร่](https://github.com/lindazhang1220-rgb/OpenCC/releases) · ค่า SHA-256 ของตัวติดตั้งอยู่ในหน้ารุ่นเผยแพร่
+เรียกใช้ EXE บน Windows x64 หลังติดตั้งให้เปิด OpenCC จากเมนู Start หรือแอปที่รองรับ
 
-## การติดตั้งและใช้งาน
+### macOS 26 · Apple Silicon
 
-1. ปิดแอปโฮสต์ เปิดตัวติดตั้ง OpenCC แล้วทำตามคำแนะนำบนหน้าจอ
-2.
-3. เมื่อต้องการถอนปลั๊กอิน ให้คืนค่าแอปโฮสต์ผ่านเครื่องมือดูแล OpenCC บน Windows หรือตัวติดตั้งบน macOS คำบรรยายและแคชโมเดลจะถูกเก็บไว้
+บน Mac ที่ใช้ชิป Apple และ macOS 26 ให้เปิด DMG arm64 แล้วเปิด OpenCC Setup หลังติดตั้งให้เปิด OpenCC จาก Applications
 
-ใน Buzz 1.4.5 ให้เปิด OpenCC จากแถบเครื่องมือและบันทึกผลในประวัติ Buzz ส่วน Buzz 1.4.3–1.4.4 ใช้การเชื่อมต่อภายในเครื่อง [Buzz](../../integrations/buzz-local/)
+ตัวติดตั้งตรวจพบแอปที่ติดตั้งแล้ว บันทึกงานและปิดแอปเมื่อระบบแจ้ง หากติดตั้งแอปเพิ่มภายหลัง ให้ใช้ Scan for hosts
 
-## ภาพหน้าจอ
+**Open Anyway** · ลองเปิดแอปก่อน หาก macOS ปิดกั้น ให้ปิดข้อความด้วย Done เปิดเมนู Apple → System Settings → Privacy & Security แล้วเลื่อนไปที่ Security กด Open Anyway ข้าง OpenCC Setup หรือ OpenCC แล้วยืนยัน หากระบบขอรหัสผ่าน ให้ป้อนรหัสผ่านที่ใช้เข้าสู่ระบบ Mac ในหน้าต่างของ macOS แล้วกด OK หากไม่มีปุ่ม ให้ลองเปิดแอปอีกครั้ง [Apple Support](https://support.apple.com/en-us/102445)
 
-![การตั้งค่ารู้จำเสียงและการแปล](../screenshots/opencc-model-selection.png)
+## การสร้างคำบรรยาย
 
-![ตัวอย่างคำบรรยาย](../screenshots/opencc-subtitle-preview.png)
+เปิด OpenCC จาก Start, Applications หรือโปรแกรมที่รองรับ เลือกไฟล์ในเครื่องหรือวาง URL ที่รองรับ ตรวจภาษาพูด รุ่นแนะนำ และดาวคุณภาพกับความเร็ว แล้วกด Generate ขณะดาวน์โหลดจะแสดงชื่อทรัพยากร เมื่อพร้อมแล้วไฟล์ในเครื่องประมวลผลแบบออฟไลน์ได้
+
+## การส่งและบันทึก
+
+เลือก Receiving window เหนือรายการแล้วกด Send to host หากเปิดจากโปรแกรมจะเลือกหน้าต่างต้นทางไว้ หากเปิดโดยตรง ให้เปิดไฟล์เส้นทางเดียวกันในปลายทาง รวมถึงไฟล์ต้นฉบับที่ดาวน์โหลดจาก URL ใช้ Save as a new subtitle file เพื่อบันทึก SRT แยก เมื่อใช้ URL ให้คัดลอกพาธของไฟล์ที่ดาวน์โหลดจากส่วนสื่ออินพุต แล้วเปิดไฟล์นั้นในแอปโฮสต์
+
+![OpenCC 1.1.0 · ตัวอย่างข้อความพร้อมเวลา](../screenshots/opencc-1.1.0-result-preview.png)
+
+## ใช้งานในโปรแกรมอื่น
+
+- **Windows x64** · AutoSubs 3.11.0, Subtitle Edit 5.4.0, Buzz 1.4.5, Aegisub 3.5.1, VLC 3.0.24, PotPlayer 261021 x64
+- **macOS 26** · AutoSubs 3.11.0, Subtitle Edit 5.4.0, Buzz 1.4.5, Aegisub 3.5.1, VLC 3.0.24, IINA 1.5.2
+
+[คู่มือผู้ใช้ · HTML · 21](../OpenCC-1.1.0-User-Manual-GitHub-Pages.zip?raw=1)
+
+## การแก้ไขปัญหา
+
+หากไม่เห็นหน้าต่าง ให้ตรวจการเชื่อมต่อและเส้นทางไฟล์ หากต้องการส่งไปยัง Buzz ให้เปิดหน้าต่างประวัติของ Buzz หรือส่งออก SRT หรือสร้างผลใหม่สำหรับหน้าต่างอื่น
 
 ## โมเดลและประสิทธิภาพ
 

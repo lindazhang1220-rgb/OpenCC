@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · **日本語** · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**Windows の CPU で、ローカル音声認識と字幕翻訳を高速化します。**
-
-OpenCC は AutoSubs、Subtitle Edit、Buzz でローカルモデルを使えるようにします。専用 GPU がない Windows PC でも字幕を生成して翻訳できます。
-
-OpenCC は端末上で音声や動画を文字起こしし、字幕を翻訳します。字幕を 1 ページに 20 件ずつ表示し、タイムコードで移動できます。どのページからでも選択した字幕トラック全体を戻すか保存できます。
+OpenCC はタイムコード付き字幕を作成するデスクトップアプリです。直接起動することも、対応する編集ソフトやプレーヤーから起動することもできます。モデルを取得した後は、ローカルファイルを端末上で処理できます。
 
 ## Windows CPU での高速化
 
@@ -31,32 +27,45 @@ OpenCC は端末上で音声や動画を文字起こしし、字幕を翻訳し�
 
 ## ダウンロード
 
-最初に配布元からホストアプリをインストールしてください。次に OpenCC インストーラーをダウンロードしてプラグインを追加します。インストーラーには OpenCC のコンポーネントのみが含まれます。
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · 先に公式の Buzz をインストールし、OpenCC のローカル接続を設定してください。
+## インストール
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[リリースのダウンロード](https://github.com/lindazhang1220-rgb/OpenCC/releases) · インストーラーの SHA-256 はリリースページで確認できます。
+Windows x64 で EXE を実行します。インストール後はスタートメニューまたは対応アプリから OpenCC を起動します。
 
-## インストールと使い方
+### macOS 26 · Apple Silicon
 
-1. ホストアプリを終了し、OpenCC インストーラーを開いて画面の指示に従ってください。
-2. メディアを選び、処理とプレビューを行います。Subtitle Edit では現在の編集画面に送り、取り消しや別名保存ができます。AutoSubs では元の画面または文字起こし履歴に戻します。
-3. プラグインを削除するには、Windows の OpenCC メンテナンス機能または macOS のインストーラーでホストを復元します。モデルのキャッシュと字幕は保持されます。
+Apple シリコン搭載の macOS 26 で arm64 DMG を開き、OpenCC Setup を起動します。インストール後は「アプリケーション」から OpenCC を開きます。
 
-Buzz 1.4.5 ではツールバーから OpenCC を開き、結果を Buzz の履歴に保存できます。1.4.3～1.4.4 ではローカル接続を使います。 [Buzz](../../integrations/buzz-local/)
+インストーラはインストール済みアプリを検出します。指示が出たら作業を保存して対象アプリを終了します。後から追加したアプリには Scan for hosts を使います。
 
-## 画面例
+**Open Anyway** · まずアプリを開きます。macOS に阻止されたら「完了」で警告を閉じ、Apple メニュー →「システム設定」→「プライバシーとセキュリティ」を開き、「セキュリティ」までスクロールします。OpenCC Setup または OpenCC の横の「このまま開く」を選んで確認します。認証を求められたら macOS のダイアログに Mac のログインパスワードを入力し「OK」を押します。ボタンがなければ再度アプリを開いてください。 [Apple Support](https://support.apple.com/en-us/102445)
 
-![音声認識と翻訳の設定](../screenshots/opencc-model-selection.png)
+## 字幕の作成
 
-![字幕プレビュー](../screenshots/opencc-subtitle-preview.png)
+ローカルファイルか対応 URL を選び、音声の言語、推奨モデル、品質と速度の星を確認し、Generate を選びます。ダウンロード中はリソース名が表示されます。準備後はローカルファイルをオフラインで処理できます。
+
+## 送信と保存
+
+プレビューの字幕一覧の上にある Receiving window で選択し、Send to host を押します。ホストから開いたときは元のウィンドウが選ばれます。直接開いたときは URL のダウンロード元ファイルを含め、パスが一致するファイルをホストで開きます。Save as a new subtitle file で SRT を保存できます。 URL を使う場合は、入力メディアに表示されたダウンロード済みファイルのパスをコピーし、そのファイルをホストアプリで開きます。
+
+![OpenCC 1.1.0 · タイムコードのプレビュー](../screenshots/opencc-1.1.0-result-preview.png)
+
+## ホストでの使い方
+
+- **Windows x64** · AutoSubs 3.11.0, Subtitle Edit 5.4.0, Buzz 1.4.5, Aegisub 3.5.1, VLC 3.0.24, PotPlayer 261021 x64
+- **macOS 26** · AutoSubs 3.11.0, Subtitle Edit 5.4.0, Buzz 1.4.5, Aegisub 3.5.1, VLC 3.0.24, IINA 1.5.2
+
+[ユーザーマニュアル · HTML · 21](../OpenCC-1.1.0-User-Manual-GitHub-Pages.zip?raw=1)
+
+## トラブルシューティング
+
+送信先が出ない場合は連携とパスを確認します。Buzz に送るには、Buzz の履歴ウィンドウを開きます。必要なら SRT を書き出すか、別のウィンドウ用に字幕を再生成します。
 
 ## モデルと性能
 

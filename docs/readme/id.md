@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · **Bahasa Indonesia** · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**Pengenalan ucapan dan penerjemahan takarir secara lokal, dipercepat dengan CPU Windows.**
-
-OpenCC mengintegrasikan model lokal ke AutoSubs, Subtitle Edit, dan Buzz. Anda dapat membuat dan menerjemahkan takarir di PC Windows tanpa GPU khusus.
-
-OpenCC menyalin ucapan dari media dan menerjemahkan subtitel di perangkat Anda. Pratinjau menampilkan 20 subtitel per halaman dan dapat langsung menuju kode waktu tertentu. Seluruh trek terpilih dapat dikirim atau disimpan dari halaman mana pun.
+OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsung atau dari editor maupun pemutar yang kompatibel. Setelah model diunduh, file lokal diproses di perangkat Anda.
 
 ## Akselerasi CPU di Windows
 
@@ -31,32 +27,45 @@ Untuk masukan yang sama, RTF yang lebih rendah berarti inferensi lebih cepat. Wa
 
 ## Unduhan
 
-Instal aplikasi host dari penerbitnya terlebih dahulu. Kemudian unduh penginstal OpenCC untuk menambahkan pengaya. Penginstal hanya berisi komponen OpenCC.
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · Instal aplikasi Buzz asli terlebih dahulu, lalu atur koneksi lokal OpenCC.
+## Pemasangan
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[Unduhan rilis](https://github.com/lindazhang1220-rgb/OpenCC/releases) · Checksum SHA-256 penginstal tersedia di halaman rilis.
+Jalankan EXE di Windows x64. Setelah terpasang, buka OpenCC melalui menu Start atau aplikasi yang kompatibel.
 
-## Pemasangan dan penggunaan
+### macOS 26 · Apple Silicon
 
-1. Tutup aplikasi induk, buka penginstal OpenCC, lalu ikuti petunjuknya.
-2. Pilih media, jalankan pemrosesan, lalu periksa pratinjau. Di Subtitle Edit, kirim hasil ke editor aktif untuk membatalkan perubahan atau menyimpannya sebagai berkas lain. Di AutoSubs, kirim ke jendela awal atau riwayat transkripsi.
-3. Untuk melepas pengaya, pulihkan aplikasi induk lewat fitur pemeliharaan OpenCC di Windows atau penginstal di macOS. Subtitel dan cache model tetap tersimpan.
+Di Mac dengan chip Apple dan macOS 26, buka DMG arm64 lalu OpenCC Setup. Setelah pemasangan, buka OpenCC dari Applications.
 
-Di Buzz 1.4.5, buka OpenCC dari bilah alat dan simpan hasilnya ke riwayat Buzz. Buzz 1.4.3–1.4.4 menggunakan koneksi lokal. [Buzz](../../integrations/buzz-local/)
+Setup mendeteksi aplikasi yang terpasang. Simpan pekerjaan dan tutup aplikasi sesuai petunjuk. Jika menambahkan aplikasi kemudian, gunakan Scan for hosts.
 
-## Tangkapan layar
+**Open Anyway** · Coba buka aplikasi terlebih dahulu. Jika macOS memblokirnya, tutup pesan dengan Done. Buka menu Apple → System Settings → Privacy & Security lalu gulir ke Security. Klik Open Anyway di samping OpenCC Setup atau OpenCC dan konfirmasi. Jika diminta, masukkan kata sandi masuk Mac Anda di dialog sistem dan klik OK. Jika tombol belum muncul, coba buka aplikasinya lagi. [Apple Support](https://support.apple.com/en-us/102445)
 
-![Pengaturan pengenalan dan penerjemahan](../screenshots/opencc-model-selection.png)
+## Membuat takarir
 
-![Pratinjau takarir](../screenshots/opencc-subtitle-preview.png)
+Pilih berkas lokal atau tempel URL yang didukung. Periksa bahasa ucapan, model rekomendasi serta bintang kualitas dan kecepatan. Klik Generate. Nama sumber daya terlihat saat diunduh. Berkas lokal dapat diproses luring setelah sumber daya tersedia.
+
+## Mengirim dan menyimpan
+
+Pilih Receiving window di atas daftar, lalu Send to host. Jendela asal dipilih jika OpenCC dibuka dari aplikasi. Jika tidak, buka berkas dengan jalur yang sama di penerima, termasuk berkas unduhan dari URL. Save as a new subtitle file menyimpan SRT terpisah. Saat memakai URL, salin jalur berkas unduhan yang ditampilkan di bagian media masukan dan buka berkas tersebut di aplikasi penerima.
+
+![OpenCC 1.1.0 · Pratinjau teks dan waktu](../screenshots/opencc-1.1.0-result-preview.png)
+
+## Memakai OpenCC di aplikasi lain
+
+- **Windows x64** · AutoSubs 3.11.0, Subtitle Edit 5.4.0, Buzz 1.4.5, Aegisub 3.5.1, VLC 3.0.24, PotPlayer 261021 x64
+- **macOS 26** · AutoSubs 3.11.0, Subtitle Edit 5.4.0, Buzz 1.4.5, Aegisub 3.5.1, VLC 3.0.24, IINA 1.5.2
+
+[Panduan pengguna · HTML · 21](../OpenCC-1.1.0-User-Manual-GitHub-Pages.zip?raw=1)
+
+## Pemecahan masalah
+
+Jika jendela hilang, periksa integrasi dan jalur berkas. Untuk mengirim ke Buzz, buka jendela riwayatnya. Ekspor SRT atau buat hasil baru untuk jendela lain.
 
 ## Model dan performa
 

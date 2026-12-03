@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · **हिन्दी** · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**Windows CPU पर स्थानीय वाक् पहचान और सबटाइटल अनुवाद तेज़ करें।**
-
-OpenCC, AutoSubs, Subtitle Edit और Buzz में स्थानीय मॉडल उपलब्ध कराता है। आप अलग GPU के बिना भी Windows PC पर सबटाइटल बना और अनुवाद कर सकते हैं।
-
-OpenCC आपके डिवाइस पर मीडिया का लिप्यंतरण और सबटाइटल का अनुवाद करता है। हर पेज पर 20 सबटाइटल देखें और सीधे किसी टाइमकोड पर जाएँ। किसी भी पेज से चुना हुआ पूरा सबटाइटल ट्रैक भेज या सहेज सकते हैं।
+OpenCC समय-कोड वाले सबटाइटल बनाने वाला डेस्कटॉप ऐप है। इसे सीधे या किसी संगत एडिटर या प्लेयर से खोलें। मॉडल डाउनलोड हो जाने पर स्थानीय फ़ाइलें आपके डिवाइस पर प्रोसेस होती हैं।
 
 ## Windows CPU पर तेज़ इन्फ़रेंस
 
@@ -31,32 +27,45 @@ OpenCC आपके डिवाइस पर मीडिया का लि�
 
 ## डाउनलोड
 
-पहले होस्ट ऐप उसके प्रकाशक से इंस्टॉल करें। फिर प्लगइन जोड़ने के लिए OpenCC इंस्टॉलर डाउनलोड करें। इंस्टॉलर में केवल OpenCC के घटक हैं।
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · पहले मूल Buzz ऐप इंस्टॉल करें, फिर OpenCC का स्थानीय कनेक्शन सेट करें।
+## इंस्टॉल करें
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[रिलीज़ डाउनलोड](https://github.com/lindazhang1220-rgb/OpenCC/releases) · इंस्टॉलर के SHA-256 चेकसम रिलीज़ पेज पर हैं।
+Windows x64 पर EXE चलाएँ। इंस्टॉल होने पर Start मेनू या संगत ऐप से OpenCC खोलें।
 
-## इंस्टॉल और इस्तेमाल
+### macOS 26 · Apple Silicon
 
-1. होस्ट ऐप्लिकेशन बंद करें, OpenCC इंस्टॉलर खोलें और स्क्रीन पर दिए निर्देशों का पालन करें।
-2.
-3. प्लगइन हटाने के लिए Windows में OpenCC के रखरखाव विकल्प या macOS में इंस्टॉलर से होस्ट ऐप बहाल करें। सबटाइटल और मॉडल कैश सुरक्षित रहते हैं।
+Apple चिप और macOS 26 वाले Mac पर arm64 DMG खोलें, फिर OpenCC Setup खोलें। इंस्टॉल होने पर Applications से OpenCC खोलें।
 
-Buzz 1.4.5 में टूलबार से OpenCC खोलें और नतीजे को Buzz की हिस्ट्री में सेव करें। Buzz 1.4.3–1.4.4 स्थानीय कनेक्शन इस्तेमाल करता है। [Buzz](../../integrations/buzz-local/)
+Setup इंस्टॉल किए गए ऐप पहचानता है। संदेश मिलने पर अपना काम सेव करके संबंधित ऐप बंद करें। बाद में ऐप जोड़ने के लिए Scan for hosts चुनें।
 
-## स्क्रीनशॉट
+**Open Anyway** · पहले ऐप खोलने की कोशिश करें। macOS रोक दे तो Done से संदेश बंद करें। Apple मेनू → System Settings → Privacy & Security में जाकर Security तक स्क्रॉल करें। OpenCC Setup या OpenCC के पास Open Anyway चुनकर पुष्टि करें। macOS पूछे तो सिस्टम डायलॉग में अपना Mac लॉगिन पासवर्ड डालकर OK दबाएँ। बटन न मिले तो ऐप फिर खोलने की कोशिश करें। [Apple Support](https://support.apple.com/en-us/102445)
 
-![वाक् पहचान और अनुवाद की सेटिंग](../screenshots/opencc-model-selection.png)
+## उपशीर्षक बनाएँ
 
-![सबटाइटल का प्रीव्यू](../screenshots/opencc-subtitle-preview.png)
+स्थानीय फ़ाइल चुनें या समर्थित URL पेस्ट करें। बोली जाने वाली भाषा, सुझाया मॉडल और गुणवत्ता व गति की रेटिंग देखकर Generate दबाएँ। डाउनलोड का नाम प्रगति में दिखता है। संसाधन मिलने के बाद स्थानीय फ़ाइलें ऑफ़लाइन चलती हैं।
+
+## भेजें और सहेजें
+
+पूर्वावलोकन सूची के ऊपर Receiving window चुनें और Send to host दबाएँ। होस्ट से खोलने पर वही विंडो पहले से चुनी होती है। अन्यथा लक्ष्य में ठीक उसी पथ की फ़ाइल खोलें, URL से डाउनलोड की गई मूल फ़ाइल सहित। अलग SRT के लिए Save as a new subtitle file चुनें। URL इस्तेमाल करने पर इनपुट मीडिया में दिख रहा डाउनलोड की गई फ़ाइल का पथ कॉपी करें और वही फ़ाइल होस्ट ऐप में खोलें।
+
+![OpenCC 1.1.0 · टाइमकोड पूर्वावलोकन](../screenshots/opencc-1.1.0-result-preview.png)
+
+## दूसरे ऐप में उपयोग
+
+- **Windows x64** · AutoSubs 3.11.0, Subtitle Edit 5.4.0, Buzz 1.4.5, Aegisub 3.5.1, VLC 3.0.24, PotPlayer 261021 x64
+- **macOS 26** · AutoSubs 3.11.0, Subtitle Edit 5.4.0, Buzz 1.4.5, Aegisub 3.5.1, VLC 3.0.24, IINA 1.5.2
+
+[उपयोगकर्ता मार्गदर्शिका · HTML · 21](../OpenCC-1.1.0-User-Manual-GitHub-Pages.zip?raw=1)
+
+## समस्या निवारण
+
+विंडो नहीं दिखती तो इंटीग्रेशन और फ़ाइल पथ देखें। Buzz में भेजने के लिए उसकी हिस्ट्री विंडो खोलें। आप SRT निर्यात कर सकते हैं या दूसरे लक्ष्य के लिए नया परिणाम बना सकते हैं।
 
 ## मॉडल और प्रदर्शन
 
