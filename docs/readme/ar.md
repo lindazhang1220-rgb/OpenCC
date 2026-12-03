@@ -4,6 +4,16 @@
 
 OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية مؤقتة. يمكنك تشغيله مباشرة أو من تطبيق تحرير أو تشغيل متوافق. تُعالج الملفات المحلية على جهازك بعد تنزيل النماذج المطلوبة.
 
+<p>
+  <a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="32" height="32" align="middle" alt="">&nbsp;AutoSubs</a>
+  <a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="32" height="32" align="middle" alt="">&nbsp;Subtitle&nbsp;Edit</a>
+  <a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="32" height="32" align="middle" alt="">&nbsp;Buzz</a>
+  <a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="32" height="32" align="middle" alt="">&nbsp;Aegisub</a>
+  <a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="32" height="32" align="middle" alt="">&nbsp;VLC</a>
+  <a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="32" height="32" align="middle" alt="">&nbsp;PotPlayer</a>
+  <a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="32" height="32" align="middle" alt="">&nbsp;IINA</a>
+</p>
+
 ## تسريع الاستدلال على معالج Windows
 
 على معالج Intel Core i7-14700KF نفسه، خفّض OpenCC معامل الزمن الحقيقي (RTF) للاستدلال الأصلي بنسبة 47.20% إلى 70.83% في عشرة إعدادات محسّنة للتعرّف على الكلام مقارنة بمحركاتها الأصلية. وفي الترجمة على المعالج المركزي، انخفض المعامل بنسبة 22.89% مع HY-MT2 1.8B و21.87% مع Index-Translate 2B.

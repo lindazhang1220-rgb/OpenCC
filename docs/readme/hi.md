@@ -4,6 +4,16 @@
 
 OpenCC समय-कोड वाले सबटाइटल बनाने वाला डेस्कटॉप ऐप है। इसे सीधे या किसी संगत एडिटर या प्लेयर से खोलें। मॉडल डाउनलोड हो जाने पर स्थानीय फ़ाइलें आपके डिवाइस पर प्रोसेस होती हैं।
 
+<p>
+  <a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="32" height="32" align="middle" alt="">&nbsp;AutoSubs</a>
+  <a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="32" height="32" align="middle" alt="">&nbsp;Subtitle&nbsp;Edit</a>
+  <a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="32" height="32" align="middle" alt="">&nbsp;Buzz</a>
+  <a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="32" height="32" align="middle" alt="">&nbsp;Aegisub</a>
+  <a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="32" height="32" align="middle" alt="">&nbsp;VLC</a>
+  <a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="32" height="32" align="middle" alt="">&nbsp;PotPlayer</a>
+  <a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="32" height="32" align="middle" alt="">&nbsp;IINA</a>
+</p>
+
 ## Windows CPU पर तेज़ इन्फ़रेंस
 
 उसी Intel Core i7-14700KF पर, मूल इंजनों की तुलना में दस अनुकूलित वाक् पहचान कॉन्फ़िगरेशन का नेटिव इन्फ़रेंस RTF 47.20% से 70.83% कम हुआ। CPU अनुवाद का RTF HY-MT2 1.8B के लिए 22.89% और Index-Translate 2B के लिए 21.87% कम हुआ।

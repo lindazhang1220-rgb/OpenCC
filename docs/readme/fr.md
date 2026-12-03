@@ -4,6 +4,16 @@
 
 OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvrez-la directement ou depuis un éditeur ou lecteur compatible. Après le téléchargement des modèles, les fichiers locaux sont traités sur votre appareil.
 
+<p>
+  <a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="32" height="32" align="middle" alt="">&nbsp;AutoSubs</a>
+  <a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="32" height="32" align="middle" alt="">&nbsp;Subtitle&nbsp;Edit</a>
+  <a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="32" height="32" align="middle" alt="">&nbsp;Buzz</a>
+  <a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="32" height="32" align="middle" alt="">&nbsp;Aegisub</a>
+  <a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="32" height="32" align="middle" alt="">&nbsp;VLC</a>
+  <a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="32" height="32" align="middle" alt="">&nbsp;PotPlayer</a>
+  <a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="32" height="32" align="middle" alt="">&nbsp;IINA</a>
+</p>
+
 ## Accélération sur CPU sous Windows
 
 Sur le même Intel Core i7-14700KF, le RTF de l’inférence native a baissé de 47,20 à 70,83 % pour dix configurations de reconnaissance optimisées par rapport à leurs moteurs d’origine. En traduction sur CPU, la baisse atteint 22,89 % pour HY-MT2 1.8B et 21,87 % pour Index-Translate 2B.

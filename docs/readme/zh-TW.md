@@ -4,6 +4,16 @@
 
 OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開啟，也可從相容的編輯器或播放器啟動同一個應用程式。下載所需模型後，本機影音可離線轉錄。
 
+<p>
+  <a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="32" height="32" align="middle" alt="">&nbsp;AutoSubs</a>
+  <a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="32" height="32" align="middle" alt="">&nbsp;Subtitle&nbsp;Edit</a>
+  <a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="32" height="32" align="middle" alt="">&nbsp;Buzz</a>
+  <a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="32" height="32" align="middle" alt="">&nbsp;Aegisub</a>
+  <a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="32" height="32" align="middle" alt="">&nbsp;VLC</a>
+  <a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="32" height="32" align="middle" alt="">&nbsp;PotPlayer</a>
+  <a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="32" height="32" align="middle" alt="">&nbsp;IINA</a>
+</p>
+
 ## Windows CPU 加速
 
 在同一台 Intel Core i7-14700KF 上，10 條經最佳化的語音辨識路徑相較各自的原始引擎，原生推論 RTF 降低了 47.20%–70.83%。HY-MT2 1.8B 和 Index-Translate 2B 的 CPU 翻譯 RTF 分別降低 22.89% 和 21.87%。

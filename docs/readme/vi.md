@@ -4,6 +4,16 @@
 
 OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn có thể mở trực tiếp hoặc từ trình chỉnh sửa hay trình phát tương thích. Sau khi tải mô hình, các tệp cục bộ được xử lý trên thiết bị.
 
+<p>
+  <a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="32" height="32" align="middle" alt="">&nbsp;AutoSubs</a>
+  <a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="32" height="32" align="middle" alt="">&nbsp;Subtitle&nbsp;Edit</a>
+  <a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="32" height="32" align="middle" alt="">&nbsp;Buzz</a>
+  <a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="32" height="32" align="middle" alt="">&nbsp;Aegisub</a>
+  <a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="32" height="32" align="middle" alt="">&nbsp;VLC</a>
+  <a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="32" height="32" align="middle" alt="">&nbsp;PotPlayer</a>
+  <a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="32" height="32" align="middle" alt="">&nbsp;IINA</a>
+</p>
+
 ## Tăng tốc bằng CPU trên Windows
 
 Trên cùng Intel Core i7-14700KF, OpenCC giảm RTF suy luận gốc từ 47,20% đến 70,83% ở mười cấu hình nhận dạng giọng nói đã tối ưu so với các bộ máy gốc. Khi dịch bằng CPU, RTF giảm 22,89% với HY-MT2 1.8B và 21,87% với Index-Translate 2B.

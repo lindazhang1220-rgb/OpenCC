@@ -4,6 +4,16 @@
 
 **Faster local speech recognition and subtitle translation, including on Windows CPU.** OpenCC turns audio and video into timed subtitles using models on your device. Open it directly or from a supported editor or player. Review the text and timecodes, then export an SRT or send the result to the window you choose.
 
+<p>
+  <a href="https://github.com/tmoroney/auto-subs"><img src="docs/host-icons/autosubs.png" width="32" height="32" align="middle" alt="">&nbsp;AutoSubs</a>
+  <a href="https://github.com/SubtitleEdit/subtitleedit"><img src="docs/host-icons/subtitle-edit.png" width="32" height="32" align="middle" alt="">&nbsp;Subtitle&nbsp;Edit</a>
+  <a href="https://github.com/chidiwilliams/buzz"><img src="docs/host-icons/buzz.png" width="32" height="32" align="middle" alt="">&nbsp;Buzz</a>
+  <a href="https://github.com/TypesettingTools/Aegisub"><img src="docs/host-icons/aegisub.png" width="32" height="32" align="middle" alt="">&nbsp;Aegisub</a>
+  <a href="https://www.videolan.org/vlc/"><img src="docs/host-icons/vlc.png" width="32" height="32" align="middle" alt="">&nbsp;VLC</a>
+  <a href="https://potplayer.tv/"><img src="docs/host-icons/potplayer.png" width="32" height="32" align="middle" alt="">&nbsp;PotPlayer</a>
+  <a href="https://github.com/iina/iina"><img src="docs/host-icons/iina.png" width="32" height="32" align="middle" alt="">&nbsp;IINA</a>
+</p>
+
 [Windows and Mac installers](#prebuilt-binaries) · [Quick start](#quick-start) · [Supported hosts](#supported-hosts) · [User manual](#user-manual) · [Build from source](#build-from-source)
 
 ## Native inference performance

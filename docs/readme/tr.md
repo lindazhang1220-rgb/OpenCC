@@ -4,6 +4,16 @@
 
 OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğrudan veya uyumlu bir düzenleyici ya da oynatıcıdan açabilirsiniz. Modeller indirildikten sonra yerel dosyalar cihazınızda işlenir.
 
+<p>
+  <a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="32" height="32" align="middle" alt="">&nbsp;AutoSubs</a>
+  <a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="32" height="32" align="middle" alt="">&nbsp;Subtitle&nbsp;Edit</a>
+  <a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="32" height="32" align="middle" alt="">&nbsp;Buzz</a>
+  <a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="32" height="32" align="middle" alt="">&nbsp;Aegisub</a>
+  <a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="32" height="32" align="middle" alt="">&nbsp;VLC</a>
+  <a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="32" height="32" align="middle" alt="">&nbsp;PotPlayer</a>
+  <a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="32" height="32" align="middle" alt="">&nbsp;IINA</a>
+</p>
+
 ## Windows’ta CPU hızlandırması
 
 Aynı Intel Core i7-14700KF üzerinde OpenCC, on optimize edilmiş konuşma tanıma yapılandırmasında yerel çıkarım RTF’sini özgün motorlara göre %47,20–70,83 düşürdü. CPU ile çeviride RTF, HY-MT2 1.8B için %22,89, Index-Translate 2B için %21,87 düştü.

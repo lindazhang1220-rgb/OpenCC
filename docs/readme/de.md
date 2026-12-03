@@ -4,6 +4,16 @@
 
 OpenCC ist eine Desktop-App für zeitcodierte Untertitel. Sie starten sie direkt oder aus einem kompatiblen Editor oder Player. Nach dem Modelldownload verarbeitet OpenCC lokale Dateien auf Ihrem Gerät.
 
+<p>
+  <a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="32" height="32" align="middle" alt="">&nbsp;AutoSubs</a>
+  <a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="32" height="32" align="middle" alt="">&nbsp;Subtitle&nbsp;Edit</a>
+  <a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="32" height="32" align="middle" alt="">&nbsp;Buzz</a>
+  <a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="32" height="32" align="middle" alt="">&nbsp;Aegisub</a>
+  <a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="32" height="32" align="middle" alt="">&nbsp;VLC</a>
+  <a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="32" height="32" align="middle" alt="">&nbsp;PotPlayer</a>
+  <a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="32" height="32" align="middle" alt="">&nbsp;IINA</a>
+</p>
+
 ## CPU-Beschleunigung unter Windows
 
 Auf demselben Intel Core i7-14700KF senkte OpenCC den RTF der nativen Inferenz in zehn optimierten Spracherkennungskonfigurationen um 47,20 bis 70,83 % gegenüber den ursprünglichen Engines. Bei CPU-Übersetzungen sank der RTF für HY-MT2 1.8B um 22,89 % und für Index-Translate 2B um 21,87 %.
