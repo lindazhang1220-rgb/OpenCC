@@ -1,24 +1,38 @@
 # OpenCC
 
+**The fastest native CPU inference engine in our Windows speech-recognition benchmarks.**
+
+OpenCC turns local audio, video, and supported media URLs into timed subtitles using models on your device. Open it on its own or from a supported editor or player. Review and translate subtitles, save an SRT, or send the result to the host window you choose.
+
+[**Download OpenCC**](#prebuilt-binaries) · [Quick start](#quick-start) · [User manual](#user-manual) · [CPU benchmarks](#native-inference-performance)
+
+<table>
+  <tbody>
+    <tr>
+      <td align="center" width="116"><a href="https://github.com/tmoroney/auto-subs"><img src="docs/host-icons/autosubs.png" width="44" height="44" alt=""><br>AutoSubs</a></td>
+      <td align="center" width="116"><a href="https://github.com/SubtitleEdit/subtitleedit"><img src="docs/host-icons/subtitle-edit.png" width="44" height="44" alt=""><br>Subtitle&nbsp;Edit</a></td>
+      <td align="center" width="116"><a href="https://github.com/chidiwilliams/buzz"><img src="docs/host-icons/buzz.png" width="44" height="44" alt=""><br>Buzz</a></td>
+      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="docs/host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
+    </tr>
+    <tr>
+      <td align="center" width="116"><a href="https://www.videolan.org/vlc/"><img src="docs/host-icons/vlc.png" width="44" height="44" alt=""><br>VLC</a></td>
+      <td align="center" width="116"><a href="https://potplayer.tv/"><img src="docs/host-icons/potplayer.png" width="44" height="44" alt=""><br>PotPlayer</a></td>
+      <td align="center" width="116"><a href="https://github.com/iina/iina"><img src="docs/host-icons/iina.png" width="44" height="44" alt=""><br>IINA</a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
+<details>
+<summary>Read this page in another language</summary>
+
 **English** · [简体中文](docs/readme/zh-CN.md) · [繁體中文](docs/readme/zh-TW.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Deutsch](docs/readme/de.md) · [Italiano](docs/readme/it.md) · [Português do Brasil](docs/readme/pt-BR.md) · [Русский](docs/readme/ru.md) · [Українська](docs/readme/uk.md) · [العربية](docs/readme/ar.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md) · [ไทย](docs/readme/th.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Svenska](docs/readme/sv.md)
 
-**Faster local speech recognition and subtitle translation, including on Windows CPU.** OpenCC turns audio and video into timed subtitles using models on your device. Open it directly or from a supported editor or player. Review the text and timecodes, then export an SRT or send the result to the window you choose.
-
-<p>
-  <a href="https://github.com/tmoroney/auto-subs"><img src="docs/host-icons/autosubs.png" width="32" height="32" align="middle" alt="">&nbsp;AutoSubs</a>
-  <a href="https://github.com/SubtitleEdit/subtitleedit"><img src="docs/host-icons/subtitle-edit.png" width="32" height="32" align="middle" alt="">&nbsp;Subtitle&nbsp;Edit</a>
-  <a href="https://github.com/chidiwilliams/buzz"><img src="docs/host-icons/buzz.png" width="32" height="32" align="middle" alt="">&nbsp;Buzz</a>
-  <a href="https://github.com/TypesettingTools/Aegisub"><img src="docs/host-icons/aegisub.png" width="32" height="32" align="middle" alt="">&nbsp;Aegisub</a>
-  <a href="https://www.videolan.org/vlc/"><img src="docs/host-icons/vlc.png" width="32" height="32" align="middle" alt="">&nbsp;VLC</a>
-  <a href="https://potplayer.tv/"><img src="docs/host-icons/potplayer.png" width="32" height="32" align="middle" alt="">&nbsp;PotPlayer</a>
-  <a href="https://github.com/iina/iina"><img src="docs/host-icons/iina.png" width="32" height="32" align="middle" alt="">&nbsp;IINA</a>
-</p>
-
-[Windows and Mac installers](#prebuilt-binaries) · [Quick start](#quick-start) · [Supported hosts](#supported-hosts) · [User manual](#user-manual) · [Build from source](#build-from-source)
+</details>
 
 ## Native inference performance
 
-In the OpenCC 1.0.0 reference benchmarks, native inference RTF was **47.20–70.83% lower across 10 optimized Windows CPU speech recognition routes** on the same Intel Core i7-14700KF. The CPU subtitle translation tests recorded **22.89% lower RTF for HY-MT2 1.8B** and **21.87% for Index-Translate 2B** against llama.cpp.
+In the OpenCC 1.0.0 reference benchmarks, OpenCC led every matched Windows CPU comparison across **10 optimized speech-recognition model/runtime configurations** on the same Intel Core i7-14700KF. Native inference took **47.20–70.83% less time**. On the matched Qwen3-ASR 1.7B test, OpenCC was **3.43× as fast as audio.cpp**. CPU subtitle translation inference took **22.89% less time for HY-MT2 1.8B** and **21.87% less for Index-Translate 2B** against llama.cpp.
 
 | Platform | Model | Original engine | Original RTF | OpenCC RTF | Lower RTF |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -67,17 +81,24 @@ If you add a supported host later, choose **Scan for hosts** in OpenCC and close
 
 ## Supported hosts
 
-OpenCC 1.1.0 was verified with these installed desktop versions.
+OpenCC 1.1.0 integrates with the desktop apps below. Setup checks compatibility with the installed build.
 
 | Host | Windows x64 | macOS 26 | Where to open OpenCC and what to check |
 | --- | --- | --- | --- |
-| AutoSubs 3.11.0 | Yes | Yes | **OpenCC** in the top toolbar. Review the subtitle panel and reopen the result from subtitle history. |
-| Subtitle Edit 5.4.0 | Yes | Yes | **OpenCC** menu. Review the original document, then save and reopen an SRT. |
-| Buzz 1.4.5 | Yes | Yes | **OpenCC** in the toolbar. Save to Buzz History and reopen the saved transcript. |
-| Aegisub 3.5.1 | Yes | Yes | **OpenCC** menu. Check the new rows in the current document, then save and reopen an ASS. |
-| VLC 3.0.24 | Yes | Yes | **OpenCC** menu. Play through a cue and check the selected subtitle track. |
-| PotPlayer 261021 x64 | Yes | — | Right-click the video and choose **Subtitles → Subtitle Searching → Search Subtitles on OpenCC**. Check the loaded track and playback. |
-| IINA 1.5.2 | — | Yes | **OpenCC** menu. Play through a cue, or reopen the video and select the saved track. |
+| AutoSubs | Yes | Yes | **OpenCC** in the top toolbar. Review the subtitle panel and reopen the result from subtitle history. |
+| Subtitle Edit | Yes | Yes | **OpenCC** menu. Review the original document, then save and reopen an SRT. |
+| Buzz | Yes | Yes | **OpenCC** in the toolbar. Save to Buzz History and reopen the saved transcript. |
+| Aegisub | Yes | Yes | **OpenCC** menu. Check the new rows in the current document, then save and reopen an ASS. |
+| VLC | Yes | Yes | **OpenCC** menu. Play through a cue and check the selected subtitle track. |
+| PotPlayer | Yes | — | Right-click the video and choose **Subtitles → Subtitle Searching → Search Subtitles on OpenCC**. Check the loaded track and playback. |
+| IINA | — | Yes | **OpenCC** menu. Play through a cue, or reopen the video and select the saved track. |
+
+<details>
+<summary>Desktop builds used for OpenCC 1.1.0 acceptance testing</summary>
+
+AutoSubs 3.11.0 · Subtitle Edit 5.4.0 · Buzz 1.4.5 · Aegisub 3.5.1 · VLC 3.0.24 · PotPlayer 261021 x64 · IINA 1.5.2
+
+</details>
 
 Editors receive timed text for review and saving. Players load a selectable subtitle track. Where the integration can write a separate SRT, keep it beside the media for reopening or load it manually through the player's subtitle menu. The source media stays intact.
 
