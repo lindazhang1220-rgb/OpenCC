@@ -4,6 +4,10 @@
 
 OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打开，也可以从已接入的编辑器或播放器打开同一个应用。下载所需模型后，本地音视频可离线转写。
 
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html) · [OpenCC 1.1.0 用户手册](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/)
+
 ## Windows CPU 加速
 
 **OpenCC 在 Windows CPU 上取得离线识别性能突破。同一台 i7-14700KF 上，Qwen3-ASR 1.7B 的原生推理速度达到 audio.cpp 的 3.43 倍。** 在基准报告的 12 项语音识别同机对比中，OpenCC 全部领先。仅用 CPU 就有 7 款模型的推理耗时减少超过 60%。字幕翻译中，Index-Translate 9B 比 llama.cpp 少用 44.10% 的推理时间。
@@ -17,7 +21,15 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 | Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
 | Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
 | Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
+| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
+| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
+| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
+| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
 | Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
+| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
+| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
 
 在同一输入下，RTF 越低，推理越快。模型加载单独计量。 [完整基准和测量方法](../benchmarks.md)
 
@@ -40,12 +52,13 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 ## 选择下载
 
-[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
+[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
 
-- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
-- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
 ## 安装
+
+打开 OpenCC 安装程序后，先选安装语言。如果支持当前系统语言，安装程序会默认选中它。
 
 ### Windows x64
 
@@ -55,13 +68,19 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 在运行 macOS 26 的 Apple 芯片 Mac 上，打开 arm64 DMG，再双击 OpenCC Setup。安装后，从「应用程序」打开 OpenCC。
 
-安装器会自动识别已安装的兼容宿主。按提示保存工作并退出相关宿主。之后新装宿主时，在 **设置 → 宿主接入 → 扫描已安装宿主** 查看状态。接入前先退出该宿主，再打开同一版本的 **OpenCC Setup**，沿用现有安装位置，点击 **Rescan** 后完成接入。OpenCC 的 **Send to host → Scan for hosts** 用于刷新当前媒体的接收窗口。
+**Open Anyway**
 
-**Open Anyway** · 先尝试打开 OpenCC Setup。如果 macOS 阻止打开，点「完成」关闭提示。打开左上角苹果菜单 →「系统设置」→「隐私与安全性」，向下滚到「安全性」。找到刚被拦截的 OpenCC Setup，点「仍要打开」，再在弹窗中确认一次。系统要求验证时，在 macOS 弹出的密码框输入你平时登录这台 Mac 的密码，然后点「好」。安装后第一次打开 OpenCC 如再次被拦，对 OpenCC 重复上述步骤。看不到按钮时，重新尝试打开对应应用后再回到设置。 [Apple Support](https://support.apple.com/en-us/102445)
+先尝试打开 OpenCC Setup。如果 macOS 阻止打开，点「完成」关闭提示。打开左上角苹果菜单 →「系统设置」→「隐私与安全性」，向下滚到「安全性」。找到刚被拦截的 OpenCC Setup，点「仍要打开」，再在弹窗中确认一次。系统要求验证时，在 macOS 弹出的密码框输入你平时登录这台 Mac 的密码，然后点「好」。安装后第一次打开 OpenCC 如再次被拦，对 OpenCC 重复上述步骤。看不到按钮时，重新尝试打开对应应用后再回到设置。
+
+[Apple Support · Safely open apps on your Mac](https://support.apple.com/en-us/102445)
 
 ## 生成字幕
 
-选择本地音视频或粘贴受支持的 URL。选择媒体中的语言，参考推荐模型及质量、速度星标，点击 Generate。首次下载会显示资源名；本地文件在资源齐备后可离线处理。结果预览显示文字和时码。
+准确度和速度按 0 到 5 分打分，界面保留两位小数，例如 4.52。
+
+选择本地音视频或粘贴受支持的 URL。选择媒体中的语言，参考推荐模型及准确度和速度评分，点击 Generate。首次下载会显示资源名；本地文件在资源齐备后可离线处理。结果预览显示文字和时码。
+
+[fleurs-en-us-sensevoice.wav](../../benchmarks/fixtures/fleurs-en-us-sensevoice.wav) · [FLEURS](../../benchmarks/fixtures/README.md)
 
 ## 发送与保存
 
@@ -71,10 +90,44 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 ## 使用宿主
 
-- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
-- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+**AutoSubs** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#autosubs) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#autosubs)
 
-[用户手册 · HTML · 21](../user-manual/zh-CN/index.html)
+打开媒体，点顶部 OpenCC 按钮。生成后送回原窗口，按提示确认保存；在宿主历史里重开核对字幕和媒体预览。
+
+**Subtitle Edit** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#subtitle-edit) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#subtitle-edit)
+
+打开视频，在顶部点唯一的 OpenCC 命令。发送回当前文档，核对字幕行，另存 SRT 后重开。
+
+**Buzz** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#buzz) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#buzz)
+
+点工具栏 OpenCC，需要时在 OpenCC 内选择文件。发送并确认保存到 Buzz History，再双击新条目；如需 SRT，从 Buzz 导出。
+
+**Aegisub** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#aegisub) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#aegisub)
+
+从 Video → Open Video 打开视频。用 OpenCC 菜单唯一命令生成并送回当前文档，检查新增行，保存并重开 ASS。
+
+**VLC** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#vlc) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#vlc)
+
+使用 OpenCC 菜单唯一命令，发送后播放确认字幕。重开视频；如未自动选中，通过 Subtitle → Add Subtitle File 载入保存的 SRT。
+
+**PotPlayer** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#potplayer)
+
+右键视频，选 Subtitles → Subtitle Searching → Search Subtitles on OpenCC。送回后播放确认字幕，重开可使用保存的 SRT。
+
+**IINA** · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#iina)
+
+从 OpenCC 菜单打开，送回目标窗口后播放核对。重新打开同一视频以恢复字幕轨，需要通用文件时单独导出 SRT。
+
+## OpenCC 设置
+
+点击右上角齿轮。设置标题下显示 OpenCC 1.1.0。
+
+- 选择界面语言，或跟随宿主或系统。界面颜色跟随系统。
+- 下载源可选自动、Hugging Face 或 ModelScope。每个模型目录分别记录下载源，新目录默认用自动。
+- 选择模型存放文件夹后重新打开 OpenCC。已有文件留在原目录。空目录可能需要重新下载模型和媒体工具。
+- 字幕默认保存文件夹立即用于「保存为新的字幕文件」窗口。可用「恢复默认」还原文件夹。
+
+在设置里可以更换音视频下载目录，也可以直接打开文件夹，找到刚下载的视频。
 
 ## 常见问题
 
@@ -88,6 +141,39 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 逐模型基准覆盖语音识别与文本翻译，按 Windows CPU、NVIDIA CUDA 和 Apple Silicon Metal 记录对应源推理引擎、测试输入、权重和运行时间。原生推理耗时、完整任务耗时和下载耗时分别记录。用模型表确定当前设备上的可用路线，再查看具体对照数据。[模型与性能基准](../benchmarks.md)
 
 模型权重可在首次使用时按需下载。
+
+| 模型与性能 · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| --- | :---: | :---: | :---: |
+| Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
+| Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
+| Orukeet | ✓ | ✓ | ✓ |
+| Whisper large-v3 | ✓ | ✓ | ✓ |
+| Whisper large-v3-turbo | ✓ | ✓ | ✓ |
+| Canary 1B v2 | ✓ | ✓ | ✓ |
+| Cohere general | ✓ | ✓ | ✓ |
+| Cohere Arabic | ✓ | ✓ | ✓ |
+| SenseVoice-Small | ✓ | — | — |
+| GigaAM v3 | ✓ | ✓ | ✓ |
+| Fun-ASR-Nano | ✓ | — | — |
+| Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Index-Translate 2B | ✓ | ✓ | ✓ |
+| Index-Translate 9B | ✓ | ✓ | ✓ |
+| HY-MT2 1.8B | ✓ | ✓ | ✓ |
+| HY-MT2 7B | ✓ | ✓ | ✓ |
+| TranslateGemma 4B | — | ✓ | ✓ |
+| TranslateGemma 12B | — | ✓ | ✓ |
+
+| Windows | macOS |
+| --- | --- |
+| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+
+在仓库根目录运行以下命令，可用已有测量记录复核公布的数字，无需下载模型。
+
+~~~sh
+python benchmarks/verify_metrics.py
+python benchmarks/mt-source/replay_windows.py --check-fixtures
+python benchmarks/mt-source/replay_metal.py --check-fixtures
+~~~
 
 ## 构建界面
 
@@ -110,7 +196,7 @@ node build/current.mjs --component windows-ui --execute
 node build/current.mjs --component macos-ui --execute
 ```
 
-[BUILD.md](../../BUILD.md) · [SDK](../../engines/) · [简体中文](../../RELEASE-v1.0.0.zh-CN.md)
+[BUILD.md](../../BUILD.md) · [SDK](../../engines/)
 
 ## 源码和许可
 

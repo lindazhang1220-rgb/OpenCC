@@ -4,6 +4,10 @@
 
 OpenCC är ett skrivbordsprogram som skapar tidskodade undertexter. Öppna programmet direkt eller från en kompatibel redigerare eller spelare. När modellerna har hämtats behandlas lokala filer på din enhet.
 
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html) · [OpenCC 1.1.0 Användarhandbok](https://lindazhang1220-rgb.github.io/OpenCC/sv/)
+
 ## CPU-acceleration i Windows
 
 På samma Intel Core i7-14700KF sänkte OpenCC RTF för nativ inferens med 47,20–70,83 % i tio optimerade konfigurationer för taligenkänning jämfört med de ursprungliga motorerna. Vid översättning på CPU sjönk RTF med 22,89 % för HY-MT2 1.8B och med 21,87 % för Index-Translate 2B.
@@ -17,7 +21,15 @@ På samma Intel Core i7-14700KF sänkte OpenCC RTF för nativ inferens med 47,20
 | Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
 | Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
 | Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
+| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
+| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
+| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
+| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
 | Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
+| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
+| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
 
 För samma indata innebär ett lägre RTF snabbare inferens. Tiden för att läsa in modellen mäts separat. [Alla resultat och mätmetoden](../benchmarks.md)
 
@@ -40,12 +52,13 @@ För samma indata innebär ett lägre RTF snabbare inferens. Tiden för att läs
 
 ## Nedladdningar
 
-[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
+[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
 
-- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
-- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
 ## Installation
+
+Välj installationsspråk när du öppnar installationsprogrammet för OpenCC. Systemspråket är förvalt om det är tillgängligt.
 
 ### Windows x64
 
@@ -55,13 +68,19 @@ Kör EXE-filen på Windows x64. Öppna sedan OpenCC från Start-menyn eller ett 
 
 Öppna arm64-DMG-filen på en Mac med Apple-chip och macOS 26, och öppna sedan OpenCC Setup. Efter installationen finns OpenCC i Program.
 
-Installationsprogrammet hittar installerade appar. Spara arbetet och stäng de appar som anges. Använd Scan for hosts för appar du installerar senare.
+**Open Anyway**
 
-**Open Anyway** · Försök att öppna appen. Stäng varningen med Klar om macOS blockerar den. Öppna Apple-menyn → Systeminställningar → Integritet och säkerhet och rulla till Säkerhet. Klicka på Öppna ändå för OpenCC Setup eller OpenCC och bekräfta. Ange inloggningslösenordet för din Mac i systemdialogrutan om du uppmanas och klicka på OK. Om knappen saknas, försök öppna appen igen. [Apple Support](https://support.apple.com/en-us/102445)
+Försök att öppna appen. Stäng varningen med Klar om macOS blockerar den. Öppna Apple-menyn → Systeminställningar → Integritet och säkerhet och rulla till Säkerhet. Klicka på Öppna ändå för OpenCC Setup eller OpenCC och bekräfta. Ange inloggningslösenordet för din Mac i systemdialogrutan om du uppmanas och klicka på OK. Om knappen saknas, försök öppna appen igen.
+
+[Apple Support · Safely open apps on your Mac](https://support.apple.com/en-us/102445)
 
 ## Skapa undertexter
 
+Noggrannhet och hastighet betygsätts från 0 till 5. Betygen visas med två decimaler.
+
 Välj en lokal fil eller klistra in en URL som stöds. Kontrollera talets språk, rekommenderad modell och stjärnorna för kvalitet och hastighet. Välj Generate. Under hämtningen visas resursnamnet. Lokala filer kan sedan bearbetas utan internet.
+
+[fleurs-en-us-sensevoice.wav](../../benchmarks/fixtures/fleurs-en-us-sensevoice.wav) · [FLEURS](../../benchmarks/fixtures/README.md)
 
 ## Skicka och spara
 
@@ -71,10 +90,44 @@ Välj Receiving window ovanför listan och klicka på Send to host. Startar du f
 
 ## Arbeta i andra program
 
-- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
-- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+**AutoSubs** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#autosubs) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#autosubs)
 
-[Användarhandbok · HTML · 21](../user-manual/sv/index.html)
+Öppna mediet och klicka på OpenCC överst. Skicka tillbaka, spara och öppna posten på nytt från historiken.
+
+**Subtitle Edit** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#subtitle-edit) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#subtitle-edit)
+
+Öppna videon och välj OpenCC i övre menyn. Skicka till dokumentet, granska raderna, spara och öppna SRT-filen igen.
+
+**Buzz** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#buzz) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#buzz)
+
+Klicka på OpenCC i verktygsfältet och välj fil vid behov. Spara i Buzz-historiken, dubbelklicka på posten och exportera SRT vid behov.
+
+**Aegisub** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#aegisub) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#aegisub)
+
+Öppna videon via Video → Open Video och använd OpenCC-menyn. Skicka till dokumentet, spara och öppna ASS-filen igen.
+
+**VLC** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#vlc) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#vlc)
+
+Använd OpenCC-menyn. Spela upp en del efter att du skickat. Om det behövs laddar du SRT-filen via undertextmenyn när du öppnar videon igen.
+
+**PotPlayer** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#potplayer)
+
+Högerklicka på videon och välj Subtitles → Subtitle Searching → Search Subtitles on OpenCC. Skicka och kontrollera uppspelningen. Öppna videon igen med den sparade SRT-filen.
+
+**IINA** · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#iina)
+
+Använd OpenCC-menyn och kontrollera uppspelningen. Öppna samma video igen för att få tillbaka spåret eller exportera en separat SRT.
+
+## Inställningar för OpenCC
+
+Välj kugghjulet uppe till höger. I inställningarnas rubrik står OpenCC 1.1.0.
+
+- Välj gränssnittsspråk eller följ värdprogrammet eller systemet. Utseendet följer systemet.
+- Välj Automatiskt, Hugging Face eller ModelScope. Varje modellmapp sparar sin egen källa. Nya mappar använder Automatiskt.
+- Välj modellmapp och öppna OpenCC igen. Befintliga filer ligger kvar. En tom mapp kan kräva att modeller och medieverktyg hämtas på nytt.
+- Välj startmapp när du sparar en ny undertextfil. Ändringen gäller direkt. Du kan återställa standardmappen.
+
+I inställningarna kan du byta mapp för hämtade ljud- och videofiler eller öppna mappen direkt.
 
 ## Felsökning
 
@@ -88,6 +141,39 @@ Saknas ett fönster, kontrollera kopplingen och sökvägen. Öppna historikföns
 Windows x64 stöder CPU och NVIDIA CUDA. Apple Silicon använder Metal. Tabellerna anger alternativ per modell, ursprungliga inferensmotorer, indata, tider och kommandon för att upprepa mätningarna. [Modeller och mätresultat](../benchmarks.md)
 
 Modellvikterna kan hämtas första gången modellen används.
+
+| Modeller och prestanda · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| --- | :---: | :---: | :---: |
+| Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
+| Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
+| Orukeet | ✓ | ✓ | ✓ |
+| Whisper large-v3 | ✓ | ✓ | ✓ |
+| Whisper large-v3-turbo | ✓ | ✓ | ✓ |
+| Canary 1B v2 | ✓ | ✓ | ✓ |
+| Cohere general | ✓ | ✓ | ✓ |
+| Cohere Arabic | ✓ | ✓ | ✓ |
+| SenseVoice-Small | ✓ | — | — |
+| GigaAM v3 | ✓ | ✓ | ✓ |
+| Fun-ASR-Nano | ✓ | — | — |
+| Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Index-Translate 2B | ✓ | ✓ | ✓ |
+| Index-Translate 9B | ✓ | ✓ | ✓ |
+| HY-MT2 1.8B | ✓ | ✓ | ✓ |
+| HY-MT2 7B | ✓ | ✓ | ✓ |
+| TranslateGemma 4B | — | ✓ | ✓ |
+| TranslateGemma 12B | — | ✓ | ✓ |
+
+| Windows | macOS |
+| --- | --- |
+| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+
+Kör följande kommandon från projektets rotkatalog för att kontrollera de publicerade siffrorna utan att ladda ned modeller.
+
+~~~sh
+python benchmarks/verify_metrics.py
+python benchmarks/mt-source/replay_windows.py --check-fixtures
+python benchmarks/mt-source/replay_metal.py --check-fixtures
+~~~
 
 ## Bygg gränssnittet
 
@@ -110,7 +196,7 @@ node build/current.mjs --component windows-ui --execute
 node build/current.mjs --component macos-ui --execute
 ```
 
-[BUILD.md](../../BUILD.md) · [SDK](../../engines/) · [Svenska](../releases/v1.0.0/sv.md)
+[BUILD.md](../../BUILD.md) · [SDK](../../engines/)
 
 ## Källkod och licenser
 

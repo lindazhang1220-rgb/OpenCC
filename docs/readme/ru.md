@@ -4,6 +4,10 @@
 
 OpenCC — настольное приложение для создания субтитров с тайм-кодами. Его можно открыть напрямую или из совместимого редактора либо плеера. После загрузки моделей локальные файлы обрабатываются на устройстве.
 
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html) · [OpenCC 1.1.0 Руководство пользователя](https://lindazhang1220-rgb.github.io/OpenCC/ru/)
+
 ## Ускорение на CPU в Windows
 
 На одном и том же Intel Core i7-14700KF OpenCC снизил RTF нативного инференса на 47,20–70,83 % в десяти оптимизированных конфигурациях распознавания по сравнению с исходными движками. При переводе на CPU RTF снизился на 22,89 % для HY-MT2 1.8B и на 21,87 % для Index-Translate 2B.
@@ -17,7 +21,15 @@ OpenCC — настольное приложение для создания с�
 | Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
 | Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
 | Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
+| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
+| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
+| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
+| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
 | Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
+| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
+| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
 
 При одинаковых входных данных меньший RTF означает более быстрый инференс. Время загрузки модели измеряется отдельно. [Все результаты и методика измерений](../benchmarks.md)
 
@@ -40,12 +52,13 @@ OpenCC — настольное приложение для создания с�
 
 ## Загрузка
 
-[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
+[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
 
-- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
-- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
 ## Установка
+
+При открытии программы установки OpenCC выберите язык установки. Если язык системы поддерживается, он будет выбран автоматически.
 
 ### Windows x64
 
@@ -55,13 +68,19 @@ OpenCC — настольное приложение для создания с�
 
 На Mac с чипом Apple и macOS 26 откройте DMG arm64, затем OpenCC Setup. После установки откройте OpenCC из папки «Программы».
 
-Установщик находит установленные приложения. Сохраните работу и закройте нужные приложения по запросу. Чтобы подключить программу позже, используйте Scan for hosts.
+**Open Anyway**
 
-**Open Anyway** · Сначала попробуйте открыть приложение. Если macOS заблокирует его, закройте предупреждение кнопкой «Готово». Откройте меню Apple → «Системные настройки» → «Конфиденциальность и безопасность» и прокрутите до раздела «Безопасность». Нажмите «Всё равно открыть» рядом с OpenCC Setup или OpenCC и подтвердите. Если macOS запросит пароль, введите пароль входа на Mac в системном окне и нажмите OK. Если кнопки нет, снова попробуйте открыть приложение. [Apple Support](https://support.apple.com/en-us/102445)
+Сначала попробуйте открыть приложение. Если macOS заблокирует его, закройте предупреждение кнопкой «Готово». Откройте меню Apple → «Системные настройки» → «Конфиденциальность и безопасность» и прокрутите до раздела «Безопасность». Нажмите «Всё равно открыть» рядом с OpenCC Setup или OpenCC и подтвердите. Если macOS запросит пароль, введите пароль входа на Mac в системном окне и нажмите OK. Если кнопки нет, снова попробуйте открыть приложение.
+
+[Apple Support · Safely open apps on your Mac](https://support.apple.com/en-us/102445)
 
 ## Создание субтитров
 
+Точность и скорость оцениваются по шкале от 0 до 5. Оценки отображаются с двумя знаками после запятой.
+
 Выберите локальный файл или вставьте поддерживаемый URL. Проверьте язык речи, рекомендуемую модель и оценки качества и скорости. Нажмите Generate. Во время загрузки виден ресурс. Локальные файлы можно обрабатывать без сети после загрузки ресурсов.
+
+[fleurs-en-us-sensevoice.wav](../../benchmarks/fixtures/fleurs-en-us-sensevoice.wav) · [FLEURS](../../benchmarks/fixtures/README.md)
 
 ## Отправка и сохранение
 
@@ -71,10 +90,44 @@ OpenCC — настольное приложение для создания с�
 
 ## Работа в приложениях
 
-- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
-- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+**AutoSubs** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#autosubs) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#autosubs)
 
-[Руководство пользователя · HTML · 21](../user-manual/ru/index.html)
+Откройте медиафайл, нажмите OpenCC сверху и отправьте результат в исходное окно. Сохраните и снова откройте запись из истории.
+
+**Subtitle Edit** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#subtitle-edit) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#subtitle-edit)
+
+Откройте видео и выберите OpenCC в верхнем меню. Отправьте в исходный документ, проверьте строки, сохраните и откройте SRT.
+
+**Buzz** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#buzz) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#buzz)
+
+Нажмите OpenCC на панели и при необходимости выберите файл. Сохраните результат в истории Buzz, откройте его двойным щелчком и при необходимости экспортируйте SRT.
+
+**Aegisub** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#aegisub) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#aegisub)
+
+Откройте видео через Video → Open Video и запустите OpenCC из меню. Отправьте субтитры в текущий документ, сохраните и откройте ASS.
+
+**VLC** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#vlc) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#vlc)
+
+Используйте меню OpenCC. После отправки воспроизведите отрывок. Если при повторном открытии дорожка не выбрана, загрузите сохранённый SRT через меню субтитров.
+
+**PotPlayer** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#potplayer)
+
+Щёлкните правой кнопкой по видео и выберите Subtitles → Subtitle Searching → Search Subtitles on OpenCC. Отправьте и проверьте субтитры. Сохранённый SRT можно использовать при повторном открытии видео.
+
+**IINA** · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#iina)
+
+Используйте меню OpenCC и проверьте субтитры при воспроизведении. Снова откройте это видео, чтобы восстановить дорожку, или экспортируйте отдельный SRT.
+
+## Настройки OpenCC
+
+Нажмите на шестерёнку справа вверху. В заголовке настроек указано OpenCC 1.1.0.
+
+- Выберите язык интерфейса или используйте язык программы-хоста либо системы. Оформление соответствует настройкам системы.
+- Выберите Авто, Hugging Face или ModelScope. Источник сохраняется отдельно для каждой папки моделей. Для новой папки действует Авто.
+- Выберите папку моделей и откройте OpenCC заново. Существующие файлы остаются на месте. В пустую папку может потребоваться снова загрузить модели и инструменты для медиа.
+- Выберите начальную папку для сохранения нового файла субтитров. Изменение применяется сразу. Можно восстановить папку по умолчанию.
+
+В настройках можно сменить папку для загрузки аудио и видео или открыть её напрямую.
 
 ## Устранение неполадок
 
@@ -88,6 +141,39 @@ OpenCC — настольное приложение для создания с�
 На Windows x64 поддерживаются CPU и NVIDIA CUDA. На Apple Silicon используется Metal. В таблицах указаны конфигурации моделей, исходные движки, входные данные, время и команды для воспроизведения. [Модели и результаты измерений](../benchmarks.md)
 
 Веса модели могут скачиваться при первом использовании.
+
+| Модели и производительность · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| --- | :---: | :---: | :---: |
+| Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
+| Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
+| Orukeet | ✓ | ✓ | ✓ |
+| Whisper large-v3 | ✓ | ✓ | ✓ |
+| Whisper large-v3-turbo | ✓ | ✓ | ✓ |
+| Canary 1B v2 | ✓ | ✓ | ✓ |
+| Cohere general | ✓ | ✓ | ✓ |
+| Cohere Arabic | ✓ | ✓ | ✓ |
+| SenseVoice-Small | ✓ | — | — |
+| GigaAM v3 | ✓ | ✓ | ✓ |
+| Fun-ASR-Nano | ✓ | — | — |
+| Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Index-Translate 2B | ✓ | ✓ | ✓ |
+| Index-Translate 9B | ✓ | ✓ | ✓ |
+| HY-MT2 1.8B | ✓ | ✓ | ✓ |
+| HY-MT2 7B | ✓ | ✓ | ✓ |
+| TranslateGemma 4B | — | ✓ | ✓ |
+| TranslateGemma 12B | — | ✓ | ✓ |
+
+| Windows | macOS |
+| --- | --- |
+| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+
+Чтобы проверить опубликованные показатели без скачивания моделей, выполните эти команды из корня репозитория.
+
+~~~sh
+python benchmarks/verify_metrics.py
+python benchmarks/mt-source/replay_windows.py --check-fixtures
+python benchmarks/mt-source/replay_metal.py --check-fixtures
+~~~
 
 ## Сборка интерфейса
 
@@ -110,7 +196,7 @@ node build/current.mjs --component windows-ui --execute
 node build/current.mjs --component macos-ui --execute
 ```
 
-[BUILD.md](../../BUILD.md) · [SDK](../../engines/) · [Русский](../releases/v1.0.0/ru.md)
+[BUILD.md](../../BUILD.md) · [SDK](../../engines/)
 
 ## Исходный код и лицензии
 

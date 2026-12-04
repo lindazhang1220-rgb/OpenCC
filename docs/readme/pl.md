@@ -4,6 +4,10 @@
 
 OpenCC to aplikacja komputerowa do tworzenia napisów z kodem czasowym. Uruchom ją samodzielnie lub z obsługiwanego edytora albo odtwarzacza. Po pobraniu modeli pliki lokalne są przetwarzane na urządzeniu.
 
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html) · [OpenCC 1.1.0 Instrukcja użytkownika](https://lindazhang1220-rgb.github.io/OpenCC/pl/)
+
 ## Przyspieszenie na CPU w Windows
 
 Na tym samym procesorze Intel Core i7-14700KF OpenCC obniżył RTF natywnej inferencji o 47,20–70,83% w dziesięciu zoptymalizowanych konfiguracjach rozpoznawania w porównaniu z silnikami źródłowymi. Przy tłumaczeniu na CPU RTF spadł o 22,89% dla HY-MT2 1.8B i o 21,87% dla Index-Translate 2B.
@@ -17,7 +21,15 @@ Na tym samym procesorze Intel Core i7-14700KF OpenCC obniżył RTF natywnej infe
 | Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
 | Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
 | Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
+| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
+| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
+| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
+| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
 | Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
+| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
+| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
 
 Przy tych samych danych wejściowych niższy RTF oznacza szybszą inferencję. Czas ładowania modelu jest mierzony osobno. [Pełne wyniki i metoda pomiaru](../benchmarks.md)
 
@@ -40,12 +52,13 @@ Przy tych samych danych wejściowych niższy RTF oznacza szybszą inferencję. C
 
 ## Pobieranie
 
-[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
+[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
 
-- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
-- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
 ## Instalacja
+
+Po otwarciu instalatora OpenCC wybierz język instalacji. Jeśli język systemu jest dostępny, będzie już wybrany.
 
 ### Windows x64
 
@@ -55,13 +68,19 @@ Uruchom plik EXE w Windows x64. Po instalacji otwórz OpenCC z menu Start lub ob
 
 Na Macu z układem Apple i macOS 26 otwórz DMG arm64, a następnie OpenCC Setup. Po instalacji otwórz OpenCC z folderu Aplikacje.
 
-Instalator wykrywa zainstalowane programy. Zapisz pracę i zamknij wskazane programy. Aby dodać aplikację później, użyj Scan for hosts.
+**Open Anyway**
 
-**Open Anyway** · Spróbuj otworzyć aplikację. Jeśli macOS ją zablokuje, zamknij komunikat przyciskiem Gotowe. Otwórz menu Apple → Ustawienia systemowe → Prywatność i ochrona i przewiń do sekcji Ochrona. Kliknij Otwórz mimo to przy OpenCC Setup lub OpenCC i potwierdź. Jeśli system poprosi o uwierzytelnienie, wpisz hasło logowania do Maca w oknie macOS i kliknij OK. Jeśli przycisku nie ma, ponownie spróbuj otworzyć aplikację. [Apple Support](https://support.apple.com/en-us/102445)
+Spróbuj otworzyć aplikację. Jeśli macOS ją zablokuje, zamknij komunikat przyciskiem Gotowe. Otwórz menu Apple → Ustawienia systemowe → Prywatność i ochrona i przewiń do sekcji Ochrona. Kliknij Otwórz mimo to przy OpenCC Setup lub OpenCC i potwierdź. Jeśli system poprosi o uwierzytelnienie, wpisz hasło logowania do Maca w oknie macOS i kliknij OK. Jeśli przycisku nie ma, ponownie spróbuj otworzyć aplikację.
+
+[Apple Support · Safely open apps on your Mac](https://support.apple.com/en-us/102445)
 
 ## Tworzenie napisów
 
+Dokładność i szybkość są oceniane w skali od 0 do 5, z dokładnością do dwóch miejsc po przecinku.
+
 Wybierz plik lokalny lub wklej obsługiwany URL. Sprawdź język nagrania, zalecany model oraz gwiazdki jakości i szybkości. Kliknij Generate. Podczas pobierania pojawia się nazwa zasobu. Po instalacji zasobów pliki lokalne działają offline.
+
+[fleurs-en-us-sensevoice.wav](../../benchmarks/fixtures/fleurs-en-us-sensevoice.wav) · [FLEURS](../../benchmarks/fixtures/README.md)
 
 ## Wysyłanie i zapisywanie
 
@@ -71,10 +90,44 @@ Nad listą wybierz Receiving window i kliknij Send to host. Przy starcie z progr
 
 ## Obsługa w innych aplikacjach
 
-- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
-- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+**AutoSubs** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#autosubs) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#autosubs)
 
-[Instrukcja użytkownika · HTML · 21](../user-manual/pl/index.html)
+Otwórz multimedia i kliknij OpenCC u góry. Wyślij do okna źródłowego, zapisz i otwórz wpis ponownie z historii.
+
+**Subtitle Edit** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#subtitle-edit) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#subtitle-edit)
+
+Otwórz wideo i wybierz OpenCC w górnym menu. Wyślij do dokumentu, sprawdź wiersze, zapisz i otwórz SRT.
+
+**Buzz** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#buzz) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#buzz)
+
+Kliknij OpenCC na pasku i w razie potrzeby wybierz plik. Zapisz w historii Buzz, kliknij wpis dwukrotnie i w razie potrzeby wyeksportuj SRT.
+
+**Aegisub** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#aegisub) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#aegisub)
+
+Otwórz wideo przez Video → Open Video i użyj menu OpenCC. Wyślij do bieżącego dokumentu, zapisz i ponownie otwórz ASS.
+
+**VLC** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#vlc) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#vlc)
+
+Użyj menu OpenCC. Po wysłaniu sprawdź napisy podczas odtwarzania. Po ponownym otwarciu w razie potrzeby wczytaj SRT przez menu napisów.
+
+**PotPlayer** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#potplayer)
+
+Kliknij prawym przyciskiem i wybierz Subtitles → Subtitle Searching → Search Subtitles on OpenCC. Wyślij, sprawdź obraz i ponownie otwórz wideo z zapisanym plikiem SRT.
+
+**IINA** · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#iina)
+
+Użyj menu OpenCC. Sprawdź napisy podczas odtwarzania. Ponownie otwórz to samo wideo, aby przywrócić ścieżkę, lub wyeksportuj osobny SRT.
+
+## Ustawienia OpenCC
+
+Kliknij koło zębate w prawym górnym rogu. Nagłówek ustawień pokazuje OpenCC 1.1.0.
+
+- Wybierz język interfejsu lub użyj języka aplikacji nadrzędnej albo systemu. Wygląd odpowiada ustawieniom systemu.
+- Wybierz Automatycznie, Hugging Face lub ModelScope. Każdy folder modeli zapamiętuje źródło. Nowe foldery używają opcji Automatycznie.
+- Wybierz folder modeli i otwórz ponownie OpenCC. Dotychczasowe pliki pozostają na miejscu. Pusty folder może wymagać ponownego pobrania modeli i narzędzi multimedialnych.
+- Wybierz folder początkowy przy zapisie nowego pliku napisów. Zmiana działa od razu. Możesz przywrócić folder domyślny.
+
+W ustawieniach można zmienić folder pobierania plików audio i wideo lub bezpośrednio go otworzyć.
 
 ## Rozwiązywanie problemów
 
@@ -88,6 +141,39 @@ Gdy brakuje okna, sprawdź integrację i ścieżkę. Aby wysłać wynik do Buzz,
 Windows x64 obsługuje CPU i NVIDIA CUDA, a Apple Silicon używa Metal. Tabele opisują dostępne warianty uruchomienia modeli, oryginalne silniki wnioskowania, wejścia, czasy i polecenia do odtworzenia pomiarów. [Modele i wyniki pomiarów](../benchmarks.md)
 
 Wagi modelu mogą zostać pobrane podczas pierwszego użycia.
+
+| Modele i wydajność · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| --- | :---: | :---: | :---: |
+| Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
+| Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
+| Orukeet | ✓ | ✓ | ✓ |
+| Whisper large-v3 | ✓ | ✓ | ✓ |
+| Whisper large-v3-turbo | ✓ | ✓ | ✓ |
+| Canary 1B v2 | ✓ | ✓ | ✓ |
+| Cohere general | ✓ | ✓ | ✓ |
+| Cohere Arabic | ✓ | ✓ | ✓ |
+| SenseVoice-Small | ✓ | — | — |
+| GigaAM v3 | ✓ | ✓ | ✓ |
+| Fun-ASR-Nano | ✓ | — | — |
+| Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Index-Translate 2B | ✓ | ✓ | ✓ |
+| Index-Translate 9B | ✓ | ✓ | ✓ |
+| HY-MT2 1.8B | ✓ | ✓ | ✓ |
+| HY-MT2 7B | ✓ | ✓ | ✓ |
+| TranslateGemma 4B | — | ✓ | ✓ |
+| TranslateGemma 12B | — | ✓ | ✓ |
+
+| Windows | macOS |
+| --- | --- |
+| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+
+Aby sprawdzić opublikowane wyniki bez pobierania modeli, uruchom te polecenia w katalogu głównym repozytorium.
+
+~~~sh
+python benchmarks/verify_metrics.py
+python benchmarks/mt-source/replay_windows.py --check-fixtures
+python benchmarks/mt-source/replay_metal.py --check-fixtures
+~~~
 
 ## Kompilacja interfejsu
 
@@ -110,7 +196,7 @@ node build/current.mjs --component windows-ui --execute
 node build/current.mjs --component macos-ui --execute
 ```
 
-[BUILD.md](../../BUILD.md) · [SDK](../../engines/) · [Polski](../releases/v1.0.0/pl.md)
+[BUILD.md](../../BUILD.md) · [SDK](../../engines/)
 
 ## Kod źródłowy i licencje
 

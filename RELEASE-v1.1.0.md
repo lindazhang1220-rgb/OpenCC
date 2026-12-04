@@ -20,7 +20,7 @@ Download the installer for your platform and compare its SHA-256 with `SHA256SUM
 
 The Mac installer is ad hoc signed and has no Apple notarization. If macOS blocks the first open, dismiss the alert, open **System Settings → Privacy & Security**, find **Open Anyway** for OpenCC Setup and confirm in the system dialog. If prompted, use your Mac login password.
 
-The [English Windows manual](docs/user-manual/windows.html), [English Mac manual](docs/user-manual/macos.html) and [language index](docs/user-manual/index.html) include installation steps and illustrated instructions for each host.
+The [English Windows manual](https://lindazhang1220-rgb.github.io/OpenCC/windows.html), [English Mac manual](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) and [language index](https://lindazhang1220-rgb.github.io/OpenCC/index.html) include installation steps and illustrated instructions for each host.
 
 ## Verified workflows
 

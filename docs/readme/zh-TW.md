@@ -4,6 +4,10 @@
 
 OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開啟，也可從相容的編輯器或播放器啟動同一個應用程式。下載所需模型後，本機影音可離線轉錄。
 
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.1.0 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
+
 ## Windows CPU 加速
 
 **OpenCC 在 Windows CPU 上取得離線辨識效能突破。同一台 i7-14700KF 上，Qwen3-ASR 1.7B 的原生推論速度達到 audio.cpp 的 3.43 倍。** 在基準報告的 12 項語音辨識同機比較中，OpenCC 全部領先。僅用 CPU 就有 7 款模型的推論耗時減少超過 60%。字幕翻譯中，Index-Translate 9B 比 llama.cpp 少用 44.10% 的推論時間。
@@ -17,7 +21,15 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 | Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
 | Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
 | Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
+| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
+| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
+| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
+| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
 | Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
+| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
+| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
 
 相同輸入下，RTF 越低，推論越快。模型載入另外計時。 [完整基準測試與測量方法](../benchmarks.md)
 
@@ -40,12 +52,13 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 ## 下載與相容性
 
-[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
+[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
 
-- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
-- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
 ## 安裝
+
+開啟 OpenCC 安裝程式後，請先選擇安裝語言。如果支援目前的系統語言，安裝程式會預先選取。
 
 ### Windows x64
 
@@ -55,13 +68,19 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 在使用 macOS 26 的 Apple 晶片 Mac 上開啟 arm64 DMG，再開啟 OpenCC Setup。安裝後從「應用程式」開啟 OpenCC。
 
-安裝程式會偵測已安裝的相容應用程式。依提示儲存工作並關閉相關應用程式。之後新增應用程式時，請使用 Scan for hosts。
+**Open Anyway**
 
-**Open Anyway** · 先試著開啟 OpenCC Setup。如果 macOS 阻擋，按「完成」關閉提示。開啟蘋果選單 →「系統設定」→「隱私權與安全性」，向下捲動至「安全性」。在 OpenCC Setup 旁選擇「強制打開」，並再次確認。macOS 要求驗證時，在系統對話框輸入這台 Mac 的登入密碼，然後按「好」。若安裝後 OpenCC 同樣被阻擋，請針對 OpenCC 重複步驟。找不到按鈕時，請重新嘗試開啟對應的應用程式。 [Apple Support](https://support.apple.com/en-us/102445)
+先試著開啟 OpenCC Setup。如果 macOS 阻擋，按「完成」關閉提示。開啟蘋果選單 →「系統設定」→「隱私權與安全性」，向下捲動至「安全性」。在 OpenCC Setup 旁選擇「強制打開」，並再次確認。macOS 要求驗證時，在系統對話框輸入這台 Mac 的登入密碼，然後按「好」。若安裝後 OpenCC 同樣被阻擋，請針對 OpenCC 重複步驟。找不到按鈕時，請重新嘗試開啟對應的應用程式。
+
+[Apple Support · Safely open apps on your Mac](https://support.apple.com/en-us/102445)
 
 ## 產生字幕
 
-選本機影音或貼上支援的 URL，選來源語言、查看推薦模型與品質和速度星等，再按 Generate。下載時會顯示資源名稱。資源齊備後可離線處理本機檔案。
+準確度和速度採用 0 到 5 分的評分，介面會顯示到小數點後兩位，例如 4.52。
+
+選本機影音或貼上支援的 URL，選來源語言、查看推薦模型與準確度和速度評分，再按 Generate。下載時會顯示資源名稱。資源齊備後可離線處理本機檔案。
+
+[fleurs-en-us-sensevoice.wav](../../benchmarks/fixtures/fleurs-en-us-sensevoice.wav) · [FLEURS](../../benchmarks/fixtures/README.md)
 
 ## 傳送與儲存
 
@@ -71,10 +90,44 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 ## 在宿主中使用
 
-- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
-- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+**AutoSubs** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#autosubs) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#autosubs)
 
-[使用手冊 · HTML · 21](../user-manual/zh-TW/index.html)
+載入媒體，按頂部 OpenCC；產生後送回原視窗並儲存。至歷史記錄重開字幕和媒體預覽。
+
+**Subtitle Edit** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#subtitle-edit) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#subtitle-edit)
+
+開啟影片，選頂部 OpenCC 命令。將結果送回原文件，另存 SRT 後重開。
+
+**Buzz** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#buzz) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#buzz)
+
+按工具列 OpenCC，視需要選本機檔案。傳送並儲存至 Buzz History，雙擊新項目重開或匯出 SRT。
+
+**Aegisub** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#aegisub) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#aegisub)
+
+用 Video → Open Video 開啟影片，再從 OpenCC 選單啟動。送回目前文件，儲存並重開 ASS。
+
+**VLC** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#vlc) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#vlc)
+
+從 OpenCC 選單啟動，送出後播放核對字幕。重開後若未選取字幕，使用 Subtitle → Add Subtitle File 載入 SRT。
+
+**PotPlayer** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#potplayer)
+
+按右鍵，選 Subtitles → Subtitle Searching → Search Subtitles on OpenCC。傳送後播放確認，再重開影片使用已儲存的 SRT。
+
+**IINA** · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#iina)
+
+從 OpenCC 選單啟動，傳送後查看畫面。重開同一影片以恢復字幕，需要通用檔案時另行匯出 SRT。
+
+## OpenCC 設定
+
+點選右上角齒輪。設定標題下方會顯示 OpenCC 1.1.0。
+
+- 選擇介面語言，或跟隨宿主應用程式或系統。外觀跟隨系統。
+- 下載來源可選自動、Hugging Face 或 ModelScope。各模型資料夾分別記錄下載來源，新資料夾預設為自動。
+- 選擇模型存放資料夾後重新開啟 OpenCC。既有檔案留在原處。空資料夾可能需要重新下載模型與媒體工具。
+- 字幕預設儲存資料夾會立即用於「另存為新字幕檔案」視窗。可恢復預設資料夾。
+
+在設定中可以變更影音下載資料夾，也可以直接開啟資料夾，找到剛下載的影片。
 
 ## 疑難排解
 
@@ -88,6 +141,39 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 原生推論基準依模型和平台列出對照引擎、雙方 RTF 與改善幅度。模型載入另行記錄。 [模型及效能基準](../benchmarks.md)
 
 首次使用時可依需求下載模型權重。
+
+| 模型與效能 · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| --- | :---: | :---: | :---: |
+| Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
+| Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
+| Orukeet | ✓ | ✓ | ✓ |
+| Whisper large-v3 | ✓ | ✓ | ✓ |
+| Whisper large-v3-turbo | ✓ | ✓ | ✓ |
+| Canary 1B v2 | ✓ | ✓ | ✓ |
+| Cohere general | ✓ | ✓ | ✓ |
+| Cohere Arabic | ✓ | ✓ | ✓ |
+| SenseVoice-Small | ✓ | — | — |
+| GigaAM v3 | ✓ | ✓ | ✓ |
+| Fun-ASR-Nano | ✓ | — | — |
+| Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Index-Translate 2B | ✓ | ✓ | ✓ |
+| Index-Translate 9B | ✓ | ✓ | ✓ |
+| HY-MT2 1.8B | ✓ | ✓ | ✓ |
+| HY-MT2 7B | ✓ | ✓ | ✓ |
+| TranslateGemma 4B | — | ✓ | ✓ |
+| TranslateGemma 12B | — | ✓ | ✓ |
+
+| Windows | macOS |
+| --- | --- |
+| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+
+在儲存庫根目錄執行以下指令，即可利用既有測量紀錄驗算公布的數字，無須下載模型。
+
+~~~sh
+python benchmarks/verify_metrics.py
+python benchmarks/mt-source/replay_windows.py --check-fixtures
+python benchmarks/mt-source/replay_metal.py --check-fixtures
+~~~
 
 ## 建置介面
 
@@ -110,7 +196,7 @@ node build/current.mjs --component windows-ui --execute
 node build/current.mjs --component macos-ui --execute
 ```
 
-[BUILD.md](../../BUILD.md) · [SDK](../../engines/) · [繁體中文](../releases/v1.0.0/zh-TW.md)
+[BUILD.md](../../BUILD.md) · [SDK](../../engines/)
 
 ## 原始碼與授權
 

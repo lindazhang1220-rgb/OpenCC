@@ -1,8 +1,12 @@
 # OpenCC
 
+**English** · [简体中文](docs/readme/zh-CN.md) · [繁體中文](docs/readme/zh-TW.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Deutsch](docs/readme/de.md) · [Italiano](docs/readme/it.md) · [Português do Brasil](docs/readme/pt-BR.md) · [Русский](docs/readme/ru.md) · [Українська](docs/readme/uk.md) · [العربية](docs/readme/ar.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md) · [ไทย](docs/readme/th.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Svenska](docs/readme/sv.md)
+
 [![Windows x64](https://img.shields.io/badge/Windows_x64-CPU_%7C_CUDA-1665A7)](#prebuilt-binaries) [![Apple Silicon](https://img.shields.io/badge/macOS_26-Metal-42454B)](#mac-installation) [![License](https://img.shields.io/badge/license-Apache_2.0-486344)](LICENSE)
 
 OpenCC turns audio, video and media URLs into timed subtitles on your own computer. Open a file on the desktop or in a supported host, transcribe it offline, then send the subtitles to your editor or player.
+
+[Download OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 
 ## Native inference performance
 
@@ -39,17 +43,10 @@ On the recorded English sample, eight-thread Qwen3-ASR 1.7B used **0.109 seconds
 
 RTF measures how much native inference time a model needs per second of input. The tables use the OpenCC 1.0.0 reference measurements. Model loading has its own measurements. Time from opening media to seeing subtitles also includes preparation and delivery to the host. [CPU benchmark and method](docs/benchmarks.md#windows-cpu) · [Model loading](docs/benchmarks.md#model-loading-and-inference) · [CUDA](docs/benchmarks.md#windows-nvidia-cuda) · [Metal](docs/benchmarks.md#apple-silicon-metal)
 
-[Windows manual](docs/user-manual/windows.html) · [Mac manual](docs/user-manual/macos.html) · [All 21 languages](docs/user-manual/index.html)
+[Windows manual](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac manual](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [All 21 languages](https://lindazhang1220-rgb.github.io/OpenCC/index.html)
 
 <p><strong>Editors</strong> &nbsp; <a href="https://github.com/tmoroney/auto-subs"><img src="docs/host-icons/autosubs.png" alt="" width="24"> AutoSubs</a> &nbsp; <a href="https://github.com/SubtitleEdit/subtitleedit"><img src="docs/host-icons/subtitle-edit.png" alt="" width="24"> Subtitle&nbsp;Edit</a> &nbsp; <a href="https://github.com/chidiwilliams/buzz"><img src="docs/host-icons/buzz.png" alt="" width="24"> Buzz</a> &nbsp; <a href="https://github.com/TypesettingTools/Aegisub"><img src="docs/host-icons/aegisub.png" alt="" width="24"> Aegisub</a></p>
 <p><strong>Players</strong> &nbsp; <a href="https://www.videolan.org/vlc/"><img src="docs/host-icons/vlc.png" alt="" width="24"> VLC</a> &nbsp; <a href="https://potplayer.tv/"><img src="docs/host-icons/potplayer.png" alt="" width="24"> PotPlayer</a> &nbsp; <a href="https://github.com/iina/iina"><img src="docs/host-icons/iina.png" alt="" width="24"> IINA</a></p>
-
-<details>
-<summary>Read this page in another language</summary>
-
-**English** · [简体中文](docs/readme/zh-CN.md) · [繁體中文](docs/readme/zh-TW.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Deutsch](docs/readme/de.md) · [Italiano](docs/readme/it.md) · [Português do Brasil](docs/readme/pt-BR.md) · [Русский](docs/readme/ru.md) · [Українська](docs/readme/uk.md) · [العربية](docs/readme/ar.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md) · [ไทย](docs/readme/th.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Svenska](docs/readme/sv.md)
-
-</details>
 
 > [!TIP]
 > **OpenCC 1.1.0 highlights**
@@ -65,6 +62,18 @@ RTF measures how much native inference time a model needs per second of input. T
 - **Translation.** Choose a target language and an available translation model. Review the translation and its cue timings before sending or saving it.
 - **Audio preparation.** Track 0 mixes the channels of the first audio stream for recognition. For a multilingual video with several audio streams, select the stream carrying the dialogue you want.
 - **Native host integration.** Editors receive timed text you can edit and save. Players load a selectable subtitle track. With several hosts open, choose the destination by application and window title.
+
+## Try it with a recording
+
+Download the [English speech sample](benchmarks/fixtures/fleurs-en-us-sensevoice.wav) from this repository or use your own recording. In OpenCC select the file, choose **English**, keep **Audio track** at **0**, then choose **Transcribe only → Generate**. The first run may download resources. The preview shows each cue with its start time, end time and text.
+
+| What you want to do next | Where to click | What to check |
+| --- | --- | --- |
+| Edit the words and timing | Select the Aegisub document and click **Send to host** | The first dialogue row contains the first generated cue. Save the ASS document and reopen it. |
+| Watch the video with subtitles | Open your video in VLC, select its window in OpenCC and click **Send to host** | Play through a cue. The subtitle appears over the picture as a selectable track. |
+| Keep a subtitle file | Choose **Save as a new subtitle file** | Open the SRT in an editor to see the cue numbers, time ranges and text. The file can be shared separately from the media. |
+
+For a URL, wait for the media download and use the local file shown under **Input media** when a host asks for a source. To change where future downloads are saved, open **Settings** and choose the media download folder.
 
 ## News
 
@@ -107,7 +116,7 @@ Compare models using the Accuracy and Speed scores. Both use a five-point scale 
 
 ## Prebuilt binaries
 
-Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
+Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
 
 | Platform | Backends | 1.1.0 installer filename |
 | --- | --- | --- |
@@ -159,13 +168,13 @@ OpenCC 1.1.0 integrates with the desktop apps below. Setup checks compatibility 
 
 | Host | Windows x64 | macOS 26 | Where to open OpenCC and what to check |
 | --- | --- | --- | --- |
-| AutoSubs | Yes | Yes | **OpenCC** in the top toolbar. Review the subtitle panel and reopen the result from subtitle history. [Windows](docs/user-manual/windows.html#autosubs) · [Mac](docs/user-manual/macos.html#autosubs) |
-| Subtitle Edit | Yes | Yes | **OpenCC** menu. Review the original document, then save and reopen an SRT. [Windows](docs/user-manual/windows.html#subtitle-edit) · [Mac](docs/user-manual/macos.html#subtitle-edit) |
-| Buzz | Yes | Yes | **OpenCC** in the toolbar. Save to Buzz History and reopen the saved transcript. [Windows](docs/user-manual/windows.html#buzz) · [Mac](docs/user-manual/macos.html#buzz) |
-| Aegisub | Yes | Yes | **OpenCC** menu. Check the new rows in the current document, then save and reopen an ASS. [Windows](docs/user-manual/windows.html#aegisub) · [Mac](docs/user-manual/macos.html#aegisub) |
-| VLC | Yes | Yes | **OpenCC** menu. Play through a cue and check the selected subtitle track. [Windows](docs/user-manual/windows.html#vlc) · [Mac](docs/user-manual/macos.html#vlc) |
-| PotPlayer | Yes | — | Right-click the video and choose **Subtitles → Subtitle Searching → Search Subtitles on OpenCC**. Check the loaded track and playback. [Windows](docs/user-manual/windows.html#potplayer) |
-| IINA | — | Yes | **OpenCC** menu. Play through a cue, or reopen the video and select the saved track. [Mac](docs/user-manual/macos.html#iina) |
+| AutoSubs | Yes | Yes | **OpenCC** in the top toolbar. Review the subtitle panel and reopen the result from subtitle history. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#autosubs) · [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#autosubs) |
+| Subtitle Edit | Yes | Yes | **OpenCC** menu. Review the original document, then save and reopen an SRT. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#subtitle-edit) · [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#subtitle-edit) |
+| Buzz | Yes | Yes | **OpenCC** in the toolbar. Save to Buzz History and reopen the saved transcript. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#buzz) · [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#buzz) |
+| Aegisub | Yes | Yes | **OpenCC** menu. Check the new rows in the current document, then save and reopen an ASS. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#aegisub) · [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#aegisub) |
+| VLC | Yes | Yes | **OpenCC** menu. Play through a cue and check the selected subtitle track. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#vlc) · [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#vlc) |
+| PotPlayer | Yes | — | Right-click the video and choose **Subtitles → Subtitle Searching → Search Subtitles on OpenCC**. Check the loaded track and playback. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#potplayer) |
+| IINA | — | Yes | **OpenCC** menu. Play through a cue, or reopen the video and select the saved track. [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#iina) |
 
 <details>
 <summary>Desktop builds used for OpenCC 1.1.0 acceptance testing</summary>
@@ -176,9 +185,19 @@ AutoSubs 3.11.0 · Subtitle Edit 5.4.0 · Buzz 1.4.5 · Aegisub 3.5.1 · VLC 3.0
 
 Editors receive timed text for review and saving. Players load a selectable subtitle track. Where the integration can write a separate SRT, keep it beside the media for reopening or load it manually through the player's subtitle menu. The source media stays intact.
 
+## Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| A host was installed after OpenCC | Open **Settings → Host integrations → Scan installed hosts**. Save your work, close the host, click **Install** beside its name, then reopen it. |
+| The desired window is missing from **Send to host** | Open the app and its document, playback window or Buzz History. Click **Scan for hosts** in the result area and select the window by title. |
+| Aegisub has a different video open | Check the destination title. Confirm replacement only if you want the generated cues in that document. |
+| The player received subtitles but you see no text | Select the received subtitle track and seek to a time inside a cue. To reopen manually, select the saved subtitle file in the player. |
+| A model disappears after changing the language or device | Check the source language, target language for translation, and selected CPU, CUDA or Metal backend. Availability depends on all three. |
+
 ## User manual
 
-[Windows manual](docs/user-manual/windows.html) · [Mac manual](docs/user-manual/macos.html) · [All 21 languages](docs/user-manual/index.html)
+[Windows manual](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac manual](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [All 21 languages](https://lindazhang1220-rgb.github.io/OpenCC/index.html)
 
 Open either platform guide to review installation, settings, subtitle generation and the illustrated chapters for each host. The Mac installation chapter also explains the Open Anyway prompt. Screenshots use the English interface across all language editions.
 
@@ -212,6 +231,27 @@ node build/current.mjs --component macos-ui --execute
 </details>
 
 These commands build the UI component. The repository provides selected [compiled engine SDK libraries](engines/). The [build guide](BUILD.md) lists the compiler versions and the verified platform inputs used for installer assembly.
+
+### Reproduce the published comparisons
+
+The reference Windows CPU and CUDA runs used an Intel Core i7-14700KF PC with an RTX 4090. The Metal measurements used an Apple M5 MacBook Air. The benchmark files identify the engine, model, input and timing boundary for each comparison. The commands below validate the published calculations and translation fixtures without downloading weights.
+
+~~~sh
+python benchmarks/verify_metrics.py
+python benchmarks/mt-source/replay_windows.py --check-fixtures
+python benchmarks/mt-source/replay_metal.py --check-fixtures
+~~~
+
+For a measured run, use the [native ASR replay recipes](benchmarks/asr-windows/README.md) or [translation replay instructions](benchmarks/mt-source/README.md). Compare runs with the same model, hardware and input. A native inference speedup applies to the measured call; loading, media preparation and host delivery have their own elapsed times.
+
+## Repository guide
+
+| Directory | What you can inspect or build |
+| --- | --- |
+| [Windows](windows/) and [macOS](macos/) | The desktop window, native media handling and platform-specific bridges |
+| [Integrations](integrations/) | Installer logic and adapters for editors and players |
+| [Engines](engines/) | Compiled libraries, SHA-256 fingerprints and distribution notices |
+| [Benchmarks](benchmarks/) | Audio fixtures, reference-engine recipes and calculation checks |
 
 ## Third-party software and models
 

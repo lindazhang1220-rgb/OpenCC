@@ -4,6 +4,10 @@
 
 OpenCC समय-कोड वाले सबटाइटल बनाने वाला डेस्कटॉप ऐप है। इसे सीधे या किसी संगत एडिटर या प्लेयर से खोलें। मॉडल डाउनलोड हो जाने पर स्थानीय फ़ाइलें आपके डिवाइस पर प्रोसेस होती हैं।
 
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.1.0 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
+
 ## Windows CPU पर तेज़ इन्फ़रेंस
 
 उसी Intel Core i7-14700KF पर, मूल इंजनों की तुलना में दस अनुकूलित वाक् पहचान कॉन्फ़िगरेशन का नेटिव इन्फ़रेंस RTF 47.20% से 70.83% कम हुआ। CPU अनुवाद का RTF HY-MT2 1.8B के लिए 22.89% और Index-Translate 2B के लिए 21.87% कम हुआ।
@@ -17,7 +21,15 @@ OpenCC समय-कोड वाले सबटाइटल बनाने �
 | Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
 | Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
 | Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
+| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
+| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
+| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
+| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
 | Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
+| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
+| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
 
 समान इनपुट पर कम RTF का मतलब तेज़ इन्फ़रेंस है। मॉडल लोड होने का समय अलग से मापा जाता है। [सभी बेंचमार्क और मापने का तरीका](../benchmarks.md)
 
@@ -40,12 +52,13 @@ OpenCC समय-कोड वाले सबटाइटल बनाने �
 
 ## डाउनलोड
 
-[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
+[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
 
-- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
-- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
 ## इंस्टॉल करें
+
+OpenCC सेटअप खुलने पर इंस्टॉलर की भाषा चुनें। उपलब्ध होने पर सिस्टम की भाषा पहले से चुनी रहती है।
 
 ### Windows x64
 
@@ -55,13 +68,19 @@ Windows x64 पर EXE चलाएँ। इंस्टॉल होने प
 
 Apple चिप और macOS 26 वाले Mac पर arm64 DMG खोलें, फिर OpenCC Setup खोलें। इंस्टॉल होने पर Applications से OpenCC खोलें।
 
-Setup इंस्टॉल किए गए ऐप पहचानता है। संदेश मिलने पर अपना काम सेव करके संबंधित ऐप बंद करें। बाद में ऐप जोड़ने के लिए Scan for hosts चुनें।
+**Open Anyway**
 
-**Open Anyway** · पहले ऐप खोलने की कोशिश करें। macOS रोक दे तो Done से संदेश बंद करें। Apple मेनू → System Settings → Privacy & Security में जाकर Security तक स्क्रॉल करें। OpenCC Setup या OpenCC के पास Open Anyway चुनकर पुष्टि करें। macOS पूछे तो सिस्टम डायलॉग में अपना Mac लॉगिन पासवर्ड डालकर OK दबाएँ। बटन न मिले तो ऐप फिर खोलने की कोशिश करें। [Apple Support](https://support.apple.com/en-us/102445)
+पहले ऐप खोलने की कोशिश करें। macOS रोक दे तो Done से संदेश बंद करें। Apple मेनू → System Settings → Privacy & Security में जाकर Security तक स्क्रॉल करें। OpenCC Setup या OpenCC के पास Open Anyway चुनकर पुष्टि करें। macOS पूछे तो सिस्टम डायलॉग में अपना Mac लॉगिन पासवर्ड डालकर OK दबाएँ। बटन न मिले तो ऐप फिर खोलने की कोशिश करें।
+
+[Apple Support · Safely open apps on your Mac](https://support.apple.com/en-us/102445)
 
 ## उपशीर्षक बनाएँ
 
+सटीकता और गति के अंक 0 से 5 तक होते हैं। अंक दशमलव के बाद दो अंकों में दिखते हैं।
+
 स्थानीय फ़ाइल चुनें या समर्थित URL पेस्ट करें। बोली जाने वाली भाषा, सुझाया मॉडल और गुणवत्ता व गति की रेटिंग देखकर Generate दबाएँ। डाउनलोड का नाम प्रगति में दिखता है। संसाधन मिलने के बाद स्थानीय फ़ाइलें ऑफ़लाइन चलती हैं।
+
+[fleurs-en-us-sensevoice.wav](../../benchmarks/fixtures/fleurs-en-us-sensevoice.wav) · [FLEURS](../../benchmarks/fixtures/README.md)
 
 ## भेजें और सहेजें
 
@@ -71,10 +90,44 @@ Setup इंस्टॉल किए गए ऐप पहचानता है
 
 ## दूसरे ऐप में उपयोग
 
-- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
-- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+**AutoSubs** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#autosubs) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#autosubs)
 
-[उपयोगकर्ता मार्गदर्शिका · HTML · 21](../user-manual/hi/index.html)
+मीडिया खोलें और ऊपर OpenCC दबाएँ। मूल विंडो में भेजकर सहेजें और इतिहास से दोबारा खोलें।
+
+**Subtitle Edit** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#subtitle-edit) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#subtitle-edit)
+
+वीडियो खोलें और शीर्ष मेनू में OpenCC चुनें। मूल दस्तावेज़ में भेजें, पंक्तियाँ जाँचें, SRT सहेजें और फिर खोलें।
+
+**Buzz** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#buzz) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#buzz)
+
+टूलबार में OpenCC दबाएँ और ज़रूरत पर फ़ाइल चुनें। Buzz के इतिहास में भेजकर सहेजें। नई एंट्री दो बार क्लिक करके खोलें या SRT निर्यात करें।
+
+**Aegisub** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#aegisub) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#aegisub)
+
+Video → Open Video से फ़ाइल खोलें और OpenCC मेनू चुनें। वर्तमान दस्तावेज़ में भेजें, ASS सहेजें और फिर खोलें।
+
+**VLC** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#vlc) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#vlc)
+
+OpenCC मेनू का उपयोग करें। भेजने के बाद चलाकर उपशीर्षक देखें। फिर से खोलने पर ज़रूरत हो तो उपशीर्षक मेनू से SRT लोड करें।
+
+**PotPlayer** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#potplayer)
+
+वीडियो पर दायाँ क्लिक करें और Subtitles → Subtitle Searching → Search Subtitles on OpenCC चुनें। भेजकर प्लेबैक जाँचें और सहेजी गई SRT के साथ दोबारा खोलें।
+
+**IINA** · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#iina)
+
+OpenCC मेनू से खोलें और भेजने के बाद उपशीर्षक देखें। ट्रैक बहाल करने के लिए वही वीडियो फिर खोलें या अलग SRT निर्यात करें।
+
+## OpenCC की सेटिंग्स
+
+ऊपर दाईं ओर गियर चुनें। सेटिंग्स के शीर्षक में OpenCC 1.1.0 दिखता है।
+
+- इंटरफ़ेस की भाषा चुनें या होस्ट ऐप या सिस्टम की भाषा अपनाएँ। रंग-रूप सिस्टम के अनुसार रहता है।
+- स्वतः, Hugging Face या ModelScope चुनें। हर मॉडल फ़ोल्डर अपना स्रोत याद रखता है। नए फ़ोल्डर में स्वतः लागू होता है।
+- मॉडल फ़ोल्डर चुनकर OpenCC दोबारा खोलें। मौजूदा फ़ाइलें पुराने फ़ोल्डर में रहती हैं। खाली फ़ोल्डर में मॉडल और मीडिया टूल फिर से डाउनलोड करने पड़ सकते हैं।
+- नए उपशीर्षक की फ़ाइल सहेजने का शुरुआती फ़ोल्डर चुनें। बदलाव तुरंत लागू होता है। डिफ़ॉल्ट फ़ोल्डर बहाल किया जा सकता है।
+
+सेटिंग्स में ऑडियो और वीडियो डाउनलोड का फ़ोल्डर बदल सकते हैं या उसे सीधे खोल सकते हैं।
 
 ## समस्या निवारण
 
@@ -88,6 +141,39 @@ Setup इंस्टॉल किए गए ऐप पहचानता है
 Windows x64 पर CPU और NVIDIA CUDA उपलब्ध हैं। Apple Silicon पर Metal का उपयोग होता है। तालिकाओं में हर मॉडल के उपलब्ध विकल्प, मूल इन्फ़रेंस इंजन, इनपुट, समय और माप दोहराने के कमांड दिए हैं। [मॉडल और बेंचमार्क](../benchmarks.md)
 
 पहली बार इस्तेमाल करने पर मॉडल वेट डाउनलोड हो सकते हैं।
+
+| मॉडल और प्रदर्शन · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| --- | :---: | :---: | :---: |
+| Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
+| Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
+| Orukeet | ✓ | ✓ | ✓ |
+| Whisper large-v3 | ✓ | ✓ | ✓ |
+| Whisper large-v3-turbo | ✓ | ✓ | ✓ |
+| Canary 1B v2 | ✓ | ✓ | ✓ |
+| Cohere general | ✓ | ✓ | ✓ |
+| Cohere Arabic | ✓ | ✓ | ✓ |
+| SenseVoice-Small | ✓ | — | — |
+| GigaAM v3 | ✓ | ✓ | ✓ |
+| Fun-ASR-Nano | ✓ | — | — |
+| Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Index-Translate 2B | ✓ | ✓ | ✓ |
+| Index-Translate 9B | ✓ | ✓ | ✓ |
+| HY-MT2 1.8B | ✓ | ✓ | ✓ |
+| HY-MT2 7B | ✓ | ✓ | ✓ |
+| TranslateGemma 4B | — | ✓ | ✓ |
+| TranslateGemma 12B | — | ✓ | ✓ |
+
+| Windows | macOS |
+| --- | --- |
+| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+
+मॉडल डाउनलोड किए बिना प्रकाशित आँकड़ों की जाँच के लिए रिपॉज़िटरी की मूल डायरेक्टरी से ये कमांड चलाएँ।
+
+~~~sh
+python benchmarks/verify_metrics.py
+python benchmarks/mt-source/replay_windows.py --check-fixtures
+python benchmarks/mt-source/replay_metal.py --check-fixtures
+~~~
 
 ## इंटरफ़ेस बिल्ड करें
 
@@ -110,7 +196,7 @@ node build/current.mjs --component windows-ui --execute
 node build/current.mjs --component macos-ui --execute
 ```
 
-[BUILD.md](../../BUILD.md) · [SDK](../../engines/) · [हिन्दी](../releases/v1.0.0/hi.md)
+[BUILD.md](../../BUILD.md) · [SDK](../../engines/)
 
 ## सोर्स कोड और लाइसेंस
 

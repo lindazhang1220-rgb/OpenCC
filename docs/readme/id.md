@@ -4,6 +4,10 @@
 
 OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsung atau dari editor maupun pemutar yang kompatibel. Setelah model diunduh, file lokal diproses di perangkat Anda.
 
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.1.0 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
+
 ## Akselerasi CPU di Windows
 
 Pada Intel Core i7-14700KF yang sama, OpenCC menurunkan RTF inferensi native sebesar 47,20–70,83% pada sepuluh konfigurasi pengenalan ucapan yang dioptimalkan dibandingkan dengan mesin asalnya. Pada penerjemahan dengan CPU, RTF turun 22,89% untuk HY-MT2 1.8B dan 21,87% untuk Index-Translate 2B.
@@ -17,7 +21,15 @@ Pada Intel Core i7-14700KF yang sama, OpenCC menurunkan RTF inferensi native seb
 | Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
 | Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
 | Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
+| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
+| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
+| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
+| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
 | Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
+| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
+| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
 
 Untuk masukan yang sama, RTF yang lebih rendah berarti inferensi lebih cepat. Waktu pemuatan model diukur secara terpisah. [Tolok ukur lengkap dan metode pengukuran](../benchmarks.md)
 
@@ -40,12 +52,13 @@ Untuk masukan yang sama, RTF yang lebih rendah berarti inferensi lebih cepat. Wa
 
 ## Unduhan
 
-[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
+[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
 
-- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
-- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
 ## Pemasangan
+
+Saat penginstal OpenCC terbuka, pilih bahasa instalasi. Bahasa sistem dipilih secara otomatis jika tersedia.
 
 ### Windows x64
 
@@ -55,13 +68,19 @@ Jalankan EXE di Windows x64. Setelah terpasang, buka OpenCC melalui menu Start a
 
 Di Mac dengan chip Apple dan macOS 26, buka DMG arm64 lalu OpenCC Setup. Setelah pemasangan, buka OpenCC dari Applications.
 
-Setup mendeteksi aplikasi yang terpasang. Simpan pekerjaan dan tutup aplikasi sesuai petunjuk. Jika menambahkan aplikasi kemudian, gunakan Scan for hosts.
+**Open Anyway**
 
-**Open Anyway** · Coba buka aplikasi terlebih dahulu. Jika macOS memblokirnya, tutup pesan dengan Done. Buka menu Apple → System Settings → Privacy & Security lalu gulir ke Security. Klik Open Anyway di samping OpenCC Setup atau OpenCC dan konfirmasi. Jika diminta, masukkan kata sandi masuk Mac Anda di dialog sistem dan klik OK. Jika tombol belum muncul, coba buka aplikasinya lagi. [Apple Support](https://support.apple.com/en-us/102445)
+Coba buka aplikasi terlebih dahulu. Jika macOS memblokirnya, tutup pesan dengan Done. Buka menu Apple → System Settings → Privacy & Security lalu gulir ke Security. Klik Open Anyway di samping OpenCC Setup atau OpenCC dan konfirmasi. Jika diminta, masukkan kata sandi masuk Mac Anda di dialog sistem dan klik OK. Jika tombol belum muncul, coba buka aplikasinya lagi.
+
+[Apple Support · Safely open apps on your Mac](https://support.apple.com/en-us/102445)
 
 ## Membuat takarir
 
+Akurasi dan kecepatan diberi nilai 0 hingga 5. Nilai ditampilkan dengan dua angka desimal.
+
 Pilih berkas lokal atau tempel URL yang didukung. Periksa bahasa ucapan, model rekomendasi serta bintang kualitas dan kecepatan. Klik Generate. Nama sumber daya terlihat saat diunduh. Berkas lokal dapat diproses luring setelah sumber daya tersedia.
+
+[fleurs-en-us-sensevoice.wav](../../benchmarks/fixtures/fleurs-en-us-sensevoice.wav) · [FLEURS](../../benchmarks/fixtures/README.md)
 
 ## Mengirim dan menyimpan
 
@@ -71,10 +90,44 @@ Pilih Receiving window di atas daftar, lalu Send to host. Jendela asal dipilih j
 
 ## Memakai OpenCC di aplikasi lain
 
-- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
-- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+**AutoSubs** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#autosubs) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#autosubs)
 
-[Panduan pengguna · HTML · 21](../user-manual/id/index.html)
+Buka media dan klik OpenCC di bilah atas. Kirim ke jendela asal, simpan, lalu buka lagi dari riwayat.
+
+**Subtitle Edit** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#subtitle-edit) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#subtitle-edit)
+
+Buka video dan pilih OpenCC di menu atas. Kirim ke dokumen asal, periksa barisnya, simpan dan buka kembali SRT.
+
+**Buzz** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#buzz) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#buzz)
+
+Klik OpenCC di bilah alat dan pilih berkas bila perlu. Kirim dan simpan ke riwayat Buzz. Klik dua kali hasilnya atau ekspor SRT.
+
+**Aegisub** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#aegisub) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#aegisub)
+
+Buka video melalui Video → Open Video dan gunakan menu OpenCC. Kirim ke dokumen, simpan dan buka lagi berkas ASS.
+
+**VLC** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#vlc) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#vlc)
+
+Gunakan menu OpenCC. Setelah mengirim, putar bagian yang berisi dialog. Saat dibuka kembali, muat SRT dari menu takarir jika perlu.
+
+**PotPlayer** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#potplayer)
+
+Klik kanan video dan pilih Subtitles → Subtitle Searching → Search Subtitles on OpenCC. Kirim, periksa tampilan, lalu buka kembali dengan SRT tersimpan.
+
+**IINA** · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#iina)
+
+Gunakan menu OpenCC dan periksa teks saat diputar. Buka video yang sama untuk memulihkan trek atau ekspor SRT terpisah.
+
+## Pengaturan OpenCC
+
+Pilih ikon roda gigi di kanan atas. Bagian atas pengaturan menampilkan OpenCC 1.1.0.
+
+- Pilih bahasa antarmuka atau ikuti aplikasi induk atau sistem. Tampilan mengikuti sistem.
+- Pilih Otomatis, Hugging Face, atau ModelScope. Setiap folder model menyimpan sumbernya sendiri. Folder baru memakai Otomatis.
+- Pilih folder model, lalu buka kembali OpenCC. Berkas lama tetap di tempatnya. Folder kosong mungkin perlu mengunduh kembali model dan alat media.
+- Pilih folder awal saat menyimpan berkas subtitel baru. Perubahan langsung berlaku. Folder bawaan bisa dipulihkan.
+
+Di Pengaturan, Anda dapat mengganti folder unduhan audio dan video atau langsung membukanya.
 
 ## Pemecahan masalah
 
@@ -88,6 +141,39 @@ Jika jendela hilang, periksa integrasi dan jalur berkas. Untuk mengirim ke Buzz,
 Windows x64 mendukung CPU dan NVIDIA CUDA, sedangkan Apple Silicon menggunakan Metal. Tabel mencatat opsi untuk setiap model, mesin inferensi asal, masukan, waktu, dan perintah pengulangan pengujian. [Model dan tolok ukur](../benchmarks.md)
 
 Bobot model dapat diunduh saat pertama kali digunakan.
+
+| Model dan performa · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| --- | :---: | :---: | :---: |
+| Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
+| Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
+| Orukeet | ✓ | ✓ | ✓ |
+| Whisper large-v3 | ✓ | ✓ | ✓ |
+| Whisper large-v3-turbo | ✓ | ✓ | ✓ |
+| Canary 1B v2 | ✓ | ✓ | ✓ |
+| Cohere general | ✓ | ✓ | ✓ |
+| Cohere Arabic | ✓ | ✓ | ✓ |
+| SenseVoice-Small | ✓ | — | — |
+| GigaAM v3 | ✓ | ✓ | ✓ |
+| Fun-ASR-Nano | ✓ | — | — |
+| Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Index-Translate 2B | ✓ | ✓ | ✓ |
+| Index-Translate 9B | ✓ | ✓ | ✓ |
+| HY-MT2 1.8B | ✓ | ✓ | ✓ |
+| HY-MT2 7B | ✓ | ✓ | ✓ |
+| TranslateGemma 4B | — | ✓ | ✓ |
+| TranslateGemma 12B | — | ✓ | ✓ |
+
+| Windows | macOS |
+| --- | --- |
+| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+
+Jalankan perintah berikut dari direktori utama repositori untuk memeriksa angka yang dipublikasikan tanpa mengunduh model.
+
+~~~sh
+python benchmarks/verify_metrics.py
+python benchmarks/mt-source/replay_windows.py --check-fixtures
+python benchmarks/mt-source/replay_metal.py --check-fixtures
+~~~
 
 ## Membangun antarmuka
 
@@ -110,7 +196,7 @@ node build/current.mjs --component windows-ui --execute
 node build/current.mjs --component macos-ui --execute
 ```
 
-[BUILD.md](../../BUILD.md) · [SDK](../../engines/) · [Bahasa Indonesia](../releases/v1.0.0/id.md)
+[BUILD.md](../../BUILD.md) · [SDK](../../engines/)
 
 ## Kode sumber dan lisensi
 

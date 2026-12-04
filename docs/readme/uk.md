@@ -4,6 +4,10 @@
 
 OpenCC — настільна програма для створення субтитрів із часовими мітками. Її можна відкрити окремо або з сумісного редактора чи програвача. Після завантаження моделей локальні файли обробляються на пристрої.
 
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html) · [OpenCC 1.1.0 Посібник користувача](https://lindazhang1220-rgb.github.io/OpenCC/uk/)
+
 ## Прискорення на CPU у Windows
 
 На тому самому Intel Core i7-14700KF OpenCC знизив RTF нативного інференсу на 47,20–70,83 % у десяти оптимізованих конфігураціях розпізнавання порівняно з початковими рушіями. Для перекладу на CPU RTF знизився на 22,89 % у HY-MT2 1.8B і на 21,87 % у Index-Translate 2B.
@@ -17,7 +21,15 @@ OpenCC — настільна програма для створення суб�
 | Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
 | Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
 | Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
+| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
+| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
+| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
+| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
 | Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
+| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
+| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
 
 За однакових вхідних даних нижчий RTF означає швидший інференс. Завантаження моделі вимірюється окремо. [Усі результати й методика вимірювання](../benchmarks.md)
 
@@ -40,12 +52,13 @@ OpenCC — настільна програма для створення суб�
 
 ## Завантаження
 
-[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
+[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
 
-- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
-- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
 ## Встановлення
+
+Відкривши програму встановлення OpenCC, виберіть мову встановлення. Якщо мова системи підтримується, її буде вибрано автоматично.
 
 ### Windows x64
 
@@ -55,13 +68,19 @@ OpenCC — настільна програма для створення суб�
 
 На Mac із чипом Apple і macOS 26 відкрийте DMG arm64, а потім OpenCC Setup. Після встановлення відкрийте OpenCC із папки «Програми».
 
-Інсталятор знаходить встановлені програми. Збережіть свою роботу й закрийте програми за запитом. Щоб підключити програму пізніше, скористайтеся Scan for hosts.
+**Open Anyway**
 
-**Open Anyway** · Спочатку спробуйте відкрити програму. Якщо macOS заблокує її, закрийте попередження. Відкрийте меню Apple → «Системні параметри» → «Приватність і безпека» та прокрутіть до розділу «Безпека». Натисніть Open Anyway біля OpenCC Setup або OpenCC та підтвердьте. Якщо macOS просить пароль, уведіть пароль для входу на Mac у системному вікні й натисніть OK. Якщо кнопки немає, спробуйте відкрити програму знову. [Apple Support](https://support.apple.com/en-us/102445)
+Спочатку спробуйте відкрити програму. Якщо macOS заблокує її, закрийте попередження. Відкрийте меню Apple → «Системні параметри» → «Приватність і безпека» та прокрутіть до розділу «Безпека». Натисніть Open Anyway біля OpenCC Setup або OpenCC та підтвердьте. Якщо macOS просить пароль, уведіть пароль для входу на Mac у системному вікні й натисніть OK. Якщо кнопки немає, спробуйте відкрити програму знову.
+
+[Apple Support · Safely open apps on your Mac](https://support.apple.com/en-us/102445)
 
 ## Створення субтитрів
 
+Точність і швидкість оцінюються за шкалою від 0 до 5. Оцінки відображаються з двома знаками після коми.
+
 Виберіть локальний файл або вставте підтримувану URL-адресу. Перевірте мову мовлення, рекомендовану модель, оцінки якості та швидкості. Натисніть Generate. Під час завантаження показано назву ресурсу. З установленими ресурсами локальні файли можна обробляти офлайн.
+
+[fleurs-en-us-sensevoice.wav](../../benchmarks/fixtures/fleurs-en-us-sensevoice.wav) · [FLEURS](../../benchmarks/fixtures/README.md)
 
 ## Надсилання й збереження
 
@@ -71,10 +90,44 @@ OpenCC — настільна програма для створення суб�
 
 ## Робота в інших програмах
 
-- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
-- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+**AutoSubs** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html#autosubs) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html#autosubs)
 
-[Посібник користувача · HTML · 21](../user-manual/uk/index.html)
+Відкрийте медіа, натисніть OpenCC вгорі й надішліть результат у вихідне вікно. Після збереження знову відкрийте запис з історії.
+
+**Subtitle Edit** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html#subtitle-edit) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html#subtitle-edit)
+
+Відкрийте відео й виберіть OpenCC у верхньому меню. Надішліть результат до документа, перевірте рядки, збережіть і відкрийте SRT.
+
+**Buzz** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html#buzz) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html#buzz)
+
+Натисніть OpenCC на панелі, виберіть файл за потреби й збережіть результат в історії Buzz. Подвійним клацанням відкрийте запис або експортуйте SRT.
+
+**Aegisub** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html#aegisub) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html#aegisub)
+
+Відкрийте відео через Video → Open Video та виберіть меню OpenCC. Надішліть у поточний документ, збережіть і відкрийте ASS.
+
+**VLC** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html#vlc) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html#vlc)
+
+Скористайтеся меню OpenCC. Після надсилання відтворіть уривок. Якщо після повторного відкриття доріжку не вибрано, завантажте SRT через меню субтитрів.
+
+**PotPlayer** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html#potplayer)
+
+Клацніть відео правою кнопкою й виберіть Subtitles → Subtitle Searching → Search Subtitles on OpenCC. Надішліть і перевірте відтворення, потім відкрийте відео зі збереженим SRT.
+
+**IINA** · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html#iina)
+
+Скористайтеся меню OpenCC. Після надсилання перевірте субтитри. Знову відкрийте відео, щоб відновити доріжку, або експортуйте окремий SRT.
+
+## Налаштування OpenCC
+
+Натисніть шестірню праворуч угорі. У заголовку налаштувань відображається OpenCC 1.1.0.
+
+- Виберіть мову інтерфейсу або використовуйте мову основної програми чи системи. Вигляд відповідає налаштуванням системи.
+- Виберіть Автоматично, Hugging Face або ModelScope. Кожна папка моделей зберігає власне джерело. Для нової папки діє Автоматично.
+- Виберіть папку моделей і знову відкрийте OpenCC. Наявні файли залишаться на місці. Для порожньої папки може знадобитися повторно завантажити моделі та медіаінструменти.
+- Виберіть початкову папку для збереження нового файлу субтитрів. Зміна діє відразу. Типову папку можна відновити.
+
+У налаштуваннях можна змінити папку для завантаження аудіо й відео або відкрити її безпосередньо.
 
 ## Вирішення проблем
 
@@ -88,6 +141,39 @@ OpenCC — настільна програма для створення суб�
 Windows x64 підтримує CPU та NVIDIA CUDA. Apple Silicon використовує Metal. Таблиці містять доступні конфігурації моделей, вихідні рушії інференсу, вхідні дані, час і команди для відтворення вимірювань. [Моделі й вимірювання](../benchmarks.md)
 
 Ваги моделі можуть завантажуватися під час першого використання.
+
+| Моделі й продуктивність · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| --- | :---: | :---: | :---: |
+| Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
+| Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
+| Orukeet | ✓ | ✓ | ✓ |
+| Whisper large-v3 | ✓ | ✓ | ✓ |
+| Whisper large-v3-turbo | ✓ | ✓ | ✓ |
+| Canary 1B v2 | ✓ | ✓ | ✓ |
+| Cohere general | ✓ | ✓ | ✓ |
+| Cohere Arabic | ✓ | ✓ | ✓ |
+| SenseVoice-Small | ✓ | — | — |
+| GigaAM v3 | ✓ | ✓ | ✓ |
+| Fun-ASR-Nano | ✓ | — | — |
+| Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Index-Translate 2B | ✓ | ✓ | ✓ |
+| Index-Translate 9B | ✓ | ✓ | ✓ |
+| HY-MT2 1.8B | ✓ | ✓ | ✓ |
+| HY-MT2 7B | ✓ | ✓ | ✓ |
+| TranslateGemma 4B | — | ✓ | ✓ |
+| TranslateGemma 12B | — | ✓ | ✓ |
+
+| Windows | macOS |
+| --- | --- |
+| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+
+Щоб перевірити опубліковані показники без завантаження моделей, виконайте ці команди з кореня репозиторію.
+
+~~~sh
+python benchmarks/verify_metrics.py
+python benchmarks/mt-source/replay_windows.py --check-fixtures
+python benchmarks/mt-source/replay_metal.py --check-fixtures
+~~~
 
 ## Збирання інтерфейсу
 
@@ -110,7 +196,7 @@ node build/current.mjs --component windows-ui --execute
 node build/current.mjs --component macos-ui --execute
 ```
 
-[BUILD.md](../../BUILD.md) · [SDK](../../engines/) · [Українська](../releases/v1.0.0/uk.md)
+[BUILD.md](../../BUILD.md) · [SDK](../../engines/)
 
 ## Вихідний код і ліцензії
 
