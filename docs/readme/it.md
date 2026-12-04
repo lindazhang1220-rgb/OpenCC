@@ -4,6 +4,23 @@
 
 OpenCC è un’app desktop che crea sottotitoli con codici temporali. Puoi aprirla direttamente o da un editor o lettore compatibile. Dopo aver scaricato i modelli, i file locali vengono elaborati sul dispositivo.
 
+## Accelerazione su CPU in Windows
+
+Sullo stesso Intel Core i7-14700KF, OpenCC ha ridotto l’RTF dell’inferenza nativa dal 47,20% al 70,83% in dieci configurazioni di riconoscimento ottimizzate rispetto ai motori originali. Nella traduzione su CPU l’RTF è sceso del 22,89% per HY-MT2 1.8B e del 21,87% per Index-Translate 2B.
+
+| Modello | Backend | Motore originale | RTF originale | RTF OpenCC | Miglioramento RTF |
+| --- | --- | --- | ---: | ---: | ---: |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+
+A parità di input, un RTF più basso indica un’inferenza più veloce. Il caricamento del modello si misura separatamente. [Benchmark completi e metodo di misurazione](../benchmarks.md)
+
 <table>
   <tbody>
     <tr>
@@ -20,27 +37,6 @@ OpenCC è un’app desktop che crea sottotitoli con codici temporali. Puoi aprir
     </tr>
   </tbody>
 </table>
-
-## Accelerazione su CPU in Windows
-
-Sullo stesso Intel Core i7-14700KF, OpenCC ha ridotto l’RTF dell’inferenza nativa dal 47,20% al 70,83% in dieci configurazioni di riconoscimento ottimizzate rispetto ai motori originali. Nella traduzione su CPU l’RTF è sceso del 22,89% per HY-MT2 1.8B e del 21,87% per Index-Translate 2B.
-
-| Modello | Backend | Motore originale | RTF originale | RTF OpenCC | Miglioramento RTF |
-| --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
-
-A parità di input, un RTF più basso indica un’inferenza più veloce. Il caricamento del modello si misura separatamente. [Benchmark completi e metodo di misurazione](../benchmarks.md)
 
 ## Download
 
@@ -78,7 +74,7 @@ Nell’anteprima scegli Receiving window sopra l’elenco, quindi Send to host. 
 - **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
 - **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
 
-[Manuale utente · HTML · 21](../OpenCC-1.1.0-User-Manual-GitHub-Pages.zip?raw=1)
+[Manuale utente · HTML · 21](../user-manual/it/index.html)
 
 ## Risoluzione dei problemi
 

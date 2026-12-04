@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCC 1.1.0 使用手冊 · macOS 26 · Apple Silicon</title>
+<link rel="stylesheet" href="../assets/manual.css">
+<link rel="alternate" hreflang="en" href="../macos.html">
+<link rel="alternate" hreflang="ar" href="../ar/macos.html">
+<link rel="alternate" hreflang="de" href="../de/macos.html">
+<link rel="alternate" hreflang="es" href="../es/macos.html">
+<link rel="alternate" hreflang="fr" href="../fr/macos.html">
+<link rel="alternate" hreflang="hi" href="../hi/macos.html">
+<link rel="alternate" hreflang="id" href="../id/macos.html">
+<link rel="alternate" hreflang="it" href="../it/macos.html">
+<link rel="alternate" hreflang="ja" href="../ja/macos.html">
+<link rel="alternate" hreflang="ko" href="../ko/macos.html">
+<link rel="alternate" hreflang="nl" href="../nl/macos.html">
+<link rel="alternate" hreflang="pl" href="../pl/macos.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/macos.html">
+<link rel="alternate" hreflang="ru" href="../ru/macos.html">
+<link rel="alternate" hreflang="sv" href="../sv/macos.html">
+<link rel="alternate" hreflang="th" href="../th/macos.html">
+<link rel="alternate" hreflang="tr" href="../tr/macos.html">
+<link rel="alternate" hreflang="uk" href="../uk/macos.html">
+<link rel="alternate" hreflang="vi" href="../vi/macos.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh-CN/macos.html">
+<link rel="alternate" hreflang="zh-TW" href="macos.html">
+<link rel="alternate" hreflang="x-default" href="../macos.html">
+</head>
+<body>
+<a class="skip" href="#install">安裝</a>
+<header><div class="wrap"><h1>OpenCC 1.1.0 使用手冊 · macOS 26 · Apple Silicon</h1><p>由音訊或影片產生有時間碼的字幕，預覽後送至編輯器或播放器。</p>
+<nav class="platform-nav"><a href="index.html">OpenCC</a><ul><li><a href="windows.html">Windows x64</a></li><li><a href="macos.html" aria-current="page">macOS 26 · Apple Silicon</a></li></ul></nav>
+<details open><summary>繁體中文</summary><nav><ul class="languages"><li><a href="../macos.html" lang="en" hreflang="en" dir="auto">English</a></li><li><a href="../ar/macos.html" lang="ar" hreflang="ar" dir="auto">العربية</a></li><li><a href="../de/macos.html" lang="de" hreflang="de" dir="auto">Deutsch</a></li><li><a href="../es/macos.html" lang="es" hreflang="es" dir="auto">Español</a></li><li><a href="../fr/macos.html" lang="fr" hreflang="fr" dir="auto">Français</a></li><li><a href="../hi/macos.html" lang="hi" hreflang="hi" dir="auto">हिन्दी</a></li><li><a href="../id/macos.html" lang="id" hreflang="id" dir="auto">Bahasa Indonesia</a></li><li><a href="../it/macos.html" lang="it" hreflang="it" dir="auto">Italiano</a></li><li><a href="../ja/macos.html" lang="ja" hreflang="ja" dir="auto">日本語</a></li><li><a href="../ko/macos.html" lang="ko" hreflang="ko" dir="auto">한국어</a></li><li><a href="../nl/macos.html" lang="nl" hreflang="nl" dir="auto">Nederlands</a></li><li><a href="../pl/macos.html" lang="pl" hreflang="pl" dir="auto">Polski</a></li><li><a href="../pt-BR/macos.html" lang="pt-BR" hreflang="pt-BR" dir="auto">Português (Brasil)</a></li><li><a href="../ru/macos.html" lang="ru" hreflang="ru" dir="auto">Русский</a></li><li><a href="../sv/macos.html" lang="sv" hreflang="sv" dir="auto">Svenska</a></li><li><a href="../th/macos.html" lang="th" hreflang="th" dir="auto">ไทย</a></li><li><a href="../tr/macos.html" lang="tr" hreflang="tr" dir="auto">Türkçe</a></li><li><a href="../uk/macos.html" lang="uk" hreflang="uk" dir="auto">Українська</a></li><li><a href="../vi/macos.html" lang="vi" hreflang="vi" dir="auto">Tiếng Việt</a></li><li><a href="../zh-CN/macos.html" lang="zh-CN" hreflang="zh-CN" dir="auto">简体中文</a></li><li><a href="macos.html" lang="zh-TW" hreflang="zh-TW" dir="auto" aria-current="page">繁體中文</a></li></ul></nav></details>
+</div></header>
+<div class="wrap layout">
+<aside><nav><ul><li><a href="#install">安裝</a></li><li><a href="#settings">OpenCC 設定</a></li><li><a href="#create">產生字幕</a></li><li><a href="#send">傳送與儲存</a></li><li><a href="#hosts">在宿主中使用</a></li><li><a href="#help">疑難排解</a></li></ul></nav></aside>
+<main><section id="install"><h2>安裝</h2><ol><li>在使用 macOS 26 的 Apple 晶片 Mac 上開啟 arm64 DMG，再開啟 OpenCC Setup。安裝後從「應用程式」開啟 OpenCC。</li><li>安裝程式會偵測已安裝的相容應用程式。依提示儲存工作並關閉相關應用程式。之後新增應用程式時，請使用 Scan for hosts。</li></ol><figure><a href="../assets/setup-macos.png"><img src="../assets/setup-macos.png" width="387" height="315" loading="lazy" alt="OpenCC Setup · macOS 26 · Apple Silicon"></a><figcaption>OpenCC Setup · macOS 26 · Apple Silicon</figcaption></figure><section class="note" id="open-anyway"><h3>Open Anyway</h3><p>先試著開啟 OpenCC Setup。如果 macOS 阻擋，按「完成」關閉提示。開啟蘋果選單 →「系統設定」→「隱私權與安全性」，向下捲動至「安全性」。在 OpenCC Setup 旁選擇「強制打開」，並再次確認。macOS 要求驗證時，在系統對話框輸入這台 Mac 的登入密碼，然後按「好」。若安裝後 OpenCC 同樣被阻擋，請針對 OpenCC 重複步驟。找不到按鈕時，請重新嘗試開啟對應的應用程式。</p><figure><a href="../assets/open-anyway-apple.png"><img src="../assets/open-anyway-apple.png" width="1430" height="1226" loading="lazy" alt="Apple · System Settings → Privacy &amp; Security → Open Anyway"></a><figcaption>Apple · System Settings → Privacy &amp; Security → Open Anyway</figcaption></figure><p><a href="https://support.apple.com/en-us/102445">Apple Support · Safely open apps on your Mac</a></p></section></section>
+<section id="settings"><h2>OpenCC 設定</h2><p>點選右上角齒輪。設定標題下方會顯示 OpenCC 1.1.0。</p><ul><li>選擇介面語言，或跟隨宿主應用程式或系統。外觀跟隨系統。</li><li>下載來源可選自動、Hugging Face 或 ModelScope。各模型資料夾分別記錄下載來源，新資料夾預設為自動。</li><li>選擇模型存放資料夾後重新開啟 OpenCC。既有檔案留在原處。空資料夾可能需要重新下載模型與媒體工具。</li><li>字幕預設儲存資料夾會立即用於「另存為新字幕檔案」視窗。可恢復預設資料夾。</li></ul><figure><a href="../assets/settings-windows.png"><img src="../assets/settings-windows.png" width="842" height="682" loading="lazy" alt="The OpenCC 1.1.0 settings panel in English on Windows."></a><figcaption>The OpenCC 1.1.0 settings panel in English on Windows.</figcaption></figure></section>
+<section id="create"><h2>產生字幕</h2><p>準確度和速度採用 0 到 5 分的評分，介面會顯示到小數點後兩位，例如 4.52。</p><p>選本機影音或貼上支援的 URL，選來源語言、查看推薦模型與準確度和速度評分，再按 Generate。下載時會顯示資源名稱。資源齊備後可離線處理本機檔案。</p><figure><a href="../assets/model-selection-macos.png"><img src="../assets/model-selection-macos.png" width="885" height="823" loading="lazy" alt="選擇語言與模型"></a><figcaption>選擇語言與模型</figcaption></figure></section>
+<section id="send"><h2>傳送與儲存</h2><p>預覽字幕文字和時間碼，在清單上方選 Receiving window，再按 Send to host。從宿主啟動時預選原視窗。直接開啟時，宿主須開啟相同路徑的媒體，包括 URL 的下載原檔。也可用 Save as a new subtitle file 匯出 SRT，留待匯入或重開。 使用網址時，複製「輸入媒體」下顯示的下載檔案路徑，在宿主開啟同一檔案。</p><figure><a href="../assets/result-preview-macos.png"><img src="../assets/result-preview-macos.png" width="434" height="346" loading="lazy" alt="預覽文字與時間碼"></a><figcaption>預覽文字與時間碼</figcaption></figure></section>
+<section id="hosts"><h2>在宿主中使用</h2><ul><li><a href="#autosubs">AutoSubs 3.11.0</a></li><li><a href="#subtitle-edit">Subtitle Edit 5.4.0</a></li><li><a href="#buzz">Buzz 1.4.5</a></li><li><a href="#aegisub">Aegisub 3.5.1</a></li><li><a href="#vlc">VLC 3.0.24</a></li><li><a href="#iina">IINA 1.5.2</a></li></ul><section class="host" id="autosubs"><h3>AutoSubs 3.11.0</h3><p>載入媒體，按頂部 OpenCC；產生後送回原視窗並儲存。至歷史記錄重開字幕和媒體預覽。</p><figure><a href="../assets/autosubs-macos.png"><img src="../assets/autosubs-macos.png" width="442" height="393" loading="lazy" alt="AutoSubs 3.11.0"></a><figcaption>AutoSubs 3.11.0</figcaption></figure></section><section class="host" id="subtitle-edit"><h3>Subtitle Edit 5.4.0</h3><p>開啟影片，選頂部 OpenCC 命令。將結果送回原文件，另存 SRT 後重開。</p><figure><a href="../assets/subtitle-edit-macos.png"><img src="../assets/subtitle-edit-macos.png" width="637" height="512" loading="lazy" alt="Subtitle Edit · OpenCC"></a><figcaption>Subtitle Edit · OpenCC</figcaption></figure></section><section class="host" id="buzz"><h3>Buzz 1.4.5</h3><p>按工具列 OpenCC，視需要選本機檔案。傳送並儲存至 Buzz History，雙擊新項目重開或匯出 SRT。</p><figure><a href="../assets/buzz-toolbar-macos.png"><img src="../assets/buzz-toolbar-macos.png" width="421" height="36" loading="lazy" alt="Buzz 1.4.5"></a><figcaption>Buzz 1.4.5</figcaption></figure></section><section class="host" id="aegisub"><h3>Aegisub 3.5.1</h3><p>用 Video → Open Video 開啟影片，再從 OpenCC 選單啟動。送回目前文件，儲存並重開 ASS。</p><figure><a href="../assets/aegisub-macos.png"><img src="../assets/aegisub-macos.png" width="595" height="246" loading="lazy" alt="Aegisub 3.5.1"></a><figcaption>Aegisub 3.5.1</figcaption></figure></section><section class="host" id="vlc"><h3>VLC 3.0.24</h3><p>從 OpenCC 選單啟動，送出後播放核對字幕。重開後若未選取字幕，使用 Subtitle → Add Subtitle File 載入 SRT。</p><figure><a href="../assets/vlc-macos.png"><img src="../assets/vlc-macos.png" width="640" height="360" loading="lazy" alt="查看 VLC 字幕"></a><figcaption>查看 VLC 字幕</figcaption></figure></section><section class="host" id="iina"><h3>IINA 1.5.2</h3><p>從 OpenCC 選單啟動，傳送後查看畫面。重開同一影片以恢復字幕，需要通用檔案時另行匯出 SRT。</p><figure><a href="../assets/iina.png"><img src="../assets/iina.png" width="640" height="360" loading="lazy" alt="查看 IINA 字幕"></a><figcaption>查看 IINA 字幕</figcaption></figure></section></section>
+<section id="help"><h2>疑難排解</h2><p>若無接收視窗，檢查整合及媒體路徑。若要傳送到 Buzz，請開啟 Buzz 的歷史記錄視窗。仍無目標時可匯出 SRT。需傳至另一視窗時重新產生或使用已匯出的檔案。</p></section></main></div>
+<footer><div class="wrap">OpenCC · 1.1.0</div></footer>
+</body>
+</html>

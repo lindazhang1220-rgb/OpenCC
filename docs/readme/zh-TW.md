@@ -4,6 +4,23 @@
 
 OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開啟，也可從相容的編輯器或播放器啟動同一個應用程式。下載所需模型後，本機影音可離線轉錄。
 
+## Windows CPU 加速
+
+**OpenCC 在 Windows CPU 上取得離線辨識效能突破。同一台 i7-14700KF 上，Qwen3-ASR 1.7B 的原生推論速度達到 audio.cpp 的 3.43 倍。** 在基準報告的 12 項語音辨識同機比較中，OpenCC 全部領先。僅用 CPU 就有 7 款模型的推論耗時減少超過 60%。字幕翻譯中，Index-Translate 9B 比 llama.cpp 少用 44.10% 的推論時間。
+
+| 模型 | 後端 | 原始引擎 | 原始 RTF | OpenCC RTF | RTF 改善 |
+| --- | --- | --- | ---: | ---: | ---: |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+
+相同輸入下，RTF 越低，推論越快。模型載入另外計時。 [完整基準測試與測量方法](../benchmarks.md)
+
 <table>
   <tbody>
     <tr>
@@ -20,27 +37,6 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
     </tr>
   </tbody>
 </table>
-
-## Windows CPU 加速
-
-在同一台 Intel Core i7-14700KF 上，10 條經最佳化的語音辨識路徑相較各自的原始引擎，原生推論 RTF 降低了 47.20%–70.83%。HY-MT2 1.8B 和 Index-Translate 2B 的 CPU 翻譯 RTF 分別降低 22.89% 和 21.87%。
-
-| 模型 | 後端 | 原始引擎 | 原始 RTF | OpenCC RTF | RTF 改善 |
-| --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
-
-相同輸入下，RTF 越低，推論越快。模型載入另外計時。 [完整基準測試與測量方法](../benchmarks.md)
 
 ## 下載與相容性
 
@@ -78,7 +74,7 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 - **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
 - **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
 
-[使用手冊 · HTML · 21](../OpenCC-1.1.0-User-Manual-GitHub-Pages.zip?raw=1)
+[使用手冊 · HTML · 21](../user-manual/zh-TW/index.html)
 
 ## 疑難排解
 

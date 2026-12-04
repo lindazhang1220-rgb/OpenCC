@@ -4,6 +4,23 @@
 
 OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğrudan veya uyumlu bir düzenleyici ya da oynatıcıdan açabilirsiniz. Modeller indirildikten sonra yerel dosyalar cihazınızda işlenir.
 
+## Windows’ta CPU hızlandırması
+
+Aynı Intel Core i7-14700KF üzerinde OpenCC, on optimize edilmiş konuşma tanıma yapılandırmasında yerel çıkarım RTF’sini özgün motorlara göre %47,20–70,83 düşürdü. CPU ile çeviride RTF, HY-MT2 1.8B için %22,89, Index-Translate 2B için %21,87 düştü.
+
+| Model | Arka uç | Özgün motor | Özgün RTF | OpenCC RTF | RTF iyileşmesi |
+| --- | --- | --- | ---: | ---: | ---: |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+
+Aynı girdi için düşük RTF, çıkarımın daha hızlı olduğunu gösterir. Model yükleme süresi ayrı ölçülür. [Tüm performans sonuçları ve ölçüm yöntemi](../benchmarks.md)
+
 <table>
   <tbody>
     <tr>
@@ -20,27 +37,6 @@ OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğru
     </tr>
   </tbody>
 </table>
-
-## Windows’ta CPU hızlandırması
-
-Aynı Intel Core i7-14700KF üzerinde OpenCC, on optimize edilmiş konuşma tanıma yapılandırmasında yerel çıkarım RTF’sini özgün motorlara göre %47,20–70,83 düşürdü. CPU ile çeviride RTF, HY-MT2 1.8B için %22,89, Index-Translate 2B için %21,87 düştü.
-
-| Model | Arka uç | Özgün motor | Özgün RTF | OpenCC RTF | RTF iyileşmesi |
-| --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
-
-Aynı girdi için düşük RTF, çıkarımın daha hızlı olduğunu gösterir. Model yükleme süresi ayrı ölçülür. [Tüm performans sonuçları ve ölçüm yöntemi](../benchmarks.md)
 
 ## İndirmeler
 
@@ -78,7 +74,7 @@ Listenin üstündeki Receiving window ile hedefi seçip Send to host’a tıklay
 - **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
 - **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
 
-[Kullanım kılavuzu · HTML · 21](../OpenCC-1.1.0-User-Manual-GitHub-Pages.zip?raw=1)
+[Kullanım kılavuzu · HTML · 21](../user-manual/tr/index.html)
 
 ## Sorun giderme
 

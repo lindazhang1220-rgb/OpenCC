@@ -4,6 +4,23 @@
 
 OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打开，也可以从已接入的编辑器或播放器打开同一个应用。下载所需模型后，本地音视频可离线转写。
 
+## Windows CPU 加速
+
+**OpenCC 在 Windows CPU 上取得离线识别性能突破。同一台 i7-14700KF 上，Qwen3-ASR 1.7B 的原生推理速度达到 audio.cpp 的 3.43 倍。** 在基准报告的 12 项语音识别同机对比中，OpenCC 全部领先。仅用 CPU 就有 7 款模型的推理耗时减少超过 60%。字幕翻译中，Index-Translate 9B 比 llama.cpp 少用 44.10% 的推理时间。
+
+| 模型 | 后端 | 原始引擎 | 原 RTF | OpenCC RTF | RTF 改善 |
+| --- | --- | --- | ---: | ---: | ---: |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
+
+在同一输入下，RTF 越低，推理越快。模型加载单独计量。 [完整基准和测量方法](../benchmarks.md)
+
 <table>
   <tbody>
     <tr>
@@ -20,27 +37,6 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
     </tr>
   </tbody>
 </table>
-
-## Windows CPU 加速
-
-在同一台 Intel Core i7-14700KF 上，10 条优化后的语音识别路线相较各自原始引擎，原生推理 RTF 降低了 47.20%–70.83%。HY-MT2 1.8B 和 Index-Translate 2B 的 CPU 翻译 RTF 分别降低了 22.89% 和 21.87%。
-
-| 模型 | 后端 | 原始引擎 | 原 RTF | OpenCC RTF | RTF 改善 |
-| --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
-
-在同一输入下，RTF 越低，推理越快。模型加载单独计量。 [完整基准和测量方法](../benchmarks.md)
 
 ## 选择下载
 
@@ -59,7 +55,7 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 在运行 macOS 26 的 Apple 芯片 Mac 上，打开 arm64 DMG，再双击 OpenCC Setup。安装后，从「应用程序」打开 OpenCC。
 
-安装器会自动识别已安装的兼容宿主。按提示保存工作并退出相关宿主。之后新装宿主时，在 OpenCC 里点击 Scan for hosts 重新扫描。
+安装器会自动识别已安装的兼容宿主。按提示保存工作并退出相关宿主。之后新装宿主时，在 **设置 → 宿主接入 → 扫描已安装宿主** 查看状态。接入前先退出该宿主，再打开同一版本的 **OpenCC Setup**，沿用现有安装位置，点击 **Rescan** 后完成接入。OpenCC 的 **Send to host → Scan for hosts** 用于刷新当前媒体的接收窗口。
 
 **Open Anyway** · 先尝试打开 OpenCC Setup。如果 macOS 阻止打开，点「完成」关闭提示。打开左上角苹果菜单 →「系统设置」→「隐私与安全性」，向下滚到「安全性」。找到刚被拦截的 OpenCC Setup，点「仍要打开」，再在弹窗中确认一次。系统要求验证时，在 macOS 弹出的密码框输入你平时登录这台 Mac 的密码，然后点「好」。安装后第一次打开 OpenCC 如再次被拦，对 OpenCC 重复上述步骤。看不到按钮时，重新尝试打开对应应用后再回到设置。 [Apple Support](https://support.apple.com/en-us/102445)
 
@@ -78,7 +74,7 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 - **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
 - **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
 
-[用户手册 · HTML · 21](../OpenCC-1.1.0-User-Manual-GitHub-Pages.zip?raw=1)
+[用户手册 · HTML · 21](../user-manual/zh-CN/index.html)
 
 ## 常见问题
 
