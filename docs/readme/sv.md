@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · **Svenska**
 
-**Snabbare lokal taligenkänning och undertextöversättning på en Windows-CPU.**
-
-OpenCC integrerar lokala modeller i AutoSubs, Subtitle Edit och Buzz. Du kan skapa och översätta undertexter på en Windows-dator utan separat grafikkort.
-
-OpenCC transkriberar media och översätter undertexter på din enhet. Förhandsgranska 20 undertexter per sida och hoppa direkt till en tidskod. Du kan skicka eller spara hela det valda undertextspåret från vilken sida som helst.
+OpenCC är ett skrivbordsprogram som skapar tidskodade undertexter. Öppna programmet direkt eller från en kompatibel redigerare eller spelare. När modellerna har hämtats behandlas lokala filer på din enhet.
 
 ## CPU-acceleration i Windows
 
@@ -14,49 +10,75 @@ På samma Intel Core i7-14700KF sänkte OpenCC RTF för nativ inferens med 47,20
 
 | Modell | Backend | Ursprunglig motor | Ursprunglig RTF | OpenCC RTF | RTF-förbättring |
 | --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
 
 För samma indata innebär ett lägre RTF snabbare inferens. Tiden för att läsa in modellen mäts separat. [Alla resultat och mätmetoden](../benchmarks.md)
 
+<table>
+  <tbody>
+    <tr>
+      <td align="center" width="116"><a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="44" height="44" alt=""><br>AutoSubs</a></td>
+      <td align="center" width="116"><a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="44" height="44" alt=""><br>Subtitle&nbsp;Edit</a></td>
+      <td align="center" width="116"><a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="44" height="44" alt=""><br>Buzz</a></td>
+      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
+    </tr>
+    <tr>
+      <td align="center" width="116"><a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="44" height="44" alt=""><br>VLC</a></td>
+      <td align="center" width="116"><a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="44" height="44" alt=""><br>PotPlayer</a></td>
+      <td align="center" width="116"><a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="44" height="44" alt=""><br>IINA</a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
 ## Nedladdningar
 
-Installera först värdprogrammet från dess utgivare. Ladda sedan ned installationsprogrammet för OpenCC för att lägga till tillägget. Det innehåller enbart OpenCC-komponenter.
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · Installera först den officiella Buzz-appen och konfigurera sedan den lokala OpenCC-anslutningen.
+## Installation
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[Hämta versionen](https://github.com/lindazhang1220-rgb/OpenCC/releases) · Installationsfilernas SHA-256-kontrollsummor finns på versionssidan.
+Kör EXE-filen på Windows x64. Öppna sedan OpenCC från Start-menyn eller ett kompatibelt program.
 
-## Installation och användning
+### macOS 26 · Apple Silicon
 
-1. Stäng värdprogrammet, öppna OpenCC-installationsprogrammet och följ anvisningarna.
-2. Välj media, kör bearbetningen och kontrollera förhandsgranskningen. I Subtitle Edit skickar du resultatet till den aktiva redigeraren för att kunna ångra eller spara separat. I AutoSubs skickar du tillbaka till ursprungsfönstret eller transkriptionshistoriken.
-3. För att ta bort tillägget återställer du värdprogrammet med OpenCC:s underhållsfunktion i Windows eller installationsprogrammet i macOS. Undertexter och modellcache sparas.
+Öppna arm64-DMG-filen på en Mac med Apple-chip och macOS 26, och öppna sedan OpenCC Setup. Efter installationen finns OpenCC i Program.
 
-I Buzz 1.4.5 öppnar du OpenCC från verktygsfältet och sparar resultatet i Buzz-historiken. Buzz 1.4.3–1.4.4 använder en lokal anslutning. [Buzz](../../integrations/buzz-local/)
+Installationsprogrammet hittar installerade appar. Spara arbetet och stäng de appar som anges. Använd Scan for hosts för appar du installerar senare.
 
-## Skärmbilder
+**Open Anyway** · Försök att öppna appen. Stäng varningen med Klar om macOS blockerar den. Öppna Apple-menyn → Systeminställningar → Integritet och säkerhet och rulla till Säkerhet. Klicka på Öppna ändå för OpenCC Setup eller OpenCC och bekräfta. Ange inloggningslösenordet för din Mac i systemdialogrutan om du uppmanas och klicka på OK. Om knappen saknas, försök öppna appen igen. [Apple Support](https://support.apple.com/en-us/102445)
 
-![Inställningar för igenkänning och översättning](../screenshots/opencc-model-selection.png)
+## Skapa undertexter
 
-![Förhandsvisning av undertexter](../screenshots/opencc-subtitle-preview.png)
+Välj en lokal fil eller klistra in en URL som stöds. Kontrollera talets språk, rekommenderad modell och stjärnorna för kvalitet och hastighet. Välj Generate. Under hämtningen visas resursnamnet. Lokala filer kan sedan bearbetas utan internet.
+
+## Skicka och spara
+
+Välj Receiving window ovanför listan och klicka på Send to host. Startar du från ett värdprogram är ursprungsfönstret förvalt. Annars behöver mottagaren öppna exakt samma sökväg, även för en fil hämtad från en URL. Spara en separat SRT med Save as a new subtitle file. När du använder en URL kopierar du sökvägen till den hämtade filen under indatamedier och öppnar den filen i värdprogrammet.
+
+![OpenCC 1.1.0 · Förhandsvisning med tidskoder](../screenshots/opencc-1.1.0-result-preview.png)
+
+## Arbeta i andra program
+
+- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
+- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+
+[Användarhandbok · HTML · 21](../user-manual/sv/index.html)
+
+## Felsökning
+
+Saknas ett fönster, kontrollera kopplingen och sökvägen. Öppna historikfönstret i Buzz för att skicka dit. Exportera annars SRT eller generera ett nytt resultat för nästa fönster.
 
 ## Modeller och prestanda
 

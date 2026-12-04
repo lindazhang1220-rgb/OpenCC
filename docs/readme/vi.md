@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · **Tiếng Việt** · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**Tăng tốc nhận dạng giọng nói và dịch phụ đề cục bộ bằng CPU trên Windows.**
-
-OpenCC tích hợp mô hình cục bộ vào AutoSubs, Subtitle Edit và Buzz. Bạn có thể tạo và dịch phụ đề trên máy Windows không có GPU rời.
-
-OpenCC chép lời từ tệp đa phương tiện và dịch phụ đề ngay trên thiết bị. Bản xem trước hiển thị 20 mục phụ đề mỗi trang và cho phép chuyển thẳng đến một mã thời gian. Từ trang bất kỳ, bạn có thể gửi hoặc lưu toàn bộ rãnh phụ đề đã chọn.
+OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn có thể mở trực tiếp hoặc từ trình chỉnh sửa hay trình phát tương thích. Sau khi tải mô hình, các tệp cục bộ được xử lý trên thiết bị.
 
 ## Tăng tốc bằng CPU trên Windows
 
@@ -14,49 +10,75 @@ Trên cùng Intel Core i7-14700KF, OpenCC giảm RTF suy luận gốc từ 47,20
 
 | Mô hình | Backend | Bộ máy gốc | RTF gốc | RTF OpenCC | Mức cải thiện RTF |
 | --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
 
 Với cùng dữ liệu đầu vào, RTF thấp hơn nghĩa là suy luận nhanh hơn. Thời gian nạp mô hình được đo riêng. [Kết quả đầy đủ và phương pháp đo](../benchmarks.md)
 
+<table>
+  <tbody>
+    <tr>
+      <td align="center" width="116"><a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="44" height="44" alt=""><br>AutoSubs</a></td>
+      <td align="center" width="116"><a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="44" height="44" alt=""><br>Subtitle&nbsp;Edit</a></td>
+      <td align="center" width="116"><a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="44" height="44" alt=""><br>Buzz</a></td>
+      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
+    </tr>
+    <tr>
+      <td align="center" width="116"><a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="44" height="44" alt=""><br>VLC</a></td>
+      <td align="center" width="116"><a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="44" height="44" alt=""><br>PotPlayer</a></td>
+      <td align="center" width="116"><a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="44" height="44" alt=""><br>IINA</a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
 ## Tải xuống
 
-Hãy cài ứng dụng chủ từ nhà phát hành trước. Sau đó tải trình cài đặt OpenCC để thêm plugin. Trình cài đặt chỉ chứa các thành phần của OpenCC.
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · Hãy cài ứng dụng Buzz chính thức trước, rồi thiết lập kết nối OpenCC cục bộ.
+## Cài đặt
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[Bản phát hành để tải xuống](https://github.com/lindazhang1220-rgb/OpenCC/releases) · Giá trị kiểm tra SHA-256 của bộ cài nằm trên trang phát hành.
+Chạy EXE trên Windows x64. Sau khi cài đặt, mở OpenCC từ menu Start hoặc từ ứng dụng tương thích.
 
-## Cài đặt và sử dụng
+### macOS 26 · Apple Silicon
 
-1. Thoát ứng dụng chủ, mở trình cài đặt OpenCC rồi làm theo hướng dẫn.
-2. Chọn tệp, bắt đầu xử lý rồi xem trước kết quả. Trong Subtitle Edit, gửi kết quả đến trình chỉnh sửa đang mở để có thể hoàn tác hoặc lưu thành tệp riêng. Trong AutoSubs, gửi về cửa sổ ban đầu hoặc lịch sử chép lời.
-3. Để gỡ phần bổ trợ, khôi phục ứng dụng chủ bằng công cụ bảo trì OpenCC trên Windows hoặc trình cài đặt trên macOS. Phụ đề và bộ nhớ đệm mô hình được giữ lại.
+Trên Mac dùng chip Apple và macOS 26, mở DMG arm64 rồi mở OpenCC Setup. Sau khi cài đặt, mở OpenCC từ Applications.
 
-Trong Buzz 1.4.5, hãy mở OpenCC từ thanh công cụ rồi lưu kết quả vào lịch sử Buzz. Buzz 1.4.3–1.4.4 dùng kết nối cục bộ. [Buzz](../../integrations/buzz-local/)
+Trình cài đặt tự phát hiện ứng dụng đã cài. Lưu công việc và đóng ứng dụng khi được nhắc. Nếu cài thêm ứng dụng sau này, chọn Scan for hosts.
 
-## Ảnh chụp màn hình
+**Open Anyway** · Trước hết, thử mở ứng dụng. Nếu macOS chặn, bấm Done để đóng cảnh báo. Mở menu Apple → System Settings → Privacy & Security và cuộn xuống Security. Bấm Open Anyway cạnh OpenCC Setup hoặc OpenCC, rồi xác nhận. Nếu hệ thống yêu cầu, nhập mật khẩu đăng nhập Mac trong hộp thoại macOS và bấm OK. Nếu nút không xuất hiện, hãy thử mở lại ứng dụng. [Apple Support](https://support.apple.com/en-us/102445)
 
-![Cài đặt nhận dạng và dịch](../screenshots/opencc-model-selection.png)
+## Tạo phụ đề
 
-![Xem trước phụ đề](../screenshots/opencc-subtitle-preview.png)
+Chọn tệp cục bộ hay dán URL được hỗ trợ. Kiểm tra ngôn ngữ nói, mô hình đề xuất và sao chất lượng, tốc độ rồi bấm Generate. Tiến trình hiển thị tài nguyên đang tải. Khi đủ tài nguyên, tệp cục bộ có thể xử lý ngoại tuyến.
+
+## Gửi và lưu
+
+Chọn Receiving window phía trên danh sách, rồi bấm Send to host. Nếu mở từ ứng dụng, cửa sổ gốc được chọn trước. Nếu mở trực tiếp, ứng dụng đích phải mở đúng đường dẫn tệp, kể cả bản gốc tải từ URL. Dùng Save as a new subtitle file để lưu SRT riêng. Khi dùng URL, hãy sao chép đường dẫn của tệp đã tải trong mục phương tiện đầu vào và mở chính tệp đó trong ứng dụng nhận.
+
+![OpenCC 1.1.0 · Xem trước nội dung và thời gian](../screenshots/opencc-1.1.0-result-preview.png)
+
+## Dùng trong ứng dụng khác
+
+- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
+- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+
+[Hướng dẫn sử dụng · HTML · 21](../user-manual/vi/index.html)
+
+## Khắc phục sự cố
+
+Nếu thiếu cửa sổ, kiểm tra kết nối và đường dẫn. Để gửi tới Buzz, hãy mở cửa sổ lịch sử của Buzz. Có thể xuất SRT hoặc tạo kết quả mới cho cửa sổ khác.
 
 ## Mô hình và hiệu năng
 

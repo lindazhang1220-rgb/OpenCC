@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · **العربية** · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**تعرّف محلي على الكلام وترجمة محلية للترجمة النصية بتسريع على المعالج المركزي في Windows.**
-
-يضيف OpenCC نماذج محلية إلى AutoSubs وSubtitle Edit وBuzz. يمكنك إنشاء الترجمات النصية وترجمتها على حاسوب Windows من دون بطاقة رسومات منفصلة.
-
-ينسخ OpenCC الكلام من ملفات الوسائط ويترجم الترجمة النصية على جهازك. تعرض المعاينة 20 عنصرًا في كل صفحة ويمكن الانتقال مباشرة إلى رمز زمني. يمكنك إرسال مسار الترجمة المحدد كاملًا أو حفظه من أي صفحة.
+OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية مؤقتة. يمكنك تشغيله مباشرة أو من تطبيق تحرير أو تشغيل متوافق. تُعالج الملفات المحلية على جهازك بعد تنزيل النماذج المطلوبة.
 
 ## تسريع الاستدلال على معالج Windows
 
@@ -14,49 +10,75 @@
 
 | النموذج | الواجهة الخلفية | المحرك الأصلي | RTF الأصلي | RTF في OpenCC | تحسّن RTF |
 | --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
 
 عند استخدام المدخل نفسه، تعني القيمة الأقل لمعامل RTF استدلالًا أسرع. يُقاس وقت تحميل النموذج بشكل منفصل. [النتائج الكاملة وطريقة القياس](../benchmarks.md)
 
+<table>
+  <tbody>
+    <tr>
+      <td align="center" width="116"><a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="44" height="44" alt=""><br>AutoSubs</a></td>
+      <td align="center" width="116"><a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="44" height="44" alt=""><br>Subtitle&nbsp;Edit</a></td>
+      <td align="center" width="116"><a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="44" height="44" alt=""><br>Buzz</a></td>
+      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
+    </tr>
+    <tr>
+      <td align="center" width="116"><a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="44" height="44" alt=""><br>VLC</a></td>
+      <td align="center" width="116"><a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="44" height="44" alt=""><br>PotPlayer</a></td>
+      <td align="center" width="116"><a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="44" height="44" alt=""><br>IINA</a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
 ## التنزيلات
 
-ثبّت التطبيق المضيف من ناشره أولًا، ثم نزّل مثبّت OpenCC لإضافة المكوّن الإضافي. يحتوي المثبّت على مكوّنات OpenCC فقط.
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · ثبّت تطبيق Buzz الأصلي أولًا، ثم استخدم اتصال OpenCC المحلي.
+## التثبيت
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[تنزيلات الإصدار](https://github.com/lindazhang1220-rgb/OpenCC/releases) · تجد قيم التحقق SHA-256 للمثبّتات في صفحة الإصدار.
+شغّل ملف EXE على Windows x64. بعد التثبيت افتح OpenCC من قائمة Start أو من التطبيق المتوافق.
 
-## التثبيت والاستخدام
+### macOS 26 · Apple Silicon
 
-1. أغلق التطبيق المضيف، ثم افتح مُثبّت OpenCC واتبع خطوات الإعداد.
-2. اختر ملف الوسائط وابدأ المعالجة وراجع المعاينة. في Subtitle Edit، أرسل النتيجة إلى المحرر الحالي، ويمكنك التراجع أو حفظ نسخة. في AutoSubs، أعد النتيجة إلى النافذة الأصلية أو السجل.
-3. لإزالة الإضافة، أعد التطبيق المضيف إلى حالته السابقة باستخدام أداة صيانة OpenCC على Windows أو برنامج التثبيت على macOS. تُحفظ الترجمات النصية والنماذج المخزنة مؤقتًا.
+على Mac بشريحة Apple يعمل بنظام macOS 26، افتح ملف arm64 DMG ثم OpenCC Setup. بعد التثبيت افتح OpenCC من Applications.
 
-في Buzz 1.4.5، افتح OpenCC من شريط الأدوات واحفظ النتيجة في سجل Buzz. يستخدم Buzz 1.4.3–1.4.4 اتصالًا محليًا. [Buzz](../../integrations/buzz-local/)
+يكتشف Setup التطبيقات المثبّتة. احفظ عملك وأغلق التطبيقات عندما يُطلب منك ذلك. إذا أضفت تطبيقًا لاحقًا، استخدم Scan for hosts.‏
 
-## لقطات الشاشة
+**Open Anyway** · جرّب فتح التطبيق مرة واحدة، ثم اختر Done إذا منعه macOS. افتح قائمة Apple ← System Settings ← Privacy & Security، وانتقل إلى Security. اضغط Open Anyway بجوار OpenCC Setup أو OpenCC ثم أكّد. إذا طلب النظام المصادقة، أدخل كلمة مرور تسجيل الدخول إلى Mac في نافذة macOS، ثم اضغط OK. إذا اختفى الزر، جرّب فتح التطبيق مرة أخرى. [Apple Support](https://support.apple.com/en-us/102445)
 
-![إعدادات التعرّف والترجمة](../screenshots/opencc-model-selection.png)
+## إنشاء الترجمة النصية
 
-![معاينة الترجمة النصية](../screenshots/opencc-subtitle-preview.png)
+اختر ملفاً محلياً أو ألصق رابطاً مدعوماً. تحقق من لغة الكلام والنموذج المقترح ونجوم الجودة والسرعة، ثم انقر Generate. تظهر أسماء الموارد الجاري تنزيلها. بعد تجهيز الموارد يمكنك معالجة الملفات المحلية دون اتصال.
+
+## الإرسال والحفظ
+
+اختر Receiving window أعلى قائمة الترجمة ثم Send to host. تُحدّد نافذة المصدر مسبقاً عند الفتح منها. وإلا افتح في التطبيق المستقبِل الملف نفسه بالمسار نفسه، بما في ذلك ملف الرابط الذي نزّله OpenCC. لحفظ SRT مستقل استخدم Save as a new subtitle file. عند استخدام رابط، انسخ مسار الملف الذي تم تنزيله من قسم الوسائط المدخلة وافتح الملف نفسه في التطبيق المضيف.
+
+![OpenCC 1.1.0 · معاينة النص وتوقيتاته](../screenshots/opencc-1.1.0-result-preview.png)
+
+## الاستخدام في تطبيق آخر
+
+- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
+- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+
+[دليل المستخدم · HTML · 21](../user-manual/ar/index.html)
+
+## حل المشكلات
+
+إذا غابت النافذة فتحقق من التكامل والمسار. للإرسال إلى Buzz، افتح نافذة السجل فيه. يمكنك أيضاً تصدير SRT أو إنشاء نتيجة جديدة لنافذة أخرى.
 
 ## النماذج والأداء
 

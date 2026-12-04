@@ -2,62 +2,83 @@
 
 [English](../../README.md) · **简体中文** · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**在 Windows 上用 CPU 加速本地语音识别和字幕翻译。**
-
-OpenCC 将本地模型接入 AutoSubs、Subtitle Edit 和 Buzz。你可以在没有独立显卡的 Windows 电脑上生成和翻译字幕。
+OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打开，也可以从已接入的编辑器或播放器打开同一个应用。下载所需模型后，本地音视频可离线转写。
 
 ## Windows CPU 加速
 
-在同一台 Intel Core i7-14700KF 上，10 条优化后的语音识别路线相较各自原始引擎，原生推理 RTF 降低了 47.20%–70.83%。HY-MT2 1.8B 和 Index-Translate 2B 的 CPU 翻译 RTF 分别降低了 22.89% 和 21.87%。
+**OpenCC 在 Windows CPU 上取得离线识别性能突破。同一台 i7-14700KF 上，Qwen3-ASR 1.7B 的原生推理速度达到 audio.cpp 的 3.43 倍。** 在基准报告的 12 项语音识别同机对比中，OpenCC 全部领先。仅用 CPU 就有 7 款模型的推理耗时减少超过 60%。字幕翻译中，Index-Translate 9B 比 llama.cpp 少用 44.10% 的推理时间。
 
 | 模型 | 后端 | 原始引擎 | 原 RTF | OpenCC RTF | RTF 改善 |
 | --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
 
 在同一输入下，RTF 越低，推理越快。模型加载单独计量。 [完整基准和测量方法](../benchmarks.md)
 
+<table>
+  <tbody>
+    <tr>
+      <td align="center" width="116"><a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="44" height="44" alt=""><br>AutoSubs</a></td>
+      <td align="center" width="116"><a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="44" height="44" alt=""><br>Subtitle&nbsp;Edit</a></td>
+      <td align="center" width="116"><a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="44" height="44" alt=""><br>Buzz</a></td>
+      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
+    </tr>
+    <tr>
+      <td align="center" width="116"><a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="44" height="44" alt=""><br>VLC</a></td>
+      <td align="center" width="116"><a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="44" height="44" alt=""><br>PotPlayer</a></td>
+      <td align="center" width="116"><a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="44" height="44" alt=""><br>IINA</a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
 ## 选择下载
 
-请先从宿主的发布方安装应用，再下载对应系统的 OpenCC 安装包添加插件。安装包只包含 OpenCC 组件。
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-在 Finder 打开 DMG，再打开挂载卷中的 `OpenCC.app`。
+## 安装
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3, 1.4.4, 1.4.5
+### Windows x64
 
-OpenCC 1.0.0 支持 Apple Silicon 上的 macOS 26。Metal 和桌面流程已在 macOS 26.6.2 上验证。 [查看 macOS 支持范围](../macos-requirements.md)
+在 Windows x64 上运行 EXE。安装后，从开始菜单或已接入宿主里的 OpenCC 命令打开应用。
 
-[发布下载](https://github.com/lindazhang1220-rgb/OpenCC/releases) · 安装包 SHA-256 见发布说明。
+### macOS 26 · Apple Silicon
 
-## 安装和使用
+在运行 macOS 26 的 Apple 芯片 Mac 上，打开 arm64 DMG，再双击 OpenCC Setup。安装后，从「应用程序」打开 OpenCC。
 
-1. 先正常退出正在使用的应用，再打开 OpenCC 安装包，按提示完成接入。
-2. 选择音视频与处理方式。翻译时设置目标语言，再提交任务并预览结果。
-3. 在 Subtitle Edit 中将字幕送回当前编辑窗口，可以撤销并另存。在 AutoSubs 中将结果写回原窗口或转录历史。
-4. 卸载或恢复宿主时，使用 Windows 的 OpenCC 维护入口或 macOS 的 OpenCC 安装器。卸载 OpenCC 时，已保存的历史和下载的模型仍保留在原数据位置。
+安装器会自动识别已安装的兼容宿主。按提示保存工作并退出相关宿主。之后新装宿主时，在 **设置 → 宿主接入 → 扫描已安装宿主** 查看状态。接入前先退出该宿主，再打开同一版本的 **OpenCC Setup**，沿用现有安装位置，点击 **Rescan** 后完成接入。OpenCC 的 **Send to host → Scan for hosts** 用于刷新当前媒体的接收窗口。
 
-Buzz 1.4.5 可从工具栏打开 OpenCC，并将结果保存到 Buzz 历史。Buzz 1.4.3–1.4.4 使用本机连接。 [Buzz](../../integrations/buzz-local/)
+**Open Anyway** · 先尝试打开 OpenCC Setup。如果 macOS 阻止打开，点「完成」关闭提示。打开左上角苹果菜单 →「系统设置」→「隐私与安全性」，向下滚到「安全性」。找到刚被拦截的 OpenCC Setup，点「仍要打开」，再在弹窗中确认一次。系统要求验证时，在 macOS 弹出的密码框输入你平时登录这台 Mac 的密码，然后点「好」。安装后第一次打开 OpenCC 如再次被拦，对 OpenCC 重复上述步骤。看不到按钮时，重新尝试打开对应应用后再回到设置。 [Apple Support](https://support.apple.com/en-us/102445)
 
-## 界面截图
+## 生成字幕
 
-![识别和翻译设置](../screenshots/opencc-model-selection.png)
+选择本地音视频或粘贴受支持的 URL。选择媒体中的语言，参考推荐模型及质量、速度星标，点击 Generate。首次下载会显示资源名；本地文件在资源齐备后可离线处理。结果预览显示文字和时码。
 
-![字幕预览](../screenshots/opencc-subtitle-preview.png)
+## 发送与保存
+
+在字幕列表上方选择 Receiving window，再点击 Send to host。从宿主打开时默认选发起窗口；同时有多个目标时核对应用和窗口标题。直接打开 OpenCC 时，目标应打开完全相同路径的媒体，包括 URL 下载的原件。也可用 Save as a new subtitle file 导出 SRT，再导入或放到视频旁以同名重开。 使用 URL 时，复制「输入媒体」下显示的下载文件路径，在宿主打开同一文件。
+
+![OpenCC 1.1.0 · 预览时码与文字](../screenshots/opencc-1.1.0-result-preview.png)
+
+## 使用宿主
+
+- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
+- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+
+[用户手册 · HTML · 21](../user-manual/zh-CN/index.html)
+
+## 常见问题
+
+找不到接收窗口时先核对安装和媒体路径。如要发给 Buzz，打开 Buzz 的历史窗口。仍找不到时，导出字幕并在支持该格式的宿主里打开。若已发送且还需发给其他窗口，请重新生成或使用已导出的文件。
 
 ## 模型与性能
 
