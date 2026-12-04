@@ -27,6 +27,36 @@ fn snapshot(value:&Value,intent:&Intent,document:&str,revision:&str,path:&Path)-
 impl SourceState {
  pub fn new(source:Option<Value>)->Self{Self(Mutex::new(Data{source,prepares:HashMap::new()}))}
  pub fn snapshot(&self)->Option<Value>{self.0.lock().ok().and_then(|s|s.source.clone())}
+
+ pub fn desktop_context() -> Value {
+  json!({"source":"Standalone", "sessionId":uuid::Uuid::new_v4().simple().to_string(), "media":null})
+ }
+
+ pub fn desktop_snapshot(&self) -> Option<Value> {
+  let source = self.snapshot().filter(|source| source["source"] == "Standalone")?;
+  Some(json!({"status":"ok", "payload":{
+   "sourceSessionId":source["sessionId"], "documentId":source["sessionId"],
+   "documentRevision":"standalone", "capabilities":{},
+   "visible":{"media":source["media"],"subtitles":[]}
+  }}))
+ }
+
+ pub fn bind_desktop_media(&self, path: &str) -> Result<(), String> {
+  let mut data = self.0.lock().map_err(|_| "Source context is unavailable")?;
+  if let Some(source) = data.source.as_mut().filter(|source| source["source"] == "Standalone") {
+   canonical(path)?;
+   source["media"] = json!({"mode":"file","filePath":path});
+  }
+  Ok(())
+ }
+
+ pub fn matches_desktop_media(&self, path: &str, session: Option<&str>) -> bool {
+  self.snapshot().is_some_and(|source| {
+   source.pointer("/media/filePath").and_then(Value::as_str) == Some(path)
+    && session.is_none_or(|id| source["sessionId"] == id)
+  })
+ }
+
  pub fn verify_digest(&self,observed:&Value,key:&str)->Result<(),String>{
   let data=self.0.lock().map_err(|_|"Source context is unavailable")?;
   if let Some(source)=&data.source{if source["source"]=="Subtitle Edit"{if let Some(expected)=source.pointer("/media/sha256").and_then(Value::as_str){

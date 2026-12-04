@@ -1,5 +1,6 @@
 #include "host_bridge.h"
 #include "pipe_channel.h"
+#include "desktop_receiver.h"
 #include <oleauto.h>
 #include <wrl/client.h>
 #include <new>
@@ -23,6 +24,7 @@ class HostBridge final : public IDispatch {
   volatile LONG references_=1;
   ICoreWebView2* core_; // WebView owns this object; no owning cycle.
   HMODULE module_; HANDLE child_=nullptr;OpenCCPipeChannel* channel_=nullptr;
+  OpenCCDesktopReceiver desktop_;
   HRESULT open(BSTR payload){
     if(!localOrigin(core_))return E_ACCESSDENIED;
     if(!payload)return E_INVALIDARG;
@@ -71,12 +73,22 @@ public:
   HRESULT STDMETHODCALLTYPE GetIDsOfNames(REFIID iid,LPOLESTR* names,UINT count,LCID,DISPID* ids) override{
     if(!IsEqualIID(iid,IID_NULL))return DISP_E_UNKNOWNINTERFACE;if(!names||!ids)return E_POINTER;
     if(count!=1)return DISP_E_UNKNOWNNAME;
-    if(!_wcsicmp(names[0],L"Open"))ids[0]=1;else if(!_wcsicmp(names[0],L"Poll"))ids[0]=2;else if(!_wcsicmp(names[0],L"Reply"))ids[0]=3;else return DISP_E_UNKNOWNNAME;return S_OK;
+    if(!_wcsicmp(names[0],L"Open"))ids[0]=1;else if(!_wcsicmp(names[0],L"Poll"))ids[0]=2;else if(!_wcsicmp(names[0],L"Reply"))ids[0]=3;
+    else if(!_wcsicmp(names[0],L"DesktopPoll"))ids[0]=4;else if(!_wcsicmp(names[0],L"DesktopReply"))ids[0]=5;else return DISP_E_UNKNOWNNAME;return S_OK;
   }
   HRESULT STDMETHODCALLTYPE Invoke(DISPID id,REFIID iid,LCID,WORD flags,DISPPARAMS* parameters,VARIANT* result,EXCEPINFO*,UINT*) override{
     if(!IsEqualIID(iid,IID_NULL))return DISP_E_UNKNOWNINTERFACE;
     if(!(flags&DISPATCH_METHOD))return DISP_E_MEMBERNOTFOUND;
     if(result)VariantInit(result);
+    if(id==4||id==5){
+      if(!localOrigin(core_))return E_ACCESSDENIED;
+      if(!parameters||parameters->cArgs!=1||parameters->cNamedArgs||parameters->rgvarg[0].vt!=VT_BSTR)return DISP_E_TYPEMISMATCH;
+      if(id==5)return desktop_.reply(parameters->rgvarg[0].bstrVal);
+      if(!result)return E_INVALIDARG;
+      BSTR value=nullptr;auto hr=desktop_.poll(parameters->rgvarg[0].bstrVal,&value);
+      if(SUCCEEDED(hr)){result->vt=VT_BSTR;result->bstrVal=value;}
+      return hr;
+    }
     if(id==2){if(!parameters||parameters->cArgs||!result||!channel_)return E_INVALIDARG;BSTR frame=nullptr;HRESULT hr=channel_->Poll(&frame);if(SUCCEEDED(hr)){result->vt=VT_BSTR;result->bstrVal=frame;}return hr;}
     if((id!=1&&id!=3)||!parameters||parameters->cArgs!=1||parameters->cNamedArgs||parameters->rgvarg[0].vt!=VT_BSTR)return DISP_E_TYPEMISMATCH;
     return id==1?open(parameters->rgvarg[0].bstrVal):(channel_?channel_->Reply(parameters->rgvarg[0].bstrVal):E_UNEXPECTED);

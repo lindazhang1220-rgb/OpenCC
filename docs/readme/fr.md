@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · **Français** · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**Reconnaissance vocale et traduction de sous-titres en local, accélérées sur le CPU de Windows.**
-
-OpenCC intègre des modèles locaux dans AutoSubs, Subtitle Edit et Buzz. Vous pouvez créer et traduire des sous-titres sur un PC Windows dépourvu de GPU dédié.
-
-OpenCC transcrit les médias et traduit les sous-titres sur votre appareil. Prévisualisez 20 sous-titres par page, accédez à un code temporel et renvoyez ou enregistrez la piste sélectionnée entière depuis n’importe quelle page.
+OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvrez-la directement ou depuis un éditeur ou lecteur compatible. Après le téléchargement des modèles, les fichiers locaux sont traités sur votre appareil.
 
 ## Accélération sur CPU sous Windows
 
@@ -14,49 +10,75 @@ Sur le même Intel Core i7-14700KF, le RTF de l’inférence native a baissé de
 
 | Modèle | Backend | Moteur d’origine | RTF d’origine | RTF OpenCC | Amélioration du RTF |
 | --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
 
 Pour une entrée identique, un RTF plus faible indique une inférence plus rapide. Le chargement du modèle est mesuré séparément. [Résultats complets et méthode de mesure](../benchmarks.md)
 
+<table>
+  <tbody>
+    <tr>
+      <td align="center" width="116"><a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="44" height="44" alt=""><br>AutoSubs</a></td>
+      <td align="center" width="116"><a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="44" height="44" alt=""><br>Subtitle&nbsp;Edit</a></td>
+      <td align="center" width="116"><a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="44" height="44" alt=""><br>Buzz</a></td>
+      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
+    </tr>
+    <tr>
+      <td align="center" width="116"><a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="44" height="44" alt=""><br>VLC</a></td>
+      <td align="center" width="116"><a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="44" height="44" alt=""><br>PotPlayer</a></td>
+      <td align="center" width="116"><a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="44" height="44" alt=""><br>IINA</a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
 ## Téléchargements
 
-Installez d’abord l’application hôte depuis le site de son éditeur. Téléchargez ensuite le programme d’installation d’OpenCC pour ajouter le module. Il contient uniquement des composants OpenCC.
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · Installez d’abord l’application Buzz d’origine, puis configurez la connexion locale OpenCC.
+## Installation
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[Télécharger la version](https://github.com/lindazhang1220-rgb/OpenCC/releases) · Les sommes SHA-256 figurent sur la page de la version.
+Exécutez le fichier EXE sur Windows x64. Une fois l’installation terminée, ouvrez OpenCC depuis le menu Démarrer ou depuis une application compatible.
 
-## Installation et utilisation
+### macOS 26 · Apple Silicon
 
-1. Fermez l’application hôte, ouvrez le programme d’installation d’OpenCC et suivez les instructions.
-2. Sélectionnez un média, lancez le traitement et vérifiez le résultat. Dans Subtitle Edit, renvoyez-le à l’éditeur actif pour l’annuler ou l’enregistrer sous un autre nom. Dans AutoSubs, renvoyez-le à la fenêtre d’origine ou à l’historique.
-3. Pour retirer le module, restaurez l’application hôte avec l’outil de maintenance OpenCC sous Windows ou avec le programme d’installation sous macOS. Les sous-titres et le cache des modèles sont conservés.
+Sur un Mac à puce Apple sous macOS 26, ouvrez le DMG arm64, puis OpenCC Setup. Après l’installation, ouvrez OpenCC dans Applications.
 
-Dans Buzz 1.4.5, ouvrez OpenCC depuis la barre d’outils et enregistrez le résultat dans l’historique de Buzz. Buzz 1.4.3–1.4.4 utilise une connexion locale. [Buzz](../../integrations/buzz-local/)
+Le programme d’installation détecte les applications installées. Enregistrez votre travail et fermez les applications à la demande. Pour intégrer une autre application plus tard, utilisez Scan for hosts.
 
-## Captures d’écran
+**Open Anyway** · Essayez d’ouvrir l’app. Si macOS la bloque, fermez l’alerte avec Terminé. Dans le menu Apple, ouvrez Réglages Système → Confidentialité et sécurité, puis descendez jusqu’à Sécurité. Cliquez sur Ouvrir quand même pour OpenCC Setup ou OpenCC, puis confirmez. Si macOS le demande, saisissez le mot de passe de votre session Mac dans la fenêtre système, puis cliquez sur OK. Si le bouton n’apparaît pas, essayez de rouvrir l’app. [Apple Support](https://support.apple.com/en-us/102445)
 
-![Réglages de reconnaissance et de traduction](../screenshots/opencc-model-selection.png)
+## Créer des sous-titres
 
-![Aperçu des sous-titres](../screenshots/opencc-subtitle-preview.png)
+Sélectionnez un fichier audio ou vidéo ou collez une URL prise en charge. Choisissez la langue parlée, consultez le modèle recommandé et ses étoiles de qualité et de vitesse, puis cliquez sur Generate. La progression nomme la ressource téléchargée. Le traitement local peut ensuite se faire hors ligne.
+
+## Envoyer et enregistrer
+
+Dans l’aperçu, choisissez Receiving window au-dessus de la liste puis Send to host. Si vous êtes parti d’une autre application, sa fenêtre est présélectionnée. Sinon, ouvrez exactement le même fichier, y compris l’original téléchargé depuis l’URL. Save as a new subtitle file crée un SRT que vous pouvez rouvrir. Avec une URL, copiez le chemin du fichier téléchargé affiché sous le média d’entrée et ouvrez ce fichier dans l’application hôte.
+
+![OpenCC 1.1.0 · Aperçu du texte et des temps](../screenshots/opencc-1.1.0-result-preview.png)
+
+## Utiliser OpenCC dans une application
+
+- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
+- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+
+[Manuel d’utilisation · HTML · 21](../user-manual/fr/index.html)
+
+## Dépannage
+
+Si la fenêtre est absente, vérifiez l’intégration et le chemin. Pour envoyer le résultat à Buzz, ouvrez sa fenêtre d’historique. Vous pouvez aussi exporter un SRT ou générer un nouveau résultat pour une autre fenêtre.
 
 ## Modèles et performances
 

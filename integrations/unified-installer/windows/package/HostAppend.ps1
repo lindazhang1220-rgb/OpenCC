@@ -75,16 +75,56 @@ function Undo-OpenCCAppendPreparation($State,[switch]$PlanOnly) {
   Save-OpenCCHostTransactions $State
 }
 
+function Sync-OpenCCInstalledScanner($State,[string]$PackageRoot,[switch]$PlanOnly) {
+  $null=Get-OpenCCSharedHostSource $State 'Common.ps1'
+  $root=$State.installRoot
+  Assert-DirectoryChain $root
+  foreach($name in @('Initialize-WindowsPowerShell.ps1','AegisubIntegration.ps1','VlcIntegration.ps1',
+      'PotPlayerIntegration.ps1','InstallerDiscovery.ps1','BuzzConnection.ps1','ScanInstalledHosts.ps1')){
+    $source=Join-Path $PackageRoot $name
+    $path=Join-Path $root $name
+    $expected=Hash $source
+    $rows=@($State.files | Where-Object path -ieq $path)
+    if($rows.Count -gt 1){throw "Duplicate scanner ownership record: $name"}
+    $row=$rows | Select-Object -First 1
+    $exists=Test-FSPath -LiteralPath $path
+    if($exists){
+      if(!$row){throw "Preserve existing file: $path"}
+      $actual=Hash $path
+      Assert-OpenCCOwnedHostFile $path $actual
+      if($actual -cne $row.sha256 -and $actual -cne $row.scannerUpdate){throw "Owned scanner file changed: $path"}
+    }
+    if($row.scannerUpdate -and $row.scannerUpdate -cne $expected){throw "Finish the pending scanner update first: $name"}
+    if($exists -and $actual -ceq $expected -and !$row.scannerUpdate){continue}
+    if($PlanOnly){continue}
+    if(!$row){Add-OpenCCHostFile $State $source $path $expected;continue}
+    if(!$exists -or $actual -cne $expected){
+      $row | Add-Member -NotePropertyName scannerUpdate -NotePropertyValue $expected -Force
+      Save-OpenCCHostTransactions $State
+      $stage=$path+'.opencc-scanner-stage'
+      if(!(Test-FSPath -LiteralPath $stage)){Copy-New $source $stage}
+      Assert-OpenCCOwnedHostFile $stage $expected
+      if($exists){Assert-OpenCCOwnedHostFile $path $actual; Replace-FSFile $stage $path $null}
+      else{Move-FSFile $stage $path}
+    }
+    Assert-OpenCCOwnedHostFile $path $expected
+    $row.sha256=$expected
+    $row.PSObject.Properties.Remove('scannerUpdate')
+    Save-OpenCCHostTransactions $State
+  }
+}
+
 function Add-OpenCCApplications($State,[object[]]$Apps,$BuzzSelection,[string]$PackageRoot,
                                [hashtable]$TargetProgress,[hashtable]$Operation,[switch]$PlanOnly) {
   Confirm-OpenCCHostTransactions $State
   if($State.status -ne 'installed' -or $State.pendingHostAppend -or $State.stockBuzz.status -eq 'pending' -or
-     @($State.hostTransactions|Where-Object status -ne 'committed').Count){
+     @($State.hostTransactions|Where-Object {$_ -and $_.status -ne 'committed'}).Count){
     throw 'This installation needs attention. Use Repair or Uninstall before adding applications.'
   }
   if($BuzzSelection -and !(Test-OpenCCBuzzSupportedVersion $BuzzSelection.version)){
     throw 'Install a supported Buzz release, then click Rescan.'
   }
+  Sync-OpenCCInstalledScanner $State $PackageRoot -PlanOnly:$PlanOnly
   if(!$Apps.Count -and !$BuzzSelection){return}
   $root=$State.installRoot
   $runtime=Get-OpenCCAppendRuntime $State $PackageRoot

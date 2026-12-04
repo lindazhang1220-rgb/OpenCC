@@ -1,0 +1,396 @@
+--- a/modules/gui/qt/extensions_manager.hpp
++++ b/modules/gui/qt/extensions_manager.hpp
+@@ -62,7 +62,7 @@
+     inline bool isLoaded() { return p_extensions_manager != NULL; }
+     inline bool cannotLoad() { return b_unloading || b_failed; }
+     inline bool isUnloading() { return b_unloading; }
+-    void menu( QMenu *current );
++    void menu( QMenu *current, bool openCC = false );
+ 
+     /** Get the extensions_manager_t if it is loaded and hold the object */
+     extensions_manager_t* getManager()
+--- a/modules/gui/qt/extensions_manager.cpp
++++ b/modules/gui/qt/extensions_manager.cpp
+@@ -133,7 +133,7 @@
+     emit extensionsUpdated();
+ }
+ 
+-void ExtensionsManager::menu( QMenu *current )
++void ExtensionsManager::menu( QMenu *current, bool openCC )
+ {
+     assert( current != NULL );
+     if( !isLoaded() )
+@@ -149,6 +149,17 @@
+     int i_ext = 0;
+     FOREACH_ARRAY( p_ext, p_extensions_manager->extensions )
+     {
++        const QString script = qfu( p_ext->psz_name );
++        const bool isOpenCC = qfu( p_ext->psz_title ) == QStringLiteral( "OpenCC" )
++            && ( script.endsWith( QStringLiteral( "/opencc.lua" ) )
++                 || script.endsWith( QStringLiteral( "\\opencc.lua" ) ) )
++            && extension_TriggerOnly( p_extensions_manager, p_ext );
++        if( isOpenCC != openCC )
++        {
++            i_ext++;
++            continue;
++        }
++
+         bool b_Active = extension_IsActivated( p_extensions_manager, p_ext );
+ 
+         if( b_Active && extension_HasMenu( p_extensions_manager, p_ext ) )
+@@ -200,7 +211,7 @@
+         }
+         else
+         {
+-            action = current->addAction(
++            action = current->addAction( openCC ? QStringLiteral( "OpenCC subtitles" ) :
+                     qfu( p_ext->psz_shortdescription ? p_ext->psz_shortdescription: p_ext->psz_title ) );
+             menuMapper->setMapping( action, MENU_MAP( 0, i_ext ) );
+             connect( action, &QAction::triggered, menuMapper, QOverload<>::of(&QSignalMapper::map) );
+--- a/modules/gui/qt/menus.cpp
++++ b/modules/gui/qt/menus.cpp
+@@ -344,6 +344,20 @@
+     /* View menu, a bit different */
+     BAR_DADD( ViewMenu( p_intf, NULL, mi ), qtr( "V&iew" ), 4 );
+ 
++    auto *extensionManager = ExtensionsManager::getInstance( p_intf );
++    auto *openCCMenu = bar->addMenu( QStringLiteral( "OpenCC" ) );
++    const auto updateOpenCCMenu = [extensionManager, openCCMenu] {
++        openCCMenu->clear();
++        extensionManager->menu( openCCMenu, true );
++        openCCMenu->menuAction()->setVisible( !openCCMenu->isEmpty() );
++    };
++    QObject::connect( extensionManager, &ExtensionsManager::extensionsUpdated,
++                      openCCMenu, updateOpenCCMenu );
++    if( !extensionManager->isLoaded() && !extensionManager->cannotLoad()
++        && var_InheritBool( p_intf, "qt-autoload-extensions" ) )
++        extensionManager->loadExtensions();
++    updateOpenCCMenu();
++
+     addMenuToMainbar( HelpMenu( bar ), qtr( "&Help" ), bar );
+ 
+ }
+--- a/modules/gui/macosx/VLCExtensionsManager.h
++++ b/modules/gui/macosx/VLCExtensionsManager.h
+@@ -37,6 +37,7 @@
+ @interface VLCExtensionsManager : NSObject
+ 
+ - (void)buildMenu:(NSMenu *)extMenu;
++- (void)buildMenu:(NSMenu *)extMenu openCC:(BOOL)openCC;
+ 
+ - (BOOL)loadExtensions;
+ - (void)unloadExtensions;
+--- a/modules/gui/macosx/VLCExtensionsManager.m
++++ b/modules/gui/macosx/VLCExtensionsManager.m
+@@ -65,6 +65,11 @@
+ 
+ - (void)buildMenu:(NSMenu *)extMenu
+ {
++    [self buildMenu:extMenu openCC:NO];
++}
++
++- (void)buildMenu:(NSMenu *)extMenu openCC:(BOOL)openCC
++{
+     assert(extMenu != nil);
+ 
+     /* check if stuff was loaded, which can fail */
+@@ -81,9 +86,17 @@
+     int i_ext = 0;
+ 
+     FOREACH_ARRAY(p_ext, p_extensions_manager->extensions) {
++        NSString *titleString = toNSStr(p_ext->psz_title);
++        BOOL isOpenCC = [titleString isEqualToString:@"OpenCC"] &&
++            [[toNSStr(p_ext->psz_name) lastPathComponent] isEqualToString:@"opencc.lua"] &&
++            extension_TriggerOnly(p_extensions_manager, p_ext);
++        if (isOpenCC != openCC) {
++            i_ext++;
++            continue;
++        }
++        if (openCC)
++            titleString = @"OpenCC subtitles";
+         bool b_Active = extension_IsActivated(p_extensions_manager, p_ext);
+-
+-        NSString *titleString = toNSStr(p_ext->psz_title);
+ 
+         if (b_Active && extension_HasMenu(p_extensions_manager, p_ext)) {
+             NSMenu *submenu = [[NSMenu alloc] initWithTitle:titleString];
+--- a/modules/gui/macosx/VLCMainMenu.m
++++ b/modules/gui/macosx/VLCMainMenu.m
+@@ -65,12 +65,21 @@
+     NSTimer *_cancelRendererDiscoveryTimer;
+ 
+     NSMenu *_playlistTableColumnsContextMenu;
++    NSMenu *_openCCMenu;
+ 
+     __strong VLCTimeSelectionPanelController *_timeSelectionPanel;
+ }
+ @end
+ 
+ @implementation VLCMainMenu
++
++- (void)menuNeedsUpdate:(NSMenu *)menu
++{
++    if (menu == _openCCMenu) {
++        [menu removeAllItems];
++        [[[VLCMain sharedInstance] extensionsManager] buildMenu:menu openCC:YES];
++    }
++}
+ 
+ #pragma mark - Initialization
+ 
+@@ -228,6 +237,17 @@
+     VLCExtensionsManager *extMgr = [[VLCMain sharedInstance] extensionsManager];
+     [extMgr buildMenu:_extensionsMenu];
+     [_extensions setEnabled: ([_extensionsMenu numberOfItems] > 0)];
++
++    NSMenu *mainMenu = _helpMenu.supermenu;
++    NSInteger helpIndex = [mainMenu indexOfItemWithSubmenu:_helpMenu];
++    _openCCMenu = [[NSMenu alloc] initWithTitle:@"OpenCC"];
++    [extMgr buildMenu:_openCCMenu openCC:YES];
++    if (mainMenu && helpIndex >= 0 && _openCCMenu.numberOfItems > 0) {
++        _openCCMenu.delegate = self;
++        NSMenuItem *item = [[NSMenuItem alloc] initWithTitle:@"OpenCC" action:nil keyEquivalent:@""];
++        [mainMenu insertItem:item atIndex:helpIndex];
++        [mainMenu setSubmenu:_openCCMenu forItem:item];
++    }
+ 
+     // FIXME: Implement preference for autoloading extensions on mac
+     if (![extMgr isLoaded] && ![extMgr cannotLoad])
+--- a/src/posix/filesystem.c
++++ b/src/posix/filesystem.c
+@@ -220,9 +220,15 @@
+ 
+ int vlc_pipe (int fds[2])
+ {
+ #ifdef HAVE_PIPE2
++# ifdef __APPLE__
++    if (__builtin_available(macOS 27.0, *))
++        return pipe2(fds, O_CLOEXEC);
++# else
+     return pipe2(fds, O_CLOEXEC);
+-#else
++# endif
++#endif
++#if !defined(HAVE_PIPE2) || defined(__APPLE__)
+     int ret = pipe(fds);
+     if (ret == 0)
+     {
+--- a/modules/lua/extension.c
++++ b/modules/lua/extension.c
+@@ -36,6 +36,12 @@
+ 
+ #include <vlc_common.h>
+ #include <vlc_input.h>
++#include <vlc_playlist.h>
++#ifdef _WIN32
++# include <windows.h>
++# include <vlc_charset.h>
++# include <vlc_fs.h>
++#endif
+ #include <vlc_interface.h>
+ #include <vlc_events.h>
+ #include <vlc_dialog.h>
+@@ -61,6 +67,15 @@
+     "meta-listener",
+ #define EXT_PLAYING_LISTENER  (1 << 4)   ///< Hook: status_changed
+     "playing-listener",
++#define EXT_OPENCC_DELIVERY   (1 << 5)
++    "opencc-delivery",
++};
++
++struct extensions_manager_sys_t
++{
++    vlc_timer_t timer;
++    extension_t *extension;
++    input_thread_t *input;
+ };
+ 
+ static int ScanExtensions( extensions_manager_t *p_this );
+@@ -91,6 +106,134 @@
+                                   void *data );
+ 
+ 
++#ifdef _WIN32
++/* Launch only the app registered by setup, with a request from this user's VLC. */
++static int LaunchOpenCCRequest( lua_State *L )
++{
++    const char *id = luaL_checkstring( L, 1 );
++    bool started = false;
++    char *data = config_GetDataDir(), *user = config_GetUserDir( VLC_DATA_DIR );
++    char *settings = NULL, *exe = NULL, *command = NULL;
++    size_t capacity = 0;
++    if( strlen( id ) != 32 || strspn( id, "0123456789abcdef" ) != 32 ||
++        !data || !user || asprintf( &settings, "%s\\lua\\extensions\\opencc-launcher.txt", data ) < 0 )
++        goto done;
++    FILE *file = vlc_fopen( settings, "rb" );
++    if( !file )
++        goto done;
++    ssize_t length = getline( &exe, &capacity, file );
++    fclose( file );
++    if( length <= 0 || (size_t)length != strlen( exe ) )
++        goto done;
++    exe[strcspn( exe, "\r\n" )] = '\0';
++    const char *name = strrchr( exe, '\\' );
++    if( !name || strcasecmp( name + 1, "OpenCC.exe" ) ||
++        strlen( exe ) < 3 || exe[1] != ':' || exe[2] != '\\' ||
++        strchr( exe, '"' ) || strchr( user, '"' ) ||
++        asprintf( &command, "\"%s\" --file-host-request \"%s\\opencc\\%s\\request.json\"", exe, user, id ) < 0 )
++        goto done;
++    wchar_t *application = ToWide( exe ), *arguments = ToWide( command );
++    STARTUPINFOW info = { .cb = sizeof(info) };
++    PROCESS_INFORMATION child;
++    if( application && arguments &&
++        CreateProcessW( application, arguments, NULL, NULL, FALSE, 0, NULL, NULL, &info, &child ) )
++    {
++        CloseHandle( child.hThread );
++        CloseHandle( child.hProcess );
++        started = true;
++    }
++    free( application );
++    free( arguments );
++done:
++    free( command );
++    free( exe );
++    free( settings );
++    free( user );
++    free( data );
++    lua_pushboolean( L, started );
++    return 1;
++}
++#endif
++
++/* Both the menu action and timer use one Lua state and one held VLC input.
++ * A delayed subtitle can only be added to the input sampled for this call. */
++static int RunOpenCCDelivery( extensions_manager_t *manager, const char *function )
++{
++    extensions_manager_sys_t *sys = manager->p_sys;
++    extension_t *extension = sys->extension;
++    input_thread_t *current = playlist_CurrentInput(
++        pl_Get( (intf_thread_t *)manager->obj.parent ) );
++    bool changed = current != sys->input;
++    if( changed )
++    {
++        if( sys->input )
++            vlc_object_release( sys->input );
++        sys->input = current;
++    }
++    else if( current )
++        vlc_object_release( current );
++
++    lua_State *state = GetLuaState( manager, extension );
++    if( !state )
++        return VLC_EGENERIC;
++    int stack = lua_gettop( state );
++#ifdef _WIN32
++    if( strcmp( function, "trigger" ) == 0 )
++    {
++        lua_pushcfunction( state, LaunchOpenCCRequest );
++        lua_setglobal( state, "opencc_launch_request" );
++    }
++#endif
++    input_thread_t *previous = extension->p_sys->p_input;
++    extension->p_sys->p_input = sys->input;
++    int result = lua_ExecuteFunction( manager, extension, function,
++        LUA_NUM, 1, LUA_NUM, (int)changed, LUA_NUM, sys->input != NULL, LUA_END );
++    extension->p_sys->p_input = previous;
++    lua_settop( state, stack );
++    return result;
++}
++
++static void PollOpenCCDelivery( void *opaque )
++{
++    extensions_manager_t *manager = opaque;
++    extension_t *extension = manager->p_sys->extension;
++    if( vlc_mutex_trylock( &extension->p_sys->running_lock ) == 0 )
++    {
++        RunOpenCCDelivery( manager, "opencc_poll" );
++        vlc_mutex_unlock( &extension->p_sys->running_lock );
++    }
++}
++
++static void StartOpenCCDelivery( extensions_manager_t *manager )
++{
++    extension_t *extension;
++    FOREACH_ARRAY( extension, manager->extensions )
++    {
++        const char *basename = extension->psz_name;
++        for( const char *p = basename; *p; ++p )
++            if( *p == '/' || *p == '\\' )
++                basename = p + 1;
++        int required = EXT_TRIGGER_ONLY | EXT_OPENCC_DELIVERY;
++        if( (extension->p_sys->i_capabilities & required) != required ||
++            strcmp( extension->psz_title, "OpenCC" ) || strcmp( basename, "opencc.lua" ) )
++            continue;
++
++        extensions_manager_sys_t *sys = calloc( 1, sizeof(*sys) );
++        if( !sys )
++            return;
++        if( vlc_timer_create( &sys->timer, PollOpenCCDelivery, manager ) )
++        {
++            free( sys );
++            return;
++        }
++        sys->extension = extension;
++        manager->p_sys = sys;
++        vlc_timer_schedule( sys->timer, false, VLC_TICK_FROM_MS(350), VLC_TICK_FROM_MS(350) );
++        return;
++    }
++    FOREACH_END()
++}
++
+ /**
+  * Module entry-point
+  **/
+@@ -119,6 +262,7 @@
+     var_Create( p_this, "dialog-event", VLC_VAR_ADDRESS );
+     var_AddCallback( p_this, "dialog-event",
+                      vlclua_extension_dialog_callback, NULL );
++    StartOpenCCDelivery( p_mgr );
+ 
+     return VLC_SUCCESS;
+ }
+@@ -129,6 +273,15 @@
+ void Close_Extension( vlc_object_t *p_this )
+ {
+     extensions_manager_t *p_mgr = ( extensions_manager_t* ) p_this;
++
++    if( p_mgr->p_sys )
++    {
++        vlc_timer_destroy( p_mgr->p_sys->timer );
++        if( p_mgr->p_sys->input )
++            vlc_object_release( p_mgr->p_sys->input );
++        free( p_mgr->p_sys );
++        p_mgr->p_sys = NULL;
++    }
+ 
+     var_DelCallback( p_this, "dialog-event",
+                      vlclua_extension_dialog_callback, NULL );
+@@ -1038,6 +1191,14 @@
+ static int TriggerExtension( extensions_manager_t *p_mgr,
+                              extension_t *p_ext )
+ {
++    if( p_mgr->p_sys && p_mgr->p_sys->extension == p_ext )
++    {
++        vlc_mutex_lock( &p_ext->p_sys->running_lock );
++        int result = RunOpenCCDelivery( p_mgr, "trigger" );
++        vlc_mutex_unlock( &p_ext->p_sys->running_lock );
++        return result;
++    }
++
+     int i_ret = lua_ExecuteFunction( p_mgr, p_ext, "trigger", LUA_END );
+ 
+     /* Close lua state for trigger-only extensions */
+--- a/modules/lua/vlc.c
++++ b/modules/lua/vlc.c
+@@ -83,6 +83,11 @@
+ static int vlc_sd_probe_Open( vlc_object_t * );
+ 
+ vlc_module_begin ()
++#ifdef __APPLE__
++        /* Keep the rebuilt Lua image mapped. Unloading it stalls VLC on macOS 26
++         * in dyld and Breakpad after Close_Extension has torn down the receiver. */
++        cannot_unload_broken_library()
++#endif
+         set_shortname( N_("Lua") )
+         set_description( N_("Lua interpreter") )
+         set_category( CAT_INTERFACE )

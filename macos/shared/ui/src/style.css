@@ -35,6 +35,8 @@ html:has(.processing-cancel){overflow-y:scroll}
 }
 
 .result-preview-actions{flex-wrap:wrap;min-width:0;margin-block:12px}
+.desktop-delivery-controls > label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.desktop-delivery-controls select{max-inline-size:100%;min-inline-size:0;font:inherit}
 .result-preview-controls,.result-preview-pages,.result-preview-jump,.result-preview-jump label{
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
 }
@@ -55,4 +57,79 @@ html:has(.processing-cancel){overflow-y:scroll}
 .result-preview-scroll li:first-child{border-top:0}
 .result-preview-scroll li[aria-current=true]{
   background:#eef2ff;outline:2px solid #8fa3ee;outline-offset:-2px;
+}
+
+/* Native form controls and scrollbars use the OS appearance as well. */
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root { color: #e5e9f1; background: #171a20; }
+  section, .processing-cancel { background: #22262e; border-color: #454d5d; }
+  header p, .note, li span, .model-ratings, .elapsed,
+  .processing-detail, .processing-counts, .processing-wait { color: #b5bfd1; }
+  li, .result-preview-scroll { border-color: #454d5d; }
+  .fields select, .fields input:not([type=checkbox]), .result-preview-jump input {
+    color: #e5e9f1; background: #191d24; border-color: #636e82;
+  }
+  button, .mark { color: #121a32; background: #a3b4ff; }
+  button.secondary { color: #e2e8ff; background: #384155; }
+  a { color: #b0c1ff; }
+  a:visited { color: #d4bbff; }
+  .processing-progress { border-color: #91a7f5; }
+  .processing-meter progress { accent-color: #a3b4ff; }
+  .result-preview-jump p { color: #ffa2af; }
+  .result-preview-scroll li[aria-current=true] { background: #333e60; outline-color: #a3b4ff; }
+}
+
+.media-file-path{overflow-wrap:anywhere}
+
+.app-settings-trigger {
+  margin-inline-start: auto;
+  flex: 0 0 42px;
+  block-size: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 23px;
+  line-height: 1;
+}
+.app-settings-dialog {
+  inline-size: 430px;
+  max-inline-size: calc(100% - 32px);
+  max-block-size: calc(100% - 32px);
+  padding: 22px;
+  overflow: auto;
+  color: CanvasText;
+  background: Canvas;
+  border: 1px solid #a4aec2;
+  border-radius: 12px;
+}
+.app-settings-dialog::backdrop { background: rgb(14 19 32 / 48%); }
+.app-settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 18px; }
+.app-settings-heading h2, .app-settings-dialog section { margin: 0; }
+.app-settings-version { margin: 3px 0 0; font-size: 0.875em; }
+.app-settings-close { inline-size: 36px; block-size: 36px; padding: 0; font-size: 22px; }
+.app-settings-dialog label { display: grid; gap: 6px; font-weight: 600; }
+.app-settings-dialog select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 9px;
+  border: 1px solid #a4aec2;
+  border-radius: 6px;
+  background: Canvas;
+  color: CanvasText;
+  font: inherit;
+}
+.app-settings-path { margin: 8px 0; overflow-wrap: anywhere; }
+.app-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.installed-hosts { padding: 0; margin-block: 12px 0; list-style: none; }
+.installed-hosts > li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding-block: 5px; }
+.installed-hosts small { grid-column: 1 / -1; }
+.app-settings-dialog section {
+  margin-block-start: 20px;
+  padding: 16px 0 0;
+  border: 0;
+  border-block-start: 1px solid #a4aec2;
+  border-radius: 0;
+  background: transparent;
 }

@@ -4,7 +4,7 @@ use std::{fs,io::{BufRead,BufReader,Read,Write},os::unix::fs::MetadataExt,path::
     process::{Child,ChildStdin,Command,Stdio},sync::Mutex,thread};
 use tauri::{AppHandle,Emitter};
 const MAX_FRAME:usize=16*1024*1024;
-const WORKER_HASH:&str="f5f3aa118d3642b8f280934aa92a9661edbc0e68c38e51c3df89ae5e045edd09";
+const WORKER_HASH:&str="929a211564168816b59e1125092e411cb7b3e47ae958dc383905498f7b52a792";
 struct Process {child:Child,input:ChildStdin,last:Option<(Value,Value,Value)>}
 struct MediaGuard{_files:Vec<fs::File>,source:String,source_sha:String,audio:Option<(String,String)>}
 struct ToolProcess{child:Child,input:Option<ChildStdin>,lease_id:String,session:String,operation:String,ready:bool}

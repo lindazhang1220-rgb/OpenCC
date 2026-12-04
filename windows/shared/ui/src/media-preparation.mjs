@@ -5,6 +5,11 @@ const normalized=(path,windows)=>windows?path.replaceAll('\\','/').replace(/^\/\
 const samePath=(a,b,windows)=>text(a)&&text(b)&&normalized(a,windows)===normalized(b,windows);
 export const createMediaPreparation=()=>({selectedPath:null,pending:null});
 
+export function displayMediaPath(path) {
+ if(/^\\\\\?\\UNC\\/i.test(path)) return '\\\\'+path.slice(8);
+ return path.replace(/^\\\\\?\\(?=[a-z]:\\)/i,'');
+}
+
 export async function chooseInputMedia(invoke,state,title,operationId){
  if(state.pending)throw Error('媒体关联状态尚未确认，输入和结果仍保留。');
  const reply=await invoke('choose_input_media',{title,...(operationId?{operationId}:{})});

@@ -64,14 +64,34 @@ int opencc_choose_media(char *destination, size_t capacity, const char *title) {
     }
 }
 
+int opencc_choose_folder(char *destination, size_t capacity, const char *title) {
+    @autoreleasepool {
+        if (![NSThread isMainThread] || destination == NULL || capacity == 0 || title == NULL) return -1;
+        NSString *caption = [NSString stringWithUTF8String:title];
+        if (caption == nil) return -1;
+        NSOpenPanel *panel = [NSOpenPanel openPanel];
+        panel.title = caption;
+        panel.canChooseFiles = NO;
+        panel.canChooseDirectories = YES;
+        panel.canCreateDirectories = YES;
+        panel.allowsMultipleSelection = NO;
+        if ([panel runModal] != NSModalResponseOK) return 0;
+        if (!panel.URL.isFileURL || ![panel.URL getFileSystemRepresentation:destination maxLength:capacity]) return -1;
+        return 1;
+    }
+}
+
 // Called only on Tauri's main thread. The selected destination is opened with
 // create_new by Rust, so an existing user document is never overwritten.
-int opencc_choose_srt(char *destination, size_t capacity) {
+int opencc_choose_srt(char *destination, size_t capacity, const char *directory) {
     @autoreleasepool {
         if (![NSThread isMainThread] || destination == NULL || capacity == 0) return -1;
         NSSavePanel *panel = [NSSavePanel savePanel];
         panel.title = @"保存为新的字幕文件";
         panel.nameFieldStringValue = @"OpenCC.srt";
+        if (directory != NULL) {
+            panel.directoryURL = [NSURL fileURLWithFileSystemRepresentation:directory isDirectory:YES relativeToURL:nil];
+        }
         panel.allowedContentTypes = @[[UTType typeWithFilenameExtension:@"srt"]];
         panel.allowsOtherFileTypes = NO;
         panel.canCreateDirectories = YES;

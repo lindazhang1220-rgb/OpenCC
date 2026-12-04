@@ -2,16 +2,16 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const React=require('react'),Renderer=require('react-test-renderer'),{act}=Renderer;
 async function main(){
   const runtime=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
-  runtime.profiles=runtime.profiles.filter(p=>p.backend==='cpu').map(p=>({...p,backend:'metal',device:0}));
   const virtual={name:'fixture-event',setup(b){b.onResolve({filter:/^@tauri-apps\/api\/event$/},()=>({path:'event',namespace:'fixture'}));b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:'export const listen=async()=>()=>{};',loader:'js'}));}};
   const bundle=await esbuild.build({entryPoints:[path.join(__dirname,'src/main.jsx')],bundle:true,platform:'node',format:'cjs',write:false,external:['react','react-dom/client'],loader:{'.css':'empty'},plugins:[virtual]});
   const mod=new Module(path.join(__dirname,'fixture-bundle.cjs'),module);mod.filename=path.join(__dirname,'fixture-bundle.cjs');mod.paths=Module._nodeModulePaths(__dirname);mod._compile(bundle.outputFiles[0].text,mod.filename);
   const webcrypto=require('node:crypto').webcrypto;Object.defineProperty(globalThis,'crypto',{value:{getRandomValues:webcrypto.getRandomValues.bind(webcrypto)},configurable:true});global.localStorage={getItem:()=>null,setItem:()=>{}};
-  let sent=null,failSnapshot=false,failStart=false;const media={mode:'file',filePath:'D:/fixture.wav'};
+  let sent=null,failSnapshot=false,failStart=false;const media={mode:'file',filePath:'/tmp/fixture.wav',sha256:'a'.repeat(64)};
   global.window={__TAURI_INTERNALS__:{invoke:async(cmd,args)=>{
     if(cmd==='release_media')return;
     if(cmd==='get_runtime_status')return {status:runtime};if(cmd==='get_source_context')return {source:'Subtitle Edit',sessionId:'s',filename:null,subtitles:[],speakers:[],media};
-    if(cmd==='host_request'&&args.action==='snapshot'){if(failSnapshot)throw Error('snapshot fixture');return {status:'ok',payload:{documentId:'doc',documentRevision:'r',visible:{filename:null,subtitles:[],media},capabilities:{createNew:true}}};}
+    if(cmd==='host_request'&&args.action==='prepare-current-media')return {status:'ok',payload:{schema:'OpenCC.SE.CurrentMediaReady/1',status:'ready',ready:true,operationId:args.operationId,sourceSessionId:'s',reusedCurrentMedia:true,afterDocumentId:'doc',afterRevision:'r',inputMedia:media,snapshot:{sourceSessionId:'s',documentId:'doc',documentRevision:'r',visible:{filename:null,subtitles:[],media},capabilities:{createNew:true}}}};
+    if(cmd==='host_request'&&args.action==='snapshot'){if(failSnapshot)throw Error('snapshot fixture');return {status:'ok',payload:{sourceSessionId:'s',documentId:'doc',documentRevision:'r',visible:{filename:null,subtitles:[],media},capabilities:{createNew:true}}};}
     if(cmd==='start_generation'){if(failStart)throw Error('进程创建：fixture');sent=args;return;}if(cmd==='record_start')return;throw Error('unexpected '+cmd);
   }}};
   let tree;await act(async()=>{tree=Renderer.create(React.createElement(mod.exports.App));await new Promise(r=>setTimeout(r,30))});

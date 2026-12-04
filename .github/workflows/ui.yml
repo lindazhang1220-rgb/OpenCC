@@ -42,6 +42,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Verify Subtitle Edit current-window return
         run: node ${{ matrix.platform }}/shared/ui/test-auto-apply.cjs
+      - name: Verify desktop editor return includes the verified media digest
+        run: node build/check-desktop-delivery.cjs ${{ matrix.platform }}
       - name: Verify the generated AutoSubs bridges
         shell: bash
         run: |

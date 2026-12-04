@@ -79,6 +79,27 @@ public sealed class SharedPrototypeCodec : ISharedHostCodec
                 break;
             default:throw new InvalidDataException("Unsupported result time base");
         }
+        var paragraphs=DecodeGeneratedParagraphs(transcript,minimumStart);
+        var operation=request.GetProperty("operationId").GetString();if(string.IsNullOrWhiteSpace(operation))throw new InvalidDataException("Missing operation identity");
+        return new(snapshot.SessionId,snapshot.DocumentId,snapshot.DocumentGeneration,snapshot.DocumentRevision,snapshot.MediaPath,
+            sourceHash,"video-relative-ms",operation,SeSession.ResultDigest(target,paragraphs,null),target,paragraphs,null,ProcessingAudioOrdinal:processingAudioOrdinal);
+    }
+    internal static ApplyCommand DecodeDesktopTranscript(JsonElement transcript,SeContext snapshot,string sourceHash,string operation)
+    {
+        const string target="current-new-document";
+        var identity=transcript.GetProperty("inputIdentity");
+        var track=identity.GetProperty("audioTrack").GetInt32();
+        var start=identity.GetProperty("clipStartMs").GetInt64();
+        var timeBase=transcript.GetProperty("timeBase").GetString();
+        if(track<0||start<0||timeBase is not ("source-media-absolute" or "normalized-input-relative")||
+           timeBase=="normalized-input-relative"&&(start!=0||track!=0))
+            throw new InvalidDataException("The result does not use the verified video-relative time base.");
+        var paragraphs=DecodeGeneratedParagraphs(transcript,start/1000.0);
+        return new(snapshot.SessionId,snapshot.DocumentId,snapshot.DocumentGeneration,snapshot.DocumentRevision,snapshot.MediaPath,
+            sourceHash,"video-relative-ms",operation,SeSession.ResultDigest(target,paragraphs,null),target,paragraphs,null,ProcessingAudioOrdinal:track);
+    }
+    private static JsonArray DecodeGeneratedParagraphs(JsonElement transcript,double minimumStart)
+    {
         var segments=transcript.GetProperty("segments");
         if(segments.ValueKind!=JsonValueKind.Array||segments.GetArrayLength()==0)throw new InvalidDataException("Result contains no subtitles");
         var paragraphs=new JsonArray();
@@ -87,7 +108,12 @@ public sealed class SharedPrototypeCodec : ISharedHostCodec
             var start=Time(segment.GetProperty("start"));var end=Time(segment.GetProperty("end"));
             var text=segment.GetProperty("text").GetString();
             if(start<0||start+0.000001<minimumStart||end<start||string.IsNullOrWhiteSpace(text)||text.Contains('\0'))throw new InvalidDataException("Invalid result subtitle");
-            var paragraph=new JsonObject {["startMs"]=start*1000,["endMs"]=end*1000,["text"]=text.Trim()};
+            // Round at the same millisecond boundary as OpenCC's subtitle export.
+            var paragraph=new JsonObject {
+                ["startMs"]=Math.Floor(start*1000+0.5),
+                ["endMs"]=Math.Floor(end*1000+0.5),
+                ["text"]=text.Trim()
+            };
             if(segment.TryGetProperty("originalText",out _))throw new NotSupportedException("OpenCC only applies single-track subtitles");
             // Match SE's existing OpenCC import: string speaker_id becomes
             // the host paragraph Actor; absent or non-string values are ignored.
@@ -95,9 +121,7 @@ public sealed class SharedPrototypeCodec : ISharedHostCodec
                 paragraph["actor"]=speaker.GetString();
             paragraphs.Add(paragraph);
         }
-        var operation=request.GetProperty("operationId").GetString();if(string.IsNullOrWhiteSpace(operation))throw new InvalidDataException("Missing operation identity");
-        return new(snapshot.SessionId,snapshot.DocumentId,snapshot.DocumentGeneration,snapshot.DocumentRevision,snapshot.MediaPath,
-            sourceHash,"video-relative-ms",operation,SeSession.ResultDigest(target,paragraphs,null),target,paragraphs,null,ProcessingAudioOrdinal:processingAudioOrdinal);
+        return paragraphs;
     }
     private static string RequireHash(JsonElement value)
     {

@@ -133,13 +133,94 @@ static BOOL OCAllowedFrame(WKFrameInfo *frame){
 }
 @end
 
+static BOOL OCDesktopId(NSString *value){
+    if(value.length!=32)return NO;
+    return [value rangeOfCharacterFromSet:[[NSCharacterSet characterSetWithCharactersInString:@"0123456789abcdef"] invertedSet]].location==NSNotFound;
+}
+
+@interface OCDesktopReceiver:NSObject
+@property(nonatomic,copy) NSString *directory;
+@property(nonatomic,copy) NSString *session;
+@property(nonatomic,copy) NSString *request;
+-(NSString *)poll:(NSString *)data error:(NSString **)error;
+-(BOOL)reply:(NSString *)data;
+@end
+
+@implementation OCDesktopReceiver
+-(void)close{
+    if(self.directory.length){
+        [[NSFileManager defaultManager] removeItemAtPath:[self.directory stringByAppendingPathComponent:@"receiver.json"] error:NULL];
+        rmdir(self.directory.fileSystemRepresentation);
+    }
+    self.directory=nil;self.session=nil;self.request=nil;
+}
+-(void)dealloc{[self close];}
+-(NSString *)poll:(NSString *)data error:(NSString **)error{
+    if(![data isKindOfClass:NSString.class]||data.length<32||data.length>32000){
+        *error=@"invalid desktop registration";return nil;
+    }
+    NSString *session=[data substringToIndex:32];
+    if(!OCDesktopId(session)){*error=@"invalid desktop session";return nil;}
+    if(data.length==32){if([self.session isEqual:session])[self close];return nil;}
+    NSFileManager *files=[NSFileManager defaultManager];
+    if(![self.session isEqual:session]){
+        [self close];
+        NSString *root=[NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/OpenCC/DesktopDelivery/AutoSubs"];
+        NSDictionary *permissions=@{NSFilePosixPermissions:@0700};
+        NSString *directory=[root stringByAppendingPathComponent:[@"desktop-" stringByAppendingString:session]];
+        if(![files createDirectoryAtPath:root withIntermediateDirectories:YES attributes:permissions error:NULL]||
+           mkdir(directory.fileSystemRepresentation,0700)!=0){*error=@"cannot create desktop receiving window";return nil;}
+        self.directory=directory;self.session=session;
+    }
+    NSData *record=[[data substringFromIndex:32] dataUsingEncoding:NSUTF8StringEncoding];
+    if(!record||record.length>32768||![record writeToFile:[self.directory stringByAppendingPathComponent:@"receiver.json"] options:NSDataWritingAtomic error:NULL]){
+        *error=@"cannot publish desktop receiving window";return nil;
+    }
+    for(NSString *name in [files contentsOfDirectoryAtPath:self.directory error:NULL]){
+        if(name.length!=45||![name hasPrefix:@"request-"]||![name hasSuffix:@".json"])continue;
+        NSString *request=[name substringWithRange:NSMakeRange(8,32)];
+        if(!OCDesktopId(request))continue;
+        NSString *path=[self.directory stringByAppendingPathComponent:name];
+        NSDictionary *properties=[files attributesOfItemAtPath:path error:NULL];
+        unsigned long long size=[properties fileSize];
+        if(![[properties fileType] isEqual:NSFileTypeRegular]||!size||size>8*1024*1024)continue;
+        NSFileHandle *file=[NSFileHandle fileHandleForReadingAtPath:path];
+        NSData *raw=[file readDataUpToLength:8*1024*1024+1 error:NULL];
+        [file closeFile];
+        if(!raw||raw.length!=size)continue;
+        NSString *value=[[NSString alloc] initWithData:raw encoding:NSUTF8StringEncoding];
+        if(value&&[files removeItemAtPath:path error:NULL]){self.request=request;return value;}
+    }
+    return nil;
+}
+-(BOOL)reply:(NSString *)data{
+    if(![data isKindOfClass:NSString.class]||data.length<=32||data.length>32000||
+       ![[data substringToIndex:32] isEqual:self.request])return NO;
+    NSString *path=[self.directory stringByAppendingPathComponent:[NSString stringWithFormat:@"receipt-%@.json",self.request]];
+    self.request=nil;
+    NSData *raw=[[data substringFromIndex:32] dataUsingEncoding:NSUTF8StringEncoding];
+    return raw&&raw.length<=32768&&[raw writeToFile:path options:NSDataWritingAtomic error:NULL];
+}
+@end
+
 @interface OCHandler:NSObject<WKScriptMessageHandlerWithReply>
 @property(nonatomic,strong) OCSession *session;
+@property(nonatomic,strong) OCDesktopReceiver *desktop;
 @end
 @implementation OCHandler
 -(void)userContentController:(WKUserContentController *)controller didReceiveScriptMessage:(WKScriptMessage *)message replyHandler:(void (^)(id,NSString *))replyHandler{
     (void)controller;if(!OCAllowedFrame(message.frameInfo)||![message.body isKindOfClass:NSDictionary.class]){replyHandler(nil,@"origin rejected");return;}
     NSString *op=message.body[@"op"],*data=message.body[@"data"];
+    if([op isEqual:@"desktop-poll"]){
+        if(!self.desktop)self.desktop=[OCDesktopReceiver new];
+        NSString *error=nil;
+        NSString *request=[self.desktop poll:data error:&error];
+        replyHandler(request,error);return;
+    }
+    if([op isEqual:@"desktop-reply"]){
+        BOOL ok=[self.desktop reply:data];
+        replyHandler(ok?@YES:nil,ok?nil:@"desktop receipt rejected");return;
+    }
     if([op isEqual:@"close"]){[self.session closeSession];self.session=nil;replyHandler(@YES,nil);return;}
     if([op isEqual:@"poll"]){if(!self.session||self.session.fd<0){self.session=nil;replyHandler(nil,@"host channel closed");return;}replyHandler([self.session poll],nil);return;}
     if([op isEqual:@"reply"]){BOOL ok=[self.session reply:data];if(!ok)[self.session closeSession];replyHandler(ok?@YES:nil,ok?nil:@"host reply rejected");return;}

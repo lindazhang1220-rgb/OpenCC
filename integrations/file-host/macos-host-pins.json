@@ -1,0 +1,39 @@
+{
+  "Aegisub": {
+    "id": "com.aegisub.aegisub",
+    "version": "3.5.1",
+    "executable": "aegisub",
+    "files": {
+      "Contents/MacOS/aegisub": {
+        "original": "2049f81532aced59e20aa8c73952abf78182ef370bb7403fe1bce0e3400ef842",
+        "patched": "e7f20c3641a1047d345f5d599bf41d02b91fc6b441331a03497294cb9330a706"
+      }
+    }
+  },
+  "IINA": {
+    "id": "com.colliderli.iina",
+    "version": "1.5.2",
+    "executable": "IINA",
+    "files": {
+      "Contents/MacOS/IINA": {
+        "original": "d065ba39eeac7ad8d03c83a5f05554e282f43ed9573cb61de89cb892060267d4",
+        "patched": "de0e4fe1ca92ec02bd1249d0836636376f0b062a95c63d33948d2004e3c10c53"
+      }
+    }
+  },
+  "VLC": {
+    "id": "org.videolan.vlc",
+    "version": "3.0.24",
+    "executable": "VLC",
+    "files": {
+      "Contents/MacOS/plugins/liblua_plugin.dylib": {
+        "original": "54d78830d0f42cb1a4b2d80e6154a4d605f55698949f683d7b34a71cc516676c",
+        "patched": "3636dbd31f3add32a3524c8a14f5a5f130ea45d41188f73f2eed275910c5a6f4"
+      },
+      "Contents/MacOS/plugins/libmacosx_plugin.dylib": {
+        "original": "9cbedb646860302b8f0037b16f58e62b4463e0ec157e4f5222a6181cac04d515",
+        "patched": "18680ac1d1723a239a332ff1e5e8d0e2718dd92e3db3ec881abbd5bd695e82f2"
+      }
+    }
+  }
+}

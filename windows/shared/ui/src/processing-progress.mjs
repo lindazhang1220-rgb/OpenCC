@@ -1,15 +1,20 @@
-// Consume the existing worker protocol. This module never estimates work or ETA.
+// Use measured work or estimates explicitly reported by the downloader.
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 const total=(done,all)=>count(done)&&count(all)&&all>0&&done<=all;
 const roles={asr:'识别模型',align:'对齐模型',mt:'翻译模型',vad:'语音检测',diar:'说话人模型',lid:'语言识别'};
-const phases={preparing:'准备资源',checking:'检查资源',download:'下载资源',downloading:'下载资源',loading:'加载模型',recognizing:'语音识别',copying:'复制资源',copy:'复制资源',extracting:'解压资源',unpacking:'解压资源',verifying:'校验资源',registering:'登记资源'};
+const phases={preparing:'准备资源',checking:'检查资源',download:'下载资源',downloading:'下载资源',loading:'加载模型',recognizing:'语音识别',copying:'复制资源',copy:'复制资源',extracting:'解压资源',unpacking:'解压资源',verifying:'校验资源',detecting:'检测语音区段',registering:'登记资源'};
 const stages={transcribe:'语音识别',align:'时间轴对齐',translate:'字幕翻译'};
 const stageCount={transcribe:'已识别',align:'已对齐',translate:'已翻译'};
 export function createProcessingProgress(requestId,kind='generate',cueTotal=null){
   return {requestId,kind,cueTotal:count(cueTotal)?cueTotal:null,cancelled:false,hasFeedback:false,activeResource:null,pipelineStage:null,label:kind==='translate'?'准备翻译字幕':'准备处理',detail:'',metric:null,segments:{transcribe:new Set(),align:new Set(),translate:new Set()},cues:new Set(),files:new Map()};
 }
 function bytes(n){return n>=1048576?`${(n/1048576).toFixed(1)} MB`:n>=1024?`${(n/1024).toFixed(1)} KB`:`${n} B`;}
-function metric(done,all,label){return total(done,all)?{done,total:all,percent:100*done/all,label}:null;}
+function metric(done,all,label,estimated=false){return total(done,all)?{done,total:all,percent:100*done/all,label,estimated}:null;}
+function resourceFilename(value) {
+  if(typeof value!=='string'||!/^[-\w.]+(?:\/[-\w.]+)*$/.test(value))return null;
+  const name=value.split('/').at(-1);
+  return name==='.'||name==='..'?null:name;
+}
 function reportTransfer(a,next,details) {
   const names={huggingface:'Hugging Face',modelscope:'ModelScope'};
   const transport=a.download;
@@ -44,9 +49,14 @@ export function acceptProcessingFrame(previous,frame){
     // Generic preparation callbacks also accompany each resource byte update.
     // Retain active precise feedback until completion or a real stage change.
     if(previous.activeResource&&(scope===null||scope==='prepare'||scope===previous.activeResource.scope))return previous;
-    // The legacy percent is phase-local and can be synthetic/weighted. Display
-    // measured counts below instead of treating it as total task completion.
     next.label=progressLabel(frame);
+    // These worker messages report completed regions or cues, or a stage boundary.
+    // Preparation of unspecified resources can also emit synthetic percentages.
+    const measured = ["progressSteps.transcribe", "progressSteps.refine", "progressSteps.translate"].includes(frame.message);
+    const boundary = ["progressSteps.prepare.read", "progressSteps.analyze"].includes(frame.message) || scope === "release";
+    if (measured || (boundary && (frame.percent === 0 || frame.percent === 100))) {
+      next.metric=metric(frame.percent,100,"当前阶段");
+    }
     if(frame.message==='progressSteps.translate')next.pipelineStage='translate';
     else if(frame.phase==='refine')next.pipelineStage='align';
     else if(frame.phase==='transcribe')next.pipelineStage='transcribe';
@@ -57,15 +67,23 @@ export function acceptProcessingFrame(previous,frame){
     if(!a||typeof a!=='object')return previous;
     const phases={preparing:'准备资源',opening:'准备资源',resolving:'准备媒体与资源',
       'checking-connection':'连接视频站点',extracting:'读取视频信息',
-      'downloading-tools':'下载资源','extracting-tools':'解压资源','verifying-tools':'校验资源',download:'下载视频',downloading:'下载视频',merging:'准备媒体与资源',verifying:'校验资源',
+      'downloading-tools':'下载资源','extracting-tools':'解压资源','verifying-tools':'校验资源',download:'下载视频',downloading:'下载视频',merging:'合并音视频',verifying:'校验资源',
       waiting:'正在处理',complete:'整理处理结果',ready:'整理处理结果'};
-    next.label=phases[a.phase]??'准备媒体与资源';
+    next.labelParts=[phases[a.phase]??'准备媒体与资源',resourceFilename(a.assetId)].filter(Boolean);
+    next.label=next.labelParts.join(' · ');
     next.detailParts=[];
     reportTransfer({
       bytesDone:a.downloadedBytes,bytesTotal:a.totalBytes,downloadRate:a.speedBytesPerSecond,
       download:a.source ? {provider:a.source,previousProvider:a.previousSource,state:a.state,rateBytesPerSecond:a.speedBytesPerSecond} : null,
     },next,next.detailParts);
-    next.activeResource={phase:a.phase,scope:'prepare'};
+    if (a.phase === "downloading" && count(a.streamDownloadedBytes)) {
+      const label = {video:"视频流", audio:"音频流"}[a.streamKind] ?? "媒体流";
+      next.metric = metric(a.streamDownloadedBytes,a.streamTotalBytes,label,a.streamTotalEstimated === true)
+        ?? metric(a.streamFragmentsDone,a.streamFragmentsTotal,label,true);
+    } else if (a.phase === "merging") {
+      next.metric = metric(a.mediaTimeUs,a.mediaDurationUs,"当前阶段",true);
+    }
+    next.activeResource={phase:a.phase,scope:"prepare"};
     next.detail=next.detailParts.join(' · ');
     return next;
   }
@@ -73,9 +91,14 @@ export function acceptProcessingFrame(previous,frame){
     const a=frame.activity;if(!a||typeof a!=='object'||a.nativeTiming||a.phase==='native-run')return previous;
     if(a.phase==='loading'&&a.role==='align')next.pipelineStage='align';
     if(a.phase==='loading'&&a.role==='mt')next.pipelineStage='translate';
-    next.label=`${phases[a.phase]??'处理资源'}${roles[a.role]?` · ${roles[a.role]}`:''}`;
     next.labelParts=[phases[a.phase]??'处理资源',roles[a.role]].filter(Boolean);
     const details=[];
+    if(a.phase==='download'||a.phase==='downloading'){
+      const model=resourceFilename(a.modelId),file=resourceFilename(a.assetId);
+      if(model||file)next.labelParts.push(model||file);
+      if(model&&file&&file!==model)details.push(file);
+    }
+    next.label=next.labelParts.join(' · ');
     if(count(a.unitsDone)){
       const unit={region:'段语音',file:'个文件',cue:'条字幕'}[a.unit]??'项';
       details.push(total(a.unitsDone,a.unitsTotal)?`已完成 ${a.unitsDone}/${a.unitsTotal} ${unit}`:`已完成 ${a.unitsDone} ${unit}`);
@@ -89,6 +112,7 @@ export function acceptProcessingFrame(previous,frame){
       // Keep only recent phase groups; neither audio nor subtitle text is held.
       if(files.size>128)files.delete(files.keys().next().value);
       next.files=files;
+      next.metric ??= metric(finished.size,a.fileCount,"当前阶段");
       if(finished.size<=a.fileCount)details.push(`已完成 ${finished.size}/${a.fileCount} 个文件`);
     }
     if(a.status==='failed')next.labelSuffix='：未完成，等待错误详情';
@@ -104,6 +128,7 @@ export function acceptProcessingFrame(previous,frame){
     const order={transcribe:1,align:2,translate:3};
     if((order[previous.pipelineStage]??0)>order[frame.stage])return {...previous,hasFeedback:true};
     next.pipelineStage=frame.stage;next.label=stages[frame.stage];
+    if(previous.pipelineStage===frame.stage && !previous.activeResource)next.metric=previous.metric;
     next.segmentCounter={stage:frame.stage,count:seen.size};next.detail=`${stageCount[frame.stage]} ${seen.size} 段`;return next;
   }
   if(frame.kind==='cue'&&typeof frame.cue?.id==='string'){

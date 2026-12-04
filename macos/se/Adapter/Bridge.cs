@@ -23,7 +23,12 @@ public static class Bridge
         if(Bindings.TryGetValue(viewModel,out _))return;
         if(_port is null && PrototypePort.TryCreate(out var port))RegisterPort(port!);
         var binding=new WindowBinding(viewModel,()=>_port);binding.Attach();Bindings.Add(viewModel,binding);
-        if(binding.Session is { } session)TryStartIndependentTarget(session);
+        if(binding.Session is { } session)
+        {
+            TryStartIndependentTarget(session);
+            try { DesktopReceiver.Attach(session); }
+            catch(Exception error) { System.Diagnostics.Debug.WriteLine("OpenCC desktop receiver unavailable: " + error.Message); }
+        }
     }
     private static void TryStartIndependentTarget(SeSession session)
     {

@@ -3,7 +3,7 @@ const React=require('react'),Renderer=require('react-test-renderer'),{act}=Rende
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function main(){
  const originalPerformance=global.performance;let displayOffset=0;global.performance={now:()=>originalPerformance.now()+displayOffset};
- const virtual={name:'ordinary-worker-event-fixture',setup(b){b.onResolve({filter:/^@tauri-apps\/api\/event$/},()=>({path:'event',namespace:'fixture'}));b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:'export const listen=async(_name,cb)=>{globalThis.__activeProgressEvent=cb;return ()=>{delete globalThis.__activeProgressEvent;};}',loader:'js'}));}};
+ const virtual={name:'ordinary-worker-event-fixture',setup(b){b.onResolve({filter:/^@tauri-apps\/api\/event$/},()=>({path:'event',namespace:'fixture'}));b.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:'export const listen=async(name,cb)=>{if(name!=="opencc-worker")return ()=>{};globalThis.__activeProgressEvent=cb;return ()=>{delete globalThis.__activeProgressEvent;};}',loader:'js'}));}};
  const bundle=await esbuild.build({entryPoints:[path.join(__dirname,'src/main.jsx')],bundle:true,platform:'node',format:'cjs',write:false,external:['react','react-dom/client'],loader:{'.css':'empty'},plugins:[virtual]});
  const mod=new Module(path.join(__dirname,'progress-component-fixture.cjs'),module);mod.filename=path.join(__dirname,'progress-component-fixture.cjs');mod.paths=Module._nodeModulePaths(__dirname);mod._compile(bundle.outputFiles[0].text,mod.filename);
  global.crypto=require('node:crypto').webcrypto;global.localStorage={getItem:()=>null,setItem:()=>{}};global.document={documentElement:{},getElementById:()=>null};
@@ -17,14 +17,16 @@ async function main(){
  if(presentation.uiLocale==='en-US'){assert.equal(tree.root.findByType('header').findByType('p').children.join(''),sourceApp+' · Source context');assert.ok(tree.root.findAllByType('p').some(p=>p.children.join('')==='Subtitles: 0 · Speakers: 0'));}
  const panel=()=>tree.root.findAllByProps({className:'processing-progress'}),text=()=>JSON.stringify(panel()[0].toJSON?.()??panel()[0].findByProps({className:'processing-stage'}).children);
  const fields=(label,type)=>tree.root.findAllByType('label').find(x=>x.children[0]===ui(label)).findByType(type);
- for(const[label,value]of[['设备','cpu'],['源语言','zh'],['识别模型','qwen17']])await act(async()=>{fields(label,'select').props.onChange({target:{value}});});
+ for(const[label,value]of[['设备','gpu'],['源语言','zh'],['识别模型','qwen17']])await act(async()=>{fields(label,'select').props.onChange({target:{value}});});
+ assert.equal(fields('音轨（混合声道）','input').props.value,'0');
  const start=()=>tree.root.findAllByType('button').find(x=>x.children.includes(ui('生成字幕')));
- await act(async()=>{start().props.onClick();await wait(10);});assert.equal(sent.length,1);assert.equal(panel().length,1);assert.equal(panel()[0].props['aria-busy'],true);assert.ok(!panel()[0].findAllByType('progress').length,'No fabricated percentage before feedback');
+ await act(async()=>{start().props.onClick();await wait(10);});assert.equal(sent.length,1);assert.equal(panel().length,1);assert.equal(panel()[0].props['aria-busy'],true);assert.equal(panel()[0].findByType('progress').props.value,undefined,'Progress is indeterminate before measured feedback');
  const event=async payload=>act(async()=>{global.__activeProgressEvent({payload});await wait(270);});
  const id=sent[0].requestId;
  await event({kind:'event',requestId:id,frame:{kind:'resource',activity:{modelId:'qwen3-forced-aligner-0.6b',role:'align',phase:'loading',status:'active',unitsDone:3,unitsTotal:9,unit:'region',bytesDone:4096,bytesTotal:8192,fileIndex:1,fileCount:2}}});
  if(presentation.uiLocale==='en-US'){assert.ok(text().includes('Loading model · Alignment model…'));const visible=panel()[0].findAll(x=>['processing-stage','processing-detail','processing-counts'].includes(x.props.className)).flatMap(x=>x.children).join(' ');assert.ok(!/\p{Script=Han}/u.test(visible),visible);assert.ok(visible.includes('Completed 3/9 speech segments'));assert.ok(visible.includes('Current file 1/2'));}
  for(const[phase,message]of[['prepare','progressSteps.loading'],['transcribe','progressSteps.transcribe'],['refine','progressSteps.align'],['refine','progressSteps.translate']]){await event({kind:'event',requestId:id,frame:{kind:'progress',phase,percent:25,message}});assert.equal(panel().length,1);assert.equal(panel()[0].props['aria-busy'],true);}
+ assert.equal(panel()[0].findByType('progress').props.value,25,'Shows measured translation stage progress');
  assert.ok(panel()[0].findByProps({className:'elapsed'}).children.join('').match(/0:0[1-9]/),'Elapsed time continues without fine-grained events');
  await act(async()=>{tree.root.findAllByType('button').find(x=>x.children.includes(ui('取消处理'))).props.onClick();await wait(5);});assert.equal(panel()[0].props['aria-busy'],true);assert.ok(text().includes(ui('正在取消，等待当前步骤安全结束…')));
  await event({kind:'terminal',requestId:'old-operation',result:{status:'cancelled'}});assert.equal(panel()[0].props['aria-busy'],true);

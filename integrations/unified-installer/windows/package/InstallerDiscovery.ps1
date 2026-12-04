@@ -1,4 +1,26 @@
-﻿# Presentation/discovery wrapper only. Core file transactions remain in their existing scripts.
+# Presentation/discovery wrapper only. Core file transactions remain in their existing scripts.
+. "$PSScriptRoot/AegisubIntegration.ps1"
+. "$PSScriptRoot/VlcIntegration.ps1"
+. "$PSScriptRoot/PotPlayerIntegration.ps1"
+
+$script:OpenCCSetupStrings=$null
+if($env:OPENCC_SETUP_LANGUAGE -and (Test-Path -LiteralPath "$PSScriptRoot/setup-locales.json")){
+  $catalog=Get-Content -LiteralPath "$PSScriptRoot/setup-locales.json" -Encoding UTF8 -Raw|ConvertFrom-Json
+  $script:OpenCCSetupStrings=$catalog|Where-Object locale -eq $env:OPENCC_SETUP_LANGUAGE|Select-Object -First 1
+}
+function Get-OpenCCSetupText([string]$Key,[string]$Fallback){
+  if($script:OpenCCSetupStrings -and $script:OpenCCSetupStrings.$Key){return $script:OpenCCSetupStrings.$Key}
+  return $Fallback
+}
+
+$script:OpenCCDiscoveredExecutables=@{
+  'autosubs.exe'=@{kind='AutoSubs';name='AutoSubs';registry='AutoSubs';folders=@('AutoSubs','AutoSubs-Ultra')}
+  'SubtitleEdit.exe'=@{kind='SubtitleEdit';name='Subtitle Edit';registry='Subtitle\s*Edit';folders=@('Subtitle Edit')}
+  'aegisub.exe'=@{kind='Aegisub';name='Aegisub';registry='^Aegisub\b';folders=@('Aegisub')}
+  'vlc.exe'=@{kind='VLC';name='VLC';registry='^VLC\b';folders=@('VideoLAN/VLC');pending=$true}
+  'PotPlayerMini64.exe'=@{kind='PotPlayer';name='PotPlayer';registry='^(?:Daum\s+|Kakao\s+)?PotPlayer\b';folders=@('DAUM/PotPlayer','PotPlayer');pending=$true}
+}
+
 function Normalize-OpenCCInstallRoot([string]$Path){
   $root=Normalize-InstallLocation $Path
   if($root.Length -gt [IO.Path]::GetPathRoot($root).Length){$root=$root.TrimEnd('\')}
@@ -16,9 +38,24 @@ function Get-OpenCCInstallationJournal([string]$InstallRoot){
 function Get-OpenCCInstalledBindings([string]$InstallRoot){
   $state=Get-OpenCCInstallationJournal $InstallRoot
   if(!$state){return @()}
-  return @($state.hosts)
+  return @($state.hosts | Where-Object {$_})+@($state.aegisub | Where-Object {$_})+@($state.vlc | Where-Object {$_})+@($state.potplayer | Where-Object {$_})
 }
 function Get-OpenCCDiscoveredHost([string]$Path,[object[]]$Bindings){
+  if([IO.Path]::GetFileName($Path) -ieq 'vlc.exe'){
+    $owned=@($Bindings|Where-Object {$_.kind -eq 'VLC' -and $_.path -ieq $Path})
+    if($owned.Count -gt 1){throw 'Duplicate VLC recovery record.'}
+    return Get-OpenCCVlcIdentity $Path ($owned|Select-Object -First 1)
+  }
+  if([IO.Path]::GetFileName($Path) -ieq 'PotPlayerMini64.exe'){
+    $owned=@($Bindings|Where-Object {$_.kind -eq 'PotPlayer' -and $_.path -ieq $Path})
+    if($owned.Count -gt 1){throw 'Duplicate PotPlayer recovery record.'}
+    return Get-OpenCCPotPlayerIdentity $Path ($owned|Select-Object -First 1)
+  }
+  if([IO.Path]::GetFileName($Path) -ieq 'aegisub.exe'){
+    $owned=@($Bindings|Where-Object {$_.kind -eq 'Aegisub' -and $_.path -ieq $Path})
+    if($owned.Count -gt 1){throw 'Duplicate Aegisub recovery record.'}
+    return Get-OpenCCAegisubIdentity $Path ($owned|Select-Object -First 1)
+  }
   Assert-DirectoryChain (Split-Path $Path -Parent)
   $item=Get-FSItem -LiteralPath $Path -Force
   if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'The application executable must be a regular file.'}
@@ -80,16 +117,16 @@ namespace OpenCC.Installer {
 
 
 
-function Get-OpenCCApplications([string]$InstallRoot,[string[]]$PreviouslyRunningSubtitleEdit=@()){
+function Get-OpenCCApplications([string]$InstallRoot,[string[]]$PreviouslyRunningApplications=@()){
   $candidates=@{};$owned=@{};$problems=@();$stats=@{directories=0;shortcuts=0;bounded=$true}
   function Add-Candidate([string]$Path,[string]$Origin,[string]$DisplayName){
-    if(!$Path -or [IO.Path]::GetFileName($Path) -notin @('autosubs.exe','SubtitleEdit.exe')){return}
+    if(!$Path -or !$script:OpenCCDiscoveredExecutables.ContainsKey([IO.Path]::GetFileName($Path))){return}
     try{$full=[IO.Path]::GetFullPath($Path);if((Test-OpenCCInstalledPath $full) -and (Test-FSPath -LiteralPath $full -PathType Leaf)){if(!$candidates.ContainsKey($full)){$candidates[$full]=@{path=$full;origin=$Origin;displayName=$DisplayName}}}}catch{}
   }
   foreach($key in @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*')){
     foreach($entry in @(Get-ItemProperty $key -ErrorAction SilentlyContinue)){
-      if($entry.DisplayName -notmatch '(?i)autosubs|subtitle edit'){continue}
-      $exe=if($entry.DisplayName -match 'autosubs'){'autosubs.exe'}else{'SubtitleEdit.exe'}
+      $exe=$script:OpenCCDiscoveredExecutables.Keys|Where-Object {$entry.DisplayName -match $script:OpenCCDiscoveredExecutables[$_].registry}|Select-Object -First 1
+      if(!$exe){continue}
       try {
         if($entry.InstallLocation){Add-Candidate (Join-Path (Normalize-InstallLocation $entry.InstallLocation) $exe) 'Installed application' $entry.DisplayName}
         elseif($entry.DisplayIcon -match '^\s*"?([A-Za-z]:[^"]+?\.exe)"?(?:,\s*-?\d+)?\s*$'){
@@ -100,8 +137,9 @@ function Get-OpenCCApplications([string]$InstallRoot,[string[]]$PreviouslyRunnin
   }
 
   $journal=$null
-  try{$journal=Get-OpenCCInstallationJournal $InstallRoot;if($journal){foreach($binding in $journal.hosts){$owned[$binding.path]=$binding;Add-Candidate $binding.path 'Current installation'}}}catch{$problems+=$_.Exception.Message}
-  foreach($process in @(Get-Process -Name 'autosubs','SubtitleEdit' -ErrorAction SilentlyContinue)){try{if($process.MainWindowHandle -ne 0){Add-Candidate $process.Path 'Running application'}}catch{}}
+  try{$journal=Get-OpenCCInstallationJournal $InstallRoot;if($journal){foreach($binding in @($journal.hosts | Where-Object {$_})+@($journal.aegisub | Where-Object {$_})+@($journal.vlc | Where-Object {$_})+@($journal.potplayer | Where-Object {$_})){$owned[$binding.path]=$binding;Add-Candidate $binding.path 'Current installation'}}}catch{$problems+=$_.Exception.Message}
+  $names=@($script:OpenCCDiscoveredExecutables.Keys|ForEach-Object {[IO.Path]::GetFileNameWithoutExtension($_)})
+  foreach($process in @(Get-Process -Name $names -ErrorAction SilentlyContinue)){try{if($process.MainWindowHandle -ne 0){Add-Candidate $process.Path 'Running application'}}catch{}}
   $roots=@([Environment]::GetFolderPath('StartMenu'),[Environment]::GetFolderPath('CommonStartMenu'),[Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('CommonDesktopDirectory'))
   $queue=[Collections.Generic.Queue[object]]::new();foreach($dir in $roots){if($dir -and (Test-FSPath -LiteralPath $dir -PathType Container)){$queue.Enqueue(@{path=$dir;depth=0})}}
   $shell=$null;try{$shell=New-Object -ComObject WScript.Shell}catch{}
@@ -114,13 +152,23 @@ function Get-OpenCCApplications([string]$InstallRoot,[string[]]$PreviouslyRunnin
     }
   }
   if($null -ne $shell){[void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($shell)}
-  $knownRoots=@((Join-Path $env:LOCALAPPDATA 'Programs/AutoSubs'),(Join-Path $env:LOCALAPPDATA 'AutoSubs'))
-  foreach($parent in @($env:ProgramFiles,${env:ProgramFiles(x86)})){if($parent){$knownRoots+=Join-Path $parent 'AutoSubs';$knownRoots+=Join-Path $parent 'AutoSubs-Ultra';$knownRoots+=Join-Path $parent 'Subtitle Edit'}}
-  foreach($dir in $knownRoots){if(Test-FSPath -LiteralPath $dir -PathType Container){Add-Candidate (Join-Path $dir 'autosubs.exe') 'Standard application folder';Add-Candidate (Join-Path $dir 'SubtitleEdit.exe') 'Standard application folder';foreach($child in @(Get-FSChildren -LiteralPath $dir -Directory -ErrorAction SilentlyContinue|Select-Object -First 32)){if(!($child.Attributes -band [IO.FileAttributes]::ReparsePoint)){Add-Candidate (Join-Path $child.FullName 'autosubs.exe') 'Standard application folder';Add-Candidate (Join-Path $child.FullName 'SubtitleEdit.exe') 'Standard application folder'}}}}
-  # A portable Subtitle Edit may have been visible only through its running window.
+  $standardParents=@($env:ProgramFiles,${env:ProgramFiles(x86)},(Join-Path $env:LOCALAPPDATA 'Programs'))
+  foreach($exe in $script:OpenCCDiscoveredExecutables.Keys){
+    $descriptor=$script:OpenCCDiscoveredExecutables[$exe]
+    $knownRoots=@(foreach($parent in $standardParents){if($parent){foreach($folder in $descriptor.folders){Join-Path $parent $folder}}})
+    if($descriptor.kind -eq 'AutoSubs'){$knownRoots+=Join-Path $env:LOCALAPPDATA 'AutoSubs'}
+    foreach($dir in $knownRoots){
+      if(!(Test-FSPath -LiteralPath $dir -PathType Container)){continue}
+      Add-Candidate (Join-Path $dir $exe) 'Standard application folder'
+      foreach($child in @(Get-FSChildren -LiteralPath $dir -Directory -ErrorAction SilentlyContinue|Select-Object -First 32)){
+        if(!($child.Attributes -band [IO.FileAttributes]::ReparsePoint)){Add-Candidate (Join-Path $child.FullName $exe) 'Standard application folder'}
+      }
+    }
+  }
+  # A portable host may have been visible only through its running window.
   # After it closes, re-probe paths from the displayed install list through the same checks.
-  foreach($path in $PreviouslyRunningSubtitleEdit){
-    if($path -and [IO.Path]::GetFileName($path) -ieq 'SubtitleEdit.exe'){Add-Candidate $path 'Previously running application'}
+  foreach($path in $PreviouslyRunningApplications){
+    if($path -and [IO.Path]::GetFileName($path) -in @('SubtitleEdit.exe','aegisub.exe','vlc.exe','PotPlayerMini64.exe')){Add-Candidate $path 'Previously running application'}
   }
   $rows=@();$seen=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
   foreach($candidate in @($candidates.Values|Sort-Object path|Select-Object -First 256)){
@@ -131,26 +179,60 @@ function Get-OpenCCApplications([string]$InstallRoot,[string[]]$PreviouslyRunnin
       $identity=Get-OpenCCFileIdentity $candidate.path
       if(!$seen.Add($identity)){continue}
       $info=$exe.VersionInfo
-      $kind=if($exe.Name -ieq 'SubtitleEdit.exe'){'SubtitleEdit'}else{'AutoSubs'}
+      $descriptor=$script:OpenCCDiscoveredExecutables[$exe.Name]
+      $kind=$descriptor.kind
       $name=if($candidate.displayName){$candidate.displayName}else{$info.ProductName}
-      if($name -notmatch '(?i)autosubs|subtitle\s*edit'){$name=if($kind -eq 'SubtitleEdit'){'Subtitle Edit'}else{'AutoSubs'}}
+      if($name -notmatch $descriptor.registry){$name=$descriptor.name}
       $name=($name -replace '[\x00-\x1F]+',' ' -replace '\s+[vV]?\d+(?:\.\d+)+(?:\s+\([^)]*\))?$', '').Trim()
       if($name.Length -gt 90){$name=$name.Substring(0,90)}
       $record=$null
       try{$record=Get-OpenCCDiscoveredHost $candidate.path @($owned.Values)}catch{}
       $version=if($record){$record.version}elseif($info.ProductVersion -match '\d+(?:\.\d+){1,3}'){$Matches[0]}else{'Unknown version'}
       $ownedHere=$owned.ContainsKey($candidate.path)
+      $olderVlcUi=$kind -eq 'VLC' -and $record -and $journal -and !$ownedHere -and
+        (!(Test-FSPath -LiteralPath (Join-Path $InstallRoot 'ui/OpenCC.exe') -PathType Leaf) -or
+         (Hash (Join-Path $InstallRoot 'ui/OpenCC.exe')) -notin $script:OpenCCVlcCompatibleUi)
+      if($olderVlcUi){$record=$null}
       $hash=if($record){$record.hash}else{$null}
       $builtIn=$kind -eq 'AutoSubs' -and $name -match '^AutoSubs[- ]Ultra$' -and
         (Test-FSPath -LiteralPath (Join-Path (Split-Path $candidate.path -Parent) 'resources/opencc/distribution.json') -PathType Leaf)
       if($builtIn){$record=$null;$hash=$null}
       $commit=@($journal.hostTransactions|Where-Object {$_.path -ieq $candidate.path -and $_.status -eq 'committed'}).Count -eq 1
-      $label=if($builtIn){'OpenCC built in'}elseif($ownedHere -and $record -and ($journal.status -eq 'installed' -or $commit)){'OpenCC installed'}elseif($ownedHere){'OpenCC installation needs attention'}elseif($record){'Ready to install'}else{'Unsupported, skipped'}
-      $rows+=,[pscustomobject]@{identity=$identity;origin=$candidate.origin;name=$name;kind=$kind;version=$version;path=$candidate.path;sha256=$hash;owned=$ownedHere;supported=($null -ne $record);label=$label}
+      $integrated=if($kind -in @('VLC','PotPlayer')){$record.complete}elseif($kind -eq 'Aegisub'){
+        $owned[$candidate.path].status -eq 'installed' -and $record.hash -ceq $script:OpenCCAegisubPin.patched -and
+          $owned[$candidate.path].adapter -ceq $script:OpenCCAegisubPin.adapter
+      }else{$journal.status -eq 'installed' -or $commit}
+      $updateAvailable=$ownedHere -and $record -and [bool]$record.updateAvailable
+      $label=if($builtIn){'OpenCC built in'}elseif($updateAvailable){'OpenCC update available'}elseif($ownedHere -and $record -and $integrated){'OpenCC installed'}elseif($ownedHere){'OpenCC installation needs attention'}elseif($record){'Ready to install'}elseif($descriptor.pending){'Host installed.'}else{'Unsupported, skipped'}
+      if($olderVlcUi){$label='Host installed. Choose the OpenCC 1.1.0 application folder to connect VLC.'}
+      $rows+=,[pscustomobject]@{identity=$identity;origin=$candidate.origin;name=$name;kind=$kind;version=$version;path=$candidate.path;sha256=$hash;owned=$ownedHere;supported=($null -ne $record);updateAvailable=$updateAvailable;label=$label}
     }catch{$problems+=$_.Exception.Message}
   }
   return [pscustomobject]@{schema='OpenCC.InstallerApplicationDiscovery/2';installRoot=[IO.Path]::GetFullPath($InstallRoot);
     applications=@($rows|Sort-Object name,version,path);problems=$problems;bounds=$stats}
+}
+
+function Get-OpenCCExistingBuzzNotice([string]$InstallRoot){
+  $directory=Join-Path $env:LOCALAPPDATA 'Buzz/Buzz/Cache/plugins/org.openstems.opencc'
+  if(!(Test-FSPath -LiteralPath $directory)){return}
+  try{
+    Assert-DirectoryChain $directory
+    $path=Join-Path $directory 'opencc-owner.json'
+    $item=Get-FSItem -LiteralPath $path -Force -ErrorAction Stop
+    if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 8192){throw 'Invalid ownership record'}
+    $owner=Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json -ErrorAction Stop
+    if($owner.schema -cne 'OpenCC.StockBuzzOwnership/1' -or !$owner.installRoot){throw 'Invalid ownership record'}
+    if($owner.installRoot -ine $InstallRoot){return 'Connected to another OpenCC installation.'}
+  }catch{return 'Existing Buzz plug-in folder needs review.'}
+}
+
+function Get-OpenCCProductApplications($Applications) {
+  foreach($group in @($Applications | Where-Object {
+    $_.supported -and $_.label -in @('OpenCC built in','OpenCC installed','Ready to install','OpenCC update available')
+  } | Group-Object kind | Sort-Object Name)){
+    $group.Group | Sort-Object @{Expression={$_.origin -in @('Installed application','Registered application')};Descending=$true},
+        @{Expression={$_.label -in @('OpenCC installed','OpenCC built in')};Descending=$true},path | Select-Object -First 1
+  }
 }
 
 function Write-OpenCCDiscovery([string]$Path,[string]$InstallRoot){
@@ -159,45 +241,33 @@ function Write-OpenCCDiscovery([string]$Path,[string]$InstallRoot){
   $buzz=@($detectedBuzz|Where-Object compatible|Sort-Object @{Expression={$_.version -ceq '1.4.5'};Descending=$true},path)
   $record=Get-OpenCCInstallationJournal $InstallRoot
   $buzzOwned=$null -ne $record -and $record.buzzConnection -eq $true
-  $stockAvailable=$buzz.Count -gt 0 -and $buzz[0].version -ceq '1.4.5' -and !$record.stockBuzz
+  $buzzNotice=if($buzz.Count -gt 0 -and $buzz[0].version -ceq '1.4.5' -and !$record.stockBuzz){Get-OpenCCExistingBuzzNotice $InstallRoot}
+  $stockAvailable=$buzz.Count -gt 0 -and $buzz[0].version -ceq '1.4.5' -and !$record.stockBuzz -and !$buzzNotice
   Add-Member -InputObject $result -NotePropertyName buzz -NotePropertyValue $buzz
-  $ready=@($result.applications|Where-Object {$_.supported -and !$_.owned -and $_.version -cne '5.5.0-beta14'}).Count
+  $ready=@($result.applications|Where-Object {$_.supported -and (!$_.owned -or $_.updateAvailable) -and $_.version -cne '5.5.0-beta14'}).Count
   $preview=@($result.applications|Where-Object {$_.supported -and !$_.owned -and $_.version -ceq '5.5.0-beta14'}).Count
   $owned=@($result.applications|Where-Object owned).Count
   $canAppend=$null -ne $record -and $record.status -eq 'installed' -and !$record.pendingHostAppend -and $record.stockBuzz.status -ne 'pending' -and
-    @($record.hostTransactions|Where-Object status -ne 'committed').Count -eq 0
-  $lines=@('[Hosts]','Count=3',('Ready='+$ready),('PreviewReady='+$preview),('Owned='+($owned+[int]$buzzOwned)),
-    ('BuzzReady='+$(if(!$buzzOwned -or $stockAvailable){$buzz.Count}else{0})),('AppendBlocked='+[int]($null -ne $record -and !$canAppend)),
+    @($record.hostTransactions|Where-Object {$_ -and $_.status -ne 'committed'}).Count -eq 0 -and
+    @($record.aegisub|Where-Object {$_ -and $_.status -ne 'installed'}).Count -eq 0 -and
+    @($record.vlc|Where-Object {$_ -and $_.status -ne 'installed'}).Count -eq 0 -and
+    @($record.potplayer|Where-Object {$_ -and $_.status -ne 'installed'}).Count -eq 0
+  $lines=@('[Hosts]',('Ready='+$ready),('PreviewReady='+$preview),('Owned='+($owned+[int]$buzzOwned)),('HasInstallation='+[int]($null -ne $record)),
+    ('BuzzReady='+$(if(!$buzzNotice -and (!$buzzOwned -or $stockAvailable)){$buzz.Count}else{0})),('AppendBlocked='+[int]($null -ne $record -and !$canAppend)),
     ('ModelCache='+$(if($record){$record.modelCache}else{''})))
-  $hosts=@(@{kind='AutoSubs';label='AutoSubs'},@{kind='SubtitleEdit';label='Subtitle Edit'})
-  for($i=0;$i -lt $hosts.Count;$i++){
-    $hostEntry=$hosts[$i]
-    $group=@($result.applications|Where-Object kind -eq $hostEntry.kind)
-    $label=$hostEntry.label
-    if($group.Count){
-      $app=@($group|Where-Object supported|Select-Object -First 1)
-      if(!$app.Count){$app=@($group[0])}
-      $app=$app[0]
-      $label+=' '+$app.version
-      $summary=switch($app.label){
-        'Ready to install' {if($app.version -ceq '5.5.0-beta14'){'Ready to add OpenCC (compatibility preview).'}else{'Ready to add OpenCC.'}}
-        'Unsupported, skipped' {'Found, but this version is unsupported.'}
-        default {$app.label}
-      }
-      if($group.Count -gt 1){$summary+=' ('+$group.Count+' copies found)'}
-    }else{$summary='Not detected on this computer.'}
-    $lines+=('Label'+$i+'='+$label+' -- '+$summary)
+  $visible=0
+  foreach($app in @(Get-OpenCCProductApplications $result.applications)){
+    $name=if($app.kind -eq 'SubtitleEdit'){'Subtitle Edit'}else{$app.kind}
+    $status=if($app.label -in @('OpenCC installed','OpenCC built in')){Get-OpenCCSetupText 'installed' 'Installed'}else{Get-OpenCCSetupText 'ready' 'Ready to install'}
+    $lines+=('Label'+$visible+'='+$name+' '+$app.version+' - '+$status)
+    $visible++
   }
-  $lines+=if($buzz.Count){
-    'Label2=Buzz '+$buzz[0].version+' -- '+$(
-      if($record.stockBuzz.status -eq 'pending'){'Toolbar setup needs Repair.'}
-      elseif($record.stockBuzz.status -eq 'committed' -and $buzz[0].version -ceq '1.4.5'){'OpenCC is available in the Buzz toolbar.'}
-      elseif($stockAvailable){'Ready to add OpenCC to the Buzz toolbar.'}
-      elseif($buzzOwned){'OpenCC connection installed.'}
-      else{'Ready to connect.'})
-  }elseif($detectedBuzz.Count){
-    'Label2=Buzz '+$detectedBuzz[0].version+' -- Found. OpenCC supports Buzz 1.4.3-1.4.5.'
-  }else{'Label2=Buzz 1.4.3-1.4.5 -- Not detected on this computer.'}
+  if($buzz.Count){
+    $status=if($record.stockBuzz.status -eq 'committed' -or $buzzOwned){Get-OpenCCSetupText 'installed' 'Installed'}else{Get-OpenCCSetupText 'ready' 'Ready to install'}
+    $lines+=('Label'+$visible+'=Buzz '+$buzz[0].version+' - '+$status)
+    $visible++
+  }
+  $lines+=('Count='+$visible)
   [IO.File]::WriteAllLines($Path,$lines,[Text.Encoding]::Unicode)
   [IO.File]::WriteAllText(($Path+'.json'),($result|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
 }
@@ -210,14 +280,17 @@ function Resolve-OpenCCApplications([string]$Path,[string]$InstallRoot,[string]$
   if($Action -eq 'install'){
     $owned=Get-OpenCCInstallationJournal $InstallRoot
     if($owned -and ($owned.status -ne 'installed' -or $owned.pendingHostAppend -or $owned.stockBuzz.status -eq 'pending' -or
-       @($owned.hostTransactions|Where-Object status -ne 'committed').Count)){
+       @($owned.hostTransactions|Where-Object {$_ -and $_.status -ne 'committed'}).Count -or
+       @($owned.aegisub|Where-Object {$_ -and $_.status -ne 'installed'}).Count -or
+       @($owned.vlc|Where-Object {$_ -and $_.status -ne 'installed'}).Count -or
+       @($owned.potplayer|Where-Object {$_ -and $_.status -ne 'installed'}).Count)){
       throw 'This installation needs attention. Use Repair or Uninstall before adding applications.'
     }
     if($SkipNative){if(!$AllowEmpty){throw 'Choose one or more integrations.'};return}
-    $formerly=@($displayed.applications|Where-Object {$_.supported -and !$_.owned -and ($IncludePreview -or $_.version -cne '5.5.0-beta14')})
-    $previouslyRunningSubtitleEdit=@($formerly|Where-Object {$_.kind -eq 'SubtitleEdit' -and $_.origin -eq 'Running application'}|ForEach-Object path)
-    $fresh=Get-OpenCCApplications $InstallRoot -PreviouslyRunningSubtitleEdit $previouslyRunningSubtitleEdit
-    $current=@($fresh.applications|Where-Object {$_.supported -and !$_.owned -and ($IncludePreview -or $_.version -cne '5.5.0-beta14')})
+    $formerly=@($displayed.applications|Where-Object {$_.supported -and (!$_.owned -or $_.updateAvailable) -and ($IncludePreview -or $_.version -cne '5.5.0-beta14')})
+    $previouslyRunning=@($formerly|Where-Object {$_.kind -in @('SubtitleEdit','Aegisub','VLC','PotPlayer') -and $_.origin -eq 'Running application'}|ForEach-Object path)
+    $fresh=Get-OpenCCApplications $InstallRoot -PreviouslyRunningApplications $previouslyRunning
+    $current=@($fresh.applications|Where-Object {$_.supported -and (!$_.owned -or $_.updateAvailable) -and ($IncludePreview -or $_.version -cne '5.5.0-beta14')})
   }else{
     $fresh=Get-OpenCCApplications $InstallRoot
     $formerly=@($displayed.applications|Where-Object owned)
@@ -237,11 +310,11 @@ function Resolve-OpenCCApplications([string]$Path,[string]$InstallRoot,[string]$
 
 function Assert-OpenCCSelectedIdle([object[]]$Applications,[string]$InstallRoot){
   $root=[IO.Path]::GetFullPath($InstallRoot).TrimEnd('\')+'\';$held=@()
-  foreach($process in @(Get-Process -Name 'autosubs','SubtitleEdit','OpenCC','TaskHostRunner','opencc-se-worker','OpenCC.BuzzBridge','OpenCC-1.4.2','OpenCC-1.4.3','OpenCC-1.4.4','OpenCC-1.4.5','python','pythonw' -ErrorAction SilentlyContinue)){
+  foreach($process in @(Get-Process -Name 'autosubs','SubtitleEdit','aegisub','vlc','PotPlayerMini64','OpenCC','TaskHostRunner','opencc-se-worker','OpenCC.BuzzBridge','OpenCC-1.4.2','OpenCC-1.4.3','OpenCC-1.4.4','OpenCC-1.4.5','python','pythonw' -ErrorAction SilentlyContinue)){
     try{$path=$process.Path}catch{continue};if(!$path){continue}
     $match=@($Applications|Where-Object {[string]::Equals($_.path,$path,[StringComparison]::OrdinalIgnoreCase)})
-    if($match.Count){$held+=($match[0].name+' '+$match[0].version+' (PID '+$process.Id+')')}
-    elseif($path.StartsWith($root,[StringComparison]::OrdinalIgnoreCase)){$held+=('OpenCC plugin session for this installation (PID '+$process.Id+')')}
+    if($match.Count){$held+=($match[0].name+' '+$match[0].version)}
+    elseif($path.StartsWith($root,[StringComparison]::OrdinalIgnoreCase)){$held+=('OpenCC')}
   }
   if($held.Count){$busyFailure=[IO.IOException]::new(('In use: '+($held -join '; ')+'. Save your work, finish or cancel active tasks normally, and close these application or plugin windows. Then click Retry.'));$busyFailure.Data['OpenCC.InstallationBusy']=$true;throw $busyFailure}
 }

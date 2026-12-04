@@ -4,7 +4,7 @@ use std::{fs,io::{BufRead,BufReader,Read,Write},os::windows::{process::CommandEx
     process::{Child,ChildStdin,Command,Stdio},sync::Mutex,thread};
 use tauri::{AppHandle,Emitter};
 const MAX_FRAME:usize=16*1024*1024;
-const WORKER_HASH:&str="3f2f21759001448ac9e784108e5d31945b8eac0782b529ab76c4108bb32f429b";
+const WORKER_HASH:&str="be4301e0283cc90b1b6de3a50aa1c3ee1f4a659a323adad25228ae040d784403";
 struct Process {child:Child,input:ChildStdin,last:Option<(Value,Value,Value)>}
 struct MediaGuard{_files:Vec<fs::File>,source:String,source_sha:String,audio:Option<(String,String)>}
 struct ToolProcess{child:Child,input:Option<ChildStdin>,lease_id:String,session:String,operation:String,ready:bool}
@@ -24,11 +24,33 @@ pub fn verify_worker_identity(path: &Path) -> Result<(), String> {
     Ok(())
 }
 
+fn installed_configuration()->Result<Value,String>{
+    let exe=std::env::current_exe().map_err(|e|e.to_string())?;
+    let base=exe.parent().ok_or("Missing application directory")?;
+    serde_json::from_slice(&fs::read(base.join("validation-config.json")).map_err(|_|"验证资源配置不可用")?).map_err(|_|"验证资源配置无效".into())
+}
+fn configured_path(cfg:&Value,key:&str)->Result<PathBuf,String>{
+    let path=PathBuf::from(cfg.get(key).and_then(Value::as_str).ok_or("验证资源配置不完整")?);
+    if !path.is_absolute(){return Err("验证资源路径无效".into());}
+    Ok(path)
+}
+pub fn host_installation_root()->Result<PathBuf,String>{
+    let worker=configured_path(&installed_configuration()?, "workerExecutable")?;
+    let root=worker.parent().and_then(Path::parent).ok_or("无效的 OpenCC 安装位置。")?;
+    if !root.join("install-state.json").is_file(){return Err("请使用 OpenCC Setup 扫描新宿主。".into());}
+    Ok(root.to_owned())
+}
+pub fn default_model_directory()->Result<PathBuf,String>{
+    configured_path(&installed_configuration()?, "cacheDirectory")
+}
 fn config()->Result<(PathBuf,PathBuf,PathBuf,PathBuf,PathBuf),String>{
-    let base=std::env::current_exe().map_err(|e|e.to_string())?.parent().ok_or("Missing application directory")?.to_path_buf();
-    let cfg:Value=serde_json::from_slice(&fs::read(base.join("validation-config.json")).map_err(|_|"验证资源配置不可用")?).map_err(|_|"验证资源配置无效")?;
-    let get=|key:&str|->Result<PathBuf,String>{let v=cfg.get(key).and_then(Value::as_str).ok_or("验证资源配置不完整")?;let p=PathBuf::from(v);if !p.is_absolute(){return Err("验证资源路径无效".into());}Ok(p)};
-    let worker=get("workerExecutable")?;let resources=get("resourceDirectory")?;let cache=get("cacheDirectory")?;let runner=get("taskHostExecutable")?;let diagnostics=get("diagnosticsDirectory")?;
+    let cfg=installed_configuration()?;
+    let get=|key|configured_path(&cfg,key);
+    let cache=match crate::folder_preferences::active_model_directory(){
+        Some(path)=>path,
+        None=>get("cacheDirectory")?,
+    };
+    let worker=get("workerExecutable")?;let resources=get("resourceDirectory")?;let runner=get("taskHostExecutable")?;let diagnostics=get("diagnosticsDirectory")?;
     if !worker.is_file()||!runner.is_file()||!resources.join("distribution.json").is_file()||!cache.is_dir(){return Err("验证所需资源不可用".into());}
     let runtime=runner.parent().ok_or("任务运行时目录无效")?;let files=cfg.get("taskHostFiles").and_then(Value::as_array).ok_or("任务运行时清单不可用")?;
     if files.is_empty()||files.len()>512{return Err("任务运行时清单无效".into());}
@@ -40,8 +62,8 @@ fn config()->Result<(PathBuf,PathBuf,PathBuf,PathBuf,PathBuf),String>{
         if file_sha256(&runtime.join(name))?!=expected{return Err("任务运行时身份不匹配".into());}
     }
     if !names.contains("taskhostrunner.exe")||!names.contains("taskhostrunner.dll")||!names.contains("opencc.plugin.taskhost.dll")||!names.contains("opencc.workerclient.dll")||!names.contains("coreclr.dll") {return Err("任务运行时清单不完整".into());}
-    let physical=fs::canonicalize(&cache).map_err(|e|e.to_string())?;let root=physical.to_string_lossy().to_ascii_lowercase();
-    if root.starts_with(r"c:\")||root.starts_with(r"\\?\c:\"){return Err("模型目录不能位于 C 盘".into());}
+    let physical=fs::canonicalize(&cache).map_err(|e|e.to_string())?;
+    crate::folder_preferences::validate_model_directory(&physical)?;
     verify_worker_identity(&worker)?;
     Ok((runner,worker,resources,cache,diagnostics))
 }

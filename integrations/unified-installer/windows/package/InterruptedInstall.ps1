@@ -26,7 +26,7 @@ if ($Journal.schema -ne 'OpenCC.UnifiedPrototypeInstall/1' -or
     $Journal.status -notin @('installing','recovery-required') -or
     ([IO.Path]::GetFullPath($Journal.installRoot).TrimEnd('\') -ine $root) -or
     $Journal.se.Count -or $Journal.hostDirectories.Count -or
-    (!$Journal.hosts.Count -and !($Journal.stockBuzz.schema -ceq 'OpenCC.StockBuzzActivation/1' -and
+    (!$Journal.hosts.Count -and $Journal.standaloneOnly -ne $true -and !($Journal.stockBuzz.schema -ceq 'OpenCC.StockBuzzActivation/1' -and
       $Journal.stockBuzz.status -ceq 'pending' -and $Journal.buzzConnection))) {
     throw 'This journal is outside pre-host recovery. Its files were preserved.'
 }
@@ -57,7 +57,7 @@ foreach ($row in $manifest.files) {
     $from = Package-Source $PSScriptRoot $relative
     $allowed.Add($target, $(if ($from.StartsWith((Join-Path $PSScriptRoot 'Support'),[StringComparison]::OrdinalIgnoreCase)) { Hash $from } else { $row.sha256 }))
 }
-foreach ($name in @('Common.ps1','Recover.ps1','Repair.ps1','Uninstall.ps1')) {
+foreach ($name in @('Common.ps1','Recover.ps1','Repair.ps1','Uninstall.ps1','Initialize-WindowsPowerShell.ps1','InstallerDiscovery.ps1','AegisubIntegration.ps1','VlcIntegration.ps1','PotPlayerIntegration.ps1','BuzzConnection.ps1','ScanInstalledHosts.ps1')) {
     $allowed[(Join-Path $root $name)] = Hash (Join-Path $PSScriptRoot $name)
 }
 foreach ($name in (Vc-Names)) {

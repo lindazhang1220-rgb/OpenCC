@@ -7,6 +7,7 @@ pub struct HostBridge {
     session:String,
     writer:Mutex<Box<dyn Write + Send>>,
     is_buzz:bool,
+    requests:Mutex<()>,
     pending:Mutex<Option<(String,mpsc::SyncSender<Result<Value,String>>)>>,
     sequence:AtomicU64,
     closed:Mutex<bool>,
@@ -18,7 +19,7 @@ impl HostBridge {
     pub unsafe fn from_handles(read:usize,write:usize,session:String)->Arc<Self>{
         let reader=unsafe{File::from_raw_handle(read as _)};
         let writer=unsafe{File::from_raw_handle(write as _)};
-        let bridge=Arc::new(Self{session,writer:Mutex::new(Box::new(writer)),is_buzz:false,pending:Mutex::new(None),sequence:AtomicU64::new(1),closed:Mutex::new(false),on_close:Mutex::new(None)});
+        let bridge=Arc::new(Self{session,writer:Mutex::new(Box::new(writer)),is_buzz:false,requests:Mutex::new(()),pending:Mutex::new(None),sequence:AtomicU64::new(1),closed:Mutex::new(false),on_close:Mutex::new(None)});
         let receiver=Arc::clone(&bridge);thread::spawn(move||receiver.read_loop(BufReader::new(reader)));bridge
     }
     pub fn on_close(&self,callback:Box<dyn Fn()+Send+Sync>){
@@ -34,7 +35,7 @@ impl HostBridge {
         if let Ok(mut slot)=self.on_close.lock(){if let Some(cb)=slot.take(){cb();}}
     }
     pub fn from_tcp_stream(stream:std::net::TcpStream,reader:BufReader<std::net::TcpStream>,session:String)->Arc<Self>{
-        let bridge=Arc::new(Self{session,writer:Mutex::new(Box::new(stream)),is_buzz:true,pending:Mutex::new(None),
+        let bridge=Arc::new(Self{session,writer:Mutex::new(Box::new(stream)),is_buzz:true,requests:Mutex::new(()),pending:Mutex::new(None),
             sequence:AtomicU64::new(1),closed:Mutex::new(false),on_close:Mutex::new(None)});
         let receiver=Arc::clone(&bridge);
         thread::spawn(move||receiver.read_loop(reader));
@@ -76,6 +77,9 @@ impl HostBridge {
         }
         if !matches!(action.as_str(),"select-buzz-media"|"snapshot"|"apply"|"undo"|"query-apply"|"media-tool-probe"|"prepare-current-media"|"query-current-media"|"select-input-media"|"query-input-media"|"begin-native-media-choice"|"query-native-media-choice"){return Err("unsupported host action".into());}
         if matches!(action.as_str(),"select-buzz-media"|"apply"|"undo"|"prepare-current-media"|"query-current-media"|"select-input-media"|"query-input-media"|"begin-native-media-choice"|"query-native-media-choice")&&operation.as_ref().is_none_or(String::is_empty){return Err("missing operation identity".into());}
+        // A focus-triggered snapshot and a user action can arrive together.
+        // Keep the existing single request on the wire without rejecting the action.
+        let _request=self.requests.lock().map_err(|_|"host channel request lock failed")?;
         if *self.closed.lock().map_err(|_|"host channel state failed")?{return Err("host disconnected".into());}
         let id=format!("m{}",self.sequence.fetch_add(1,Ordering::Relaxed));
         let mut frame=json!({"protocolVersion":1,"kind":"request","sessionId":self.session,"messageId":id,"action":action,"payload":payload});
@@ -108,13 +112,29 @@ mod tests{
         unsafe{assert_ne!(CreatePipe(&mut host_read,&mut child_write,std::ptr::null_mut(),0),0);assert_ne!(CreatePipe(&mut child_read,&mut host_write,std::ptr::null_mut(),0),0);}
         let bridge=unsafe{HostBridge::from_handles(child_read as usize,child_write as usize,"session".into())};
         let (host_read,host_write)=(host_read as usize,host_write as usize);
+        let (snapshot_received,wait_for_snapshot)=mpsc::channel();
+        let (allow_snapshot,wait_for_action)=mpsc::channel();
         let server=thread::spawn(move||{
             let mut input=BufReader::new(unsafe{File::from_raw_handle(host_read as _)});let mut output=unsafe{File::from_raw_handle(host_write as _)};
-            let mut line=String::new();input.read_line(&mut line).unwrap();let request:Value=serde_json::from_str(&line).unwrap();
-            assert_eq!(request["sessionId"],"session");assert_eq!(request["action"],"snapshot");
-            let response=json!({"protocolVersion":1,"kind":"response","sessionId":"session","messageId":request["messageId"],"status":"ok","payload":{"fixture":true}});
-            writeln!(output,"{response}").unwrap();
+            for action in ["snapshot","apply"] {
+                let mut line=String::new();input.read_line(&mut line).unwrap();let request:Value=serde_json::from_str(&line).unwrap();
+                assert_eq!(request["sessionId"],"session");assert_eq!(request["action"],action);
+                if action=="snapshot"{snapshot_received.send(()).unwrap();wait_for_action.recv().unwrap();}
+                let response=json!({"protocolVersion":1,"kind":"response","sessionId":"session","messageId":request["messageId"],"status":"ok","payload":{"fixture":action}});
+                writeln!(output,"{response}").unwrap();
+            }
         });
-        let response=bridge.request("snapshot".into(),json!({}),None).unwrap();assert_eq!(response["payload"]["fixture"],true);server.join().unwrap();
+        let snapshot_bridge=Arc::clone(&bridge);
+        let snapshot=thread::spawn(move||snapshot_bridge.request("snapshot".into(),json!({}),None));
+        wait_for_snapshot.recv_timeout(Duration::from_secs(2)).unwrap();
+        let (finished,wait_for_reply)=mpsc::channel();
+        let apply=thread::spawn(move||finished.send(bridge.request("apply".into(),json!({}),Some("op".into()))).unwrap());
+        let early=wait_for_reply.recv_timeout(Duration::from_millis(100));
+        allow_snapshot.send(()).unwrap();
+        assert!(matches!(early,Err(mpsc::RecvTimeoutError::Timeout)));
+        assert_eq!(snapshot.join().unwrap().unwrap()["payload"]["fixture"],"snapshot");
+        assert_eq!(wait_for_reply.recv_timeout(Duration::from_secs(2)).unwrap().unwrap()["payload"]["fixture"],"apply");
+        apply.join().unwrap();
+        server.join().unwrap();
     }
 }

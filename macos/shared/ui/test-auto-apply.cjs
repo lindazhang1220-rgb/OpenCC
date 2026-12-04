@@ -141,6 +141,10 @@ async function exercise(App, {
     assert.equal(cancels.length, Number(cancelled));
     if (expectManual) {
       const fill = button('回填当前窗口（可撤销，需另存）');
+      const preview = tree.root.findByProps({ id: 'held-result-preview' });
+      const delivery = preview.findByProps({ className: 'desktop-delivery-controls result-preview-actions' });
+      assert.equal(delivery.findByType('select').props.value, 'original');
+      assert.equal(delivery.findByType('button'), fill);
       assert.equal(fill.props.disabled, false);
       await act(async () => { await fill.props.onClick(); });
       assert.equal(applies.length, 1);

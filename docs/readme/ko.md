@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · **한국어** · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**Windows CPU로 로컬 음성 인식과 자막 번역을 가속합니다.**
-
-OpenCC는 AutoSubs, Subtitle Edit, Buzz에서 로컬 모델을 실행합니다. 별도의 GPU가 없는 Windows PC에서도 자막을 만들고 번역할 수 있습니다.
-
-OpenCC는 기기에서 미디어를 전사하고 자막을 번역합니다. 한 페이지에 자막 20개를 미리 보고 타임코드로 이동할 수 있습니다. 어느 페이지에서든 선택한 자막 트랙 전체를 보내거나 저장할 수 있습니다.
+OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 직접 또는 호환 편집기나 플레이어에서 열 수 있습니다. 모델 다운로드 후 로컬 파일은 기기에서 처리합니다.
 
 ## Windows CPU 가속
 
@@ -14,49 +10,75 @@ OpenCC는 기기에서 미디어를 전사하고 자막을 번역합니다. 한 
 
 | 모델 | 백엔드 | 원본 엔진 | 원본 RTF | OpenCC RTF | RTF 개선율 |
 | --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
 
 같은 입력에서 RTF가 낮을수록 추론이 빠릅니다. 모델 로딩 시간은 별도로 측정합니다. [전체 벤치마크 및 측정 방법](../benchmarks.md)
 
+<table>
+  <tbody>
+    <tr>
+      <td align="center" width="116"><a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="44" height="44" alt=""><br>AutoSubs</a></td>
+      <td align="center" width="116"><a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="44" height="44" alt=""><br>Subtitle&nbsp;Edit</a></td>
+      <td align="center" width="116"><a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="44" height="44" alt=""><br>Buzz</a></td>
+      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
+    </tr>
+    <tr>
+      <td align="center" width="116"><a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="44" height="44" alt=""><br>VLC</a></td>
+      <td align="center" width="116"><a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="44" height="44" alt=""><br>PotPlayer</a></td>
+      <td align="center" width="116"><a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="44" height="44" alt=""><br>IINA</a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
 ## 다운로드
 
-먼저 제작사에서 호스트 앱을 설치하세요. 그런 다음 OpenCC 설치 프로그램을 내려받아 플러그인을 추가하세요. 설치 프로그램에는 OpenCC 구성 요소만 들어 있습니다.
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · 공식 Buzz 앱을 먼저 설치한 다음 OpenCC 로컬 연결을 설정하세요.
+## 설치
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[릴리스 다운로드](https://github.com/lindazhang1220-rgb/OpenCC/releases) · 설치 파일의 SHA-256은 릴리스 페이지에서 확인할 수 있습니다.
+Windows x64에서 EXE를 실행하세요. 설치 후 시작 메뉴나 호환 앱에서 OpenCC를 여세요.
 
-## 설치 및 사용
+### macOS 26 · Apple Silicon
 
-1. 호스트 앱을 종료하고 OpenCC 설치 프로그램을 연 다음 안내를 따르세요.
-2. 미디어를 선택하고 처리한 뒤 결과를 미리 보세요. Subtitle Edit에서는 현재 편집기로 보내고, 실행을 취소하거나 다른 이름으로 저장할 수 있습니다. AutoSubs에서는 원래 창 또는 전사 기록으로 반환합니다.
-3. 플러그인을 제거할 때는 Windows의 OpenCC 유지 관리 기능 또는 macOS 설치 프로그램에서 호스트를 복원하세요. 모델 캐시와 자막은 유지됩니다.
+Apple 칩과 macOS 26을 사용하는 Mac에서 arm64 DMG와 OpenCC Setup을 차례로 여세요. 설치 후 응용 프로그램에서 OpenCC를 여세요.
 
-Buzz 1.4.5에서는 도구 모음에서 OpenCC를 열고 결과를 Buzz 기록에 저장할 수 있습니다. Buzz 1.4.3~1.4.4는 로컬 연결을 사용합니다. [Buzz](../../integrations/buzz-local/)
+설치 프로그램에서 설치된 앱을 찾습니다. 안내가 나오면 작업을 저장하고 해당 앱을 닫으세요. 나중에 앱을 추가할 때는 Scan for hosts를 사용하세요.
 
-## 화면 예시
+**Open Anyway** · 먼저 앱을 열어 보세요. macOS에서 차단하면 완료로 경고를 닫고 Apple 메뉴 → 시스템 설정 → 개인정보 보호 및 보안으로 이동해 보안까지 스크롤하세요. OpenCC Setup 또는 OpenCC 옆의 그래도 열기를 누르고 확인하세요. 인증 창이 뜨면 Mac 로그인 암호를 입력하고 확인을 누르세요. 버튼이 없으면 다시 앱을 열어 보세요. [Apple Support](https://support.apple.com/en-us/102445)
 
-![음성 인식 및 번역 설정](../screenshots/opencc-model-selection.png)
+## 자막 만들기
 
-![자막 미리 보기](../screenshots/opencc-subtitle-preview.png)
+로컬 파일을 선택하거나 지원되는 URL을 붙여 넣습니다. 말하는 언어, 추천 모델, 품질 및 속도 별점을 확인하고 Generate를 누릅니다. 다운로드 중에는 리소스 이름이 표시됩니다. 준비 후 로컬 음영상은 오프라인으로 처리할 수 있습니다.
+
+## 보내기 및 저장
+
+미리보기 목록 위에서 Receiving window를 고르고 Send to host를 누릅니다. 호스트에서 열면 기존 창이 선택됩니다. 직접 열었다면 대상에서 URL 다운로드 원본을 포함해 경로가 같은 파일을 열어야 합니다. Save as a new subtitle file로 별도 SRT를 저장할 수 있습니다. URL을 사용한 경우 입력 미디어에 표시된 다운로드 파일 경로를 복사해 호스트 앱에서 해당 파일을 엽니다.
+
+![OpenCC 1.1.0 · 타임코드 미리보기](../screenshots/opencc-1.1.0-result-preview.png)
+
+## 호스트에서 사용
+
+- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
+- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+
+[사용 설명서 · HTML · 21](../user-manual/ko/index.html)
+
+## 문제 해결
+
+대상 창이 없으면 연동과 파일 경로를 확인합니다. Buzz로 보내려면 Buzz의 기록 창을 엽니다. 필요하면 SRT를 내보내거나 다른 창을 위해 새 결과를 생성합니다.
 
 ## 모델과 성능
 

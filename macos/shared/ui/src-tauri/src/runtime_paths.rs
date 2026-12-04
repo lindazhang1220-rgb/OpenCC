@@ -21,6 +21,17 @@ fn inside_bundle(base:&Path,relative:&str)->Result<PathBuf,String>{
     let resolved=fs::canonicalize(base.join(value)).map_err(|_|"包内资源不可用")?;
     if !resolved.starts_with(base)||resolved==base{return Err("包内资源越界".into());}Ok(resolved)
 }
+pub fn default_model_directory()->Result<PathBuf,String>{
+    let root=USER_ROOT.get().ok_or("用户状态目录未初始化")?;
+    let settings=root.join("settings.json");
+    let cache=if settings.exists(){
+        if fs::symlink_metadata(&settings).map_err(|e|e.to_string())?.file_type().is_symlink()||fs::metadata(&settings).map_err(|e|e.to_string())?.len()>64*1024{return Err("用户配置文件无效".into());}
+        let value:Value=serde_json::from_slice(&fs::read(settings).map_err(|e|e.to_string())?).map_err(|_|"用户配置文件无效")?;
+        if value.get("schema").and_then(Value::as_str)!=Some("OpenCC.UserSettings/1"){return Err("用户配置版本无效".into());}
+        PathBuf::from(value.get("modelCacheDirectory").and_then(Value::as_str).ok_or("模型缓存目录未配置")?)
+    }else{root.join("Models")};
+    Ok(cache)
+}
 pub fn configuration()->Result<Value,String>{
     let exe=std::env::current_exe().map_err(|e|e.to_string())?;
     let ui_directory=fs::canonicalize(exe.parent().ok_or("应用目录不可用")?).map_err(|e|e.to_string())?;
@@ -33,17 +44,15 @@ pub fn configuration()->Result<Value,String>{
     let get=|key:&str|inside_bundle(&base,layout.get(key).and_then(Value::as_str).ok_or("运行资源清单不完整")?);
     let worker=get("workerExecutable")?;let runner=get("taskHostExecutable")?;let bundle=get("resourceBundleApplicationDirectory")?;
     let root=USER_ROOT.get().ok_or("用户状态目录未初始化")?;
-    let settings=root.join("settings.json");
-    let cache=if settings.exists(){
-        if fs::symlink_metadata(&settings).map_err(|e|e.to_string())?.file_type().is_symlink()||fs::metadata(&settings).map_err(|e|e.to_string())?.len()>64*1024{return Err("用户配置文件无效".into());}
-        let value:Value=serde_json::from_slice(&fs::read(settings).map_err(|e|e.to_string())?).map_err(|_|"用户配置文件无效")?;
-        if value.get("schema").and_then(Value::as_str)!=Some("OpenCC.UserSettings/1"){return Err("用户配置版本无效".into());}
-        PathBuf::from(value.get("modelCacheDirectory").and_then(Value::as_str).ok_or("模型缓存目录未配置")?)
-    }else{root.join("Models")};
-    if !cache.is_absolute()||cache.components().any(|part|matches!(part,Component::Normal(v) if v.to_string_lossy().ends_with(".app"))){return Err("模型缓存必须位于应用包之外".into());}
+    let cache=match crate::folder_preferences::active_model_directory(){
+        Some(path)=>path,
+        None=>default_model_directory()?,
+    };
+    if !cache.is_absolute(){return Err("模型缓存目录无效".into());}
+    crate::folder_preferences::validate_model_directory(&cache)?;
     fs::create_dir_all(&cache).map_err(|e|e.to_string())?;
     let cache=fs::canonicalize(cache).map_err(|e|e.to_string())?;
-    if cache.starts_with(&base){return Err("模型缓存必须位于应用包之外".into());}
+    crate::folder_preferences::validate_model_directory(&cache)?;
     let provider=root.join("provider");let diagnostics=root.join("diagnostics");
     private_directory(&provider)?;private_directory(&diagnostics)?;
     Ok(json!({"workerExecutable":worker,"taskHostExecutable":runner,"resourceBundleApplicationDirectory":bundle,

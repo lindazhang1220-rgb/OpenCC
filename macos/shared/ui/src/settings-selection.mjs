@@ -2,7 +2,18 @@ import {modelCatalogueForRequest} from './catalog-profile-readiness.mjs';
 import {OpenCcPolicy} from './shared-policy.mjs';
 export const policy=input=>OpenCcPolicy.evaluate(input);
 export const languages=policy({kind:'languages'});
-export const restoreSettings=value=>({...policy({kind:'settings',action:'restore',value,platform:'macos'}),enableGpu:true});
+export const sameTranslationLanguage = settings =>
+  settings.language !== 'auto' && settings.language === settings.targetLanguage;
+export const sameTranslationLanguageMessage = '源语言与目标语言相同。请选择不同的语言。';
+export function restoreSettings(value) {
+  const settings = policy({kind:'settings',action:'restore',value,platform:'macos'});
+  settings.enableGpu = true;
+  // A legacy picker index has no record that the user chose the model.
+  if (settings.asrChoice.origin === 'legacy-unattributed') {
+    settings.asrChoice = {modelId:null,origin:'automatic'};
+  }
+  return settings;
+}
 export function patchSettings(state,key,value){return {...state,...policy({kind:'settings',action:'patch',state,key,value})};}
 export function translationScopes(snapshot){const c=snapshot?.capabilities;if(!c?.translate)return [];return Array.isArray(c.translationScopes)?c.translationScopes:['all',...(c.translateSelected?['selected']:[])];}
 export function selectedTranslationAvailability(snapshot, host) {
@@ -73,6 +84,7 @@ export function buildPlan(runtime,settings,hostSnapshot){
     censoredWords:policy({kind:'censor',settings}),censorStyle:settings.censorStyle};
   let mt=null,translation=null;
   if(settings.translate){
+    if(sameTranslationLanguage(settings))return {asr,error:sameTranslationLanguageMessage};
     mt=policy({...common,kind:'mt',target,asrId:id,choice:settings.translationChoice});
     const mtId=mt.resolution.modelId,mtProfiles=matches(runtime,'mt',mtId,gpu),mp=mtProfiles.length===1?mtProfiles[0]:null;
     if(!mt.resolution.eligible||!mt.plan.valid||mt.plan.method!=='offline'||!mp)return {asr,mt,error:'请选择当前语言组合可用的翻译模型'};
@@ -86,6 +98,7 @@ export function buildTextPlan(runtime,settings){
   runtime=modelCatalogueForRequest(runtime,settings.language,settings.customPrompt);
   if(!runtime?.configured||!Array.isArray(runtime.profiles))return {error:'正在读取模型目录'};
   const language=settings.language,target=settings.targetLanguage,gpu=settings.enableGpu;
+  if(sameTranslationLanguage(settings))return {error:sameTranslationLanguageMessage};
   const mt=policy({kind:'mt',runtime,gpu,language,target,output:'subtitles',sort:'recommended',choice:settings.translationChoice});
   const id=mt.resolution.modelId,profiles=matches(runtime,'mt',id,gpu),profile=profiles.length===1?profiles[0]:null;
   if(language==='auto')return {mt,error:'翻译已有字幕时请选择明确的源语言'};

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { installStockBuzz, restoreStockBuzz, stockBuzzCache } from './StockBuzzPlugin.mjs';
 
 const recordName = 'owner.json';
@@ -74,21 +74,24 @@ export function stockRuntime({resourceRoot, product, cache = stockBuzzCache()}) 
     }
 
     function assertIdle() {
-        const processes = execFileSync('/bin/ps', ['-Ac','-o','comm='], {encoding:'utf8'});
-        require(!processes.split('\n').some(command => ['buzz','opencc','opencc.buzzbridge','opencc-se-worker','taskhostrunner']
-            .includes(path.basename(command.trim()).toLowerCase())), 'Save your work and close Buzz and OpenCC before continuing.');
+        const names = execFileSync('/bin/ps', ['-Ac', '-o', 'comm='], {encoding:'utf8'});
+        require(!names.split('\n').some(name => name.trim().toLowerCase() === 'buzz'),
+            'Save your work and close Buzz before continuing.');
+        const privateExecutables = [executable, 'Contents/Resources/Engine/Contents/MacOS/opencc-se-worker',
+            'Contents/Resources/TaskHost/TaskHostRunner'].map(name => path.join(bundle, name)).filter(file => lstat(file)?.isFile());
+        if (!privateExecutables.length) return;
+        const active = spawnSync('/usr/sbin/lsof', ['-t', ...privateExecutables], {encoding:'utf8', timeout:10000});
+        require(active.status === 1 && !active.stdout.trim(), 'Close the OpenCC session opened from Buzz before continuing.');
     }
 
     function install() {
         assertIdle();
         const {manifest,asset} = inputs();
         const prior = owned();
-        const config = prior && read(path.join(destination, recordName));
-        if (config) {
-            compare(destination, config.files);
+        if (prior) {
+            compare(destination, prior.files);
             signed(bundle);
-            require(config.runtimeManifestSha256 === hash(manifestPath), 'Use the matching OpenCC installer for the existing Buzz window.');
-            return installStockBuzz(asset);
+            if (prior.runtimeManifestSha256 === hash(manifestPath)) return installStockBuzz(asset);
         }
         fs.mkdirSync(product,{recursive:true,mode:0o700});
         require(fs.realpathSync(product) === product, 'OpenCC application support is redirected.');
@@ -109,6 +112,11 @@ export function stockRuntime({resourceRoot, product, cache = stockBuzzCache()}) 
                 schema:ownershipSchema, destination, files:manifest.files, pluginSha256:manifest.pluginSha256,
                 runtimeManifestSha256:hash(manifestPath)
             }),{flag:'wx',mode:0o600});
+            if (prior) {
+                // Only retire the verified old connection after the new runtime is fully staged.
+                require(owned()?.runtimeManifestSha256 === prior.runtimeManifestSha256, 'The Buzz connection changed. Scan again.');
+                restore();
+            }
             require(!owned(), 'Another installer added the Buzz runtime.');
             fs.renameSync(stage,destination);
             published = true;
@@ -138,6 +146,10 @@ export function stockRuntime({resourceRoot, product, cache = stockBuzzCache()}) 
         fs.rmdirSync(retired);
         return 'restored';
     }
-    return {installed:() => !!owned(), install, restore};
+    function needsUpdate() {
+        const record = owned();
+        return !!record && record.runtimeManifestSha256 !== hash(manifestPath);
+    }
+    return {installed:() => !!owned(), needsUpdate, install, restore};
 }
 

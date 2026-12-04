@@ -1,5 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import{createMediaPreparation,chooseInputMedia,prepareSelectedMedia,queryMediaPreparation}from'./media-preparation.mjs';
+import{createMediaPreparation,chooseInputMedia,displayMediaPath,prepareSelectedMedia,queryMediaPreparation}from'./media-preparation.mjs';
+
+test('downloaded media paths can be pasted into Windows file dialogs',()=>{
+ assert.equal(displayMediaPath('\\\\?\\D:\\OpenCC\\sample.mp4'),'D:\\OpenCC\\sample.mp4');
+ assert.equal(displayMediaPath('\\\\?\\UNC\\server\\share\\sample.mp4'),'\\\\server\\share\\sample.mp4');
+ assert.equal(displayMediaPath('D:\\OpenCC\\sample.mp4'),'D:\\OpenCC\\sample.mp4');
+});
 function fixture({path='/old.wav',chosen=null,usable=true,first='ready'}={}){
  const state=createMediaPreparation();state.selectedPath=chosen;
  const context={source:'Subtitle Edit',sessionId:'session',media:path?{mode:'file',filePath:path}:null};

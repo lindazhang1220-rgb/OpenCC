@@ -153,7 +153,10 @@ pub(super) fn prepare(
             bytes: pin.archive.bytes,
             source,
         };
-        let result = resolver(&request, flag, &|event| notify("downloading-tools", event));
+        let result = resolver(&request, flag, &|mut event| {
+            event["assetId"] = json!(pin.archive.path);
+            notify("downloading-tools", event);
+        });
         check_cancel(flag)?;
         let path = result.map_err(|_| "url_tool_download_failed")?;
         let archive = verified_archive(owned_cache, &path, &pin.archive, flag)?;

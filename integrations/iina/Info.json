@@ -1,0 +1,14 @@
+{
+  "name": "OpenCC",
+  "identifier": "org.openstems.opencc.iina",
+  "version": "0.1.0",
+  "description": "Transcribe a local file with OpenCC and load its saved subtitles.",
+  "author": {
+    "name": "OpenCC"
+  },
+  "entry": "main.js",
+  "permissions": [
+    "file-system",
+    "show-osd"
+  ]
+}

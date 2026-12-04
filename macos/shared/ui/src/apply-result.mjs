@@ -1,6 +1,7 @@
 import {uiMessage} from './ui-message.mjs';
 export function hostName(source) {
-  if (source === 'Buzz') return 'Buzz';
+  if (source === 'Standalone') return '独立模式';
+  if (['Buzz', 'Aegisub', 'IINA', 'VLC'].includes(source)) return source;
   return source === 'AutoSubs' ? 'AutoSubs' : source === 'Subtitle Edit' ? 'Subtitle Edit' : '宿主应用';
 }
 

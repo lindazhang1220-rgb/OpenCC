@@ -149,6 +149,7 @@ export async function run(request) {
     if (request.action === 'probe') {
         const legacyInstalled = !!ownRoot();
         const stockInstalled = native.installed();
+        const nativeNeedsUpdate = stockInstalled && native.needsUpdate();
         const candidates = Array.isArray(request.candidates) ? request.candidates : [];
         const found = candidates.slice(0, 32).map(candidate => {
             try { return host(candidate, true); } catch { return null; }
@@ -157,7 +158,8 @@ export async function run(request) {
         return {
             status: stockInstalled || legacyInstalled ? 'installed' : 'not-installed',
             candidate,
-            nativeInstallAvailable: candidate?.version === '1.4.5' && !stockInstalled,
+            nativeInstallAvailable: candidate?.version === '1.4.5' && (!stockInstalled || nativeNeedsUpdate),
+            nativeNeedsUpdate,
             nativeInstalled: stockInstalled,
             unsupportedVersion: candidate ? undefined : found[0]?.version,
             launcher: stockInstalled ? candidate?.version === '1.4.5' ? candidate.path : null

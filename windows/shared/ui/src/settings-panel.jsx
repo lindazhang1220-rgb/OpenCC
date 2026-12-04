@@ -1,9 +1,10 @@
 import React from 'react';
-import { languages, patchSettings, policy, translationScopes, selectedTranslationAvailability, usesWhisperNativeTimestamps } from './settings-selection.mjs';
-const stars = score => Array.from({ length: 5 }, (_, index) => index < Math.round(score) ? '★' : '☆').join('');
-const rating = (name, score) => Number.isFinite(score) ? ` · ${name} ${stars(score)}` : '';
-const modelRatingDetail=(m,t)=>`${m.label}${rating(t('质量'),m.accuracy)}${rating(t('速度'),m.speed)} · ${t('质量与速度使用原目录的参考评分。模型首次使用时按已配置的资源路径准备。')}`;
-const modelRatingAccessible=(m,t)=>`${m.label}, ${t('质量')}: ${m.accuracy??'—'} / 5, ${t('速度')}: ${m.speed??'—'} / 5`;
+import { languages, patchSettings, policy, translationScopes, selectedTranslationAvailability, usesWhisperNativeTimestamps,
+  sameTranslationLanguage, sameTranslationLanguageMessage } from './settings-selection.mjs';
+const formatScore = score => Number.isFinite(score) ? score.toFixed(2) : '—';
+const rating = (name, score) => Number.isFinite(score) ? ` · ${name} ${formatScore(score)}` : '';
+const modelRatingDetail=(m,t)=>`${m.label}${rating(t('质量'),m.accuracy)}${rating(t('速度'),m.speed)} · ${t('质量与速度使用原目录的参考评分。模型首次使用时按已配置的资源路径准备。')}${Number.isFinite(m.speedBasis?.rtf) ? ` · ${m.speedBasis.platform} · RTF ${m.speedBasis.rtf.toFixed(6)}` : ''}`;
+const modelRatingAccessible=(m,t)=>`${m.label}, ${t('质量')}: ${formatScore(m.accuracy)}, ${t('速度')}: ${formatScore(m.speed)}`;
 const modelLabel = (m, t, hint) => {
   const unavailable = m.state === 'unavailable' || m.eligible === false;
   const availability = unavailable ? (hint ? ` · ${hint}` : t(' · 不可用')) : '';
@@ -24,6 +25,7 @@ const pickerValue = (modelId, output) =>
 
 export function SettingsPanel({ t = value=>value, runtime, settings, setSettings, plan, busy, mode, setMode, hostSnapshot, scope, setScope, source }) {
   const update = (key, value) => setSettings((s) => patchSettings(s, key, value));
+  const matchingSourceAndTarget = sameTranslationLanguage(settings);
   const choice = (key, value) => update(key, value ? policy({ kind: 'choice', action: 'manual', modelId: value }) : { modelId: null, origin: 'automatic' });
   const deliveredCudaAsr = new Set((runtime?.profiles ?? []).filter(profile => profile.task === 'asr'
     && profile.backend === 'cuda' && profile.accepted === true && profile.delivery_ready === true
@@ -68,7 +70,7 @@ export function SettingsPanel({ t = value=>value, runtime, settings, setSettings
         {' · '}{t('请手动选择支持的源语言')}
       </p>}
       {activeRatings.length > 0 && <div className="model-ratings" role="group" aria-label={modelRatingAccessible(selected, t)}>
-        {activeRatings.map(([name, score]) => <span key={name} aria-hidden="true">{t(name)} {stars(score)}</span>)}
+        {activeRatings.map(([name, score]) => <span key={name} aria-hidden="true">{t(name)} {formatScore(score)}</span>)}
       </div>}
     </div>;
   };
@@ -90,17 +92,30 @@ export function SettingsPanel({ t = value=>value, runtime, settings, setSettings
     </select></label>
     <label>{t("\u6E90\u8BED\u8A00")}<select value={settings.language} onChange={(e) => update('language', e.target.value)} disabled={busy}>{languages.source.map((l) => <option key={l.value} value={l.value}>{t.languageLabel?t.languageLabel(l):l.label}</option>)}</select></label>
     {mode === 'generate' && selectModel(t("\u8BC6\u522B\u6A21\u578B"), 'asrChoice', plan.asr)}
-    {(mode === 'existing' || settings.translate) && <><label>{t("\u76EE\u6807\u8BED\u8A00")}<select value={settings.targetLanguage} onChange={(e) => update('targetLanguage', e.target.value)} disabled={busy}>{languages.target.map((l) => <option key={l.value} value={l.value}>{t.languageLabel?t.languageLabel(l):l.label}</option>)}</select></label>{selectModel(t("\u7FFB\u8BD1\u6A21\u578B"), 'translationChoice', plan.mt)}</>}
+    {(mode === 'existing' || settings.translate) && <>
+      <label>{t('目标语言')}<select value={settings.targetLanguage} onChange={(e) => update('targetLanguage', e.target.value)}
+        disabled={busy} aria-describedby={matchingSourceAndTarget ? 'translation-language-guidance' : undefined}>
+        {languages.target.map((language) => <option key={language.value} value={language.value}
+          disabled={language.value === settings.language}>
+          {t.languageLabel ? t.languageLabel(language) : language.label}
+        </option>)}
+      </select></label>
+      {matchingSourceAndTarget
+        ? <p id="translation-language-guidance" className="note" role="status">{t(sameTranslationLanguageMessage)}</p>
+        : selectModel(t('翻译模型'), 'translationChoice', plan.mt)}
+    </>}
     {mode === 'generate' && <>
     <label>{t("\u5B57\u5E55\u5BC6\u5EA6")}<select value={settings.textDensity} onChange={(e) => update('textDensity', e.target.value)} disabled={busy}>{[['less', t("\u8F83\u5C11")], ['standard', t("\u6807\u51C6")], ['more', t("\u8F83\u591A")], ['single', t("\u5355\u8BCD")], ['custom', t("\u81EA\u5B9A\u4E49")]].map(([v, n]) => <option key={v} value={v}>{t(n)}</option>)}</select></label>
     <label>{t("\u6BCF\u6761\u5B57\u5E55\u6700\u591A\u884C\u6570")}<input type="number" min="1" max="4" value={settings.maxLinesPerSubtitle} onChange={(e) => update('maxLinesPerSubtitle', Number(e.target.value))} disabled={busy} /></label>
     {settings.textDensity === 'custom' && <><label>{t("\u81EA\u5B9A\u4E49\u5355\u4F4D")}<select value={settings.customDensityUnit} onChange={(e) => update('customDensityUnit', e.target.value)} disabled={busy}><option value="words">{t("\u8BCD")}</option><option value="chars">{t("\u5B57\u7B26")}</option></select></label><label>{t("\u6BCF\u884C\u4E0A\u9650")}<input type="number" min="1" max="200" value={settings.customDensityUnit === 'chars' ? settings.customMaxCharsPerLine : settings.customMaxWordsPerLine} onChange={(e) => update(settings.customDensityUnit === 'chars' ? 'customMaxCharsPerLine' : 'customMaxWordsPerLine', Number(e.target.value))} disabled={busy} /></label></>}
     <label>{t("\u6587\u5B57\u5927\u5C0F\u5199")}<select value={settings.textCase} onChange={(e) => update('textCase', e.target.value)} disabled={busy}><option value="none">{t("\u4FDD\u6301\u539F\u6837")}</option><option value="uppercase">{t("\u5927\u5199")}</option><option value="lowercase">{t("\u5C0F\u5199")}</option><option value="titlecase">{t("\u6807\u9898\u5F0F")}</option></select></label>
     <label className="check"><input type="checkbox" checked={settings.enableVad} onChange={(e) => update('enableVad', e.target.checked)} disabled={busy} />{t("\u8BED\u97F3\u6D3B\u52A8\u68C0\u6D4B")}</label>
-    <label className="check"><input type="checkbox" checked={!nativeWhisperTiming && settings.enableForcedAlignment}
+    {plan.subtitleAlignmentRequired ? <p className="note" id="required-subtitle-alignment" role="status">
+      {t('强制对齐')}{' · '}{t('当前路线需要此步骤，首次使用可能下载资源。')}
+    </p> : <label className="check"><input type="checkbox" checked={!nativeWhisperTiming && settings.enableForcedAlignment}
       onChange={nativeWhisperTiming ? undefined : (e) => update('enableForcedAlignment', e.target.checked)}
-      disabled={busy || nativeWhisperTiming} aria-describedby={nativeWhisperTiming ? 'whisper-native-timing' : undefined} />{t('强制对齐')}</label>
-    {nativeWhisperTiming && <p id="whisper-native-timing" className="note" role="status">{t('此配置使用 Whisper 原生时间戳。')}</p>}
+      disabled={busy || nativeWhisperTiming} aria-describedby={nativeWhisperTiming ? 'whisper-native-timing' : undefined} />{t('强制对齐')}</label>}
+    {nativeWhisperTiming && !plan.subtitleAlignmentRequired && <p id="whisper-native-timing" className="note" role="status">{t('此配置使用 Whisper 原生时间戳。')}</p>}
     <label className="check"><input type="checkbox" checked={settings.enableDiarize} onChange={(e) => update('enableDiarize', e.target.checked)} disabled={busy || !hostSnapshot?.capabilities?.diarization && !settings.enableDiarize} />{t("\u8BF4\u8BDD\u4EBA\u5206\u79BB")}{hostSnapshot?.capabilities?.diarization ? '' : t("\uFF08\u5F53\u524D\u5BBF\u4E3B\u4E0D\u53EF\u7528\uFF09")}</label>
     {settings.enableDiarize && <><label>{t("\u8BF4\u8BDD\u4EBA\u6A21\u578B")}<select value={diarValue} onChange={(e) => update('auxiliaryChoices', { ...settings.auxiliaryChoices, diar: e.target.value ? policy({ kind: 'choice', action: 'manual', modelId: e.target.value }) : { modelId: null, origin: 'automatic' } })} disabled={busy || !plan.diar}><option value="">{t("\u63A8\u8350\uFF08")}{plan.diar?.defaultId ?? t("\u6682\u4E0D\u53EF\u7528")}）</option>{diarValue === unavailableSelection && <option value={unavailableSelection} disabled>{t('请选择当前设备可用的说话人模型')}</option>}{plan.diar?.models.map((m) => <option key={m.id} value={m.id} disabled={m.state === 'unavailable'} title={modelRatingDetail(m,t)} aria-label={modelRatingAccessible(m,t)}>{modelLabel(m,t)}</option>)}</select></label><label>{t("\u6700\u591A\u8BF4\u8BDD\u4EBA\u6570\uFF080 \u4E3A\u81EA\u52A8\uFF09")}<input type="number" min="0" max="20" value={settings.maxSpeakers ?? 0} onChange={(e) => update('maxSpeakers', Number(e.target.value) || null)} disabled={busy} /></label></>}
     <label className="check"><input type="checkbox" checked={settings.removePunctuation} onChange={(e) => update('removePunctuation', e.target.checked)} disabled={busy} />{t("\u79FB\u9664\u6807\u70B9")}</label>

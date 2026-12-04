@@ -1,4 +1,6 @@
+import { platformSpeed } from '../../../../integrations/model-ratings/platform-speed.mjs';
 import { machineProfileVisible, modelCatalogueForRequest } from "./catalog-profile-readiness.mjs";
+import { previousMacReferenceIdentity } from "./mac-reference-bindings.mjs";
 var __defProp = Object.defineProperty;
 var __export = (target, all) => {
   for (var name in all)
@@ -21659,12 +21661,25 @@ var reference_current_identities_default = {
 function currentReference(profile) {
   if (profile?.accepted !== true) return void 0;
   const selected = { ...profile, sdk_api_generation: profile.sdk_api_generation ?? 1 };
-  const rows = reference_current_identities_default.rows.filter((row2) => Object.entries(row2.profile_match).every(([key, value]) => (selected[key] ?? null) === value));
-  return rows.length === 1 ? rows[0] : void 0;
+  const match = identity => reference_current_identities_default.rows.filter(row =>
+    Object.entries(row.profile_match).every(([key, value]) => (identity[key] ?? null) === value));
+  const rows = match(selected);
+  if (rows.length) return rows.length === 1 ? rows[0] : void 0;
+  const previous = previousMacReferenceIdentity(selected);
+  if (!previous) return void 0;
+  const prior = match(previous);
+  if (prior.length !== 1) return void 0;
+  return { ...prior[0], reference_match: prior[0].reference_match ?? prior[0].profile_match };
 }
 function referenceCompletion(profile, axis) {
   const row2 = currentReference(profile);
-  return row2 ? { sources: row2.sources, targets: row2.targets, autoLanguage: row2.auto_language, reference: row2[axis] } : void 0;
+  // The bound estimate also covers language aliases declared by the current MT catalogue.
+  if (row2 && profile.task === "mt") return { sources: profile.sources, targets: profile.targets, autoLanguage: supportsSource(profile, "auto"), reference: row2[axis] };
+  if (!row2) return void 0;
+  // The installed Qwen catalogue exposes the existing Filipino reference as Tagalog.
+  const sources = profile.task === "asr" && profile.sources.includes("tl") &&
+    row2.sources.includes("fil") && !row2.sources.includes("tl") ? [...row2.sources, "tl"] : row2.sources;
+  return { sources, targets: row2.targets, autoLanguage: row2.auto_language, reference: row2[axis] };
 }
 
 var adopted_reference_ratings_default = {
@@ -161309,13 +161324,13 @@ function resolveContextReference(reference, source2, target, output = "subtitles
 }
 function referenceForContext(model, source2, target, output = "subtitles") {
   const quality = resolveContextReference(model.referenceQuality, source2, target);
-  const speed = resolveContextReference(model.referenceSpeed, source2, target, output);
+  const speed = model.platformSpeed;
   return {
     ...model,
     accuracy: quality.value,
-    speed: speed.value,
+    speed: speed?.value ?? null,
     referenceQualityBasis: quality.basis,
-    referenceSpeedBasis: speed.basis
+    referenceSpeedBasis: speed ?? undefined
   };
 }
 function asrReferenceForLanguage(model, language, output = "subtitles") {
@@ -165744,6 +165759,7 @@ function bindNativeAsrModel(model, profiles, gpu) {
   return {
     ...model,
     ...referenceScores(reference),
+    platformSpeed: platformSpeed(reference),
     referenceQuality: referenceQualityScope(reference),
     referenceSpeed: referenceSpeedScope(reference),
     nativeState: !profile ? "unavailable" : profile.prepared ? "ready" : "needs-preparation",
@@ -166905,6 +166921,7 @@ function nativeModel(profile, compatible = true) {
     size: bytes && Number.isFinite(bytes) && bytes > 0 ? bytes >= 1e9 ? `${(bytes / 1e9).toFixed(2)} GB` : bytes >= 1e6 ? `${(bytes / 1e6).toFixed(2)} MB` : bytes >= 1e3 ? `${(bytes / 1e3).toFixed(2)} kB` : `${bytes} B` : "",
     ramMb: null,
     ...referenceScores(profile),
+    platformSpeed: platformSpeed(profile),
     referenceQuality: referenceQualityScope(profile),
     referenceSpeed: referenceSpeedScope(profile),
     bestFor: [],

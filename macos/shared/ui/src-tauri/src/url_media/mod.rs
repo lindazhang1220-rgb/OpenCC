@@ -157,7 +157,9 @@ impl State {
         let cache = fs::canonicalize(owned_cache).map_err(|_| "url_cache_unavailable")?;
         let root = ensure_directory(&cache, "url-media-v1")?;
         connectivity::check_youtube(&parsed_url, &root, &flag, &notify)?;
-        let jobs_path = ensure_directory(&root, "media")?;
+        let download_folder = crate::folder_preferences::ready_download_directory()
+            .map_err(|_| "url_download_folder_unavailable")?;
+        let jobs_path = fs::canonicalize(&download_folder).map_err(|_| "url_download_folder_unavailable")?;
         let owned = OwnedDirectory::create(&jobs_path, "url")?;
         let result = (|| {
             notify("preparing-tools", json!({}));
@@ -182,6 +184,17 @@ impl State {
                 owned.remove().map_err(|_| "url_cleanup_pending")?;
                 return Err("cancelled");
             }
+            // Publish the verified file outside scratch storage so releasing the job
+            // cannot remove media still open in a player or subtitle editor.
+            let source = PathBuf::from(media["filePath"].as_str().ok_or("url_video_path_invalid")?);
+            let saved = match publish_download(&source, &jobs_path) {
+                Ok(path) => path,
+                Err(error) => {
+                    owned.remove().map_err(|_| "url_cleanup_pending")?;
+                    return Err(error);
+                }
+            };
+            media["filePath"] = json!(text(&saved)?);
             jobs.leases.insert(
                 lease_id.clone(),
                 Lease {
@@ -322,6 +335,33 @@ impl OwnedDirectory {
         fs::remove_dir_all(&self.path)
     }
 }
+fn publish_download(source: &Path, folder: &Path) -> Result<PathBuf> {
+    let stem = source.file_stem().and_then(|part| part.to_str()).ok_or("url_video_path_invalid")?;
+    for index in 0..10000 {
+        let filename = if index == 0 { format!("{stem}.mp4") } else { format!("{stem} ({index}).mp4") };
+        let target = folder.join(filename);
+        match fs::hard_link(source, &target) {
+            Ok(()) => return Ok(target),
+            Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(_) => {}
+        }
+        // Some removable volumes do not support hard links.
+        let mut input = File::open(source).map_err(|_| "url_file_unavailable")?;
+        let mut output = match fs::OpenOptions::new().create_new(true).write(true).open(&target) {
+            Ok(file) => file,
+            Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(_) => return Err("url_download_folder_unavailable"),
+        };
+        if std::io::copy(&mut input, &mut output).and_then(|_| output.sync_all()).is_err() {
+            drop(output);
+            let _ = fs::remove_file(&target);
+            return Err("url_download_folder_unavailable");
+        }
+        return Ok(target);
+    }
+    Err("url_download_folder_unavailable")
+}
+
 fn text(path: &Path) -> Result<&str> {
     path.to_str().ok_or("url_non_utf8_storage")
 }
@@ -546,7 +586,13 @@ fn fetch_video(
         "--".into(),
         url.into(),
     ]);
-    let mut observations = Observations::default();
+    let mut observations = Observations {
+        duration_us: info["duration"].as_f64()
+            .filter(|duration| duration.is_finite() && *duration > 0.0)
+            .map(|duration| (duration * 1_000_000.0) as u64)
+            .filter(|duration| *duration > 0),
+        ..Observations::default()
+    };
     process::run(
         &tools.downloader,
         &args,
@@ -619,6 +665,7 @@ struct Observations {
     progress: BTreeMap<String, u64>,
     observed_bytes: u64,
     muxing: bool,
+    duration_us: Option<u64>,
 }
 impl Observations {
     fn observe_partial(&mut self, directory: &Path, notify: &impl Fn(&str, Value)) -> Result<()> {
@@ -691,6 +738,10 @@ impl Observations {
                     self.begin_muxing(notify);
                 }
             }
+        } else if stderr && self.muxing && line.starts_with("out_time_us=") {
+            if let (Some(total), Ok(done)) = (self.duration_us, line["out_time_us=".len()..].parse::<u64>()) {
+                notify("merging", json!({"mediaTimeUs": done.min(total - 1), "mediaDurationUs": total}));
+            }
         } else if stderr && matches!(line, "progress=continue" | "progress=end") {
             self.begin_muxing(notify);
         } else if let Some(data) = line.strip_prefix("OPENCC_DOWNLOAD\t") {
@@ -704,15 +755,31 @@ impl Observations {
             let Ok(value) = serde_json::from_str::<Value>(parts[3]) else {
                 return Ok(());
             };
-            let Some(bytes) = value["downloaded_bytes"].as_u64() else {
+            let finished = value["status"] == "finished";
+            let downloaded = value["downloaded_bytes"].as_u64();
+            let reported_total = value["total_bytes"].as_u64();
+            let Some(bytes) = (if finished { downloaded.or(reported_total) } else { downloaded }) else {
                 return Ok(());
             };
             if !self.progress.contains_key(&id) && self.progress.len() >= 4 {
                 return Err("url_video_stream_count_invalid");
             }
-            let total = value["total_bytes"]
-                .as_u64()
-                .filter(|n| *n >= bytes && *n > 0);
+            let exact = if finished && bytes > 0 {
+                Some(bytes)
+            } else {
+                reported_total.filter(|n| *n >= bytes && *n > 0)
+            };
+            let estimated = value["total_bytes_estimate"].as_u64().filter(|n| *n > bytes);
+            let codec_present = |part: &str| {
+                serde_json::from_str::<String>(part).is_ok_and(|codec| {
+                    !codec.is_empty() && codec != "none" && codec != "NA"
+                })
+            };
+            let stream_kind = match (codec_present(parts[1]), codec_present(parts[2])) {
+                (true, false) => "video",
+                (false, true) => "audio",
+                _ => "media",
+            };
             self.progress.insert(id.clone(), bytes);
             let downloaded = self
                 .progress
@@ -725,9 +792,14 @@ impl Observations {
             self.observed_bytes = self.observed_bytes.max(downloaded);
             // The second stream may not have started. A per-stream total is
             // accurate here; a supposed whole-job percentage would jump back.
-            let mut details = json!({"downloadedBytes":self.observed_bytes, "streamFormatId":id, "streamDownloadedBytes":bytes});
-            if let Some(total) = total {
+            let mut details = json!({"downloadedBytes":self.observed_bytes, "streamFormatId":id,
+                "streamKind":stream_kind, "streamDownloadedBytes":bytes});
+            if let Some(total) = exact.or(estimated) {
                 details["streamTotalBytes"] = json!(total);
+                details["streamTotalEstimated"] = json!(exact.is_none());
+            } else if let (Some(done), Some(total)) = (value["fragment_index"].as_u64(), value["fragment_count"].as_u64()) {
+                details["streamFragmentsDone"] = json!(done);
+                details["streamFragmentsTotal"] = json!(total);
             }
             if let Some(speed) = value["speed"]
                 .as_f64()
@@ -804,4 +876,39 @@ fn validate_mp4(bytes: &[u8]) -> Result<Value> {
         json!({"durationSeconds":duration, "audioTracks":audio, "video":
         {"width":video["width"], "height":video["height"], "codec":video["codec_name"]}}),
     )
+}
+
+#[cfg(test)]
+mod media_progress_tests {
+    use super::*;
+    use std::cell::RefCell;
+
+    #[test]
+    fn reports_per_stream_bytes_and_mux_timeline() {
+        let mut observed = Observations { duration_us: Some(1_000_000), ..Observations::default() };
+        let events = RefCell::new(Vec::new());
+        let receive = |phase: &str, details: Value| events.borrow_mut().push((phase.to_owned(), details));
+        for line in [
+            "OPENCC_DOWNLOAD\t\"137\"\t\"avc1\"\t\"none\"\t{\"status\":\"downloading\",\"downloaded_bytes\":50,\"total_bytes\":200}",
+            "OPENCC_DOWNLOAD\t\"137\"\t\"avc1\"\t\"none\"\t{\"status\":\"finished\",\"total_bytes\":200}",
+            "OPENCC_DOWNLOAD\t\"140\"\t\"none\"\t\"mp4a\"\t{\"status\":\"downloading\",\"downloaded_bytes\":4,\"total_bytes_estimate\":20}",
+            "OPENCC_DOWNLOAD\t\"140\"\t\"none\"\t\"mp4a\"\t{\"status\":\"downloading\",\"downloaded_bytes\":8,\"fragment_index\":2,\"fragment_count\":5}",
+            "OPENCC_POSTPROCESS\t{\"status\":\"started\",\"postprocessor\":\"Merger\"}",
+            "out_time_us=432000",
+        ] {
+            observed.receive(line.as_bytes(), true, "video-id", &receive).unwrap();
+        }
+        let events = events.into_inner();
+        assert_eq!(events[0].1["streamKind"], "video");
+        assert_eq!(events[0].1["streamTotalBytes"], 200);
+        assert_eq!(events[1].1["streamDownloadedBytes"], 200);
+        assert_eq!(events[2].1["streamKind"], "audio");
+        assert_eq!(events[2].1["streamDownloadedBytes"], 4);
+        assert_eq!(events[2].1["downloadedBytes"], 204);
+        assert_eq!(events[2].1["streamTotalEstimated"], true);
+        assert_eq!(events[3].1["streamFragmentsTotal"], 5);
+        assert_eq!(events[5].0, "merging");
+        assert_eq!(events[5].1["mediaTimeUs"], 432_000);
+        assert_eq!(events[5].1["mediaDurationUs"], 1_000_000);
+    }
 }

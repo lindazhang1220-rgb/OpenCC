@@ -12,12 +12,53 @@ pub fn choose_media(owner:isize,title:String)->Result<Option<std::path::PathBuf>
     if !path.is_absolute()||!path.is_file(){return Err("Selected input media is unavailable".into());}Ok(Some(path))
 }
 
+pub fn choose_folder(owner: isize, title: String) -> Result<Option<std::path::PathBuf>, String> {
+    use windows_sys::Win32::{
+        System::Com::{CoInitializeEx, CoTaskMemFree, CoUninitialize, COINIT_APARTMENTTHREADED},
+        UI::Shell::{SHBrowseForFolderW, SHGetPathFromIDListEx, BROWSEINFOW, BIF_RETURNONLYFSDIRS, BIF_NEWDIALOGSTYLE},
+    };
+
+    if title.is_empty() || title.len() > 2048 || title.contains('\0') {
+        return Err("Invalid folder picker title".into());
+    }
+    let title: Vec<u16> = title.encode_utf16().chain(std::iter::once(0)).collect();
+    let mut display_name = [0u16; 260];
+    let mut path = vec![0u16; 32768];
+    let browse = BROWSEINFOW {
+        hwndOwner: owner as *mut std::ffi::c_void,
+        pszDisplayName: display_name.as_mut_ptr(),
+        lpszTitle: title.as_ptr(),
+        ulFlags: BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE,
+        ..Default::default()
+    };
+    unsafe {
+        if CoInitializeEx(std::ptr::null(), COINIT_APARTMENTTHREADED as u32) < 0 {
+            return Err("Folder picker is unavailable".into());
+        }
+        let selected = SHBrowseForFolderW(&browse);
+        let result = if selected.is_null() {
+            Ok(None)
+        } else {
+            let resolved = SHGetPathFromIDListEx(selected, path.as_mut_ptr(), path.len() as u32, 0);
+            CoTaskMemFree(selected.cast());
+            if resolved == 0 {
+                Err("Selected folder is unavailable".into())
+            } else {
+                let end = path.iter().position(|&ch| ch == 0).unwrap_or(path.len());
+                Ok(Some(std::path::PathBuf::from(OsString::from_wide(&path[..end]))))
+            }
+        };
+        CoUninitialize();
+        result
+    }
+}
+
 fn timestamp(seconds:f64)->Result<String,String>{
     if !seconds.is_finite()||seconds<0.0||seconds>35_999_999.0{return Err("字幕时间无效".into());}
     let ms=(seconds*1000.0).round() as u64;
     Ok(format!("{:02}:{:02}:{:02},{:03}",ms/3_600_000,(ms/60_000)%60,(ms/1000)%60,ms%1000))
 }
-fn render_srt(transcript:&Value)->Result<String,String>{
+pub(crate) fn render_srt(transcript:&Value)->Result<String,String>{
     let rows=transcript.get("segments").and_then(Value::as_array).ok_or("字幕结果不可用")?;
     if rows.is_empty()||rows.len()>100_000{return Err("字幕条数无效".into());}
     let mut output=String::new();
@@ -49,6 +90,13 @@ pub fn save_srt(transcript:Value,owner:isize)->Result<Value,String>{
     let mut dialog=OPENFILENAMEW::default();
     dialog.lStructSize=size_of::<OPENFILENAMEW>() as u32;dialog.hwndOwner=owner as *mut std::ffi::c_void;dialog.lpstrFilter=filter.as_ptr();dialog.lpstrFile=file.as_mut_ptr();dialog.nMaxFile=file.len() as u32;
     dialog.lpstrDefExt=ext.as_ptr();dialog.lpstrTitle=title.as_ptr();dialog.Flags=OFN_EXPLORER|OFN_NOCHANGEDIR|OFN_PATHMUSTEXIST;
+    let initial_directory=crate::folder_preferences::subtitle_directory().map(|path|{
+        use std::os::windows::ffi::OsStrExt;
+        let filename:Vec<u16>=path.join("OpenCC.srt").as_os_str().encode_wide().collect();
+        if filename.len()<file.len(){file[..filename.len()].copy_from_slice(&filename);}
+        path.as_os_str().encode_wide().chain(std::iter::once(0)).collect::<Vec<_>>()
+    });
+    if let Some(directory)=&initial_directory{dialog.lpstrInitialDir=directory.as_ptr();}
     let chosen=unsafe{GetSaveFileNameW(&mut dialog)};
     if chosen==0{let code=unsafe{CommDlgExtendedError()};return if code==0{Ok(json!({"status":"cancelled"}))}else{Err(format!("无法打开保存窗口 ({code})"))};}
     let end=file.iter().position(|&c|c==0).ok_or("保存路径无效")?;

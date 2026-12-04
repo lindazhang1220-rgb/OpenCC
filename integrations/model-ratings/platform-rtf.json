@@ -1,0 +1,210 @@
+{
+  "macos-aarch64/metal": {
+    "large-v3": {
+      "route": "macos-aarch64.whisper_cpp.large-v3.64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+      "rtf": 0.12480864375
+    },
+    "large-v3-turbo": {
+      "route": "macos-aarch64.whisper_cpp.large-v3-turbo.m5-mel-beam",
+      "rtf": 0.043521020849999995
+    },
+    "parakeet": {
+      "route": "macos-aarch64.metal.parakeet-t372.aeee01e000529979.m5-gates",
+      "rtf": 0.01541450405
+    },
+    "canary": {
+      "route": "incomplete.7aa78959681e349f",
+      "rtf": 0.027807168700000003
+    },
+    "cohere": {
+      "route": "incomplete.d7b77423f390f40c",
+      "rtf": 0.021686858349999998
+    },
+    "cohere-arabic": {
+      "route": "incomplete.b2e1f490b0e29430",
+      "rtf": 0.02449873109090909
+    },
+    "gigaam-v3": {
+      "route": "incomplete.7b08bfa47819ea4b",
+      "rtf": 0.004832999362477231
+    },
+    "qwen06": {
+      "route": "incomplete.2694baef76ad571b.m5-qwen06-adaptive-kv",
+      "rtf": 0.043759816699999995
+    },
+    "orukeet": {
+      "route": "incomplete.4a96e8dd75481970.m5-orukeet-gates",
+      "rtf": 0.012982858350000001
+    },
+    "qwen17": {
+      "route": "incomplete.db8426a5110e7cdf",
+      "rtf": 0.09459561875
+    },
+    "index2b": {
+      "route": "incomplete.775c5e7793450039",
+      "rtf": 0.05345286111111111
+    },
+    "index9b": {
+      "route": "incomplete.6c48fac7b7b6ce55",
+      "rtf": 0.13510784266666664
+    },
+    "hy1.8b": {
+      "route": "incomplete.3daaa6261a5e52bf",
+      "rtf": 0.04969943511111111
+    },
+    "hy7b": {
+      "route": "incomplete.2b91910b09f65d45",
+      "rtf": 0.18787375911111112
+    },
+    "tg4b": {
+      "route": "incomplete.7173ae175de141e3",
+      "rtf": 0.10970351866666667
+    },
+    "tg12b": {
+      "route": "incomplete.85a40440e5261ce0",
+      "rtf": 0.23227877777777778
+    }
+  },
+  "windows-x86_64/cpu": {
+    "qwen17": {
+      "route": "qwen17-language-v1.qwen17",
+      "rtf": 0.108864355
+    },
+    "parakeet": {
+      "route": "asr-remaining-app1.parakeet",
+      "rtf": 0.017945875
+    },
+    "qwen06": {
+      "route": "qwen-placement-v2.qwen06",
+      "rtf": 0.08013991499999999
+    },
+    "orukeet": {
+      "route": "orukeet-timing-v1.orukeet",
+      "rtf": 0.01503808
+    },
+    "canary": {
+      "route": "asr-remaining-app1.canary",
+      "rtf": 0.036601234999999996
+    },
+    "cohere": {
+      "route": "asr-remaining-app1.cohere_general",
+      "rtf": 0.04954388
+    },
+    "cohere-arabic": {
+      "route": "compare20.v2.cohere-arabic",
+      "rtf": 0.06901449999999999
+    },
+    "gigaam-v3": {
+      "route": "compare20.v2.gigaam-v3",
+      "rtf": 0.011162449908925318
+    },
+    "large-v3-turbo": {
+      "route": "whisper-app1.large-v3-turbo",
+      "rtf": 0.118262625
+    },
+    "large-v3": {
+      "route": "incomplete.windows-cpu.large-v3.a461cc4b935d1394",
+      "rtf": 0.43390841
+    },
+    "funasr": {
+      "route": "asr-remaining-app1.funasr",
+      "rtf": 0.08976150000000001
+    },
+    "sensevoice": {
+      "route": "asr-remaining-app1.sensevoice",
+      "rtf": 0.01043588785046729
+    },
+    "index2b": {
+      "route": "mt-app2.photon.index2b",
+      "rtf": 0.17534764444444445
+    },
+    "index9b": {
+      "route": "mt-app2.photon.index9b",
+      "rtf": 0.5192661111111111
+    },
+    "hy1.8b": {
+      "route": "mt-app2.photon.hy1.8b",
+      "rtf": 0.1550428
+    },
+    "hy7b": {
+      "route": "mt-app1.compatibility.hy7b",
+      "rtf": 0.8330860888888889
+    }
+  },
+  "windows-x86_64/cuda": {
+    "orukeet": {
+      "route": "incomplete.windows-gpu.orukeet.4dc35491061e4141.rtx4090-cuda-shared-frontend",
+      "rtf": 0.0128712
+    },
+    "canary": {
+      "route": "incomplete.windows-gpu.canary.ed8dd776c4790e22",
+      "rtf": 0.036203914999999996
+    },
+    "cohere": {
+      "route": "incomplete.windows-gpu.cohere.f4bdb0e34926048c",
+      "rtf": 0.044131855000000005
+    },
+    "cohere-arabic": {
+      "route": "incomplete.windows-gpu.cohere-arabic.02bd1179c0c43fe2.rtx4090-cuda-graph",
+      "rtf": 0.030914609090909092
+    },
+    "gigaam-v3": {
+      "route": "incomplete.windows-gpu.gigaam-v3.fd972428f1280cd8",
+      "rtf": 0.01248636612021858
+    },
+    "large-v3": {
+      "route": "incomplete.windows-gpu.large-v3.a9e5a231be2e5b4e",
+      "rtf": 0.047053155
+    },
+    "large-v3-turbo": {
+      "route": "incomplete.windows-gpu.large-v3-turbo.0d3afafe037c707a",
+      "rtf": 0.025462190000000003
+    },
+    "qwen06": {
+      "route": "incomplete.windows-gpu.qwen06.a733487122733c0d",
+      "rtf": 0.022765615
+    },
+    "qwen17": {
+      "route": "incomplete.windows-gpu.qwen17.729ac75ea63bc6b9",
+      "rtf": 0.028730185000000002
+    },
+    "index2b": {
+      "route": "incomplete.windows-gpu.index2b.e0cbe898d6d7bb2d",
+      "rtf": 0.02317617777777778
+    },
+    "index9b": {
+      "route": "incomplete.windows-gpu.index9b.55453202f77038c1",
+      "rtf": 0.03326113333333333
+    },
+    "hy1.8b": {
+      "route": "incomplete.windows-gpu.hy1.8b.5978e3397f81b01c",
+      "rtf": 0.022190333333333333
+    },
+    "hy7b": {
+      "route": "incomplete.windows-gpu.hy7b.c266082cbb353e43",
+      "rtf": 0.045172555555555556
+    },
+    "tg4b": {
+      "route": "incomplete.windows-gpu.tg4b.7013f40eb3663903",
+      "rtf": 0.03330137777777778
+    },
+    "tg12b": {
+      "route": "incomplete.windows-gpu.tg12b.de8315123b0d9024",
+      "rtf": 0.049909444444444444
+    },
+    "parakeet": {
+      "route": "windows-x86_64.cuda.parakeet-t372.df9dc3680e5162e6.rtx4090-sparse-mel",
+      "rtf": 0.013165465000000001
+    },
+    "nemotron-3-diarization": {
+      "route": "app96-diar/RTX-4080-Laptop",
+      "rtf": 0.012691057432201688
+    }
+  },
+  "windows-x86_64/best": {
+    "speaker-diarize": {
+      "route": "app96-diar/RTX-4080-Laptop",
+      "rtf": 0.12375667738083165
+    }
+  }
+}

@@ -30,9 +30,9 @@ function Get-OpenCCHostOwnedPaths($HostEntry) {
 }
 
 function Confirm-OpenCCHostTransactions($State) {
-  $buzzOnly=(($State.buzzVersion -cin @('1.4.2','1.4.3','1.4.4','1.4.5') -or $State.buzzConnection -eq $true) -and
+  $withoutNativeHosts=(($State.standaloneOnly -eq $true -or $State.buzzVersion -cin @('1.4.2','1.4.3','1.4.4','1.4.5') -or $State.buzzConnection -eq $true) -and
     @($State.hosts).Count -eq 0 -and @($State.hostTransactions).Count -eq 0)
-  if(!$buzzOnly -and (!$State.hostTransactions -or @($State.hostTransactions).Count -ne @($State.hosts).Count)){
+  if(!$withoutNativeHosts -and (!$State.hostTransactions -or @($State.hostTransactions).Count -ne @($State.hosts).Count)){
     throw 'Host transaction list does not match the installation journal.'
   }
   $owners=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)

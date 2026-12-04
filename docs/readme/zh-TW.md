@@ -2,60 +2,83 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · **繁體中文** · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**在 Windows 上以 CPU 加速本機語音辨識和字幕翻譯。**
-
-OpenCC 將本機模型整合到 AutoSubs、Subtitle Edit 和 Buzz。即使 Windows 電腦沒有獨立顯示卡，也能產生和翻譯字幕。
+OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開啟，也可從相容的編輯器或播放器啟動同一個應用程式。下載所需模型後，本機影音可離線轉錄。
 
 ## Windows CPU 加速
 
-在同一台 Intel Core i7-14700KF 上，10 條經最佳化的語音辨識路徑相較各自的原始引擎，原生推論 RTF 降低了 47.20%–70.83%。HY-MT2 1.8B 和 Index-Translate 2B 的 CPU 翻譯 RTF 分別降低 22.89% 和 21.87%。
+**OpenCC 在 Windows CPU 上取得離線辨識效能突破。同一台 i7-14700KF 上，Qwen3-ASR 1.7B 的原生推論速度達到 audio.cpp 的 3.43 倍。** 在基準報告的 12 項語音辨識同機比較中，OpenCC 全部領先。僅用 CPU 就有 7 款模型的推論耗時減少超過 60%。字幕翻譯中，Index-Translate 9B 比 llama.cpp 少用 44.10% 的推論時間。
 
 | 模型 | 後端 | 原始引擎 | 原始 RTF | OpenCC RTF | RTF 改善 |
 | --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
 
 相同輸入下，RTF 越低，推論越快。模型載入另外計時。 [完整基準測試與測量方法](../benchmarks.md)
 
+<table>
+  <tbody>
+    <tr>
+      <td align="center" width="116"><a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="44" height="44" alt=""><br>AutoSubs</a></td>
+      <td align="center" width="116"><a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="44" height="44" alt=""><br>Subtitle&nbsp;Edit</a></td>
+      <td align="center" width="116"><a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="44" height="44" alt=""><br>Buzz</a></td>
+      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
+    </tr>
+    <tr>
+      <td align="center" width="116"><a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="44" height="44" alt=""><br>VLC</a></td>
+      <td align="center" width="116"><a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="44" height="44" alt=""><br>PotPlayer</a></td>
+      <td align="center" width="116"><a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="44" height="44" alt=""><br>IINA</a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
 ## 下載與相容性
 
-先從發行者安裝原版應用程式，再使用對應平台的 OpenCC 安裝程式加入外掛。安裝包只包含 OpenCC 元件。
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-AutoSubs 支援 3.8.0、3.9.0、3.10.0、3.10.1 與 3.11.0。Subtitle Edit 支援 5.1.0、5.2.0、5.3.0、5.4.0 與 5.5.0 beta14。
+## 安裝
 
-- Buzz 1.4.3, 1.4.4, 1.4.5
+### Windows x64
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+在 Windows x64 執行 EXE。安裝後從「開始」功能表或相容應用程式的 OpenCC 指令開啟。
 
-[版本下載](https://github.com/lindazhang1220-rgb/OpenCC/releases) · 安裝程式的 SHA-256 校驗值列於版本說明。
+### macOS 26 · Apple Silicon
 
-## 使用方式
+在使用 macOS 26 的 Apple 晶片 Mac 上開啟 arm64 DMG，再開啟 OpenCC Setup。安裝後從「應用程式」開啟 OpenCC。
 
-1. 結束原版應用程式，再執行 OpenCC 安裝程式，依畫面提示完成接入。
-2. 從應用程式開啟 OpenCC，選擇媒體、模型與處理方式。翻譯時請選擇目標語言。
-3. 在 Subtitle Edit 中將字幕送回目前的編輯視窗，可復原或另存新檔。在 AutoSubs 中將結果寫回原視窗或轉錄記錄。
-4. 若需移除 OpenCC，使用 Windows 的 OpenCC 維護入口或 macOS 的 OpenCC 安裝程式。已儲存的歷史記錄及已下載的模型會留在原位置。
+安裝程式會偵測已安裝的相容應用程式。依提示儲存工作並關閉相關應用程式。之後新增應用程式時，請使用 Scan for hosts。
 
-Buzz 1.4.5 可從工具列開啟 OpenCC，並將結果儲存到 Buzz 歷史。Buzz 1.4.3–1.4.4 使用本機連線。 [Buzz](../../integrations/buzz-local/)
+**Open Anyway** · 先試著開啟 OpenCC Setup。如果 macOS 阻擋，按「完成」關閉提示。開啟蘋果選單 →「系統設定」→「隱私權與安全性」，向下捲動至「安全性」。在 OpenCC Setup 旁選擇「強制打開」，並再次確認。macOS 要求驗證時，在系統對話框輸入這台 Mac 的登入密碼，然後按「好」。若安裝後 OpenCC 同樣被阻擋，請針對 OpenCC 重複步驟。找不到按鈕時，請重新嘗試開啟對應的應用程式。 [Apple Support](https://support.apple.com/en-us/102445)
 
-## 介面截圖
+## 產生字幕
 
-![辨識與翻譯設定](../screenshots/opencc-model-selection.png)
+選本機影音或貼上支援的 URL，選來源語言、查看推薦模型與品質和速度星等，再按 Generate。下載時會顯示資源名稱。資源齊備後可離線處理本機檔案。
 
-![字幕預覽](../screenshots/opencc-subtitle-preview.png)
+## 傳送與儲存
+
+預覽字幕文字和時間碼，在清單上方選 Receiving window，再按 Send to host。從宿主啟動時預選原視窗。直接開啟時，宿主須開啟相同路徑的媒體，包括 URL 的下載原檔。也可用 Save as a new subtitle file 匯出 SRT，留待匯入或重開。 使用網址時，複製「輸入媒體」下顯示的下載檔案路徑，在宿主開啟同一檔案。
+
+![OpenCC 1.1.0 · 預覽文字與時間碼](../screenshots/opencc-1.1.0-result-preview.png)
+
+## 在宿主中使用
+
+- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
+- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+
+[使用手冊 · HTML · 21](../user-manual/zh-TW/index.html)
+
+## 疑難排解
+
+若無接收視窗，檢查整合及媒體路徑。若要傳送到 Buzz，請開啟 Buzz 的歷史記錄視窗。仍無目標時可匯出 SRT。需傳至另一視窗時重新產生或使用已匯出的檔案。
 
 ## 模型與效能
 

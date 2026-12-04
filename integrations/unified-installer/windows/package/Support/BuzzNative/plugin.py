@@ -9,6 +9,7 @@ import secrets
 import stat
 import sys
 import time
+from itertools import islice
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -103,19 +104,7 @@ class OpenCCSession:
         if current_identity != self.media_identity:
             raise SourceChanged("The source media changed after it was selected.")
 
-        if not isinstance(transcript.get("segments"), list) or not transcript["segments"]:
-            raise ValueError("The OpenCC result has no subtitle cues.")
-        segments = []
-        for start, end, text, speaker in subtitle_rows(transcript, word_level=False):
-            if not text.strip() or not isinstance(speaker, str) or len(speaker) > 256:
-                raise ValueError("The OpenCC result contains an invalid cue.")
-            segments.append(Segment(start, end, text, speaker=speaker))
-        language = transcript.get("language")
-        language = language if isinstance(language, str) and language in LANGUAGES else None
-        insert_opencc_result(self.service,
-            operation_id, self.media, segments, language, language == "en" and
-            payload.get("outputTranslated") is True,
-        )
+        save_transcript(self.service, operation_id, self.media, transcript, payload.get("outputTranslated") is True)
         receipt = {
             "status": "applied", "operationId": operation, "displayed": True, "persisted": True,
             "afterDocumentId": str(operation_id), "afterRevision": self.revision,
@@ -365,6 +354,128 @@ def subtitle_rows(transcript: dict, word_level: bool):
                 raise ValueError("OpenCC returned invalid subtitle text or timestamps")
             yield round(start * 1000), round(end * 1000), text, speaker
 
+
+def save_transcript(service, operation, media, transcript, translated=False):
+    rows = transcript.get("segments")
+    if not isinstance(rows, list) or not rows or len(rows) > 100_000:
+        raise ValueError("The OpenCC result has no usable subtitle cues.")
+    segments = []
+    for start, end, text, speaker in subtitle_rows(transcript, word_level=False):
+        if not text.strip() or not isinstance(speaker, str) or len(speaker) > 256:
+            raise ValueError("The OpenCC result contains an invalid cue.")
+        segments.append(Segment(start, end, text, speaker=speaker))
+    language = transcript.get("language")
+    language = language if isinstance(language, str) and language in LANGUAGES else None
+    insert_opencc_result(service, operation, media, segments, language, translated and language == "en")
+
+
+class DesktopReceiver(QObject):
+    """Publish the live Buzz history window through OpenCC's existing desktop channel."""
+
+    def __init__(self, window):
+        super().__init__(window)
+        self.window = window
+        self.session = uuid4().hex
+        self.directory = None
+        self.last_refresh = 0.0
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.poll)
+        QApplication.instance().aboutToQuit.connect(self.close)
+        self.timer.start(250)
+
+    def create_directory(self):
+        if sys.platform == "win32":
+            base = os.environ.get("LOCALAPPDATA")
+            if not base:
+                return
+            root = Path(base)
+        elif sys.platform == "darwin":
+            root = Path(os.environ.get("BUZZ_OPENCC_LOGIN_HOME") or Path.home()) / "Library" / "Application Support"
+        else:
+            return
+        base = root / "OpenCC" / "DesktopDelivery" / "Buzz"
+        base.mkdir(parents=True, exist_ok=True, mode=0o700)
+        directory = base / f"desktop-{self.session}"
+        directory.mkdir(mode=0o700)
+        self.directory = directory
+
+    def publish(self, name, record):
+        target = self.directory / name
+        pending = target.with_suffix(".part")
+        with pending.open("w", encoding="utf-8") as output:
+            json.dump(record, output, ensure_ascii=False)
+        pending.replace(target)
+
+    def close(self):
+        self.timer.stop()
+        directory, self.directory = self.directory, None
+        if directory is None:
+            return
+        try:
+            for path in directory.iterdir():
+                if path.is_file():
+                    path.unlink(missing_ok=True)
+            directory.rmdir()
+        except OSError:
+            logging.warning("Could not remove the closed Buzz receiving window directory")
+
+    def poll(self):
+        try:
+            if not self.window.isVisible():
+                return
+            if self.directory is None:
+                self.create_directory()
+                if self.directory is None:
+                    return
+            now = time.monotonic()
+            if now - self.last_refresh >= 1.0:
+                self.publish("receiver.json", {"session": self.session, "title": self.window.windowTitle()})
+                self.last_refresh = now
+            for path in islice(self.directory.glob("request-*.json"), 8):
+                request_id = path.stem.removeprefix("request-")
+                if not re.fullmatch(r"[0-9a-f]{32}", request_id):
+                    continue
+                try:
+                    with path.open("rb") as stream:
+                        raw = stream.read(MAX_FRAME + 1)
+                    path.unlink()
+                except FileNotFoundError:
+                    continue
+                loaded = False
+                try:
+                    if len(raw) > MAX_FRAME:
+                        raise ValueError("OpenCC request is too large.")
+                    self.apply(request_id, json.loads(raw))
+                    loaded = True
+                except Exception as error:
+                    # Stock Buzz's DAO can raise a bare Exception on SQL errors.
+                    logging.warning("Buzz could not accept the OpenCC result: %s", error)
+                self.publish(f"receipt-{request_id}.json", {"id": request_id, "session": self.session, "loaded": loaded})
+        except OSError:
+            logging.exception("OpenCC desktop reception is unavailable")
+
+    def apply(self, request_id, request):
+        if request.get("id") != request_id or request.get("session") != self.session:
+            raise SourceChanged("The Buzz receiving window changed.")
+        expires = request.get("expires")
+        if type(expires) is not int or expires <= time.time_ns() // 1_000_000:
+            raise SourceChanged("The Buzz receiving request expired.")
+        media = Path(request["media"])
+        if not media.is_absolute():
+            raise ValueError("Choose a local media file.")
+        media = media.resolve(strict=True)
+        OpenCCSession._stat_identity(media)
+        transcript = request["transcript"]
+        identity = transcript["inputIdentity"]
+        if transcript.get("timeBase") != "source-media-absolute" and (
+            transcript.get("timeBase") != "normalized-input-relative" or identity.get("clipStartMs") != 0
+        ):
+            raise ValueError("The OpenCC result does not use the source media time base.")
+        operation = UUID(request["operation"])
+        save_transcript(self.window.transcription_service, operation, media, transcript, request.get("outputTranslated") is True)
+        self.window.table_widget.refresh_all()
+
+
 """Save an OpenCC result as one completed record in the stock Buzz database."""
 
 from datetime import datetime
@@ -430,15 +541,35 @@ from PyQt6.QtWidgets import QApplication, QMessageBox, QToolButton
 from buzz.plugins.base import BuzzPlugin, PluginMetadata
 
 
+def is_opencc_history(notes, name):
+    return notes == "Created locally with OpenCC." and str(name).endswith(" [OpenCC]")
+
+
 class OpenCCPlugin(BuzzPlugin):
     metadata = PluginMetadata(
         id="org.openstems.opencc",
         name="OpenCC",
         description="Transcribe or translate files with OpenCC and save subtitles to Buzz history.",
-        version="1.0.0",
+        version="1.1.0",
     )
 
     def __init__(self):
+        from buzz.widgets import transcription_tasks_table_widget as history
+        from PyQt6.QtSql import QSqlTableModel
+
+        # Buzz loads plugins before building its history. Expose the same text
+        # to assistive technology as the column delegate paints on the screen.
+        if history.QSqlTableModel is QSqlTableModel:
+            class HistoryModel(QSqlTableModel):
+                def data(self, index, role=Qt.ItemDataRole.DisplayRole):
+                    if index.isValid() and index.column() == history.Column.MODEL_TYPE.value and role == Qt.ItemDataRole.AccessibleTextRole:
+                        notes = super().data(index.siblingAtColumn(history.Column.NOTES.value))
+                        name = super().data(index.siblingAtColumn(history.Column.NAME.value))
+                        if is_opencc_history(notes, name):
+                            return "OpenCC"
+                    return super().data(index, role)
+
+            history.QSqlTableModel = HistoryModel
         QTimer.singleShot(0, self.register)
 
     def register(self):
@@ -447,6 +578,22 @@ class OpenCCPlugin(BuzzPlugin):
         for window in QApplication.topLevelWidgets():
             if not isinstance(window, MainWindow) or window.findChild(QAction, self.metadata.id):
                 continue
+            # Buzz stores a closed model enum. Identify offline imports in its history
+            # without changing the rendering of recordings made by Buzz itself.
+            from buzz.widgets.record_delegate import RecordDelegate
+            from buzz.widgets.transcription_tasks_table_widget import Column
+
+            table = window.table_widget
+            column = Column.MODEL_TYPE.value
+            original_label = table.itemDelegateForColumn(column).callback
+            def history_model(record, fallback=original_label):
+                if is_opencc_history(record.value("notes"), record.value("name")):
+                    return "OpenCC"
+                return fallback(record)
+
+            label_delegate = RecordDelegate(history_model)
+            label_delegate.setParent(table)
+            table.setItemDelegateForColumn(column, label_delegate)
             action = QAction("OpenCC", window)
             action.setObjectName(self.metadata.id)
             action.setToolTip("Open OpenCC subtitle processing")
@@ -455,6 +602,7 @@ class OpenCCPlugin(BuzzPlugin):
             button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
             button.setDefaultAction(action)
             window.toolbar.addWidget(button)
+            window._opencc_desktop_receiver = DesktopReceiver(window)
 
     def open(self, window):
         try:

@@ -2,11 +2,7 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · **ไทย** · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-**รู้จำเสียงพูดและแปลคำบรรยายในเครื่องได้เร็วขึ้นด้วย CPU บน Windows**
-
-OpenCC นำโมเดลที่ทำงานในเครื่องมาใช้กับ AutoSubs, Subtitle Edit และ Buzz คุณสามารถสร้างและแปลคำบรรยายบนพีซี Windows ที่ไม่มี GPU แยกได้
-
-OpenCC ถอดเสียงจากสื่อและแปลคำบรรยายบนอุปกรณ์ของคุณ แสดงตัวอย่างคำบรรยาย 20 รายการต่อหน้าและข้ามไปยังรหัสเวลาได้โดยตรง คุณสามารถส่งกลับหรือบันทึกแทร็กคำบรรยายที่เลือกทั้งหมดได้จากทุกหน้า
+OpenCC เป็นแอปเดสก์ท็อปสำหรับสร้างคำบรรยายพร้อมรหัสเวลา เปิดได้โดยตรงหรือจากโปรแกรมตัดต่อหรือเครื่องเล่นที่รองรับ เมื่อดาวน์โหลดโมเดลแล้ว แอปจะประมวลผลไฟล์ในเครื่องของคุณ
 
 ## การเร่งความเร็วด้วย CPU บน Windows
 
@@ -14,49 +10,75 @@ OpenCC ถอดเสียงจากสื่อและแปลคำบ�
 
 | โมเดล | แบ็กเอนด์ | เอนจินเดิม | RTF เดิม | RTF ของ OpenCC | การปรับปรุง RTF |
 | --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | +70.83% |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | +68.17% |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | +65.83% |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | +65.56% |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | +64.15% |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | +63.26% |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | +58.52% |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | +49.06% |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | +48.80% |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | +47.20% |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | +22.89% |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | +21.87% |
+| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
+| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
+| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
+| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
+| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
+| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
+| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
+| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
 
 เมื่อใช้อินพุตเดียวกัน ค่า RTF ที่ต่ำกว่าหมายถึงการอนุมานที่เร็วกว่า เวลาที่ใช้โหลดโมเดลวัดแยกกัน [ผลการทดสอบและวิธีวัดทั้งหมด](../benchmarks.md)
 
+<table>
+  <tbody>
+    <tr>
+      <td align="center" width="116"><a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="44" height="44" alt=""><br>AutoSubs</a></td>
+      <td align="center" width="116"><a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="44" height="44" alt=""><br>Subtitle&nbsp;Edit</a></td>
+      <td align="center" width="116"><a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="44" height="44" alt=""><br>Buzz</a></td>
+      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
+    </tr>
+    <tr>
+      <td align="center" width="116"><a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="44" height="44" alt=""><br>VLC</a></td>
+      <td align="center" width="116"><a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="44" height="44" alt=""><br>PotPlayer</a></td>
+      <td align="center" width="116"><a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="44" height="44" alt=""><br>IINA</a></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
 ## ดาวน์โหลด
 
-ติดตั้งแอปโฮสต์จากผู้เผยแพร่ก่อน จากนั้นดาวน์โหลดตัวติดตั้ง OpenCC เพื่อเพิ่มปลั๊กอิน ตัวติดตั้งมีเฉพาะส่วนประกอบของ OpenCC
+[GitHub Releases](https://github.com/lindazhang1220-rgb/OpenCC/releases) · [OpenCC 1.0.0](../../RELEASE-v1.0.0.md)
 
-- Windows x64 · `OpenCC-1.0.0-Windows-x64.exe`
-- macOS arm64 · `OpenCC-1.0.0-macOS-arm64.dmg`
+- Windows x64 · CPU / NVIDIA CUDA · `OpenCC-1.1.0-Windows-x64.exe`
+- macOS 26 · Apple Silicon / Metal · `OpenCC-1.1.0-macOS-arm64.dmg`
 
-- AutoSubs 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0
-- Subtitle Edit 5.1.0, 5.2.0, 5.3.0, 5.4.0, 5.5.0 beta14
-- Buzz 1.4.3–1.4.5 · ติดตั้งแอป Buzz ต้นฉบับก่อน แล้วตั้งค่าการเชื่อมต่อ OpenCC ในเครื่อง
+## การติดตั้ง
 
-Apple Silicon · [macOS 26 · Metal](../macos-requirements.md)
+### Windows x64
 
-[ดาวน์โหลดรุ่นเผยแพร่](https://github.com/lindazhang1220-rgb/OpenCC/releases) · ค่า SHA-256 ของตัวติดตั้งอยู่ในหน้ารุ่นเผยแพร่
+เรียกใช้ EXE บน Windows x64 หลังติดตั้งให้เปิด OpenCC จากเมนู Start หรือแอปที่รองรับ
 
-## การติดตั้งและใช้งาน
+### macOS 26 · Apple Silicon
 
-1. ปิดแอปโฮสต์ เปิดตัวติดตั้ง OpenCC แล้วทำตามคำแนะนำบนหน้าจอ
-2.
-3. เมื่อต้องการถอนปลั๊กอิน ให้คืนค่าแอปโฮสต์ผ่านเครื่องมือดูแล OpenCC บน Windows หรือตัวติดตั้งบน macOS คำบรรยายและแคชโมเดลจะถูกเก็บไว้
+บน Mac ที่ใช้ชิป Apple และ macOS 26 ให้เปิด DMG arm64 แล้วเปิด OpenCC Setup หลังติดตั้งให้เปิด OpenCC จาก Applications
 
-ใน Buzz 1.4.5 ให้เปิด OpenCC จากแถบเครื่องมือและบันทึกผลในประวัติ Buzz ส่วน Buzz 1.4.3–1.4.4 ใช้การเชื่อมต่อภายในเครื่อง [Buzz](../../integrations/buzz-local/)
+ตัวติดตั้งตรวจพบแอปที่ติดตั้งแล้ว บันทึกงานและปิดแอปเมื่อระบบแจ้ง หากติดตั้งแอปเพิ่มภายหลัง ให้ใช้ Scan for hosts
 
-## ภาพหน้าจอ
+**Open Anyway** · ลองเปิดแอปก่อน หาก macOS ปิดกั้น ให้ปิดข้อความด้วย Done เปิดเมนู Apple → System Settings → Privacy & Security แล้วเลื่อนไปที่ Security กด Open Anyway ข้าง OpenCC Setup หรือ OpenCC แล้วยืนยัน หากระบบขอรหัสผ่าน ให้ป้อนรหัสผ่านที่ใช้เข้าสู่ระบบ Mac ในหน้าต่างของ macOS แล้วกด OK หากไม่มีปุ่ม ให้ลองเปิดแอปอีกครั้ง [Apple Support](https://support.apple.com/en-us/102445)
 
-![การตั้งค่ารู้จำเสียงและการแปล](../screenshots/opencc-model-selection.png)
+## การสร้างคำบรรยาย
 
-![ตัวอย่างคำบรรยาย](../screenshots/opencc-subtitle-preview.png)
+เปิด OpenCC จาก Start, Applications หรือโปรแกรมที่รองรับ เลือกไฟล์ในเครื่องหรือวาง URL ที่รองรับ ตรวจภาษาพูด รุ่นแนะนำ และดาวคุณภาพกับความเร็ว แล้วกด Generate ขณะดาวน์โหลดจะแสดงชื่อทรัพยากร เมื่อพร้อมแล้วไฟล์ในเครื่องประมวลผลแบบออฟไลน์ได้
+
+## การส่งและบันทึก
+
+เลือก Receiving window เหนือรายการแล้วกด Send to host หากเปิดจากโปรแกรมจะเลือกหน้าต่างต้นทางไว้ หากเปิดโดยตรง ให้เปิดไฟล์เส้นทางเดียวกันในปลายทาง รวมถึงไฟล์ต้นฉบับที่ดาวน์โหลดจาก URL ใช้ Save as a new subtitle file เพื่อบันทึก SRT แยก เมื่อใช้ URL ให้คัดลอกพาธของไฟล์ที่ดาวน์โหลดจากส่วนสื่ออินพุต แล้วเปิดไฟล์นั้นในแอปโฮสต์
+
+![OpenCC 1.1.0 · ตัวอย่างข้อความพร้อมเวลา](../screenshots/opencc-1.1.0-result-preview.png)
+
+## ใช้งานในโปรแกรมอื่น
+
+- **Windows x64** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, PotPlayer
+- **macOS 26** · AutoSubs, Subtitle Edit, Buzz, Aegisub, VLC, IINA
+
+[คู่มือผู้ใช้ · HTML · 21](../user-manual/th/index.html)
+
+## การแก้ไขปัญหา
+
+หากไม่เห็นหน้าต่าง ให้ตรวจการเชื่อมต่อและเส้นทางไฟล์ หากต้องการส่งไปยัง Buzz ให้เปิดหน้าต่างประวัติของ Buzz หรือส่งออก SRT หรือสร้างผลใหม่สำหรับหน้าต่างอื่น
 
 ## โมเดลและประสิทธิภาพ
 

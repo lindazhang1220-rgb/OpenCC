@@ -1,0 +1,485 @@
+diff --git a/src/auto4_lua.cpp b/src/auto4_lua.cpp
+index 72bd280c..77181a96 100644
+--- a/src/auto4_lua.cpp
++++ b/src/auto4_lua.cpp
+@@ -353,6 +353,8 @@ namespace {
+ 			set_field(L, "video_file", c->path->MakeAbsolute(c->ass->Properties.video_file, "?script"));
+ 			set_field(L, "timecodes_file", c->path->MakeAbsolute(c->ass->Properties.timecodes_file, "?script"));
+ 			set_field(L, "keyframes_file", c->path->MakeAbsolute(c->ass->Properties.keyframes_file, "?script"));
++			if (c->frame)
++				set_field(L, "opencc_receiver", c->frame->OpenCCReceiverId());
+ 		}
+ 		return 1;
+ 	}
+diff --git a/src/frame_main.cpp b/src/frame_main.cpp
+index f96836b6..3ee0606e 100644
+--- a/src/frame_main.cpp
++++ b/src/frame_main.cpp
+@@ -50,6 +50,7 @@
+ #include "libresrc/libresrc.h"
+ #include "main.h"
+ #include "options.h"
++#include "opencc_delivery.h"
+ #include "project.h"
+ #include "subs_controller.h"
+ #include "subs_edit_box.h"
+@@ -159,10 +160,16 @@ FrameMain::FrameMain()
+ 	Show();
+ 	SetDisplayMode(1, 1);
+ 
++	opencc_delivery = std::make_unique<OpenCCDelivery>(*this, *context);
+ 	StartupLog("Leaving FrameMain constructor");
+ }
+ 
++std::string FrameMain::OpenCCReceiverId() const {
++	return opencc_delivery ? opencc_delivery->ReceiverId() : std::string{};
++}
++
+ FrameMain::~FrameMain () {
++	opencc_delivery.reset();
+ 	context->project->CloseAudio();
+ 	context->project->CloseVideo();
+ 
+diff --git a/src/frame_main.h b/src/frame_main.h
+index 25bed9e3..7b05de01 100644
+--- a/src/frame_main.h
++++ b/src/frame_main.h
+@@ -38,6 +38,7 @@
+ class AegisubApp;
+ class AsyncVideoProvider;
+ class AudioBox;
++class OpenCCDelivery;
+ class VideoBox;
+ namespace agi { class AudioProvider; }
+ namespace agi { struct Context; class OptionValue; }
+@@ -46,6 +47,7 @@ class FrameMain : public wxFrame, private agi::signal::ConnectionScope {
+ 	friend class AegisubApp;
+ 
+ 	std::unique_ptr<agi::Context> context;
++	std::unique_ptr<OpenCCDelivery> opencc_delivery;
+ 
+     // XXX: Make Freeze()/Thaw() noops on GTK, this seems to be buggy
+ #ifdef __WXGTK__
+@@ -84,6 +86,7 @@ class FrameMain : public wxFrame, private agi::signal::ConnectionScope {
+ public:
+ 	FrameMain();
+ 	~FrameMain();
++	std::string OpenCCReceiverId() const;
+ 
+ 	/// Set the status bar text
+ 	/// @param text New status bar text
+diff --git a/src/menu.cpp b/src/menu.cpp
+index 1052c3ca..5415cca2 100644
+--- a/src/menu.cpp
++++ b/src/menu.cpp
+@@ -416,6 +416,7 @@ wxMenu *build_menu(std::string const& name, agi::Context *c, CommandManager *cm,
+ class AutomationMenu final : public wxMenu {
+ 	agi::Context *c;
+ 	CommandManager *cm;
++	bool opencc;
+ 	agi::signal::Connection global_slot;
+ 	agi::signal::Connection local_slot;
+ 	std::vector<wxMenuItem *> all_items;
+@@ -466,20 +467,20 @@ class AutomationMenu final : public wxMenu {
+ 			cm->Remove(item);
+ 
+ 		wxMenuItemList &items = GetMenuItems();
+-		// Remove everything but automation manager and the separator
+-		for (size_t i = items.size() - 1; i >= 2; --i)
+-			Delete(items[i]);
++		const size_t fixed_items = opencc ? 0 : 2;
++		while (items.size() > fixed_items)
++			Delete(items.back());
+ 
+ 		auto macros = config::global_scripts->GetMacros();
+-		boost::push_back(macros, c->local_scripts->GetMacros());
+-		if (macros.empty()) {
+-			Append(-1, _("No Automation macros loaded"))->Enable(false);
+-			return;
+-		}
++		if (!opencc)
++			boost::push_back(macros, c->local_scripts->GetMacros());
+ 
+ 		WorkItem top("");
+ 		for (auto macro : macros) {
+-			const auto name = from_wx(macro->StrMenu(c));
++			auto name = from_wx(macro->StrMenu(c));
++			const bool is_opencc = name.compare(0, 7, "OpenCC/") == 0;
++			if (is_opencc != opencc) continue;
++			if (opencc) name.erase(0, 7);
+ 			WorkItem *parent = &top;
+ 			for (auto section : agi::Split(name, wxS('/'))) {
+ 				std::string sectionname(section.begin(), section.end());
+@@ -492,18 +493,25 @@ class AutomationMenu final : public wxMenu {
+ 				}
+ 			}
+ 		}
++		if (top.subitems.empty()) {
++			Append(-1, opencc ? _("Install the OpenCC integration") : _("No Automation macros loaded"))->Enable(false);
++			return;
++		}
+ 		top.Sort();
+ 		top.GenerateMenu(this, this);
+ 	}
+ public:
+-	AutomationMenu(agi::Context *c, CommandManager *cm)
++	AutomationMenu(agi::Context *c, CommandManager *cm, bool opencc = false)
+ 	: c(c)
+ 	, cm(cm)
++	, opencc(opencc)
+ 	, global_slot(config::global_scripts->AddScriptChangeListener(&AutomationMenu::Regenerate, this))
+ 	, local_slot(c->local_scripts->AddScriptChangeListener(&AutomationMenu::Regenerate, this))
+ 	{
+-		cm->AddCommand(cmd::get("am/meta"), this);
+-		AppendSeparator();
++		if (!opencc) {
++			cm->AddCommand(cmd::get("am/meta"), this);
++			AppendSeparator();
++		}
+ 		Regenerate();
+ 	}
+ };
+@@ -537,8 +545,10 @@ namespace menu {
+ 			}
+ 			else {
+ 				read_entry(item, "special", &submenu);
+-				if (submenu == "automation")
++				if (submenu == "automation") {
+ 					menu->Append(new AutomationMenu(c, &menu->cm), wxGetTranslation(to_wx(disp), {}, to_wx(context)));
++					menu->Append(new AutomationMenu(c, &menu->cm, true), wxS("OpenCC"));
++				}
+ 			}
+ 		}
+ 
+diff --git a/src/meson.build b/src/meson.build
+index 876d551f..1912dfe3 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -90,6 +90,7 @@ aegisub_src = files(
+     'fft.cpp',
+     'font_file_lister.cpp',
+     'frame_main.cpp',
++    'opencc_delivery.cpp',
+     'gl_text.cpp',
+     'gl_wrap.cpp',
+     'grid_column.cpp',
+diff --git a/src/opencc_delivery.cpp b/src/opencc_delivery.cpp
+new file mode 100644
+index 00000000..4ecca8d9
+--- /dev/null
++++ b/src/opencc_delivery.cpp
+@@ -0,0 +1,263 @@
++#include "opencc_delivery.h"
++
++#include "ass_dialogue.h"
++#include "ass_file.h"
++#include "compat.h"
++#include "frame_main.h"
++#include "include/aegisub/context.h"
++#include "options.h"
++#include "project.h"
++#include "subs_controller.h"
++#include "subtitle_format_srt.h"
++
++#include <libaegisub/cajun/reader.h>
++#include <libaegisub/cajun/writer.h>
++#include <libaegisub/io.h>
++#include <libaegisub/path.h>
++#include <libaegisub/vfr.h>
++
++#include <boost/uuid/random_generator.hpp>
++#include <boost/uuid/uuid.hpp>
++#include <wx/utils.h>
++#include <algorithm>
++#include <chrono>
++#include <cctype>
++#include <filesystem>
++#include <fstream>
++
++namespace {
++namespace fs = std::filesystem;
++
++agi::fs::path ReceiverRoot() {
++#ifdef _WIN32
++    wxString local;
++    if (!wxGetEnv("LOCALAPPDATA", &local) || local.empty()) return {};
++    return agi::fs::path(from_wx(local)) / "OpenCC/DesktopDelivery/Aegisub";
++#elif defined(__APPLE__)
++    return agi::fs::path(from_wx(wxGetHomeDir())) / "Library/Application Support/OpenCC/DesktopDelivery/Aegisub";
++#else
++    return {};
++#endif
++}
++
++std::string NewSession() {
++    auto uuid = boost::uuids::random_generator()();
++    std::string id;
++    const char hex[] = "0123456789abcdef";
++    for (auto byte : uuid) {
++        id += hex[byte >> 4];
++        id += hex[byte & 15];
++    }
++    return id;
++}
++
++bool RequestName(std::string const& name) {
++    return name.length() == 45 && name.starts_with("request-") && name.ends_with(".json") &&
++        std::all_of(name.begin() + 8, name.begin() + 40, [](char c) {
++            return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');
++        });
++}
++
++int64_t NowMillis() {
++    return std::chrono::duration_cast<std::chrono::milliseconds>(
++        std::chrono::system_clock::now().time_since_epoch()).count();
++}
++
++void Publish(agi::fs::path const& path, json::Object const& value) {
++    agi::io::Save staged(path, true);
++    agi::JsonWriter::Write(value, staged.Get());
++}
++}
++
++OpenCCDelivery::OpenCCDelivery(FrameMain& frame, agi::Context& context)
++: frame(frame), context(context) {
++    std::error_code error;
++    auto adapterInstalled = [&](char const* folder) {
++        auto automation = config::path->Decode(folder);
++        return fs::is_regular_file(fs::symlink_status(automation / "include/opencc_file_host_config.lua", error))
++            && fs::is_regular_file(fs::symlink_status(automation / "autoload/opencc.lua", error));
++    };
++    if (!adapterInstalled("?user/automation") && !adapterInstalled("?data/automation")) return;
++    const auto root = ReceiverRoot();
++    if (root.empty()) return;
++    fs::create_directories(root, error);
++    if (error || !fs::is_directory(fs::symlink_status(root, error))) return;
++    session = NewSession();
++    auto candidate = root / ("desktop-" + session);
++    if (!fs::create_directory(candidate, error)) return;
++    directory = std::move(candidate);
++    BindConnection(context.ass->AddCommitListener(&OpenCCDelivery::Changed, this));
++    BindConnection(context.subsController->AddFileOpenListener(&OpenCCDelivery::Changed, this));
++    BindConnection(context.subsController->AddFileSaveListener(&OpenCCDelivery::Changed, this));
++    BindConnection(context.project->AddAudioProviderListener(&OpenCCDelivery::Changed, this));
++    BindConnection(context.project->AddVideoProviderListener(&OpenCCDelivery::Changed, this));
++    Start(1000);
++}
++
++OpenCCDelivery::~OpenCCDelivery() {
++    Stop();
++    if (directory.empty()) return;
++    std::error_code ignored;
++    fs::remove(directory / "receiver.json", ignored);
++    // Completed receipts are consumed by OpenCC. An unconsumed receipt expires with this window.
++    for (auto it = fs::directory_iterator(directory, ignored); !ignored && it != fs::directory_iterator(); it.increment(ignored)) {
++        const std::string name = agi::fs::path(it->path().filename()).string();
++        if (name.size() == 45 && name.starts_with("receipt-") && name.ends_with(".json") &&
++            RequestName("request-" + name.substr(8)))
++            fs::remove(it->path(), ignored);
++    }
++    fs::remove(directory, ignored);
++}
++
++agi::fs::path OpenCCDelivery::CurrentMedia() const {
++    const auto& properties = context.ass->Properties;
++    const agi::fs::path candidates[] = {
++        context.project->AudioName(),
++        context.project->VideoName(),
++        context.path->MakeAbsolute(properties.audio_file, "?script"),
++        context.path->MakeAbsolute(properties.video_file, "?script"),
++    };
++    for (auto const& path : candidates) {
++        std::error_code error;
++        if (!path.empty() && fs::is_regular_file(path, error)) {
++            auto media = fs::canonical(path, error);
++            if (!error) return agi::fs::path(std::move(media));
++        }
++    }
++    return {};
++}
++
++bool OpenCCDelivery::Import(agi::fs::path const& file, agi::fs::path const& new_media, bool replace) {
++    AssFile parsed;
++    SRTSubtitleFormat().ReadFile(&parsed, file, {}, "UTF-8");
++    if (parsed.Events.empty()) return false;
++    std::vector<std::unique_ptr<AssDialogue>> lines;
++    auto styles = context.ass->GetStyles();
++    if (styles.empty()) return false;
++    auto style = context.ass->GetStyle("Default") ? "Default" : styles.front();
++    for (auto const& line : parsed.Events) {
++        if (line.End < line.Start) return false;
++        auto copy = std::make_unique<AssDialogue>(line);
++        copy->Style = style;
++        lines.push_back(std::move(copy));
++    }
++    if (!new_media.empty()) {
++        auto extension = new_media.extension().string();
++        std::transform(extension.begin(), extension.end(), extension.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
++        const bool audio = extension == ".wav" || extension == ".mp3" || extension == ".m4a" ||
++            extension == ".flac" || extension == ".aac" || extension == ".ogg" || extension == ".opus";
++        std::error_code error;
++        if (audio) {
++            context.project->LoadAudio(new_media);
++            if (!fs::equivalent(context.project->AudioName(), new_media, error)) return false;
++            if (replace && !context.project->VideoName().empty()) context.project->CloseVideo();
++        } else {
++            context.project->LoadVideo(new_media);
++            if (!fs::equivalent(context.project->VideoName(), new_media, error)) return false;
++            if (!context.project->AudioName().empty() && !fs::equivalent(context.project->AudioName(), new_media, error))
++                context.project->CloseAudio();
++        }
++    }
++    auto& events = context.ass->Events;
++    // A new Aegisub document contains one default, empty dialogue event.
++    // Match the native serialized event so edited timing, style and metadata survive an append.
++    auto dispose = [](AssDialogue *line) { delete line; };
++    if (replace)
++        events.clear_and_dispose(dispose);
++    else if (!events.empty() && events.front().GetEntryData() == AssDialogue{}.GetEntryData())
++        events.pop_front_and_dispose(dispose);
++    for (auto& line : lines)
++        context.ass->Events.push_back(*line.release());
++    context.ass->Commit(wxS("OpenCC subtitles"), AssFile::COMMIT_DIAG_ADDREM);
++    frame.StatusTimeout(wxS("OpenCC subtitles added. Save the subtitle document to keep them."));
++    return true;
++}
++
++void OpenCCDelivery::Notify() {
++    try {
++        auto receiver = directory / "receiver.json";
++        auto media = CurrentMedia();
++        const bool blank = media.empty() && !context.subsController->HasFile() &&
++            std::all_of(context.ass->Events.begin(), context.ass->Events.end(), [](AssDialogue const& line) {
++                return line.Text.get().empty();
++            });
++        if ((media.empty() && !blank) || !frame.IsShown() || !frame.IsEnabled()) {
++            receiverPublished = false;
++            std::error_code ignored;
++            fs::remove(receiver, ignored);
++            return;
++        }
++        const auto current_revision = std::to_string(revision);
++        json::Object record;
++        record["session"] = session;
++        record["revision"] = current_revision;
++        record["canReplaceMedia"] = true;
++        if (blank) record["opensMedia"] = true;
++        else record["media"] = media.string();
++        record["title"] = context.subsController->Filename().filename().string();
++        Publish(receiver, record);
++        publishedRevision = revision;
++        receiverPublished = true;
++
++        for (auto const& entry : fs::directory_iterator(directory)) {
++            auto name = agi::fs::path(entry.path().filename()).string();
++            if (!RequestName(name) || !fs::is_regular_file(entry.symlink_status())) continue;
++            auto id = name.substr(8, 32);
++            const auto request = agi::fs::path(entry.path());
++            bool loaded = false;
++            if (entry.file_size() <= 8 * 1024 * 1024) {
++                try {
++                    std::ifstream input(entry.path(), std::ios::binary);
++                    json::UnknownElement value;
++                    json::Reader::Read(value, input);
++                    auto const& data = static_cast<json::Object const&>(value);
++                    auto get = [&](char const* key) -> std::string const& { return data.at(key); };
++                    const int64_t expires = data.at("expires");
++                    auto const now = NowMillis();
++                    auto const& srt = get("srt");
++                    agi::fs::path requested(get("media"));
++                    const bool replace = !media.empty() && data.count("replaceMedia") && static_cast<bool>(data.at("replaceMedia"))
++                        && get("expectedMedia") == media.string() && requested != media;
++                    const bool open_media = (replace || (blank && data.count("openMedia") && static_cast<bool>(data.at("openMedia")))) &&
++                        requested.is_absolute() && fs::is_regular_file(requested);
++                    if (get("session") == session && get("revision") == current_revision && get("id") == id &&
++                        (open_media || requested == media) && expires >= now && expires <= now + (open_media ? 21000 : 7000) &&
++                        !srt.empty() && srt.find('\0') == std::string::npos) {
++                        auto subtitle = directory / ("import-" + id + ".srt");
++                        {
++                            agi::io::Save writer(subtitle, true);
++                            writer.Get().write(srt.data(), srt.size());
++                        }
++                        try {
++                            if (NowMillis() <= expires)
++                                loaded = Import(subtitle, open_media ? requested : agi::fs::path{}, replace);
++                        }
++                        catch (...) {
++                            std::error_code ignored;
++                            fs::remove(subtitle, ignored);
++                            throw;
++                        }
++                        std::error_code ignored;
++                        fs::remove(subtitle, ignored);
++                    }
++                }
++                catch (...) {
++                    // A failed or stale import never replaces the current document.
++                }
++            }
++            std::error_code ignored;
++            fs::remove(request, ignored);
++            json::Object receipt;
++            receipt["session"] = session;
++            receipt["id"] = id;
++            receipt["loaded"] = loaded;
++            Publish(directory / ("receipt-" + id + ".json"), receipt);
++            // A successful append changes the revision. Wait for the next refresh.
++            return;
++        }
++    }
++    catch (...) {
++        receiverPublished = false;
++        // The editor remains usable if the optional delivery directory cannot be accessed.
++    }
++}
+diff --git a/src/opencc_delivery.h b/src/opencc_delivery.h
+new file mode 100644
+index 00000000..a5e4ca87
+--- /dev/null
++++ b/src/opencc_delivery.h
+@@ -0,0 +1,33 @@
++#pragma once
++
++#include <libaegisub/fs.h>
++#include <libaegisub/signal.h>
++#include <wx/timer.h>
++#include <cstdint>
++#include <string>
++
++class FrameMain;
++namespace agi { struct Context; }
++
++class OpenCCDelivery final : private wxTimer, private agi::signal::ConnectionScope {
++    FrameMain& frame;
++    agi::Context& context;
++    agi::fs::path directory;
++    std::string session;
++    uint64_t revision = 0;
++    uint64_t publishedRevision = 0;
++    bool receiverPublished = false;
++
++    void Notify() override;
++    void Changed() { ++revision; }
++    agi::fs::path CurrentMedia() const;
++    bool Import(agi::fs::path const& file, agi::fs::path const& new_media, bool replace);
++
++public:
++    OpenCCDelivery(FrameMain& frame, agi::Context& context);
++    ~OpenCCDelivery();
++    std::string ReceiverId() const {
++        if (!receiverPublished || publishedRevision != revision) return {};
++        return "aegisub-" + session + "-" + std::to_string(revision);
++    }
++};
+diff --git a/src/subs_controller.h b/src/subs_controller.h
+index c8cf9b9a..9788e793 100644
+--- a/src/subs_controller.h
++++ b/src/subs_controller.h
+@@ -91,6 +91,7 @@ public:
+ 
+ 	/// The file's path and filename if any, or platform-appropriate "untitled"
+ 	agi::fs::path Filename() const;
++	bool HasFile() const { return !filename.empty(); }
+ 
+ 	/// Does the file have unsaved changes?
+ 	bool IsModified() const { return commit_id != saved_commit_id; };

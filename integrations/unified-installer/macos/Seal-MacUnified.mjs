@@ -18,6 +18,7 @@ run('/usr/bin/codesign',['--verify','--deep','--strict',baseline]);
 run('/bin/cp',['-cRp',baseline,app]);
 const contents=path.join(app,'Contents');
 const resources=path.join(contents,'Resources');
+fs.copyFileSync(path.join(repository,'integrations/unified-installer/setup-locales.json'),path.join(resources,'setup-locales.json'));
 const se=path.join(resources,'SE');
 fs.rmSync(path.join(resources,'Buzz'),{recursive:true,force:true});
 for(const version of ['5.1','5.2','5.3','5.4','5.5'])

@@ -14,7 +14,13 @@ async function main(){
  assert.equal(tree.root.findByType('main').props.lang,'de-DE');
  assert.equal(global.document.documentElement.lang,'de-DE');
  const text=JSON.stringify(tree.toJSON());assert.ok(/Quelle|Quellsprache|Ausgangssprache/.test(text));assert.ok(text.includes(userText));assert.ok(text.includes('D:/取消处理.wav'));assert.ok(text.includes('取消处理.srt'));
- const ratings=tree.root.findAllByType('option').map(x=>x.children.join('')).filter(x=>/[★☆]/.test(x));assert.ok(ratings.length>0);for(const label of ratings){assert.ok(!/\d\s*\/\s*5/.test(label));assert.ok((label.match(/[★☆]+/g)??[]).every(x=>x.length===5));}
+ const scorePattern=/\b(?:[0-4]\.\d{2}|5\.00)\b(?!\/5)/g;
+ for(const option of tree.root.findAllByType('option').filter(option=>option.props.title)){
+   const visible=option.children.join('').match(scorePattern)??[];
+   assert.deepEqual(option.props.title.match(scorePattern)??[],visible);
+   assert.deepEqual(option.props['aria-label'].match(scorePattern)??[],visible);
+ }
+ assert.doesNotMatch(text,/[★☆]|\b[0-5]\.\d{2}\/5\b/u);
  assert.equal(calls.filter(x=>/generation|translate|media_prepare/.test(x.cmd)).length,0);
  const {createUiTranslator,resolveUiLocale}=await import('./src/ui-locale.mjs');
  for(const locale of ['en-US','zh-Hans','zh-Hant','pt-BR','pt-PT','ja-JP','ar','ckb-IQ'])assert.equal(resolveUiLocale({...presentation,uiLocale:locale}),locale);

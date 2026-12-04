@@ -1,6 +1,6 @@
-import {createUiTranslator} from './ui-locale.mjs';
+import {createUiTranslator, readUiLocalePreference, uiLocalePreferenceKey} from './ui-locale.mjs';
 import {sourceSnapshotObservation,generatedSourceObservation,firstFillSourceObservation} from './source-guard-observation.mjs';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { listen } from '@tauri-apps/api/event';
 import { documentDigest } from '../../document/translate-transaction.mjs';
@@ -11,15 +11,16 @@ import { queryApplyState } from './query-apply.mjs';
 import { hostName, describeApply, hostErrorDetail, generatedResultChoice, singleTrackChoice } from './apply-result.mjs';
 import { undoOffer, undoSnapshotMatches, undoConfirmed } from './document-actions.mjs';
 import { automaticGenerationTarget, generationTarget } from './generation-target.mjs';
-import {createMediaPreparation,chooseAndPrepareInputMedia,prepareSelectedMedia,queryMediaPreparation} from './media-preparation.mjs';
+import {createMediaPreparation,chooseAndPrepareInputMedia,displayMediaPath,prepareSelectedMedia,queryMediaPreparation} from './media-preparation.mjs';
 import { SettingsPanel } from './settings-panel.jsx';
-import { ResourceSources } from './resource-sources.jsx';
+import { AppSettings } from './app-settings.jsx';
 import { formatWarnings, localizeFormatWarnings } from './format-warning.mjs';
 import { restoreSettings, buildPlan, buildTextPlan, translationScopes, selectedTranslationAvailability } from './settings-selection.mjs';
 import { createProcessingProgress, acceptProcessingFrame } from './processing-progress.mjs';
 import { ProcessingPanel } from './processing-panel.jsx';
 import { retainedTranslationLanguageUiMessage, sileroLoadUiMessage, storageFullUiMessage, uiMessage } from './ui-message.mjs';
 import {ResultPreview} from './result-preview.jsx';
+import {DesktopDelivery, ORIGINAL_RECEIVER} from './desktop-delivery.jsx';
 import './style.css';
 
 function resultSourceChanged(result, latest) {
@@ -59,7 +60,14 @@ export function App() {
   const [mode, setMode] = useState('generate'),[scope, setScope] = useState('all'),[hostSnapshot, setHostSnapshot] = useState(null);
   const [settings, setSettings] = useState(() => {try {return restoreSettings(JSON.parse(localStorage.getItem('opencc.processing.v1') || 'null'));} catch {return restoreSettings(null);}});
   const presentation=hostSnapshot?.presentation??context?.presentation;
-  const localization=React.useMemo(()=>createUiTranslator(presentation),[presentation]);
+  const [uiLocale, setUiLocale] = useState(readUiLocalePreference);
+  const localization=React.useMemo(() =>
+    createUiTranslator(presentation, uiLocale, globalThis.navigator?.languages), [presentation, uiLocale]);
+  const updateUiLocale = value => {
+    setUiLocale(value);
+    try { globalThis.localStorage?.setItem(uiLocalePreferenceKey, value); }
+    catch { /* The selection remains active for this window if preferences cannot be written. */ }
+  };
   const t=localization.t;
   useEffect(()=>{if(typeof document!=='undefined'){document.documentElement.lang=localization.locale;document.documentElement.dir=localization.dir;}},[localization.locale,localization.dir]);
   const plan = React.useMemo(() => {if (runtimeError) return { error: '模型目录读取失败，请检查错误详情' };try {return mode === 'existing' ? buildTextPlan(runtime, settings) : buildPlan(runtime, settings, hostSnapshot);} catch {return { error: '模型目录或设置无法解析' };}}, [runtime, settings, mode, hostSnapshot, runtimeError]);
@@ -79,12 +87,12 @@ export function App() {
   const safeExistingAuto = context?.source === 'Subtitle Edit' && hostSnapshot?.capabilities?.safeAutoTranslate === true
     && requestedOutput !== 'source';
   const automaticTarget = automaticGenerationTarget(context?.source, hostSnapshot?.capabilities);
-  const submittedAutoTarget = !busy && autoApply ? automaticTarget : null;
+  const [deliverySelection, setDeliverySelection] = useState(null);
   const [preparingTool, setPreparingTool] = useState(false);const toolPreparation = useRef(null);
-  const [track, setTrack] = useState('1'),[clipStart, setClipStart] = useState('0'),[clipEnd, setClipEnd] = useState('');
+  const [track, setTrack] = useState('0'),[clipStart, setClipStart] = useState('0'),[clipEnd, setClipEnd] = useState('');
   const active = useRef(null),snapshot = useRef(null),operation = useRef(null),handler = useRef(null),submission = useRef(null),runState = useRef(null),prepared = useRef(null);
   const mediaChoiceActive = useRef(false),snapshotRefresh = useRef(null);
-  const invoke = (command, args = {}) => window.__TAURI_INTERNALS__.invoke(command, args);
+  const invoke = useCallback((command, args = {}) => window.__TAURI_INTERNALS__.invoke(command, args), []);
   function clearProgressTimer() {if (progressTimer.current !== null) {clearTimeout(progressTimer.current);progressTimer.current = null;}}
   function setStatus(value) {clearProgressTimer();setProgress(null);updateStatus(value);}
   function beginProgress(id, kind = 'generate') {
@@ -312,13 +320,53 @@ export function App() {
       setStatus(reply?.status === 'saved' ? `已保存新字幕文件：${reply.path}` : '已取消保存，结果仍保留。');
     } catch (error) {setStatus(`未保存，结果仍保留：${String(error)}`);} finally {setBusy(false);}
   }
+  async function returnToFileHost(item) {
+    if (busy || !item?.choice || item.alignmentError) return;
+    setBusy(true);
+    try {
+      const reply = await invoke('return_file_host_result', { transcript: item.variants[item.choice] });
+      const saved = reply.sidecar || reply.path;
+      let message;
+      switch (context.source) {
+        case 'Aegisub':
+          message = reply.status === 'loaded'
+            ? t('字幕已加入所选 Aegisub 文档。请保存文档以保留字幕。')
+            : t('字幕已准备好，请在 Aegisub 中选择 OpenCC → 取回字幕。');
+          break;
+        case 'IINA':
+          message = t('字幕已保存并交给播放器。');
+          break;
+        case 'VLC':
+          message = reply.status === 'loaded'
+            ? t('字幕已保存并交给播放器。')
+            : t('字幕已保存，请在 VLC 菜单再选一次 OpenCC subtitles。');
+          break;
+        case 'PotPlayer':
+          message = reply.status === 'sent'
+            ? t('字幕文件已发送到所选播放器。')
+            : t('字幕已保存。请在 PotPlayer 中手动载入以下 SRT。');
+          break;
+        default:
+          message = t('字幕已保存。');
+      }
+      setStatus(saved ? message + ' ' + saved : message);
+      setHeldResult({ ...item, applied: true });
+    } catch (error) {
+      setStatus(String(error));
+    } finally {
+      setBusy(false);
+    }
+  }
   async function cancelToolPreparation() {
     const preparation = toolPreparation.current;if (!preparation || preparation.cancelled) return;preparation.cancelled = true;setStatus('正在取消媒体准备…');
     try {await invoke('cancel_media_tool', { operationId: preparation.operationId });} catch (error) {setStatus(`取消尚未确认：${String(error)}`);}
   }
   useEffect(() => {
     let unlisten,disposed = false;
-    invoke('get_source_context').then(setContext).catch(() => setContext(null));
+    invoke('get_source_context').then((source) => {
+      if (source?.fileHost && Number.isInteger(source.audioTrack)) setTrack(source.audioTrack > 0 ? String(source.audioTrack + 1) : '0');
+      setContext(source);
+    }).catch(() => setContext(null));
     invoke('host_request', { action: 'snapshot', payload: {} }).then((r) => {recordSourceGuard(()=>sourceSnapshotObservation(r.payload,'initial'));if (!disposed && r.status === 'ok') setHostSnapshot(r.payload);}).catch(() => {});
     invoke('get_runtime_status').then((result) => {if (!disposed) {setRuntime(result.status);void refreshHostSnapshot();}}).catch((error) => {if (!disposed) setRuntimeError(String(error));});
     listen('opencc-worker', (event) => {void handler.current?.(event.payload);}).then((fn) => {if (disposed) fn();else {unlisten = fn;setListenerReady(true);}}).catch(() => setStatus('无法接收任务状态。'));
@@ -598,6 +646,8 @@ export function App() {
     (readyUrl?.value !== submittedUrl.href || readyUrl?.path !== mediaInput.current.selectedPath);
   const showUrlGuidance = inputKind === 'url' && submittedUrl === null;
   const inputMediaPath=chosenMediaPath??(visible?.media?.mode==='file'?visible.media.filePath:null);
+  const alternateReceiverSelected = deliverySelection?.id != null && deliverySelection.id !== ORIGINAL_RECEIVER && deliverySelection.path === inputMediaPath;
+  const submittedAutoTarget = !busy && autoApply && !alternateReceiverSelected ? automaticTarget : null;
   const showPreviewGuidance = Boolean(heldResult) && !busy;
   const showUrlListenerGuidance = mode === 'generate' && inputKind === 'url' && urlListener.status !== 'ready';
   const showAsrDeviceHint = mode === 'generate' && !!plan.asrDeviceHint;
@@ -612,7 +662,7 @@ export function App() {
       ? t("翻译并送回")
       : t("翻译已有字幕");
   const sourceName = hostSnapshot?.visible?.hostState?.sourceName ?? (hostSnapshot ? null : context?.sourceName);
-  const safeAuto = mode === 'existing' ? safeExistingAuto : automaticTarget !== null;
+  const safeAuto = mode === 'existing' ? safeExistingAuto : automaticTarget !== null && !alternateReceiverSelected;
   const hasSubmittedGeneration = busy && runState.current !== null;
   const displayedAutoApply = heldResult
     ? Boolean(heldResult.autoApplyScheduled)
@@ -629,11 +679,40 @@ export function App() {
     ? (translationScopes(hostSnapshot).includes(heldResult.scope) ? 'translate' : null)
     : generationTarget(context?.source, resultCaps);
   const currentDocumentResult=context?.source==='Subtitle Edit'&&heldResult&&heldResult.kind!=='translate';
-  return <main lang={localization.locale} dir={localization.dir} data-host-ui-locale={presentation?.uiLocale??'unresolved'}><header><div className="mark">O</div><div><h1>OpenCC</h1><p>{t(hostName(context?.source))}{' · '}{t("\u6765\u6E90\u4E0A\u4E0B\u6587")}</p></div></header>
+  const fileHostCanReceive = context?.fileHost &&
+    (['Aegisub', 'IINA'].includes(context.source) || context.source === 'VLC' && context.directDelivery || context.source === 'PotPlayer' && Boolean(context.receiverId));
+  const hasOriginalReceiver = context?.source !== 'Standalone' && (!context?.fileHost || fileHostCanReceive);
+  const originalActionLabel = heldResult?.attempted ? t('核对并重试')
+    : context?.fileHost ? t('发送到宿主')
+    : isBuzz ? (localization.locale.toLowerCase().startsWith('zh') ? '保存到 Buzz 历史' : 'Save to Buzz History')
+    : currentDocumentResult ? t('回填当前窗口（可撤销，需另存）') : t('送回字幕');
+  const delivery = context && <DesktopDelivery
+      t={t} invoke={invoke} result={heldResult} blocked={busy}
+      mediaPath={inputMediaPath} selection={deliverySelection} onSelect={setDeliverySelection}
+      allowOtherWindows={mode === 'generate'} showScan={context.source === 'Standalone'}
+      originalHost={hasOriginalReceiver ? t(hostName(context.source)) : null}
+      originalActionLabel={originalActionLabel}
+      originalActionClassName={currentDocumentResult ? 'current-document-action' : undefined}
+      canReturnOriginal={Boolean(resultTarget || fileHostCanReceive)}
+      onReturnOriginal={() => context.fileHost
+        ? returnToFileHost(heldResult)
+        : sendHeld(heldResult, heldResult.attempted ? heldResult.target : resultTarget)}
+      onDelivered={(requestId, targetId) => {
+        setStatus(null);
+        setHeldResult(item => item?.requestId === requestId
+          ? { ...item, deliveredTargets: [...new Set([...(item.deliveredTargets ?? []), targetId])] } : item);
+      }}
+    />;
+  return <main lang={localization.locale} dir={localization.dir} data-host-ui-locale={presentation?.uiLocale??'unresolved'}>
+    <header>
+      <div className="mark">O</div>
+      <div><h1>OpenCC</h1>{context?.source && context.source !== 'Standalone' && <p>{t(hostName(context.source))}{' · '}{t("\u6765\u6E90\u4E0A\u4E0B\u6587")}</p>}</div>
+      <AppSettings t={t} busy={busy} uiLocale={uiLocale} onUiLocaleChange={updateUiLocale} />
+    </header>
     <ProcessingPanel t={t} status={resultStatus} busy={busy} progress={progress} elapsedMs={elapsedMs} elapsedLabel={progressClock.current === null ? t("\u6700\u8FD1\u5904\u7406\u8017\u65F6") : t("\u672C\u6B21\u64CD\u4F5C\u8017\u65F6")} onCancel={busy && runState.current ? cancel : null} cancelling={!!runState.current?.cancelled} onCancelTool={preparingTool ? cancelToolPreparation : null} />
     {context && mode === 'generate' && <section><h2>{t('输入媒体')}</h2>
       {isBuzz && <div className="actions"><button className="secondary" disabled={busy || choosingMedia || !!heldResult} onClick={chooseMediaInput}>{t('选择媒体文件…')}</button>{chosenMediaPath && <p><bdi dir="auto">{chosenMediaPath}</bdi></p>}</div>}
-      {['Subtitle Edit','AutoSubs'].includes(context.source)&&<>
+      {['Subtitle Edit','AutoSubs','Standalone'].includes(context.source)&&<>
         <label>{t('输入文件')}<select value={inputKind} disabled={busy || pendingMedia || choosingMedia} onChange={e => setInputKind(e.target.value)}>
           <option value="file">{t('本地文件')}</option><option value="url">{t('视频 URL')}</option>
         </select></label>
@@ -651,18 +730,21 @@ export function App() {
         {pendingMedia && <div className="actions"><button className="secondary" disabled={busy} onClick={checkMediaInput}>{t('核对媒体准备状态')}</button></div>}
         {inputKind === 'file' && chosenMediaPath && <p><bdi dir="auto">{chosenMediaPath}</bdi></p>}
         {inputKind === 'url' && submittedUrl && !urlNeedsDownload && readyUrl?.path &&
-          <p><bdi dir="auto">{readyUrl.title || readyUrl.path}</bdi></p>}
+          <>
+            {readyUrl.title && readyUrl.title !== readyUrl.path && <p>{readyUrl.title}</p>}
+            <p className="media-file-path"><bdi dir="auto">{displayMediaPath(readyUrl.path)}</bdi></p>
+          </>}
       </>}
-      {inputKind === 'file' && !chosenMediaPath&&<p>{visible?.media?.mode === 'file' ? visible.media.filePath || t("\u5C1A\u672A\u9009\u62E9\u5A92\u4F53\u6587\u4EF6") : visible?.media?.mode === 'timeline' ? visible.media.timelineName || t("\u5F53\u524D\u65F6\u95F4\u7EBF") : t("\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u5F53\u524D\u5A92\u4F53")}</p>}
+      {inputKind === 'file' && !chosenMediaPath&&<p>{visible?.media?.mode === 'file' ? visible.media.filePath || t("\u5C1A\u672A\u9009\u62E9\u5A92\u4F53\u6587\u4EF6") : visible?.media?.mode === 'timeline' ? visible.media.timelineName || t("\u5F53\u524D\u65F6\u95F4\u7EBF") : context.source === 'Standalone' || isBuzz
+        ? t("\u5C1A\u672A\u9009\u62E9\u5A92\u4F53\u6587\u4EF6") : t("\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u5F53\u524D\u5A92\u4F53")}</p>}
     </section>}
     <SettingsPanel t={t} runtime={runtime} settings={settings} setSettings={setSettings} plan={plan} busy={busy} mode={mode} setMode={setMode} hostSnapshot={hostSnapshot} scope={scope} setScope={setScope} source={context?.source} />
-    <ResourceSources t={t} busy={busy} />
     {runtimeError && <p role="alert">{t("\u6A21\u578B\u76EE\u5F55\u8BFB\u53D6\u5931\u8D25\uFF1A")}{runtimeError}</p>}
     {context === undefined ? <p>{t("\u6B63\u5728\u8BFB\u53D6\u6765\u6E90\u2026")}</p> : context === null ? <p>{t("\u672A\u6536\u5230\u6765\u6E90\u4E0A\u4E0B\u6587\u3002")}</p> : <>
       <section>
-        {mode === 'generate' && <div className="fields"><label>{t("\u97F3\u8F68\u7F16\u53F7")}<input type="number" min="1" max="256" step="1" value={track} disabled={busy} onChange={(e) => setTrack(e.target.value)} /></label><label>{t("\u5F00\u59CB\u65F6\u95F4\uFF08\u79D2\uFF09")}<input type="number" min="0" step="0.001" value={clipStart} disabled={busy} onChange={(e) => setClipStart(e.target.value)} /></label><label>{t("\u7ED3\u675F\u65F6\u95F4\uFF08\u79D2\uFF0C\u53EF\u7559\u7A7A\uFF09")}<input type="number" min="0" step="0.001" value={clipEnd} disabled={busy} onChange={(e) => setClipEnd(e.target.value)} /></label></div>}
+        {mode === 'generate' && <div className="fields"><label>{t("音轨（混合声道）")}<input type="number" min="0" max="256" step="1" title={t("0：双声道混合（第一条音轨）")} value={track} disabled={busy} onChange={(e) => setTrack(e.target.value)} /></label><label>{t("\u5F00\u59CB\u65F6\u95F4\uFF08\u79D2\uFF09")}<input type="number" min="0" step="0.001" value={clipStart} disabled={busy} onChange={(e) => setClipStart(e.target.value)} /></label><label>{t("\u7ED3\u675F\u65F6\u95F4\uFF08\u79D2\uFF0C\u53EF\u7559\u7A7A\uFF09")}<input type="number" min="0" step="0.001" value={clipEnd} disabled={busy} onChange={(e) => setClipEnd(e.target.value)} /></label></div>}
         <h2>{t("\u5DF2\u5B58\u5B57\u5E55\u6587\u6863")}</h2><p>{visible?.filename || t("\u5C1A\u65E0\u5B57\u5E55\u6587\u6863")}{sourceName ? t(` · 来源 ${sourceName}`) : ''}</p>
-        <p>{t("\u5B57\u5E55")}{': '}{visible?.subtitles?.length ?? 0}{' · '}{t("说话人")}{': '}{visible?.speakers?.length ?? 0}</p>
+        {(!heldResult || Boolean(visible?.filename || visible?.subtitles?.length || visible?.speakers?.length)) && <p>{t("\u5B57\u5E55")}{': '}{visible?.subtitles?.length ?? 0}{' · '}{t("说话人")}{': '}{visible?.speakers?.length ?? 0}</p>}
         {canChooseOutput && !heldResult && <label>{t('结果内容')}
           <select value={outputChoice} disabled={busy} onChange={event => setOutputChoice(singleTrackChoice(event.target.value))}>
             <option value="output">{t('译文')}</option>
@@ -671,7 +753,7 @@ export function App() {
         </label>}
         {!isBuzz && (mode === 'generate' || context.source === 'Subtitle Edit' && mode === 'existing') && <><label><input type="checkbox" checked={displayedAutoApply} disabled={busy || !!heldResult || !safeAuto} onChange={(e) => setAutoApply(e.target.checked)} />{t("\u5B89\u5168\u65F6\u81EA\u52A8\u9001\u56DE")}</label>{needsManualPreview && <p className="note">{t("\u5F53\u524D\u6765\u6E90\u9700\u5148\u9884\u89C8\u7ED3\u679C\uFF0C\u518D\u9009\u62E9\u5B89\u5168\u7684\u4FDD\u5B58\u6216\u9001\u56DE\u65B9\u5F0F\u3002")}</p>}</>}
         {showPreviewGuidance && <p className="note" id="held-result-blocks-start" role="status">
-          {t('上次结果仍在预览中。请先保存需要保留的结果，再关闭预览以开始新任务。')} <a href="#held-result-preview">{t('生成结果预览')}</a>
+          {sourceChanged && <>{t('上次结果仍在预览中。请先保存需要保留的结果，再关闭预览以开始新任务。')}{' '}</>}<a href="#held-result-preview">{t('生成结果预览')}</a>
         </p>}
         {showUrlListenerGuidance && <div>
           <p className="note" id="url-listener-guidance" role="status">
@@ -684,9 +766,10 @@ export function App() {
         </div>}
         {showAsrDeviceHint && <p id="asr-device-recovery" className="note">{t(plan.asrDeviceHint.recovery)}</p>}
         <div className="actions"><button aria-describedby={startGuidance} disabled={busy || choosingMedia || pendingMedia || !listenerReady || !!heldResult || (mode === 'existing' ? !plan.options || selectedScopeBlocked : !plan.selection || (inputKind === 'url' ? !videoUrl.trim() || urlListener.status !== 'ready' : !inputMediaPath))} onClick={mode === 'existing' ? startTranslation : start}>{mode === 'existing' ? existingTranslationLabel : settings.translate ? t("\u8BC6\u522B\u5E76\u7FFB\u8BD1") : t("\u751F\u6210\u5B57\u5E55")}</button>{canRetry && !busy && mode === 'generate' && <button className="secondary" onClick={retry}>{t("\u4EC5\u91CD\u8BD5\u7FFB\u8BD1")}</button>}{undoCandidate && !busy && <button className="secondary" onClick={undo}>{t("\u64A4\u9500\u56DE\u586B")}</button>}</div>
+        {!heldResult && delivery}
         {saveFormatWarning.length > 0 && <p role="alert">{localizeFormatWarnings(saveFormatWarning, localization).join(" ")}</p>}{observationWarning && <p>{t("\u9636\u6BB5\u89C2\u6D4B\u8BB0\u5F55\u672A\u4FDD\u5B58\uFF0C\u65E0\u6CD5\u7528\u672C\u6B21\u7ED3\u679C\u6838\u9A8C\u6027\u80FD\u3002")}</p>}</section>
       {visible?.subtitles?.length > 0 && <section><h2>{t("\u5B57\u5E55\u9884\u89C8")}</h2><ol>{visible.subtitles.slice(0, 12).map((cue, i) => <li key={i}><span className="preview-time" dir="ltr">{previewTime(cue.start)}–{previewTime(cue.end)}</span><div className="preview-text" dir="auto">{cue.text}</div></li>)}</ol></section>}
-      {heldResult && <section id="held-result-preview" tabIndex={-1} aria-labelledby="held-result-title"><h2 id="held-result-title">{t("\u751F\u6210\u7ED3\u679C\u9884\u89C8")}</h2><label>{t("\u7ED3\u679C\u5185\u5BB9")}<select value={heldResult.choice} disabled={busy || heldResult.attempted && !heldResult.applied} onChange={(e) => setHeldResult({ ...heldResult, choice: generatedResultChoice(heldResult.variants, e.target.value) })}>{heldResult.variants.output && <option value="output">{heldResult.translated ? t("\u8BD1\u6587") : t("\u8BC6\u522B\u7ED3\u679C")}</option>}{heldResult.variants.source && <option value="source">{t("\u539F\u6587")}</option>}</select></label>{sourceChanged && <p className="note" role="status">{t('来源已变化，结果未覆盖原文档。')}{' '}{t('上次结果仍在预览中。请先保存需要保留的结果，再关闭预览以开始新任务。')}</p>}{currentDocumentResult && <>{!heldResult.applied && resultCaps && !resultCaps.currentNewDocument && <p className="note current-document-note">{t("回填当前窗口（可撤销，需另存）")}{" "}{t("（当前宿主不支持）")}</p>}{heldResult.applied && heldResult.saveAsRequired && heldResult.suggestedFileName && <p className="note current-document-note">{t("建议文件名：")}{" "}<bdi dir="auto">{heldResult.suggestedFileName}</bdi></p>}</>}<p className="note">{t("SRT \u6587\u4EF6\u4FDD\u7559\u6587\u5B57\u548C\u65F6\u95F4\uFF0C\u4E0D\u80FD\u4FDD\u5B58\u8BF4\u8BDD\u4EBA\u6807\u7B7E\u53CA\u6837\u5F0F\u3002")}</p><div className={currentDocumentResult?"actions result-preview-actions current-document-actions":"actions result-preview-actions"}>{!heldResult.applied && resultTarget && <button className={currentDocumentResult?"current-document-action":undefined} disabled={busy || !!heldResult.alignmentError} onClick={() => sendHeld(heldResult, heldResult.attempted ? heldResult.target : resultTarget)}>{heldResult.attempted ? t("\u6838\u5BF9\u5E76\u91CD\u8BD5") : isBuzz ? (localization.locale.toLowerCase().startsWith("zh") ? "保存到 Buzz 历史" : "Save to Buzz History") : currentDocumentResult ? t("回填当前窗口（可撤销，需另存）") : t("\u9001\u56DE\u5B57\u5E55")}</button>}<button className="secondary" disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => saveResult(heldResult)}>{t("\u4FDD\u5B58\u4E3A\u65B0\u5B57\u5E55\u6587\u4EF6")}</button>{heldResult.attempted && !heldResult.applied && <button className="secondary" disabled={busy} onClick={() => checkPrevious(heldResult)}>{t("\u6838\u5BF9\u4E0A\u6B21\u9001\u56DE")}</button>}<button className="secondary" disabled={busy} onClick={async () => {const fresh = await refreshHostSnapshot();setStatus(fresh ? context?.source === 'Subtitle Edit' && resultSourceChanged(heldResult, fresh)
+      {heldResult && <section id="held-result-preview" tabIndex={-1} aria-labelledby="held-result-title"><h2 id="held-result-title">{t("\u751F\u6210\u7ED3\u679C\u9884\u89C8")}</h2>{previewRows && <p>{t("\u5B57\u5E55")}{': '}{previewRows.length}</p>}<label>{t("\u7ED3\u679C\u5185\u5BB9")}<select value={heldResult.choice} disabled={busy || heldResult.attempted && !heldResult.applied} onChange={(e) => setHeldResult({ ...heldResult, choice: generatedResultChoice(heldResult.variants, e.target.value) })}>{heldResult.variants.output && <option value="output">{heldResult.translated ? t("\u8BD1\u6587") : t("\u8BC6\u522B\u7ED3\u679C")}</option>}{heldResult.variants.source && <option value="source">{t("\u539F\u6587")}</option>}</select></label>{sourceChanged && <p className="note" role="status">{t('来源已变化，结果未覆盖原文档。')}{' '}{t('上次结果仍在预览中。请先保存需要保留的结果，再关闭预览以开始新任务。')}</p>}{currentDocumentResult && <>{!heldResult.applied && resultCaps && !resultCaps.currentNewDocument && <p className="note current-document-note">{t("回填当前窗口（可撤销，需另存）")}{" "}{t("（当前宿主不支持）")}</p>}{heldResult.applied && heldResult.saveAsRequired && heldResult.suggestedFileName && <p className="note current-document-note">{t("建议文件名：")}{" "}<bdi dir="auto">{heldResult.suggestedFileName}</bdi></p>}</>}<p className="note">{t("SRT \u6587\u4EF6\u4FDD\u7559\u6587\u5B57\u548C\u65F6\u95F4\uFF0C\u4E0D\u80FD\u4FDD\u5B58\u8BF4\u8BDD\u4EBA\u6807\u7B7E\u53CA\u6837\u5F0F\u3002")}</p>{delivery}<div className={currentDocumentResult?"actions result-preview-actions current-document-actions":"actions result-preview-actions"}>{context?.fileHost && !fileHostCanReceive && !heldResult.applied && <button disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => returnToFileHost(heldResult)}>{context.source === 'Aegisub' ? t('送回 Aegisub') : ['VLC', 'PotPlayer'].includes(context.source) ? t('保存字幕') : t('保存并载入字幕')}</button>}<button className="secondary" disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => saveResult(heldResult)}>{t("\u4FDD\u5B58\u4E3A\u65B0\u5B57\u5E55\u6587\u4EF6")}</button>{heldResult.attempted && !heldResult.applied && <button className="secondary" disabled={busy} onClick={() => checkPrevious(heldResult)}>{t("\u6838\u5BF9\u4E0A\u6B21\u9001\u56DE")}</button>}<button className="secondary" disabled={busy} onClick={async () => {const fresh = await refreshHostSnapshot();setStatus(fresh ? context?.source === 'Subtitle Edit' && resultSourceChanged(heldResult, fresh)
       ? '来源已变化，结果未覆盖原文档。' : '来源状态已刷新。' : '无法刷新来源，结果仍保留。');}}>{t("\u5237\u65B0\u6765\u6E90\u72B6\u6001")}</button><button className="secondary" disabled={busy} onClick={() => {void invoke('release_media').catch(() => setObservationWarning(true));setHeldResult(null);setStatus('已关闭结果预览。');}}>{t("\u5173\u95ED\u7ED3\u679C\u9884\u89C8")}</button></div><ResultPreview key={heldResult.requestId + ":" + heldResult.choice} rows={previewRows} t={t} /></section>}
     </>}
   </main>;

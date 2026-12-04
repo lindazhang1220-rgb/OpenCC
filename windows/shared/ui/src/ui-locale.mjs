@@ -1,5 +1,33 @@
 import resources from './ui-resources.json' with {type:'json'};
 const english=resources.en;
+export const uiLocalePreferenceKey = 'opencc.ui-language.v1';
+const supportedLocales = Object.keys(resources).filter(locale =>
+  locale === 'en' || locale === 'ar' || (locale.includes('-') && locale !== 'en-US'));
+const englishLanguageNames = new Intl.DisplayNames(['en'], { type: 'language' });
+export const uiLocaleOptions = supportedLocales
+  .sort((a, b) => englishLanguageNames.of(a).localeCompare(englishLanguageNames.of(b), 'en'))
+  .map(value => ({ value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) }));
+
+export function readUiLocalePreference() {
+  try {
+    const value = globalThis.localStorage?.getItem(uiLocalePreferenceKey);
+    return supportedLocales.includes(value) ? value : 'auto';
+  } catch {
+    return 'auto';
+  }
+}
+
+function supportedSystemLocale(systemLocale) {
+  try {
+    const locale = new Intl.Locale(systemLocale);
+    if (Object.hasOwn(resources, locale.baseName)) return locale.baseName;
+    if (locale.language === 'zh') return locale.maximize().script === 'Hant' ? 'zh-Hant' : 'zh-Hans';
+    if (Object.hasOwn(resources, locale.language)) return locale.language;
+    return supportedLocales.find(value => new Intl.Locale(value).language === locale.language);
+  } catch {
+    return undefined;
+  }
+}
 const escape=value=>value.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
 const patterns=Object.keys(english).filter(key=>/\{[0-9]+\}/.test(key)).map(key=>{
  const tokens=key.split(/(\{[0-9]+\})/),indices=[];
@@ -14,8 +42,10 @@ export function resolveUiLocale(presentation){
   return Object.hasOwn(resources,locale)?locale:null;
  }catch{return null;}
 }
-export function createUiTranslator(presentation){
- const resolved=resolveUiLocale(presentation),locale=resolved??'en',data=resources[locale]??{},fallbacks=new Set();
+export function createUiTranslator(presentation, preferredLocale = 'auto', systemLocales = []){
+ const resolved = supportedLocales.includes(preferredLocale) ? preferredLocale
+   : resolveUiLocale(presentation) ?? systemLocales.map(supportedSystemLocale).find(Boolean) ?? null;
+ const locale=resolved??'en',data=resources[locale]??{},fallbacks=new Set();
  const exact=key=>{if(Object.hasOwn(data,key))return data[key];if(Object.hasOwn(english,key)){fallbacks.add(key);return english[key];}return key;};
  function t(value){
   if(value===null||value===undefined)return '';if(typeof value!=='string')return value;

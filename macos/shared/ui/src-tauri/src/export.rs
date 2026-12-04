@@ -1,6 +1,7 @@
 use serde_json::{json,Value};
 use std::{fs::OpenOptions,io::Write,os::unix::ffi::OsStrExt,path::PathBuf};
-unsafe extern "C"{fn opencc_choose_srt(destination:*mut u8,capacity:usize)->i32;}
+unsafe extern "C"{fn opencc_choose_srt(destination:*mut u8,capacity:usize,directory:*const std::ffi::c_char)->i32;}
+unsafe extern "C"{fn opencc_choose_folder(destination:*mut u8,capacity:usize,title:*const std::ffi::c_char)->i32;}
 unsafe extern "C"{fn opencc_choose_media(destination:*mut u8,capacity:usize,title:*const std::ffi::c_char)->i32;}
 unsafe extern "C"{fn opencc_begin_native_media_focus()->i32;fn opencc_end_native_media_focus()->i32;}
 pub fn native_media_focus(begin:bool)->Result<(),String>{
@@ -15,9 +16,27 @@ pub fn choose_media(title:String)->Result<Option<PathBuf>,String>{
             if !path.is_absolute()||!path.is_file(){return Err("Selected input media is unavailable".into());}Ok(Some(path))},_=>Err("Media picker is unavailable".into())
     }
 }
+pub fn choose_folder(title: String) -> Result<Option<PathBuf>, String> {
+    if title.is_empty() || title.len() > 2048 {
+        return Err("Invalid folder picker title".into());
+    }
+    let title = std::ffi::CString::new(title).map_err(|_| "Invalid folder picker title")?;
+    let mut bytes = vec![0u8; 16 * 1024];
+    match unsafe { opencc_choose_folder(bytes.as_mut_ptr(), bytes.len(), title.as_ptr()) } {
+        0 => Ok(None),
+        1 => {
+            let end = bytes.iter().position(|&value| value == 0).ok_or("Invalid folder path")?;
+            Ok(Some(PathBuf::from(std::ffi::OsStr::from_bytes(&bytes[..end]))))
+        }
+        _ => Err("Folder picker is unavailable".into()),
+    }
+}
 pub fn choose_path()->Result<Option<PathBuf>,String>{
+    let directory=crate::folder_preferences::subtitle_directory()
+        .and_then(|path|std::ffi::CString::new(path.as_os_str().as_bytes()).ok());
+    let initial=directory.as_ref().map_or(std::ptr::null(), |path|path.as_ptr());
     let mut bytes=vec![0u8;16*1024];
-    match unsafe{opencc_choose_srt(bytes.as_mut_ptr(),bytes.len())}{
+    match unsafe{opencc_choose_srt(bytes.as_mut_ptr(),bytes.len(),initial)}{
         0=>Ok(None),1=>{let end=bytes.iter().position(|&b|b==0).ok_or("保存路径无效")?;let path=PathBuf::from(std::ffi::OsStr::from_bytes(&bytes[..end]));
             if !path.is_absolute()||path.extension().and_then(|v|v.to_str()).is_none_or(|v|!v.eq_ignore_ascii_case("srt")){return Err("请选择新的 .srt 文件".into());}Ok(Some(path))},_=>Err("保存窗口不可用".into())
     }
@@ -31,7 +50,7 @@ fn timestamp(seconds:f64)->Result<String,String>{
     let ms=(seconds*1000.0).round() as u64;
     Ok(format!("{:02}:{:02}:{:02},{:03}",ms/3_600_000,(ms/60_000)%60,(ms/1000)%60,ms%1000))
 }
-fn render_srt(transcript:&Value)->Result<String,String>{
+pub(crate) fn render_srt(transcript:&Value)->Result<String,String>{
     let rows=transcript.get("segments").and_then(Value::as_array).ok_or("字幕结果不可用")?;
     if rows.is_empty()||rows.len()>100_000{return Err("字幕条数无效".into());}
     let mut output=String::new();

@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory,ParameterSetName='Options')][string]$OptionsPath,[Parameter(Mandatory,ParameterSetName='Discover')][string]$DiscoveryPath,[Parameter(ParameterSetName='Discover')][string]$DiscoveryInstallRoot,[Parameter(ParameterSetName='Discover')][string]$DiscoveryOptionsPath,[switch]$PlanOnly,[long]$ProgressWindow=0,[long]$ProgressLabel=0,[long]$ProgressBar=0,[long]$ProgressStartedTick=0)
+param([Parameter(Mandatory,ParameterSetName='Options')][string]$OptionsPath,[Parameter(Mandatory,ParameterSetName='Discover')][string]$DiscoveryPath,[Parameter(ParameterSetName='Discover')][string]$DiscoveryInstallRoot,[Parameter(ParameterSetName='Discover')][string]$DiscoveryOptionsPath,[switch]$PlanOnly,[long]$ProgressWindow=0,[long]$ProgressLabel=0,[long]$ProgressBar=0,[long]$ProgressStartedTick=0)
 $ErrorActionPreference='Stop'
 . "$PSScriptRoot/Initialize-WindowsPowerShell.ps1"
 . "$PSScriptRoot/Common.ps1"
@@ -58,8 +58,10 @@ if($installBuzz -or $recoverInterruptedBuzz){
   if($existingBuzz -and $values.Action -eq 'install' -and $buzz.version -cne '1.4.5'){$buzz=$null;$installBuzz=$false}
 }
 $skipNative=$values.Action -eq 'install' -and $values.InstallNative -eq '0'
-$applications=@(Resolve-OpenCCApplications $values.DiscoveryFile $root $values.Action -IncludePreview:($values.IncludeBeta -eq '1') -SkipNative:$skipNative -AllowEmpty:($installBuzz -or $existingBuzz -or ($existing -and $values.Action -eq 'install')))
+$applications=@(Resolve-OpenCCApplications $values.DiscoveryFile $root $values.Action -IncludePreview:($values.IncludeBeta -eq '1') -SkipNative:$skipNative -AllowEmpty:($values.Action -eq 'install' -or $existingBuzz -or $existing.standaloneOnly))
 Assert-OpenCCSelectedIdle $applications $root
+$fileHostTargets=@($applications | Where-Object {$_.kind -in @('Aegisub','VLC','PotPlayer')})
+$applications=@($applications | Where-Object {$_.kind -notin @('Aegisub','VLC','PotPlayer')})
 if($values.Action -ne 'uninstall' -and ($values.Action -ne 'install' -or !$existing -or $applications.Count -or $buzz) -and
    !(Test-FSPath -LiteralPath (Join-Path $PSScriptRoot 'Core/PAYLOAD.json'))){& "$PSScriptRoot/Extract-Core.ps1"}
 Set-InstallerProgress 'dispatch' 'Checking installed applications and action'
@@ -70,7 +72,18 @@ if($values.Action -eq 'install'){
     Add-OpenCCApplications $existing $applications $buzz $PSScriptRoot $targetProgress $operation -PlanOnly:$PlanOnly
   }else{
     $targets=@($applications|ForEach-Object {$_.path})
-    & "$PSScriptRoot/Install.ps1" -InstallRoot $root -ModelCacheRoot $values.ModelCacheRoot -Target $targets -PlanOnly:$PlanOnly -TargetProgress $targetProgress -OperationResult $operation -BuzzSelection $buzz
+    & "$PSScriptRoot/Install.ps1" -InstallRoot $root -ModelCacheRoot $values.ModelCacheRoot -Target $targets -StandaloneOnly:(!$targets.Count -and !$buzz) -PlanOnly:$PlanOnly -TargetProgress $targetProgress -OperationResult $operation -BuzzSelection $buzz
+  }
+  if(!$PlanOnly -and !$operation.partial -and $fileHostTargets.Count){
+    $active=Get-OpenCCInstallationJournal $root
+    if(!$active -or $active.status -ne 'installed'){throw 'Finish installing OpenCC before adding a host.'}
+    foreach($target in $fileHostTargets){
+      $targetProgress[$target.path]='checking'
+      if($target.kind -eq 'VLC'){Set-OpenCCVlcIntegration $active $target $PSScriptRoot}
+      elseif($target.kind -eq 'PotPlayer'){Set-OpenCCPotPlayerIntegration $active $target $PSScriptRoot}
+      else{Set-OpenCCAegisubIntegration $active $target $PSScriptRoot}
+      $targetProgress[$target.path]='installed'
+    }
   }
 }else{
   Assert-DirectoryChain $root
@@ -78,6 +91,34 @@ if($values.Action -eq 'install'){
   $journal=Get-OpenCCInstallationJournal $root
   if(!$journal){throw 'This folder is not an owned OpenCC installation.'}
   Confirm-OpenCCStockBuzzEntry $journal
+  if(!$PlanOnly -and $journal.vlc.Count -and !$journal.pendingHostAppend){
+    foreach($known in @($journal.vlc)){
+      $remove=$values.Action -eq 'uninstall'
+      Set-OpenCCVlcIntegration $journal $known $PSScriptRoot -Remove:$remove
+      $targetProgress[$known.path]=if($remove){'uninstalled'}else{'repaired'}
+    }
+    $journalHash=Hash (Join-Path $root 'install-state.json')
+  }
+  if(!$PlanOnly -and $journal.potplayer.Count -and !$journal.pendingHostAppend){
+    foreach($known in @($journal.potplayer)){
+      $remove=$values.Action -eq 'uninstall'
+      Set-OpenCCPotPlayerIntegration $journal $known $PSScriptRoot -Remove:$remove
+      $targetProgress[$known.path]=if($remove){'uninstalled'}else{'repaired'}
+    }
+    $journalHash=Hash (Join-Path $root 'install-state.json')
+  }
+  if(!$PlanOnly -and $journal.aegisub.Count -and !$journal.pendingHostAppend){
+    foreach($known in @($journal.aegisub)){
+      if($values.Action -eq 'repair'){
+        Set-OpenCCAegisubIntegration $journal $known $PSScriptRoot
+        $targetProgress[$known.path]='repaired'
+      }else{
+        Remove-OpenCCAegisubIntegration $journal $known
+        $targetProgress[$known.path]='uninstalled'
+      }
+    }
+    $journalHash=Hash (Join-Path $root 'install-state.json')
+  }
   if($journal.pendingHostAppend){
     foreach($name in @('Common.ps1','Recover.ps1','Repair.ps1','Uninstall.ps1')){
       if((Hash (Join-Path $root $name)) -ne (Hash (Join-Path $PSScriptRoot $name))){throw "Installed maintenance file changed; preserve it: $name"}
@@ -123,7 +164,7 @@ if($values.Action -eq 'install'){
         return
       }
       $installStarted=$true
-      & "$PSScriptRoot/Install.ps1" -InstallRoot $root -ModelCacheRoot $journal.modelCache -Target $targets -TargetProgress $targetProgress -OperationResult $operation -BuzzSelection $buzz
+      & "$PSScriptRoot/Install.ps1" -InstallRoot $root -ModelCacheRoot $journal.modelCache -Target $targets -StandaloneOnly:($journal.standaloneOnly -eq $true -and !$targets.Count -and !$buzz) -TargetProgress $targetProgress -OperationResult $operation -BuzzSelection $buzz
     }
   }else{
     foreach($name in @('Common.ps1','Recover.ps1','Repair.ps1','Uninstall.ps1')){

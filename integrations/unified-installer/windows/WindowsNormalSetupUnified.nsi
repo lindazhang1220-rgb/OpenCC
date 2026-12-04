@@ -3,17 +3,22 @@ Unicode true
 !include nsDialogs.nsh
 !include LogicLib.nsh
 !include x64.nsh
+!include FileFunc.nsh
 Name "OpenCC"
 OutFile "${OUTPUT}"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 32
-ShowInstDetails show
-BrandingText "OpenCC 1.0.0"
+ShowInstDetails nevershow
+BrandingText "OpenCC 1.1.0"
 !define MUI_ICON "${__FILEDIR__}\..\..\..\windows\shared\ui\src-tauri\icons\icon.ico"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TEXT "Review installed applications and choose an action.$\r$\n$\r$\nSetup identifies applications or plugin sessions that are in use. Save your work and close them normally when prompted, then retry."
+!define MUI_LANGDLL_ALLLANGUAGES
+!define MUI_LANGDLL_WINDOWTITLE "OpenCC"
+!define MUI_LANGDLL_INFO "Language"
+!define MUI_WELCOMEPAGE_TEXT "$(OC_busy)"
 Var FinishMessage
+Var HostToInstall
 !insertmacro MUI_PAGE_WELCOME
 Page custom ChoicesCreate ChoicesLeave
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShowActionProgress
@@ -21,17 +26,18 @@ Page custom ChoicesCreate ChoicesLeave
 !define MUI_FINISHPAGE_TEXT "$FinishMessage"
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShowApplicationResults
 !insertmacro MUI_PAGE_FINISH
-!insertmacro MUI_LANGUAGE "English"
-VIProductVersion "1.0.0.0"
+!include "${__FILEDIR__}\InstallerLanguages.nsh"
+VIProductVersion "1.1.0.0"
 VIAddVersionKey /LANG=1033 "ProductName" "OpenCC"
-VIAddVersionKey /LANG=1033 "ProductVersion" "1.0.0"
+VIAddVersionKey /LANG=1033 "ProductVersion" "1.1.0"
 VIAddVersionKey /LANG=1033 "FileDescription" "OpenCC Installer"
-VIAddVersionKey /LANG=1033 "FileVersion" "1.0.0"
+VIAddVersionKey /LANG=1033 "FileVersion" "1.1.0"
 
 Var Action
 Var InstallRoot
 Var ModelCacheRoot
 Var Dialog
+Var ActionIndex
 Var ActionList
 Var RootEdit
 Var CacheEdit
@@ -47,6 +53,7 @@ Var BuzzReady
 Var BuzzStartButton
 Var IncludeBeta
 Var OwnedCount
+Var HasInstallation
 Var AppendBlocked
 Var CachedSetup
 Var NativePowerShell
@@ -62,6 +69,7 @@ Function .onInit
   SetRegView 64
   StrCpy $NativePowerShell "$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
   StrCpy $Action "Install"
+  StrCpy $ActionIndex 0
   StrCpy $InstallNative 1
   StrCpy $InstallBuzz 0
   StrCpy $BuzzReady 0
@@ -72,47 +80,68 @@ Function .onInit
   ${If} $0 != ""
     StrCpy $InstallRoot $0
   ${EndIf}
+  ${GetParameters} $0
+  ${GetOptions} $0 "/HOST=" $HostToInstall
+  ${If} $HostToInstall != ""
+    SetSilent silent
+  ${EndIf}
+  !insertmacro MUI_LANGDLL_DISPLAY
   InitPluginsDir
   SetOutPath "$PLUGINSDIR\Discovery"
   File "${PACKAGE}\Common.ps1"
+  File "${__FILEDIR__}\..\setup-locales.json"
   File "${PACKAGE}\InstallerDiscovery.ps1"
+  File "${PACKAGE}\AegisubIntegration.ps1"
+  File "${PACKAGE}\VlcIntegration.ps1"
+  File "${PACKAGE}\PotPlayerIntegration.ps1"
   File "${PACKAGE}\BuzzConnection.ps1"
   File "${PACKAGE}\WindowsSetup.ps1"
   File "${PACKAGE}\Initialize-WindowsPowerShell.ps1"
 FunctionEnd
+; NSIS activates the selected string table after .onInit returns.
+Function SetSetupLanguage
+  System::Call 'kernel32::SetEnvironmentVariableW(w "OPENCC_SETUP_LANGUAGE", w "$(OC_locale)")'
+  System::Call 'kernel32::SetEnvironmentVariableW(w "OPENCC_SETUP_check", w "$(OC_check)")'
+  System::Call 'kernel32::SetEnvironmentVariableW(w "OPENCC_SETUP_copy", w "$(OC_copy)")'
+  System::Call 'kernel32::SetEnvironmentVariableW(w "OPENCC_SETUP_connect", w "$(OC_connect)")'
+  System::Call 'kernel32::SetEnvironmentVariableW(w "OPENCC_SETUP_restore", w "$(OC_restore)")'
+  System::Call 'kernel32::SetEnvironmentVariableW(w "OPENCC_SETUP_finishing", w "$(OC_finishing)")'
+  System::Call 'kernel32::SetEnvironmentVariableW(w "OPENCC_SETUP_failure", w "$(OC_failure)")'
+FunctionEnd
 Function ChoicesCreate
-  !insertmacro MUI_HEADER_TEXT "Applications and action" "Setup automatically includes compatible apps."
+  Call SetSetupLanguage
+  !insertmacro MUI_HEADER_TEXT "$(OC_hosts)" "$(OC_busy)"
   nsDialogs::Create 1018
   Pop $Dialog
   ${NSD_CreateDropList} 0 0 120u 90u ""
   Pop $ActionList
-  ${NSD_CB_AddString} $ActionList "Install"
-  ${NSD_CB_AddString} $ActionList "Repair"
-  ${NSD_CB_AddString} $ActionList "Uninstall"
-  ${NSD_CB_SelectString} $ActionList "$Action"
+  ${NSD_CB_AddString} $ActionList "$(OC_install)"
+  ${NSD_CB_AddString} $ActionList "$(OC_repair)"
+  ${NSD_CB_AddString} $ActionList "$(OC_uninstall)"
+  SendMessage $ActionList ${CB_SETCURSEL} $ActionIndex 0
   ${NSD_OnChange} $ActionList ActionChanged
-  ${NSD_CreateLabel} 0 21u 100% 10u "Plugin location (existing location for maintenance)"
+  ${NSD_CreateLabel} 0 21u 100% 10u "$(OC_folder)"
   Pop $0
   ${NSD_CreateText} 0 32u 245u 13u "$InstallRoot"
   Pop $RootEdit
-  ${NSD_CreateBrowseButton} 250u 32u 45u 13u "Browse..."
+  ${NSD_CreateBrowseButton} 250u 32u 45u 13u "$(OC_browse)"
   Pop $0
   ${NSD_OnClick} $0 BrowseRoot
-  ${NSD_CreateLabel} 0 50u 100% 10u "Model cache for new installations (outside the system drive)"
+  ${NSD_CreateLabel} 0 50u 100% 10u "$(OC_models)"
   Pop $0
   ${NSD_CreateText} 0 61u 245u 13u "$ModelCacheRoot"
   Pop $CacheEdit
-  ${NSD_CreateBrowseButton} 250u 61u 45u 13u "Browse..."
+  ${NSD_CreateBrowseButton} 250u 61u 45u 13u "$(OC_browse)"
   Pop $0
   ${NSD_OnClick} $0 BrowseCache
-  ${NSD_CreateLabel} 0 79u 245u 10u "Supported applications on this computer"
+  ${NSD_CreateLabel} 0 79u 245u 10u "$(OC_hosts)"
   Pop $0
-  ${NSD_CreateButton} 250u 77u 45u 14u "Rescan"
+  ${NSD_CreateButton} 250u 77u 45u 14u "$(OC_rescan)"
   Pop $0
   ${NSD_OnClick} $0 RescanClicked
   nsDialogs::CreateControl "LISTBOX" ${WS_VISIBLE}|${WS_CHILD}|${WS_VSCROLL}|0x4000|0x0001 ${WS_EX_CLIENTEDGE} 0 91u 100% 48u ""
   Pop $HostList
-  ${NSD_CreateLabel} 0 149u 100% 27u "Scanning applications..."
+  ${NSD_CreateLabel} 0 149u 100% 27u "$(OC_scanning)"
   Pop $Status
   Call ScanApplications
   Call UpdateActionButton
@@ -121,6 +150,17 @@ FunctionEnd
 Function ActionChanged
   Pop $0
   Call ShowApplicationScope
+FunctionEnd
+Function ReadSelectedAction
+  SendMessage $ActionList ${CB_GETCURSEL} 0 0 $ActionIndex
+  ${Select} $ActionIndex
+    ${Case} 1
+      StrCpy $Action "Repair"
+    ${Case} 2
+      StrCpy $Action "Uninstall"
+    ${CaseElse}
+      StrCpy $Action "Install"
+  ${EndSelect}
 FunctionEnd
 Function ReadInstallChoices
   StrCpy $InstallBuzz 0
@@ -136,21 +176,20 @@ Function CountNativeTargets
   ${EndIf}
 FunctionEnd
 Function UpdateActionButton
-  ${NSD_GetText} $ActionList $Action
+  Call ReadSelectedAction
   Call ReadInstallChoices
   GetDlgItem $0 $HWNDPARENT 1
-  ${NSD_SetText} $0 "&$Action"
+  ${NSD_GetText} $ActionList $2
+  ${NSD_SetText} $0 "$2"
   ${If} $Action == "Install"
     Call CountNativeTargets
     ${If} $AppendBlocked == 1
-      EnableWindow $0 0
-    ${ElseIf} $1 == 0
       EnableWindow $0 0
     ${Else}
       EnableWindow $0 1
     ${EndIf}
   ${Else}
-    ${If} $OwnedCount == 0
+    ${If} $HasInstallation != 1
       EnableWindow $0 0
     ${Else}
       EnableWindow $0 1
@@ -161,16 +200,16 @@ Function ShowApplicationScope
   Call UpdateActionButton
   ${If} $Action == "Install"
     ${If} $AppendBlocked == 1
-      ${NSD_SetText} $Status "This installation needs attention. Choose Repair or Uninstall."
+      ${NSD_SetText} $Status "$(OC_failure) $(OC_repair) / $(OC_uninstall)"
     ${ElseIf} $1 == 0
-      ${NSD_SetText} $Status "Install a supported app separately, then click Rescan."
+      ${NSD_SetText} $Status "$(OC_nohosts)"
     ${ElseIf} $OwnedCount > 0
-      ${NSD_SetText} $Status "Ready to add OpenCC to $1 new locations. Existing integrations and the model cache are retained."
+      ${NSD_SetText} $Status "$(OC_ready) ($1). $(OC_busy)"
     ${Else}
-      ${NSD_SetText} $Status "Ready to add OpenCC to $1 compatible locations. Close those apps first."
+      ${NSD_SetText} $Status "$(OC_ready) ($1). $(OC_busy)"
     ${EndIf}
   ${Else}
-    ${NSD_SetText} $Status "Maintenance affects $OwnedCount owned application locations. Models and user documents are retained."
+    ${NSD_SetText} $Status "$(OC_hosts) ($OwnedCount). $(OC_retained)"
   ${EndIf}
 FunctionEnd
 Function ScanApplications
@@ -181,10 +220,11 @@ Function ScanApplications
   StrCpy $PreviewReadyCount 0
   StrCpy $BuzzReady 0
   StrCpy $OwnedCount 0
+  StrCpy $HasInstallation 0
   StrCpy $AppendBlocked 0
   StrCpy $DiscoveryRoot ""
   Call UpdateActionButton
-  ${NSD_SetText} $Status "Scanning registered applications, shortcuts and standard folders..."
+  ${NSD_SetText} $Status "$(OC_scanning)"
   ClearErrors
   FileOpen $0 "$PLUGINSDIR\discovery-options.ini" w
   IfErrors discovery_failed
@@ -200,6 +240,7 @@ Function ScanApplications
     ReadINIStr $PreviewReadyCount "$PLUGINSDIR\discovered.ini" "Hosts" "PreviewReady"
     ReadINIStr $BuzzReady "$PLUGINSDIR\discovered.ini" "Hosts" "BuzzReady"
     ReadINIStr $OwnedCount "$PLUGINSDIR\discovered.ini" "Hosts" "Owned"
+    ReadINIStr $HasInstallation "$PLUGINSDIR\discovered.ini" "Hosts" "HasInstallation"
     ReadINIStr $AppendBlocked "$PLUGINSDIR\discovered.ini" "Hosts" "AppendBlocked"
     ReadINIStr $2 "$PLUGINSDIR\discovered.ini" "Hosts" "ModelCache"
     ${If} $2 != ""
@@ -216,7 +257,7 @@ Function ScanApplications
     Return
   ${EndIf}
   discovery_failed:
-  ${NSD_SetText} $Status "Discovery failed. Enter a full plugin folder path, check access, then click Rescan."
+  ${NSD_SetText} $Status "$(OC_retry)"
 FunctionEnd
 Function RescanClicked
   Pop $0
@@ -224,7 +265,7 @@ Function RescanClicked
 FunctionEnd
 Function BrowseRoot
   Pop $0
-  nsDialogs::SelectFolderDialog "Select plugin location" "$InstallRoot"
+  nsDialogs::SelectFolderDialog "$(OC_folder)" "$InstallRoot"
   Pop $0
   ${If} $0 != error
     ${NSD_SetText} $RootEdit $0
@@ -233,7 +274,7 @@ Function BrowseRoot
 FunctionEnd
 Function BrowseCache
   Pop $0
-  nsDialogs::SelectFolderDialog "Select model cache" "$ModelCacheRoot"
+  nsDialogs::SelectFolderDialog "$(OC_models)" "$ModelCacheRoot"
   Pop $0
   ${If} $0 != error
     ${NSD_SetText} $CacheEdit $0
@@ -242,17 +283,34 @@ FunctionEnd
 Function ChoicesLeave
   ${NSD_GetText} $RootEdit $InstallRoot
   ${NSD_GetText} $CacheEdit $ModelCacheRoot
-  ${NSD_GetText} $ActionList $Action
+  Call ReadSelectedAction
   ${If} $InstallRoot == ""
-    MessageBox MB_OK|MB_ICONEXCLAMATION "Choose a plugin location."
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(OC_folder)"
+    Abort
+  ${EndIf}
+  ${GetParent} "$InstallRoot" $0
+  ${IfNot} ${FileExists} "$0\."
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(OC_parentFolder)$\r$\n$0"
     Abort
   ${EndIf}
   ${If} $InstallRoot != $DiscoveryRoot
     Call ScanApplications
     ${If} $DiscoveryRoot != ""
-      MessageBox MB_OK|MB_ICONINFORMATION "The plugin location changed. Review the refreshed installed application list."
+      MessageBox MB_OK|MB_ICONINFORMATION "$(OC_retry)"
     ${EndIf}
     Abort
+  ${EndIf}
+  ${If} $Action != "Uninstall"
+    StrCpy $CachedSetup "$LOCALAPPDATA\OpenCC\Installer\OpenCCPluginSetup.exe"
+    ${If} $EXEPATH != $CachedSetup
+    ${AndIf} ${FileExists} "$CachedSetup"
+      System::Call 'kernel32::CreateFileW(w "$CachedSetup", i 0x40000000, i 3, p 0, i 3, i 0x80, p 0) p .r0'
+      ${If} $0 == -1
+        MessageBox MB_OK|MB_ICONEXCLAMATION "$(OC_hold)"
+        Abort
+      ${EndIf}
+      System::Call 'kernel32::CloseHandle(p r0)'
+    ${EndIf}
   ${EndIf}
   FileOpen $0 "$PLUGINSDIR\choices.ini" w
   FileWriteWord $0 0xFEFF
@@ -268,25 +326,20 @@ Function ChoicesLeave
   Call CountNativeTargets
   ${If} $Action == "Install"
   ${AndIf} $AppendBlocked == 1
-    MessageBox MB_OK|MB_ICONEXCLAMATION "This installation needs attention. Choose Repair or Uninstall."
-    Abort
-  ${EndIf}
-  ${If} $Action == "Install"
-  ${AndIf} $1 == 0
-    MessageBox MB_OK|MB_ICONEXCLAMATION "No compatible installed apps were found. Install one separately, then click Rescan."
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(OC_failure) $(OC_repair) / $(OC_uninstall)"
     Abort
   ${EndIf}
   ${If} $Action != "Install"
-  ${AndIf} $OwnedCount == 0
-    MessageBox MB_OK|MB_ICONEXCLAMATION "No owned applications at this plugin location."
+  ${AndIf} $HasInstallation != 1
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(OC_retry)"
     Abort
   ${EndIf}
 FunctionEnd
 Function ShowActionProgress
   ${If} $Action == "Uninstall"
-    !insertmacro MUI_HEADER_TEXT "Uninstalling" "Removing the OpenCC plugin and restoring application entry points."
+    !insertmacro MUI_HEADER_TEXT "$(OC_uninstall)" "$(OC_retained)"
   ${ElseIf} $Action == "Repair"
-    !insertmacro MUI_HEADER_TEXT "Repairing" "Checking and restoring OpenCC plugin files."
+    !insertmacro MUI_HEADER_TEXT "$(OC_repair)" "$(OC_repair) OpenCC"
   ${EndIf}
 FunctionEnd
 
@@ -296,11 +349,11 @@ Function ShowApplicationResults
   Pop $0
   SetCtlColors $0 "${MUI_TEXTCOLOR}" "${MUI_BGCOLOR}"
   ${If} ${FileExists} "$InstallRoot\connections\Buzz\connection.json"
-    ${NSD_CreateButton} 190u 64u 123u 12u "Start Buzz connection"
+    ${NSD_CreateButton} 190u 64u 123u 12u "Buzz"
     Pop $BuzzStartButton
     ${NSD_OnClick} $BuzzStartButton StartBuzzConnection
   ${EndIf}
-  ${NSD_CreateLabel} 120u 76u 193u 10u "Application results"
+  ${NSD_CreateLabel} 120u 76u 193u 10u "$(OC_results)"
   Pop $0
   SetCtlColors $0 "${MUI_TEXTCOLOR}" "${MUI_BGCOLOR}"
   nsDialogs::CreateControl "EDIT" "${WS_CHILD}|${WS_VISIBLE}|${WS_TABSTOP}|${WS_VSCROLL}|${ES_MULTILINE}|${ES_AUTOVSCROLL}" ${WS_EX_CLIENTEDGE} 120u 88u 193u 99u ""
@@ -323,7 +376,7 @@ Function ShowApplicationResults
   FileClose $0
   Goto finish_ready
   finish_missing:
-  ${NSD_SetText} $FinishResultsEdit "Application results could not be displayed."
+  ${NSD_SetText} $FinishResultsEdit "$(OC_failure)"
   finish_ready:
   SendMessage $FinishResultsEdit ${EM_SETSEL} 0 0
   SendMessage $FinishResultsEdit ${EM_SCROLLCARET} 0 0
@@ -335,15 +388,27 @@ Function StartBuzzConnection
   Exec '"$InstallRoot\connections\Buzz\OpenCC.BuzzBridge.exe" --connect "$InstallRoot\connections\Buzz\connection.json"'
 FunctionEnd
 Section "OpenCC"
+  Call SetSetupLanguage
   System::Call 'kernel32::GetTickCount() i .r0'
   StrCpy $OperationStartedTick $0
   SetOutPath "$PLUGINSDIR\Package"
+  File "${__FILEDIR__}\..\setup-locales.json"
   File "${PACKAGE}\*.ps1"
   File "${PACKAGE}\CORE-MANIFEST.json"
   File "${PACKAGE}\CORE-ARCHIVE.json"
   File "${PACKAGE}\Core.store.zip"
   SetOutPath "$PLUGINSDIR\Package\Support"
   File /r "${PACKAGE}\Support\*"
+  ${If} $HostToInstall != ""
+    nsExec::Exec '"$NativePowerShell" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Package\ConnectHost.ps1" -InstallRoot "$InstallRoot" -HostKind "$HostToInstall"'
+    Pop $0
+    ${If} $0 != 0
+    ${AndIf} $0 != 73
+      StrCpy $0 1
+    ${EndIf}
+    SetErrorLevel $0
+    Quit
+  ${EndIf}
   retry_operation:
   StrCpy $PartialOperation 0
   DetailPrint "Checking installed applications and owned plugin files..."
@@ -375,8 +440,13 @@ ${AndIf} $PartialOperation == 0
       StrCpy $2 1
     ${EndIf}
     DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenCCPlugin"
+    ReadRegStr $0 HKCU "Software\OpenCC\Plugin" "DesktopShortcut"
+    ${If} $0 == "$DESKTOP\OpenCC.lnk"
+      Delete "$DESKTOP\OpenCC.lnk"
+    ${EndIf}
     DeleteRegKey HKCU "Software\OpenCC\Plugin"
     Delete "$SMPROGRAMS\OpenCC Plugin Maintenance.lnk"
+    Delete "$SMPROGRAMS\OpenCC.lnk"
     Delete "$SMPROGRAMS\OpenCC Buzz Connection.lnk"
     Delete "$SMPROGRAMS\OpenCC 插件维护.lnk"
     System::Call 'kernel32::GetCurrentProcessId() i .r3'
@@ -385,12 +455,19 @@ ${AndIf} $PartialOperation == 0
     ${If} $0 != 0
       DetailPrint "The previous maintenance copy could not be verified for cleanup."
     ${EndIf}
-    StrCpy $FinishMessage "Uninstall completed. Models, subtitles and processing history were retained."
+    StrCpy $FinishMessage "$(OC_removed). $(OC_retained)"
   ${ElseIf} $Action != "Uninstall"
     CreateDirectory "$LOCALAPPDATA\OpenCC\Installer"
     StrCpy $CachedSetup "$LOCALAPPDATA\OpenCC\Installer\OpenCCPluginSetup.exe"
     ${If} $EXEPATH != $CachedSetup
+      ClearErrors
       CopyFiles /SILENT "$EXEPATH" "$CachedSetup"
+      ${If} ${Errors}
+        DetailPrint "The installed maintenance launcher could not be updated."
+        StrCpy $FinishMessage "$(OC_hold)"
+        SetErrorLevel 74
+        Return
+      ${EndIf}
     ${EndIf}
     WriteRegStr HKCU "Software\OpenCC\Plugin" "InstallRoot" "$InstallRoot"
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenCCPlugin" "DisplayName" "OpenCC Plugin"
@@ -398,15 +475,31 @@ ${AndIf} $PartialOperation == 0
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenCCPlugin" "UninstallString" '$\"$CachedSetup$\"'
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenCCPlugin" "ModifyPath" '$\"$CachedSetup$\"'
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenCCPlugin" "InstallLocation" "$InstallRoot"
+    ${GetParent} "$CachedSetup" $0
+    SetOutPath "$0"
     CreateShortcut "$SMPROGRAMS\OpenCC Plugin Maintenance.lnk" "$CachedSetup"
+    ${If} ${FileExists} "$InstallRoot\ui\OpenCC.exe"
+      SetOutPath "$InstallRoot\ui"
+      CreateShortcut "$SMPROGRAMS\OpenCC.lnk" "$InstallRoot\ui\OpenCC.exe"
+      ReadRegStr $0 HKCU "Software\OpenCC\Plugin" "DesktopShortcut"
+      ${If} $0 == "$DESKTOP\OpenCC.lnk"
+      ${OrIfNot} ${FileExists} "$DESKTOP\OpenCC.lnk"
+        ClearErrors
+        CreateShortcut "$DESKTOP\OpenCC.lnk" "$InstallRoot\ui\OpenCC.exe"
+        ${IfNot} ${Errors}
+          WriteRegStr HKCU "Software\OpenCC\Plugin" "DesktopShortcut" "$DESKTOP\OpenCC.lnk"
+        ${EndIf}
+      ${EndIf}
+    ${EndIf}
     ${If} ${FileExists} "$InstallRoot\connections\Buzz\connection.json"
+      SetOutPath "$InstallRoot\connections\Buzz"
       CreateShortcut "$SMPROGRAMS\OpenCC Buzz Connection.lnk" "$InstallRoot\connections\Buzz\OpenCC.BuzzBridge.exe" '--connect "$InstallRoot\connections\Buzz\connection.json"'
     ${EndIf}
     Delete "$SMPROGRAMS\OpenCC 插件维护.lnk"
-    StrCpy $FinishMessage "Operation completed. Open the plugin from OpenCC in the installed applications."
+    StrCpy $FinishMessage "$(OC_success)"
   ${EndIf}
   ${If} $PartialOperation == 1
-    StrCpy $FinishMessage "Some application locations need attention. Review the results below."
+    StrCpy $FinishMessage "$(OC_failure)"
     SetErrorLevel 74
   ${EndIf}
   System::Call 'kernel32::GetTickCount() i .r0'

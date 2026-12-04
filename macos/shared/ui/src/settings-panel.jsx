@@ -1,9 +1,10 @@
 import React from 'react';
-import { languages, patchSettings, policy, translationScopes, selectedTranslationAvailability } from './settings-selection.mjs';
-const stars = score => Array.from({ length: 5 }, (_, index) => index < Math.round(score) ? '★' : '☆').join('');
-const rating = (name, score) => Number.isFinite(score) ? ` · ${name} ${stars(score)}` : '';
-const modelRatingDetail=(m,t)=>`${m.label}${rating(t('质量'),m.accuracy)}${rating(t('速度'),m.speed)} · ${t('质量与速度使用原目录的参考评分。模型首次使用时按已配置的资源路径准备。')}`;
-const modelRatingAccessible=(m,t)=>`${m.label}, ${t('质量')}: ${m.accuracy??'—'} / 5, ${t('速度')}: ${m.speed??'—'} / 5`;
+import { languages, patchSettings, policy, translationScopes, selectedTranslationAvailability,
+  sameTranslationLanguage, sameTranslationLanguageMessage } from './settings-selection.mjs';
+const formatScore = score => Number.isFinite(score) ? score.toFixed(2) : '—';
+const rating = (name, score) => Number.isFinite(score) ? ` · ${name} ${formatScore(score)}` : '';
+const modelRatingDetail=(m,t)=>`${m.label}${rating(t('质量'),m.accuracy)}${rating(t('速度'),m.speed)} · ${t('质量与速度使用原目录的参考评分。模型首次使用时按已配置的资源路径准备。')}${Number.isFinite(m.speedBasis?.rtf) ? ` · ${m.speedBasis.platform} · RTF ${m.speedBasis.rtf.toFixed(6)}` : ''}`;
+const modelRatingAccessible=(m,t)=>`${m.label}, ${t('质量')}: ${formatScore(m.accuracy)}, ${t('速度')}: ${formatScore(m.speed)}`;
 const modelLabel = (m, t) => `${m.label}${rating(t('质量'), m.accuracy)}${rating(t('速度'), m.speed)}${m.state === 'unavailable' || m.eligible === false ? t(' · 不可用') : ''}`;
 const unavailableSelection = 'unavailable-model';
 const pickerValue = (modelId, output) =>
@@ -11,6 +12,7 @@ const pickerValue = (modelId, output) =>
 
 export function SettingsPanel({ t = value=>value, runtime, settings, setSettings, plan, busy, mode, setMode, hostSnapshot, scope, setScope, source }) {
   const update = (key, value) => setSettings((s) => patchSettings(s, key, value));
+  const matchingSourceAndTarget = sameTranslationLanguage(settings);
   const choice = (key, value) => update(key, value ? policy({ kind: 'choice', action: 'manual', modelId: value }) : { modelId: null, origin: 'automatic' });
   const selectModel = (label, key, output) => {
     const savedId = (output?.resolution?.eligible && output.resolution.origin === 'automatic') || settings[key]?.origin === 'automatic' ? '' : settings[key]?.modelId ?? '';
@@ -30,7 +32,7 @@ export function SettingsPanel({ t = value=>value, runtime, settings, setSettings
         </option>)}
       </select></label>
       {activeRatings.length > 0 && <div className="model-ratings" role="group" aria-label={modelRatingAccessible(selected, t)}>
-        {activeRatings.map(([name, score]) => <span key={name} aria-hidden="true">{t(name)} {stars(score)}</span>)}
+        {activeRatings.map(([name, score]) => <span key={name} aria-hidden="true">{t(name)} {formatScore(score)}</span>)}
       </div>}
     </div>;
   };
@@ -59,7 +61,18 @@ export function SettingsPanel({ t = value=>value, runtime, settings, setSettings
     </select></label>
     <label>{t("\u6E90\u8BED\u8A00")}<select value={settings.language} onChange={(e) => update('language', e.target.value)} disabled={busy}>{languages.source.map((l) => <option key={l.value} value={l.value}>{t.languageLabel?t.languageLabel(l):l.label}</option>)}</select></label>
     {mode === 'generate' && selectModel(t("\u8BC6\u522B\u6A21\u578B"), 'asrChoice', plan.asr)}
-    {(mode === 'existing' || settings.translate) && <><label>{t("\u76EE\u6807\u8BED\u8A00")}<select value={settings.targetLanguage} onChange={(e) => update('targetLanguage', e.target.value)} disabled={busy}>{languages.target.map((l) => <option key={l.value} value={l.value}>{t.languageLabel?t.languageLabel(l):l.label}</option>)}</select></label>{selectModel(t("\u7FFB\u8BD1\u6A21\u578B"), 'translationChoice', plan.mt)}</>}
+    {(mode === 'existing' || settings.translate) && <>
+      <label>{t('目标语言')}<select value={settings.targetLanguage} onChange={(e) => update('targetLanguage', e.target.value)}
+        disabled={busy} aria-describedby={matchingSourceAndTarget ? 'translation-language-guidance' : undefined}>
+        {languages.target.map((language) => <option key={language.value} value={language.value}
+          disabled={language.value === settings.language}>
+          {t.languageLabel ? t.languageLabel(language) : language.label}
+        </option>)}
+      </select></label>
+      {matchingSourceAndTarget
+        ? <p id="translation-language-guidance" className="note" role="status">{t(sameTranslationLanguageMessage)}</p>
+        : selectModel(t('翻译模型'), 'translationChoice', plan.mt)}
+    </>}
     {mode === 'generate' && <>
     <label>{t("\u5B57\u5E55\u5BC6\u5EA6")}<select value={settings.textDensity} onChange={(e) => update('textDensity', e.target.value)} disabled={busy}>{[['less', t("\u8F83\u5C11")], ['standard', t("\u6807\u51C6")], ['more', t("\u8F83\u591A")], ['single', t("\u5355\u8BCD")], ['custom', t("\u81EA\u5B9A\u4E49")]].map(([v, n]) => <option key={v} value={v}>{t(n)}</option>)}</select></label>
     <label>{t("\u6BCF\u6761\u5B57\u5E55\u6700\u591A\u884C\u6570")}<input type="number" min="1" max="4" value={settings.maxLinesPerSubtitle} onChange={(e) => update('maxLinesPerSubtitle', Number(e.target.value))} disabled={busy} /></label>

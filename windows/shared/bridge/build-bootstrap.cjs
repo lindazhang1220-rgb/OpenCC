@@ -33,7 +33,7 @@ const releaseInputs = {
 
 async function main() {
   const result = await esbuild.build({
-    entryPoints: [path.join(__dirname, 'bootstrap.mjs')],
+    entryPoints: [path.join(__dirname, release === '3.11.0' ? 'bootstrap.mjs' : 'bootstrap.legacy.mjs')],
     bundle: true, format: 'iife', platform: 'browser', target: 'es2020', charset: 'ascii', minify: true,
     define: { __OPENCC_HOST_RELEASE__: JSON.stringify(release) },
     plugins: [releaseInputs], write: false,
