@@ -62,6 +62,8 @@ export function App() {
   const [mode, setMode] = useState('generate'),[scope, setScope] = useState('all'),[hostSnapshot, setHostSnapshot] = useState(null);
   const [stemModels, setStemModels] = useState([]), [stemModel, setStemModel] = useState('');
   const [stemSelected, setStemSelected] = useState(() => namedStems.map(([id]) => id));
+  const [stemEnhance, setStemEnhance] = useState(false);
+  const canEnhanceStems = stemModels.some(model => model.id === stemModel && model.canEnhance === true);
   const [stemError, setStemError] = useState('');
   const [stemResult, setStemResult] = useState(null);
   const [savingStems, setSavingStems] = useState(false), [savedStems, setSavedStems] = useState('');
@@ -93,6 +95,15 @@ export function App() {
     finally { setSavingStems(false); }
   }
 
+  async function keepOriginalStems() {
+    if (!stemResult?.needsOriginalConfirmation) return;
+    try {
+      await invoke('accept_original_stems', { requestId: stemResult.id });
+      setStemResult(current => current?.id === stemResult.id
+        ? { ...current, needsOriginalConfirmation: false } : current);
+    } catch (error) { setStatus(String(error)); }
+  }
+
   async function closeStems() {
     if (!stemResult) return;
     try {
@@ -113,10 +124,10 @@ export function App() {
       if (runState.current?.kind !== 'stems' || runState.current.id !== payload.requestId || runState.current.cancelled) return;
       const statuses = {
         prepare: '正在准备分离资源…', decode: '正在读取音轨…',
-        separate: '正在分离音轨…', output: '正在准备分轨文件…',
+        separate: '正在分离音轨…', output: '正在准备分轨文件…', enhance: '正在执行 48 kHz 超分…',
       };
-      if (payload.phase === 'separate' && payload.chunks > 0 && Number.isInteger(payload.chunk)) {
-        setStatus(stemT(statuses.separate) + ' ' + Math.round(100 * payload.chunk / payload.chunks) + '%');
+      if (['separate', 'enhance'].includes(payload.phase) && payload.chunks > 0 && Number.isInteger(payload.chunk)) {
+        setStatus(stemT(statuses[payload.phase]) + ' ' + Math.round(100 * payload.chunk / payload.chunks) + '%');
       } else if (statuses[payload.phase]) setStatus(stemT(statuses[payload.phase]));
     }).then(fn => { if (disposed) fn(); else unlisten = fn; }).catch(() => {});
     return () => { disposed = true; unlisten?.(); };
@@ -585,7 +596,7 @@ export function App() {
         const result = await invoke('start_stem_separation', {
           mediaPath: source.visible.media.filePath,
           requestId: id,
-          selection: { model: stemModel, selected: stemSelected, ...selected.media },
+          selection: { model: stemModel, selected: stemSelected, enhance: canEnhanceStems && stemEnhance, ...selected.media },
         });
         if (run.cancelled) {
           await invoke('discard_stem_result', { requestId: id });
@@ -814,7 +825,8 @@ export function App() {
     </section>}
     <SettingsPanel t={t} runtime={runtime} settings={settings} setSettings={setSettings} plan={plan} busy={busy} mode={mode} setMode={setMode} hostSnapshot={hostSnapshot} scope={scope} setScope={setScope} source={context?.source}
       stemModeLabel={stemT('音轨分离')} stemSettings={<StemSettings t={stemT} models={stemModels} model={stemModel} setModel={setStemModel}
-        selected={stemSelected} setSelected={setStemSelected} busy={busy} error={stemError} />} />
+        selected={stemSelected} setSelected={setStemSelected} enhance={stemEnhance}
+        setEnhance={setStemEnhance} canEnhance={canEnhanceStems} busy={busy} error={stemError} />} />
     {runtimeError && <p role="alert">{t("\u6A21\u578B\u76EE\u5F55\u8BFB\u53D6\u5931\u8D25\uFF1A")}{runtimeError}</p>}
     {context === undefined ? <p>{t("\u6B63\u5728\u8BFB\u53D6\u6765\u6E90\u2026")}</p> : context === null ? <p>{t("\u672A\u6536\u5230\u6765\u6E90\u4E0A\u4E0B\u6587\u3002")}</p> : <>
       <section>
@@ -849,7 +861,7 @@ export function App() {
         {!stemMode && !heldResult && delivery}
         {saveFormatWarning.length > 0 && <p role="alert">{localizeFormatWarnings(saveFormatWarning, localization).join(" ")}</p>}{observationWarning && <p>{t("\u9636\u6BB5\u89C2\u6D4B\u8BB0\u5F55\u672A\u4FDD\u5B58\uFF0C\u65E0\u6CD5\u7528\u672C\u6B21\u7ED3\u679C\u6838\u9A8C\u6027\u80FD\u3002")}</p>}</section>
       {stemMode && stemResult && <StemPreview t={stemT} result={stemResult} saving={savingStems}
-        savedPath={savedStems} onSave={saveStems} onClose={closeStems} />}
+        savedPath={savedStems} onSave={saveStems} onClose={closeStems} onKeepOriginal={keepOriginalStems} />}
       {!stemMode && visible?.subtitles?.length > 0 && <section><h2>{t("\u5B57\u5E55\u9884\u89C8")}</h2><ol>{visible.subtitles.slice(0, 12).map((cue, i) => <li key={i}><span className="preview-time" dir="ltr">{previewTime(cue.start)}–{previewTime(cue.end)}</span><div className="preview-text" dir="auto">{cue.text}</div></li>)}</ol></section>}
       {!stemMode && heldResult && <section id="held-result-preview" tabIndex={-1} aria-labelledby="held-result-title"><h2 id="held-result-title">{t("\u751F\u6210\u7ED3\u679C\u9884\u89C8")}</h2>{previewRows && <p>{t("\u5B57\u5E55")}{': '}{previewRows.length}</p>}<label>{t("\u7ED3\u679C\u5185\u5BB9")}<select value={heldResult.choice} disabled={busy || heldResult.attempted && !heldResult.applied} onChange={(e) => setHeldResult({ ...heldResult, choice: generatedResultChoice(heldResult.variants, e.target.value) })}>{heldResult.variants.output && <option value="output">{heldResult.translated ? t("\u8BD1\u6587") : t("\u8BC6\u522B\u7ED3\u679C")}</option>}{heldResult.variants.source && <option value="source">{t("\u539F\u6587")}</option>}</select></label>{sourceChanged && <p className="note" role="status">{t('来源已变化，结果未覆盖原文档。')}{' '}{t('上次结果仍在预览中。请先保存需要保留的结果，再关闭预览以开始新任务。')}</p>}{currentDocumentResult && <>{!heldResult.applied && resultCaps && !resultCaps.currentNewDocument && <p className="note current-document-note">{t("回填当前窗口（可撤销，需另存）")}{" "}{t("（当前宿主不支持）")}</p>}{heldResult.applied && heldResult.saveAsRequired && heldResult.suggestedFileName && <p className="note current-document-note">{t("建议文件名：")}{" "}<bdi dir="auto">{heldResult.suggestedFileName}</bdi></p>}</>}<p className="note">{t("SRT \u6587\u4EF6\u4FDD\u7559\u6587\u5B57\u548C\u65F6\u95F4\uFF0C\u4E0D\u80FD\u4FDD\u5B58\u8BF4\u8BDD\u4EBA\u6807\u7B7E\u53CA\u6837\u5F0F\u3002")}</p>{delivery}<div className={currentDocumentResult?"actions result-preview-actions current-document-actions":"actions result-preview-actions"}>{context?.fileHost && !fileHostCanReceive && !heldResult.applied && <button disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => returnToFileHost(heldResult)}>{context.source === 'Aegisub' ? t('送回 Aegisub') : ['VLC'].includes(context.source) ? t('保存字幕') : t('保存并载入字幕')}</button>}<button className="secondary" disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => saveResult(heldResult)}>{t("\u4FDD\u5B58\u4E3A\u65B0\u5B57\u5E55\u6587\u4EF6")}</button>{heldResult.attempted && !heldResult.applied && <button className="secondary" disabled={busy} onClick={() => checkPrevious(heldResult)}>{t("\u6838\u5BF9\u4E0A\u6B21\u9001\u56DE")}</button>}<button className="secondary" disabled={busy} onClick={async () => {const fresh = await refreshHostSnapshot();setStatus(fresh ? context?.source === 'Subtitle Edit' && resultSourceChanged(heldResult, fresh)
       ? '来源已变化，结果未覆盖原文档。' : '来源状态已刷新。' : '无法刷新来源，结果仍保留。');}}>{t("\u5237\u65B0\u6765\u6E90\u72B6\u6001")}</button><button className="secondary" disabled={busy} onClick={() => {void invoke('release_media').catch(() => setObservationWarning(true));setHeldResult(null);setStatus('已关闭结果预览。');}}>{t("\u5173\u95ED\u7ED3\u679C\u9884\u89C8")}</button></div><ResultPreview key={heldResult.requestId + ":" + heldResult.choice} rows={previewRows} t={t} /></section>}

@@ -51,6 +51,7 @@ struct Runtime {
     schema: String,
     executable_sha256: String,
     data_root: PathBuf,
+    enhancement: Option<Value>,
     models: Vec<ModelRoute>,
 }
 
@@ -62,6 +63,8 @@ pub struct Selection {
     audio_track: u16,
     clip_start_ms: u64,
     clip_end_ms: Option<u64>,
+    #[serde(default)]
+    enhance: bool,
 }
 
 #[derive(Default)]
@@ -75,6 +78,7 @@ struct StemResult {
     name: String,
     root: PathBuf,
     files: Vec<(String, String)>,
+    needs_original_confirmation: AtomicBool,
 }
 
 impl Drop for StemResult {
@@ -138,13 +142,14 @@ fn runtime() -> Result<(PathBuf, Runtime), String> {
 #[tauri::command]
 pub fn list_stem_models() -> Result<Vec<Value>, String> {
     let (_, runtime) = runtime()?;
+    let can_enhance = runtime.enhancement.is_some();
     Ok(runtime
         .models
         .into_iter()
         .map(|route| {
             json!({
                 "id": route.id, "label": route.label, "backend": route.backend,
-                "accuracy": route.accuracy, "speed": route.speed,
+                "accuracy": route.accuracy, "speed": route.speed, "canEnhance": can_enhance,
             })
         })
         .collect())
@@ -298,10 +303,20 @@ fn run(
     let mut uncommitted = Unpublished(Some(work.clone()));
     let out = work.join("tracks");
     let job = work.join("request.json");
+    let enhancement = if selection.enhance {
+        Some(
+            installed
+                .enhancement
+                .as_ref()
+                .ok_or("48 kHz enhancement resources are not installed.")?,
+        )
+    } else {
+        None
+    };
     let spec = json!({
         "dataRoot": installed.data_root, "bundle": model.bundle, "bundleSha256": model.bundle_sha256,
         "media": source, "ffmpeg": ffmpeg, "audioTrack": selection.audio_track, "clipStartMs": selection.clip_start_ms,
-        "clipEndMs": selection.clip_end_ms, "model": model.id, "selected": selection.selected, "output": out,
+        "clipEndMs": selection.clip_end_ms, "model": model.id, "selected": selection.selected, "output": out, "enhancement": enhancement,
     });
     fs::write(
         &job,
@@ -316,7 +331,7 @@ fn run(
         if let process::Activity::Line { bytes, stderr: false } = activity {
             if let Ok(frame) = serde_json::from_slice::<Value>(bytes) {
                 let phase = frame["phase"].as_str();
-                if matches!(phase, Some("decode" | "separate" | "output")) {
+                if matches!(phase, Some("decode" | "separate" | "output" | "enhance")) {
                     let _ = window.emit("opencc-stem-progress", json!({
                         "requestId":request,"phase":phase,
                         "chunk":frame.pointer("/activity/index"),"chunks":frame.pointer("/activity/total"),
@@ -375,7 +390,17 @@ fn run(
         .and_then(|v| v.to_str())
         .unwrap_or("OpenCC")
         .to_owned();
+    let enhanced = manifest["enhancement"]["applied"] == true;
+    let rate = manifest["audio"]["sampleRate"].as_u64();
+    if manifest["enhancement"]["requested"] != selection.enhance
+        || enhanced && !selection.enhance
+        || rate != Some(if enhanced { 48000 } else { 44100 })
+    {
+        return Err("The separation output rate is invalid.".into());
+    }
+    let needs_confirmation = selection.enhance && !enhanced;
     let result = Arc::new(StemResult {
+        needs_original_confirmation: AtomicBool::new(needs_confirmation),
         request_id: request.to_owned(),
         name: title,
         root: work,
@@ -388,7 +413,9 @@ fn run(
         .latest
         .lock()
         .map_err(|_| "The separation result is unavailable.")? = Some(result);
-    Ok(json!({"id":request, "audio": manifest["audio"], "tracks":manifest["tracks"]}))
+    Ok(
+        json!({"id":request, "audio": manifest["audio"], "tracks":manifest["tracks"], "enhancement":manifest["enhancement"], "needsOriginalConfirmation": needs_confirmation}),
+    )
 }
 
 fn current_result(manager: &StemManager, id: &str) -> Option<Arc<StemResult>> {
@@ -414,6 +441,19 @@ pub fn discard_stem_result(manager: State<'_, Arc<StemManager>>, request_id: Str
 }
 
 #[tauri::command]
+pub fn accept_original_stems(
+    manager: State<'_, Arc<StemManager>>,
+    request_id: String,
+) -> Result<(), String> {
+    let result = current_result(manager.inner(), &request_id)
+        .ok_or("The separation result is unavailable.")?;
+    result
+        .needs_original_confirmation
+        .store(false, Ordering::Release);
+    Ok(())
+}
+
+#[tauri::command]
 pub async fn save_stem_result(
     window: tauri::WebviewWindow,
     manager: State<'_, Arc<StemManager>>,
@@ -422,6 +462,9 @@ pub async fn save_stem_result(
 ) -> Result<Option<String>, String> {
     let result = current_result(manager.inner(), &request_id)
         .ok_or("The separation result is unavailable.")?;
+    if result.needs_original_confirmation.load(Ordering::Acquire) {
+        return Err("Confirm that you want the original 44.1 kHz stems.".into());
+    }
     #[cfg(windows)]
     let folder = {
         let owner = window

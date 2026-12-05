@@ -38,7 +38,7 @@ async function loadApp() {
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 10));
 
-async function exercise(App, input) {
+async function exercise(App, input, enhancement = null) {
   const file = { mode: 'file', filePath: mediaPath, sha256: 'a'.repeat(64) };
   let media = input === 'file' ? file : { mode: 'none' };
   const context = { source: 'Standalone', sessionId: 'source-session', media };
@@ -62,7 +62,7 @@ async function exercise(App, input) {
               visible: { media, subtitles: [], speakers: [] }, capabilities: {},
             }};
           }
-          case 'list_stem_models': return [{ id: 'B400', label: 'B400', backend: 'cpu' }];
+          case 'list_stem_models': return [{ id: 'B400', label: 'B400', backend: 'cpu', canEnhance: true }];
           case 'fetch_url_media':
             assert.equal(args.url, url);
             media = file;
@@ -74,9 +74,13 @@ async function exercise(App, input) {
           case 'start_stem_separation':
             nativeRequest = args;
             return {
-              id: args.requestId, audio: { sampleRate: 44100, frames: 88200 },
+              id: args.requestId, audio: { sampleRate: enhancement === 'applied' ? 48000 : 44100 },
+              needsOriginalConfirmation: enhancement === 'failed',
               tracks: [{ id: 'lead_vocals' }, { id: 'other' }],
             };
+          case 'accept_original_stems':
+            assert.equal(args.requestId, nativeRequest.requestId);
+            return;
           case 'save_stem_result':
             assert.equal(args.requestId, nativeRequest.requestId);
             return 'Saved Stems';
@@ -109,16 +113,27 @@ async function exercise(App, input) {
   for (const node of inputs.slice(1)) {
     await act(async () => { node.props.onChange({ target: { checked: false } }); });
   }
+  if (enhancement !== null) {
+    const toggle = tree.root.findAllByType('label').find(node => node.children.includes('Enhance to 48 kHz'));
+    assert(toggle);
+    await act(async () => { toggle.findByType('input').props.onChange({ target: { checked: true } }); });
+  }
   const button = text => tree.root.findAllByType('button').find(node => node.children.includes(text));
   assert(button('Separate') && !button('Separate').props.disabled);
   await act(async () => { await button('Separate').props.onClick(); await tick(); });
   assert(nativeRequest);
   assert.equal(nativeRequest.mediaPath, mediaPath);
   assert.deepEqual(nativeRequest.selection, {
-    model: 'B400', selected: ['lead_vocals'], audioTrack: 0, clipStartMs: 0, clipEndMs: null,
+    model: 'B400', selected: ['lead_vocals'], enhance: enhancement !== null, audioTrack: 0, clipStartMs: 0, clipEndMs: null,
   });
   assert.equal(calls.includes('fetch_url_media'), input === 'url');
   assert.deepEqual(tree.root.findAllByType('audio').map(x => x.props.src.split('/').at(-1)), ['lead_vocals', 'other']);
+  if (enhancement === 'failed') {
+    assert.equal(button('Save WAV stems').props.disabled, true);
+    await act(async () => { await button('Keep 44.1 kHz stems').props.onClick(); });
+    assert(calls.includes('accept_original_stems'));
+  }
+  assert.equal(button('Save WAV stems').props.disabled, false);
   await act(async () => { await button('Save WAV stems').props.onClick(); });
   await act(async () => { await button('Close stem results').props.onClick(); tree.unmount(); });
   console.log('PASS ' + platform + ' ' + input + ': reaches native separation with the selected audio, previews both outputs and saves the same result.');
@@ -127,5 +142,6 @@ async function exercise(App, input) {
 (async () => {
   const App = await loadApp();
   await exercise(App, 'file');
-  await exercise(App, 'url');
+  await exercise(App, 'url', 'applied');
+  await exercise(App, 'file', 'failed');
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -11,6 +11,10 @@ const english = {
   '正在准备分离资源…': 'Preparing separation resources…', '正在读取音轨…': 'Reading audio…',
   '正在分离音轨…': 'Separating stems…', '正在准备分轨文件…': 'Preparing stem files…',
   '已取消音轨分离。': 'Separation cancelled.', '分轨已完成。': 'Stem separation complete.',
+  '48 kHz 超分': 'Enhance to 48 kHz',
+  '正在执行 48 kHz 超分…': 'Enhancing stems to 48 kHz…',
+  '48 kHz 超分失败。所有分轨仍以原始 44.1 kHz 保留。': '48 kHz enhancement could not finish. All original 44.1 kHz stems are still available.',
+  '保留 44.1 kHz 分轨': 'Keep 44.1 kHz stems',
   '请选择分离模型与声部。': 'Choose a model and one or more stems.',
 };
 
@@ -27,7 +31,7 @@ export const namedStems = [
   ['piano', '钢琴'],
 ];
 
-export function StemSettings({ t, models, model, setModel, selected, setSelected, busy, error }) {
+export function StemSettings({ t, models, model, setModel, selected, setSelected, enhance, setEnhance, canEnhance, busy, error }) {
   return <>
     <label>{t('分离模型')}
       <select value={model} onChange={event => setModel(event.target.value)} disabled={busy || !models.length}>
@@ -39,6 +43,8 @@ export function StemSettings({ t, models, model, setModel, selected, setSelected
         </option>)}
       </select>
     </label>
+    <label><input type="checkbox" checked={canEnhance && enhance} disabled={busy || !canEnhance}
+      onChange={event => setEnhance(event.target.checked)} />{t('48 kHz 超分')}</label>
     {error && <p role="alert">{t(error)}</p>}
     <fieldset disabled={busy}>
       <legend>{t('单独输出的声部')}</legend>
@@ -54,7 +60,7 @@ export function StemSettings({ t, models, model, setModel, selected, setSelected
   </>;
 }
 
-export function StemPreview({ t, result, saving, savedPath, onSave, onClose }) {
+export function StemPreview({ t, result, saving, savedPath, onSave, onClose, onKeepOriginal }) {
   const names = Object.fromEntries([...namedStems, ['other', '其他（Other）']]);
   const base = window.__TAURI_INTERNALS__.convertFileSrc(result.id, 'opencc-stem');
   return <section aria-label={t('分离结果')}>
@@ -65,8 +71,10 @@ export function StemPreview({ t, result, saving, savedPath, onSave, onClose }) {
       <audio key={result.id + track.id} aria-label={t(names[track.id] ?? track.id)}
         controls preload="none" src={base + '/' + track.id} />
     </div>)}
+    {result.needsOriginalConfirmation && <p role="alert">{t('48 kHz 超分失败。所有分轨仍以原始 44.1 kHz 保留。')}</p>}
     <div className="actions">
-      <button disabled={saving} onClick={onSave}>{t('保存 WAV 分轨')}</button>
+      {result.needsOriginalConfirmation && <button onClick={onKeepOriginal}>{t('保留 44.1 kHz 分轨')}</button>}
+      <button disabled={saving || result.needsOriginalConfirmation} onClick={onSave}>{t('保存 WAV 分轨')}</button>
       <button className="secondary" disabled={saving} onClick={onClose}>{t('关闭分离结果')}</button>
     </div>
     {savedPath && <p role="status"><bdi>{savedPath}</bdi></p>}

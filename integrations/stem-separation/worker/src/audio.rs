@@ -10,7 +10,7 @@ const ALIGNMENT: u64 = 8;
 const RATE: u32 = 44_100;
 const IEEE_FLOAT_GUID: [u8; 16] = [3, 0, 0, 0, 0, 0, 16, 0, 128, 0, 0, 170, 0, 56, 155, 113];
 
-fn open(path: &Path) -> JobResult<(BufReader<File>, u64)> {
+fn open(path: &Path, rate: u32) -> JobResult<(BufReader<File>, u64)> {
     let file = File::open(path)?;
     let length = file.metadata()?.len();
     let mut file = BufReader::new(file);
@@ -46,7 +46,7 @@ fn open(path: &Path) -> JobResult<(BufReader<File>, u64)> {
                 let code = u16::from_le_bytes(fmt[..2].try_into()?);
                 format = (code == 3 || code == 65534 && size >= 40 && fmt[24..] == IEEE_FLOAT_GUID)
                     && u16::from_le_bytes(fmt[2..4].try_into()?) == 2
-                    && u32::from_le_bytes(fmt[4..8].try_into()?) == RATE
+                    && u32::from_le_bytes(fmt[4..8].try_into()?) == rate
                     && u16::from_le_bytes(fmt[12..14].try_into()?) == ALIGNMENT as u16
                     && u16::from_le_bytes(fmt[14..16].try_into()?) == 32;
             }
@@ -57,11 +57,15 @@ fn open(path: &Path) -> JobResult<(BufReader<File>, u64)> {
         }
         file.seek(SeekFrom::Start(end + size % 2))?;
     }
-    Err("Expected 44.1 kHz stereo Float32 audio".into())
+    Err(format!("Expected {rate} Hz stereo Float32 audio").into())
 }
 
 pub fn frames(path: &Path) -> JobResult<u64> {
-    Ok(open(path)?.1)
+    frames_at(path, RATE)
+}
+
+pub fn frames_at(path: &Path, rate: u32) -> JobResult<u64> {
+    Ok(open(path, rate)?.1)
 }
 
 fn header(out: &mut impl Write, bytes: u64) -> JobResult<()> {
@@ -100,7 +104,7 @@ fn header(out: &mut impl Write, bytes: u64) -> JobResult<()> {
 pub fn mix(paths: &[PathBuf], output: &Path, frames: u64) -> JobResult<()> {
     let mut inputs = Vec::new();
     for path in paths {
-        let (reader, actual) = open(path)?;
+        let (reader, actual) = open(path, RATE)?;
         if actual != frames {
             return Err("Cannot mix stems of different lengths".into());
         }
@@ -157,7 +161,7 @@ mod tests {
         }
         let result = dir.join("other.wav");
         mix(&paths, &result, 2).unwrap();
-        let (mut file, count) = open(&result).unwrap();
+        let (mut file, count) = open(&result, RATE).unwrap();
         assert_eq!(count, 2);
         let mut bytes = [0; 16];
         file.read_exact(&mut bytes).unwrap();

@@ -1,5 +1,6 @@
 mod audio;
 mod bundle;
+mod lavasr;
 
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -37,6 +38,7 @@ struct Job {
     model: String,
     selected: Vec<String>,
     output: PathBuf,
+    enhancement: Option<lavasr::Profile>,
 }
 
 #[derive(Serialize)]
@@ -175,23 +177,51 @@ fn run(job: Job) -> JobResult<()> {
             audio::mix(&sources, &destination, frames)?;
         }
     }
+    let mut published = ready;
+    let mut sample_rate = 44100;
+    let mut output_frames = frames;
+    let requested = job.enhancement.is_some();
+    let mut enhanced = false;
+    if let Some(profile) = job.enhancement {
+        let enhanced_dir = scratch.join("enhanced");
+        let files: Vec<_> = tracks.iter().map(|track| track.file).collect();
+        println!("{}", json!({"phase":"enhance"}));
+        match lavasr::enhance(
+            &job.data_root,
+            profile,
+            &published,
+            &enhanced_dir,
+            &files,
+            frames,
+            &scratch.join("enhance.json"),
+        ) {
+            Ok(frames) => {
+                published = enhanced_dir;
+                output_frames = frames;
+                sample_rate = 48000;
+                enhanced = true;
+            }
+            Err(error) => eprintln!("48 kHz enhancement failed: {error}"),
+        }
+    }
     let manifest = json!({
         "schema": "OpenCC.Stems/1",
         "model": job.model,
         "modelVersion": engine.model_version,
         "backend": engine.backend,
         "source": {"path": job.media, "audioTrack": job.audio_track, "startMs": job.clip_start_ms},
-        "audio": {"channels": 2, "sampleRate": 44100, "frames": frames},
+        "audio": {"channels": 2, "sampleRate": sample_rate, "frames": output_frames},
+        "enhancement": {"requested":requested, "applied":enhanced, "engine": if enhanced { Some("LavaSR v2") } else { None }},
         "tracks": tracks,
     });
-    let mut writer = BufWriter::new(fs::File::create(ready.join("stems.json"))?);
+    let mut writer = BufWriter::new(fs::File::create(published.join("stems.json"))?);
     serde_json::to_writer_pretty(&mut writer, &manifest)?;
     writer.flush()?;
     drop(writer);
     if job.output.exists() {
         return Err("The output destination already exists".into());
     }
-    fs::rename(ready, &job.output)?;
+    fs::rename(published, &job.output)?;
     println!(
         "{}",
         json!({"phase":"complete","manifest":job.output.join("stems.json")})
@@ -209,11 +239,14 @@ impl Drop for Scratch<'_> {
 fn main() -> ExitCode {
     let result = (|| -> JobResult<()> {
         let args: Vec<_> = env::args_os().skip(1).collect();
-        let [spec] = args.as_slice() else {
-            return Err("Usage: opencc-stem-worker JOB.json".into());
-        };
-        let stream = io::BufReader::new(fs::File::open(spec)?);
-        run(serde_json::from_reader(stream)?)
+        match args.as_slice() {
+            [spec] => {
+                let stream = io::BufReader::new(fs::File::open(spec)?);
+                run(serde_json::from_reader(stream)?)
+            }
+            [mode, spec] if mode == "--lavasr" => lavasr::child(Path::new(spec)),
+            _ => Err("Usage: opencc-stem-worker JOB.json".into()),
+        }
     })();
     match result {
         Ok(()) => ExitCode::SUCCESS,

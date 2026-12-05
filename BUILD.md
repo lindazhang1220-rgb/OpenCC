@@ -34,6 +34,8 @@ The worker reads one JSON job file. OpenCC should supply the verified, local pat
 The worker checks engine, dependency, configuration, and weight hashes and publishes `stems.json` with the WAV files after all outputs pass format and length checks. See the [job request and result structures](integrations/stem-separation/worker/src/main.rs). Native engine libraries and weights come from the independently versioned runtime bundle.
 
 
+When the installer supplies a LavaSR profile, the stem runtime descriptor includes `enhancement` with the native bundle filename, its SHA-256 and the exact companion runtime files and their SHA-256 values. A job that requests enhancement passes this profile to the worker. The worker enhances the already grouped tracks in an isolated CPU process, verifies the 48 kHz WAVs and publishes them as a set. If the process fails, the original set remains available for explicit confirmation.
+
 ## AutoSubs bridge build check
 
 After installing the locked JavaScript dependencies, verify the AutoSubs startup scripts with the commands below. Use any supported AutoSubs version from 3.8.0, 3.9.0, 3.10.0, 3.10.1 or 3.11.0. CI checks all five versions on both platforms.

@@ -52,7 +52,7 @@ pub struct Resolved {
     pub backend: String,
 }
 
-fn verify_hash(path: &Path, expected: &str) -> JobResult<()> {
+pub(crate) fn verify_hash(path: &Path, expected: &str) -> JobResult<()> {
     let mut file = File::open(path)?;
     let mut hasher = Sha256::new();
     io::copy(&mut file, &mut hasher)?;
@@ -62,7 +62,7 @@ fn verify_hash(path: &Path, expected: &str) -> JobResult<()> {
     Ok(())
 }
 
-fn verified_path(root: &Path, relative: &Path, digest: &str) -> JobResult<PathBuf> {
+pub(crate) fn verified_path(root: &Path, relative: &Path, digest: &str) -> JobResult<PathBuf> {
     if relative
         .components()
         .any(|part| !matches!(part, std::path::Component::Normal(_)))
@@ -151,11 +151,11 @@ fn json_path(path: &Path) -> JobResult<Value> {
     Ok(Value::from(native_path(path)?))
 }
 
-fn c_path(path: &Path) -> JobResult<CString> {
+pub(crate) fn c_path(path: &Path) -> JobResult<CString> {
     Ok(CString::new(native_path(path)?)?)
 }
 
-fn open_library(path: &Path) -> JobResult<Library> {
+pub(crate) fn open_library(path: &Path) -> JobResult<Library> {
     #[cfg(windows)]
     {
         use libloading::os::windows::{
