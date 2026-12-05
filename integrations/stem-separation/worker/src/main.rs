@@ -121,6 +121,24 @@ fn seconds(milliseconds: u64) -> String {
     format!("{}.{:03}", milliseconds / 1000, milliseconds % 1000)
 }
 
+// Keep public export names stable across the native model layouts.
+const B62_FILES: [&str; 7] = ["lead.wav", "backing.wav", "guitar.wav", "bass.wav", "drums.wav", "piano.wav", "other.wav"];
+
+fn execute_stage(engine: &bundle::Resolved, source: &Path, directory: &Path, frames: u64, scale_input: bool) -> JobResult<(PathBuf, f64)> {
+    fs::create_dir(directory)?;
+    let output = directory.join("output");
+    let gain = if scale_input { audio::input_scale(source, frames)? } else { 1.0 };
+    let scaled = directory.join("input.wav");
+    let input = if gain != 1.0 {
+        audio::mix(&[(source.to_owned(), gain)], &scaled, frames)?;
+        &scaled
+    } else {
+        source
+    };
+    engine.run(input, &output, &directory.join("config.json"))?;
+    Ok((output, gain))
+}
+
 fn run(job: Job) -> JobResult<()> {
     if !job.media.is_absolute()
         || !job.media.is_file()
@@ -133,7 +151,13 @@ fn run(job: Job) -> JobResult<()> {
         return Err("Invalid separation input, range, or output destination".into());
     }
     let tracks = selection(&job.selected)?;
-    let engine = bundle::verify(&job.data_root, &job.bundle, &job.bundle_sha256, &job.model)?;
+    let ensemble = job.model.eq_ignore_ascii_case("ensemble");
+    let b62 = job.model.eq_ignore_ascii_case("b62");
+    let models = if ensemble { vec!["karaoke", "sw"] } else { vec![job.model.as_str()] };
+    let engines = bundle::verify(&job.data_root, &job.bundle, &job.bundle_sha256, &models)?;
+    if engines.iter().any(|engine| engine.backend != engines[0].backend) {
+        return Err("Ensemble stages require the same device".into());
+    }
     let parent = job
         .output
         .parent()
@@ -153,9 +177,24 @@ fn run(job: Job) -> JobResult<()> {
 
     println!("{}", json!({"phase":"decode"}));
     let frames = extract(&job, &decoded)?;
-    engine.run(&decoded, &raw, &scratch.join("config.json"))?;
-    for (_, file) in STEMS {
-        if audio::frames(&raw.join(file))? != frames {
+    let (first, first_gain) = execute_stage(&engines[0], &decoded, &raw, frames, b62 || ensemble)?;
+    let sources = if ensemble {
+        let accompaniment = first.join("Instrumental.wav");
+        let (second, gain) = execute_stage(&engines[1], &accompaniment, &scratch.join("sw"), frames, true)?;
+        let sw_gain = 1.0 / (first_gain * gain);
+        vec![
+            (first.join("Vocals.wav"), 1.0 / first_gain),
+            (second.join("vocals.wav"), sw_gain), (second.join("guitar.wav"), sw_gain),
+            (second.join("bass.wav"), sw_gain), (second.join("drums.wav"), sw_gain),
+            (second.join("piano.wav"), sw_gain), (second.join("other.wav"), sw_gain),
+        ]
+    } else {
+        STEMS.iter().enumerate().map(|(i, (_, file))| {
+            (first.join(if b62 { B62_FILES[i] } else { *file }), 1.0 / first_gain)
+        }).collect()
+    };
+    for (source, _) in &sources {
+        if audio::frames(source)? != frames {
             return Err("A separated stem has a different frame count".into());
         }
     }
@@ -163,16 +202,12 @@ fn run(job: Job) -> JobResult<()> {
     println!("{}", json!({"phase":"output"}));
     for track in &tracks {
         let destination = ready.join(track.file);
-        let sources: Vec<_> = track
-            .included
-            .iter()
-            .map(|id| {
-                let (_, file) = STEMS.iter().find(|(name, _)| name == id).unwrap();
-                raw.join(file)
-            })
-            .collect();
-        if let [source] = sources.as_slice() {
-            fs::rename(source, &destination)?;
+        let sources: Vec<_> = track.included.iter().map(|id| {
+            let index = STEMS.iter().position(|(name, _)| name == id).unwrap();
+            sources[index].clone()
+        }).collect();
+        if sources.len() == 1 && sources[0].1 == 1.0 {
+            fs::rename(&sources[0].0, &destination)?;
         } else {
             audio::mix(&sources, &destination, frames)?;
         }
@@ -207,8 +242,8 @@ fn run(job: Job) -> JobResult<()> {
     let manifest = json!({
         "schema": "OpenCC.Stems/1",
         "model": job.model,
-        "modelVersion": engine.model_version,
-        "backend": engine.backend,
+        "modelVersion": engines.iter().map(|engine| engine.model_version.as_str()).collect::<Vec<_>>().join(" + "),
+        "backend": engines[0].backend,
         "source": {"path": job.media, "audioTrack": job.audio_track, "startMs": job.clip_start_ms},
         "audio": {"channels": 2, "sampleRate": sample_rate, "frames": output_frames},
         "enhancement": {"requested":requested, "applied":enhanced, "engine": if enhanced { Some("LavaSR v2") } else { None }},

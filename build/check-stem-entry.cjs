@@ -73,7 +73,11 @@ async function exercise(App, input, enhancement = null) {
               visible: { media, subtitles: [], speakers: [] }, capabilities: {},
             }};
           }
-          case 'list_stem_models': return [{ id: 'B400', label: 'B400', backend, accuracy: 4.38, speed, canEnhance: true }];
+          case 'list_stem_models': return [
+            { id: 'B400', modelKey: 'B400', label: 'B400', backend, accuracy: 4.38, speed, canEnhance: true },
+            { id: 'B400-alternate', modelKey: 'B400', label: 'B400', backend: backend === 'CPU' ? 'CUDA' : 'CPU',
+              accuracy: 4.38, speed: 3.50, canEnhance: true },
+          ];
           case 'fetch_url_media':
             assert.equal(args.url, url);
             media = file;
@@ -113,7 +117,14 @@ async function exercise(App, input, enhancement = null) {
   const model = tree.root.findAllByType('option').find(option => option.props.value === 'B400');
   assert(model);
   const label = model.children.join('').replace(/\s+/g, ' ').trim();
-  assert.equal(label, "B400 · " + backend + " · Quality 4.38 · Speed " + speed.toFixed(2));
+  assert.equal(label, 'B400 · Quality 4.38 · Speed ' + speed.toFixed(2));
+  const device = tree.root.findAllByType('select').find(node => node.props.value === backend);
+  assert(device);
+  const alternate = backend === 'CPU' ? 'CUDA' : 'CPU';
+  await act(async () => { device.props.onChange({ target: { value: alternate } }); });
+  assert.equal(tree.root.findByProps({ id: 'stem-model-scores' }).children.join(''), 'Quality 4.38 · Speed 3.50');
+  await act(async () => { device.props.onChange({ target: { value: backend } }); });
+  assert.equal(tree.root.findByProps({ id: 'stem-model-scores' }).children.join(''), 'Quality 4.38 · Speed ' + speed.toFixed(2));
   if (input === 'url') {
     const source = tree.root.findAllByType('select').find(node =>
       node.findAllByType('option').some(option => option.props.value === 'url'));

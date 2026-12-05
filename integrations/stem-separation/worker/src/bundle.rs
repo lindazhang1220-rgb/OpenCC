@@ -77,7 +77,7 @@ pub(crate) fn verified_path(root: &Path, relative: &Path, digest: &str) -> JobRe
     Ok(path)
 }
 
-pub fn verify(root: &Path, name: &str, digest: &str, model: &str) -> JobResult<Resolved> {
+pub fn verify(root: &Path, name: &str, digest: &str, models: &[&str]) -> JobResult<Vec<Resolved>> {
     let root = root.canonicalize()?;
     let manifest_path = verified_path(&root, Path::new(name), digest)?;
     let manifest: Manifest = serde_json::from_slice(&fs::read(manifest_path)?)?;
@@ -89,6 +89,13 @@ pub fn verify(root: &Path, name: &str, digest: &str, model: &str) -> JobResult<R
     if manifest.schema_version != 2 || !host_matches {
         return Err("Separation bundle is incompatible with this platform".into());
     }
+    for asset in &manifest.runtime {
+        verified_path(&root, &asset.path, &asset.sha256)?;
+    }
+    models.iter().map(|model| resolve(&root, &manifest, model)).collect()
+}
+
+fn resolve(root: &Path, manifest: &Manifest, model: &str) -> JobResult<Resolved> {
     let recipe = manifest
         .models
         .get(model)
@@ -100,15 +107,12 @@ pub fn verify(root: &Path, name: &str, digest: &str, model: &str) -> JobResult<R
     if engine.abi_version != 1 {
         return Err("Separation engine ABI is incompatible".into());
     }
-    for asset in &manifest.runtime {
-        verified_path(&root, &asset.path, &asset.sha256)?;
-    }
     let mut config: Value = serde_json::from_slice(&fs::read(verified_path(
         &root,
         &recipe.config.path,
         &recipe.config.sha256,
     )?)?)?;
-    if config["model"] != model
+    if !config["model"].as_str().is_some_and(|id| id.eq_ignore_ascii_case(model))
         || config
             .get("backend")
             .is_some_and(|value| value != &engine.backend)
@@ -153,6 +157,37 @@ fn json_path(path: &Path) -> JobResult<Value> {
 
 pub(crate) fn c_path(path: &Path) -> JobResult<CString> {
     Ok(CString::new(native_path(path)?)?)
+}
+
+#[cfg(windows)]
+pub(crate) struct SearchDirectory(std::ptr::NonNull<c_void>);
+
+#[cfg(windows)]
+#[link(name = "kernel32")]
+unsafe extern "system" {
+    fn AddDllDirectory(directory: *const u16) -> *mut c_void;
+    fn RemoveDllDirectory(cookie: *mut c_void) -> i32;
+    fn SetDefaultDllDirectories(flags: u32) -> i32;
+}
+
+#[cfg(windows)]
+impl SearchDirectory {
+    pub(crate) fn add(directory: &Path) -> JobResult<Self> {
+        use std::os::windows::ffi::OsStrExt;
+        let wide: Vec<_> = directory.as_os_str().encode_wide().chain(Some(0)).collect();
+        if unsafe { SetDefaultDllDirectories(0x1000) } == 0 {
+            return Err(io::Error::last_os_error().into());
+        }
+        let cookie = unsafe { AddDllDirectory(wide.as_ptr()) };
+        Ok(Self(std::ptr::NonNull::new(cookie).ok_or_else(io::Error::last_os_error)?))
+    }
+}
+
+#[cfg(windows)]
+impl Drop for SearchDirectory {
+    fn drop(&mut self) {
+        unsafe { RemoveDllDirectory(self.0.as_ptr()); }
+    }
 }
 
 pub(crate) fn open_library(path: &Path) -> JobResult<Library> {
@@ -203,6 +238,9 @@ type RunV1 = unsafe extern "C" fn(
 impl Resolved {
     pub fn run(&self, input: &Path, output: &Path, config_file: &Path) -> JobResult<()> {
         fs::write(config_file, serde_json::to_vec(&self.config)?)?;
+        // The BS CUDA engine loads its second DLL and cuBLAS during inference.
+        #[cfg(windows)]
+        let _runtime = SearchDirectory::add(self.library.parent().ok_or("Missing engine directory")?)?;
         let library = open_library(&self.library)?;
         let config = c_path(config_file)?;
         let input = c_path(input)?;

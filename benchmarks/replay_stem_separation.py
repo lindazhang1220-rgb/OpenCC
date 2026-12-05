@@ -70,7 +70,7 @@ def run_case(fixture, folder, name, worker, data, route, ffmpeg, repeat):
     duration = mix.shape[0] / 44100
     job = {"dataRoot": str(data), "bundle": route["bundle"], "bundleSha256": route["bundleSha256"],
            "media": str(mixture), "ffmpeg": str(ffmpeg), "audioTrack": 0, "clipStartMs": 0,
-           "selected": STEMS, "model": route["id"], "enhancement": None}
+           "selected": STEMS, "model": route.get("modelKey", route["id"]), "enhancement": None}
     elapsed = []
     results = {}
     version = None
@@ -89,9 +89,10 @@ def run_case(fixture, folder, name, worker, data, route, ffmpeg, repeat):
                 event["activity"]["native_wall_seconds"] for event in events
                 if event.get("phase") == "separate" and "native_wall_seconds" in event.get("activity", {})
             ]
-            if len(times) != 1 or not math.isfinite(times[0]) or times[0] <= 0:
+            stages = 2 if job["model"].casefold() == "ensemble" else 1
+            if len(times) != stages or any(not math.isfinite(t) or t <= 0 for t in times):
                 raise ValueError(f"Missing native timing for {name}")
-            elapsed.append(times[0])
+            elapsed.append(sum(times))
             manifest = json.loads((output / "stems.json").read_text(encoding="utf-8"))
             if manifest["audio"] != {"sampleRate": 44100, "channels": 2, "frames": mix.shape[0]}:
                 raise ValueError(f"Output audio does not match the benchmark mixture for {name}")
@@ -139,7 +140,7 @@ def main():
             key: statistics.median(row["groups"][key]["improvementDb"] for row in results) for key in GROUPS
         }
         quality_db = statistics.mean(quality_by_group.values())
-        routes.append({"model": route["id"], "backend": route["backend"], "bundleSha256": route["bundleSha256"],
+        routes.append({"model": route.get("modelKey", route["id"]), "backend": route["backend"], "bundleSha256": route["bundleSha256"],
                        "modelVersion": results[0]["modelVersion"], "rtf": rtf, "speed": round(speed_score(rtf), 2),
                        "qualityImprovementDb": quality_db, "accuracy": round(1 + 4 / (1 + math.exp((6 - quality_db) / 5)), 2),
                        "groups": quality_by_group, "runs": results})

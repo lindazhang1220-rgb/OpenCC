@@ -13,4 +13,4 @@ The references cover vocals, drums, bass and remaining instrumentation. For eval
 
 Use the [fixture builder](../rebuild_stem_fixtures.py) with the two extracted track folders and run the [replayer](../replay_stem_separation.py) using the staged runtime, its FFmpeg, and the name of the reference hardware. Pass the platform report to the [runtime assembler](../../build/assemble-stem-runtime.py) with --ratings. The assembler checks the worker SHA-256 and every model/backend bundle SHA-256 before adding the ratings.
 
-[Windows CPU report](windows-b400.json) · [macOS Metal report](macos-b400.json)
+[B400, B62 and Ensemble on Mac Metal](macos-metal.json) · [Earlier Windows CPU B400 measurement](windows-b400.json) · [Earlier Mac Metal B400 measurement](macos-b400.json)

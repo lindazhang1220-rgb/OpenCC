@@ -1,7 +1,7 @@
 import React from 'react';
 
 const english = {
-  '质量': 'Quality', '速度': 'Speed',
+  '质量': 'Quality', '速度': 'Speed', '设备': 'Device', '暂无可用设备': 'No devices available',
   '接收宿主': 'Destination', '选择宿主': 'Choose a host', '扫描宿主': 'Scan for hosts',
   '发送到宿主': 'Send to host', '查看发送状态': 'Check delivery status',
   '未检测到可接收分轨的宿主。': 'No open hosts can receive stems.',
@@ -42,17 +42,38 @@ export const namedStems = [
 ];
 
 export function StemSettings({ t, models, model, setModel, selected, setSelected, enhance, setEnhance, canEnhance, busy, error }) {
+  const activeModel = models.find(item => item.id === model);
+  const device = activeModel?.backend ?? models[0]?.backend ?? '';
+  const devices = [...new Set(models.map(item => item.backend))];
+  const deviceModels = models.filter(item => item.backend === device);
+  const deviceLabel = backend => ({ CPU: 'CPU', CUDA: 'GPU (CUDA)', Metal: 'GPU (Metal)' }[backend] ?? backend);
+  const score = value => Number.isFinite(value) ? value.toFixed(2) : '—';
+  const changeDevice = backend => {
+    const matching = models.filter(item => item.backend === backend);
+    const sameModel = matching.find(item => item.modelKey === activeModel?.modelKey);
+    setModel(sameModel?.id ?? matching[0]?.id ?? '');
+  };
   return <>
-    <label>{t('分离模型')}
-      <select value={model} onChange={event => setModel(event.target.value)} disabled={busy || !models.length}>
-        {!models.length && <option value="">{t('暂无可用分离模型')}</option>}
-        {models.map(item => <option value={item.id} key={item.id}>
-          {item.label} · {item.backend}
-          {Number.isFinite(item.accuracy) ? ' · ' + t('质量') + ' ' + item.accuracy.toFixed(2) : ''}
-          {Number.isFinite(item.speed) ? ' · ' + t('速度') + ' ' + item.speed.toFixed(2) : ''}
-        </option>)}
-      </select>
-    </label>
+    <div className="fields">
+      <label>{t('设备')}
+        <select value={device} onChange={event => changeDevice(event.target.value)} disabled={busy || !devices.length}>
+          {!devices.length && <option value="">{t('暂无可用设备')}</option>}
+          {devices.map(backend => <option key={backend} value={backend}>{deviceLabel(backend)}</option>)}
+        </select>
+      </label>
+      <label>{t('分离模型')}
+        <select value={model} onChange={event => setModel(event.target.value)} disabled={busy || !deviceModels.length}
+          aria-describedby={activeModel ? 'stem-model-scores' : undefined}>
+          {!deviceModels.length && <option value="">{t('暂无可用分离模型')}</option>}
+          {deviceModels.map(item => <option value={item.id} key={item.id}>
+            {`${item.label} · ${t('质量')} ${score(item.accuracy)} · ${t('速度')} ${score(item.speed)}`}
+          </option>)}
+        </select>
+        {activeModel && <span id="stem-model-scores" className="note">
+          {`${t('质量')} ${score(activeModel.accuracy)} · ${t('速度')} ${score(activeModel.speed)}`}
+        </span>}
+      </label>
+    </div>
     <label><input type="checkbox" checked={canEnhance && enhance} disabled={busy || !canEnhance}
       onChange={event => setEnhance(event.target.checked)} />{t('48 kHz 超分')}</label>
     {error && <p role="alert">{t(error)}</p>}

@@ -1,5 +1,7 @@
 """Bind OpenCC and its rated stem runtime into the verified Windows installer core."""
 
+from stem_release_catalog import check_catalog
+
 import argparse
 from copy import copy
 from hashlib import file_digest
@@ -37,6 +39,7 @@ def bind_core(baseline, app, runtime, destination, stem_hosts=None):
     if (digest(runtime / "benchmark.json") != rated["ratingsEvidenceSha256"]
             or digest(runtime / "opencc-stem-worker.exe") != rated["executableSha256"]):
         raise ValueError("stem runtime does not match its worker or ratings evidence")
+    check_catalog(rated, read_json(runtime / "benchmark.json"), ("cpu", "cuda"))
     replacements = {"ui/OpenCC.exe": app}
     roots = {"stem-separation": runtime}
     if stem_hosts is not None:

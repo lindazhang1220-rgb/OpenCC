@@ -101,14 +101,40 @@ fn header(out: &mut impl Write, bytes: u64) -> JobResult<()> {
     Ok(())
 }
 
-pub fn mix(paths: &[PathBuf], output: &Path, frames: u64) -> JobResult<()> {
+pub fn input_scale(path: &Path, frames: u64) -> JobResult<f64> {
+    if frames < 4096 {
+        return Err("This model needs at least 4096 audio frames".into());
+    }
+    let (mut reader, actual) = open(path, RATE)?;
+    if actual != frames {
+        return Err("Unexpected stage input length".into());
+    }
+    let mut remaining = frames * ALIGNMENT;
+    let mut buffer = [0; BLOCK];
+    let mut peak = 0.0f32;
+    while remaining > 0 {
+        let count = remaining.min(BLOCK as u64) as usize;
+        reader.read_exact(&mut buffer[..count])?;
+        for sample in buffer[..count].chunks_exact(4) {
+            let value = f32::from_le_bytes(sample.try_into()?);
+            if !value.is_finite() {
+                return Err("Non-finite input sample".into());
+            }
+            peak = peak.max(value.abs());
+        }
+        remaining -= count as u64;
+    }
+    Ok(if peak > 0.9 { f64::from(0.9f32 / peak) } else { 1.0 })
+}
+
+pub fn mix(paths: &[(PathBuf, f64)], output: &Path, frames: u64) -> JobResult<()> {
     let mut inputs = Vec::new();
-    for path in paths {
+    for (path, gain) in paths {
         let (reader, actual) = open(path, RATE)?;
         if actual != frames {
             return Err("Cannot mix stems of different lengths".into());
         }
-        inputs.push(reader);
+        inputs.push((reader, *gain));
     }
     let bytes = frames.checked_mul(ALIGNMENT).ok_or("WAV size overflow")?;
     let mut writer = BufWriter::new(File::create_new(output)?);
@@ -120,10 +146,10 @@ pub fn mix(paths: &[PathBuf], output: &Path, frames: u64) -> JobResult<()> {
         let amount = remaining.min(BLOCK as u64) as usize;
         let values = &mut mixed[..amount / 4];
         values.fill(0.0);
-        for reader in &mut inputs {
+        for (reader, gain) in &mut inputs {
             reader.read_exact(&mut source[..amount])?;
             for (value, bytes) in values.iter_mut().zip(source[..amount].chunks_exact(4)) {
-                *value += f32::from_le_bytes(bytes.try_into()?) as f64;
+                *value += f32::from_le_bytes(bytes.try_into()?) as f64 * *gain;
             }
         }
         for (value, sample) in values.iter().zip(source[..amount].chunks_exact_mut(4)) {
@@ -159,8 +185,9 @@ mod tests {
                 output.write_all(&sample.to_le_bytes()).unwrap();
             }
         }
+        let weighted = paths.map(|path| (path, 1.0));
         let result = dir.join("other.wav");
-        mix(&paths, &result, 2).unwrap();
+        mix(&weighted, &result, 2).unwrap();
         let (mut file, count) = open(&result, RATE).unwrap();
         assert_eq!(count, 2);
         let mut bytes = [0; 16];
@@ -170,6 +197,14 @@ mod tests {
             .map(|x| f32::from_le_bytes(x.try_into().unwrap()))
             .collect();
         assert_eq!(combined, [1.50, -0.25, 0.50, 0.25]);
-        assert!(mix(&paths, &dir.join("wrong.wav"), 3).is_err());
+        let rescaled = dir.join("rescaled.wav");
+        let gains = [(weighted[0].0.clone(), 2.0), (weighted[1].0.clone(), 0.5)];
+        mix(&gains, &rescaled, 2).unwrap();
+        let (mut file, _) = open(&rescaled, RATE).unwrap();
+        file.read_exact(&mut bytes).unwrap();
+        let values: Vec<_> = bytes.chunks_exact(4)
+            .map(|sample| f32::from_le_bytes(sample.try_into().unwrap())).collect();
+        assert_eq!(values, [1.875, -0.875, 0.25, 0.50]);
+        assert!(mix(&weighted, &dir.join("wrong.wav"), 3).is_err());
     }
 }

@@ -27,11 +27,14 @@ def apply_ratings(runtime, report_path):
     if report["schema"] != "OpenCC.StemBenchmarks/1" or report["workerSha256"] != runtime["executableSha256"]:
         raise ValueError("stem ratings were measured with a different worker")
     results = {(row["model"], row["backend"], row["bundleSha256"]): row for row in report["routes"]}
-    expected = {(route["id"], route["backend"], route["bundleSha256"]) for route in runtime["models"]}
+    expected = {
+        (route.get("modelKey", route["id"]), route["backend"], route["bundleSha256"])
+        for route in runtime["models"]
+    }
     if set(results) != expected or len(results) != len(report["routes"]):
         raise ValueError("the stem ratings must cover every packaged model and backend once")
     for route in runtime["models"]:
-        rated = results[(route["id"], route["backend"], route["bundleSha256"])]
+        rated = results[(route.get("modelKey", route["id"]), route["backend"], route["bundleSha256"])]
         for name in ("accuracy", "speed"):
             value = rated[name]
             if type(value) not in (int, float) or not math.isfinite(value) or not 1 <= value <= 5:
@@ -71,15 +74,24 @@ def assemble(inventory, worker, output, verify_only=False, ratings=None):
         return source
 
     platforms = set()
+    ids = [route["id"] for route in runtime["models"]]
+    if not all(ids) or len(ids) != len(set(ids)):
+        raise ValueError("stem model routes must have unique selection IDs")
     for route in runtime["models"]:
         manifest = read_json(collect({"path": route["bundle"], "sha256": route["bundleSha256"]}))
         platforms.add(manifest["platform"])
-        model = manifest["models"][route["id"]]
-        collect(model["config"])
-        collect(model["weights"])
-        if model.get("constants"):
-            collect(model["constants"])
-        collect(manifest.get("model_engines", {}).get(route["id"], manifest["engine"]))
+        key = route.get("modelKey", route["id"])
+        stages = ("karaoke", "sw") if key.casefold() == "ensemble" else (key,)
+        for stage in stages:
+            model = manifest["models"][stage]
+            collect(model["config"])
+            collect(model["weights"])
+            if model.get("constants"):
+                collect(model["constants"])
+            engine = manifest.get("model_engines", {}).get(stage, manifest["engine"])
+            if engine["backend"].casefold() != route["backend"].casefold():
+                raise ValueError(f"stem model route has the wrong device: {route['id']}")
+            collect(engine)
         for asset in manifest["runtime"]:
             collect(asset)
     if len(platforms) != 1:

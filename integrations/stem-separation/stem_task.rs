@@ -35,6 +35,8 @@ const FILES: [&str; 7] = [
 #[serde(rename_all = "camelCase")]
 pub struct ModelRoute {
     id: String,
+    #[serde(default)]
+    model_key: Option<String>,
     label: String,
     backend: String,
     #[serde(default)]
@@ -43,6 +45,12 @@ pub struct ModelRoute {
     speed: Option<f64>,
     bundle: String,
     bundle_sha256: String,
+}
+
+impl ModelRoute {
+    fn model_key(&self) -> &str {
+        self.model_key.as_deref().unwrap_or(&self.id)
+    }
 }
 
 #[derive(Deserialize)]
@@ -173,7 +181,7 @@ pub fn list_stem_models() -> Result<Vec<Value>, String> {
         .into_iter()
         .map(|route| {
             json!({
-                "id": route.id, "label": route.label, "backend": route.backend,
+                "id": route.id, "modelKey": route.model_key(), "label": route.label, "backend": route.backend,
                 "accuracy": route.accuracy, "speed": route.speed, "canEnhance": can_enhance,
             })
         })
@@ -341,7 +349,7 @@ fn run(
     let spec = json!({
         "dataRoot": installed.data_root, "bundle": model.bundle, "bundleSha256": model.bundle_sha256,
         "media": source, "ffmpeg": ffmpeg, "audioTrack": selection.audio_track, "clipStartMs": selection.clip_start_ms,
-        "clipEndMs": selection.clip_end_ms, "model": model.id, "selected": selection.selected, "output": out, "enhancement": enhancement,
+        "clipEndMs": selection.clip_end_ms, "model": model.model_key(), "selected": selection.selected, "output": out, "enhancement": enhancement,
     });
     fs::write(
         &job,

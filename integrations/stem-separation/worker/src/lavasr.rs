@@ -105,21 +105,7 @@ fn open_lavasr(path: &Path, runtime: &[PathBuf]) -> JobResult<Library> {
         Library as WindowsLibrary, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR, LOAD_LIBRARY_SEARCH_SYSTEM32,
         LOAD_LIBRARY_SEARCH_USER_DIRS,
     };
-    use std::os::windows::ffi::OsStrExt;
 
-    #[link(name = "kernel32")]
-    unsafe extern "system" {
-        fn AddDllDirectory(directory: *const u16) -> *mut c_void;
-        fn RemoveDllDirectory(cookie: *mut c_void) -> i32;
-    }
-    struct SearchDirectory(NonNull<c_void>);
-    impl Drop for SearchDirectory {
-        fn drop(&mut self) {
-            unsafe {
-                RemoveDllDirectory(self.0.as_ptr());
-            }
-        }
-    }
     let directory = runtime
         .first()
         .and_then(|file| file.parent())
@@ -127,10 +113,7 @@ fn open_lavasr(path: &Path, runtime: &[PathBuf]) -> JobResult<Library> {
     if runtime.iter().any(|file| file.parent() != Some(directory)) {
         return Err("LavaSR CPU dependencies are not in the same folder".into());
     }
-    let wide: Vec<_> = directory.as_os_str().encode_wide().chain(Some(0)).collect();
-    let cookie = unsafe { AddDllDirectory(wide.as_ptr()) };
-    let guard =
-        SearchDirectory(NonNull::new(cookie).ok_or("Could not locate the LavaSR CPU runtime")?);
+    let guard = bundle::SearchDirectory::add(directory)?;
     let library = unsafe {
         WindowsLibrary::load_with_flags(
             path,
