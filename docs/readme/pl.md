@@ -50,6 +50,10 @@ Przy tych samych danych wejściowych niższy RTF oznacza szybszą inferencję. C
   </tbody>
 </table>
 
+## Aktualności
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Podziel dźwięk z pliku lokalnego lub obsługiwanego adresu URL na siedem ścieżek za pomocą B400, B62 lub Ensemble. Zapisz wybrane ścieżki jako WAV lub wyślij je do StemDeck albo Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#stem-separation)
+
 ## Pobieranie
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Wybierz plik lokalny lub wklej obsługiwany URL. Sprawdź język nagrania, zalec
 
 Nad listą wybierz Receiving window i kliknij Send to host. Przy starcie z programu wybrane jest okno źródłowe. W pozostałych przypadkach odbiorca musi otworzyć plik o tej samej ścieżce, również dla pobrania z URL. Użyj Save as a new subtitle file, aby zapisać osobny SRT. Jeśli używasz adresu URL, skopiuj ścieżkę pobranego pliku widoczną w sekcji mediów wejściowych i otwórz ten plik w aplikacji docelowej.
 
-![OpenCC 1.2.1 · Podgląd tekstu i czasu](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · Podgląd tekstu i czasu](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Obsługa w innych aplikacjach
 

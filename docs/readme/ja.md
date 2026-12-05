@@ -50,6 +50,10 @@ OpenCC はタイムコード付き字幕を作成するデスクトップアプ�
   </tbody>
 </table>
 
+## 更新情報
+
+**[1.2.1](../RELEASE-v1.2.1.md)** B400、B62、Ensemble でローカルファイルや対応 URL の音源を7つのステムに分離できます。選んだステムを WAV で保存するか、StemDeck または Audacity に送れます。 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html#stem-separation)
+
 ## ダウンロード
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Apple シリコン搭載の macOS 26 で arm64 DMG を開き、OpenCC Setup を�
 
 プレビューの字幕一覧の上にある Receiving window で選択し、Send to host を押します。ホストから開いたときは元のウィンドウが選ばれます。直接開いたときは URL のダウンロード元ファイルを含め、パスが一致するファイルをホストで開きます。Save as a new subtitle file で SRT を保存できます。 URL を使う場合は、入力メディアに表示されたダウンロード済みファイルのパスをコピーし、そのファイルをホストアプリで開きます。
 
-![OpenCC 1.2.1 · タイムコードのプレビュー](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · タイムコードのプレビュー](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## ホストでの使い方
 

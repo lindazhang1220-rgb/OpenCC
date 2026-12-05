@@ -50,6 +50,10 @@ För samma indata innebär ett lägre RTF snabbare inferens. Tiden för att läs
   </tbody>
 </table>
 
+## Nyheter
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Dela upp ljud från en lokal fil eller en webbadress som stöds i sju spår med B400, B62 eller Ensemble. Exportera valda spår som WAV eller skicka dem till StemDeck eller Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#stem-separation)
+
 ## Nedladdningar
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Välj en lokal fil eller klistra in en URL som stöds. Kontrollera talets språk
 
 Välj Receiving window ovanför listan och klicka på Send to host. Startar du från ett värdprogram är ursprungsfönstret förvalt. Annars behöver mottagaren öppna exakt samma sökväg, även för en fil hämtad från en URL. Spara en separat SRT med Save as a new subtitle file. När du använder en URL kopierar du sökvägen till den hämtade filen under indatamedier och öppnar den filen i värdprogrammet.
 
-![OpenCC 1.2.1 · Förhandsvisning med tidskoder](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · Förhandsvisning med tidskoder](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Arbeta i andra program
 

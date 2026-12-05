@@ -50,6 +50,10 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
   </tbody>
 </table>
 
+## 版本動態
+
+**[1.2.1](../RELEASE-v1.2.1.md)** 本機檔案和支援的 URL 可分離為七軌。選擇 B400、B62 或 Ensemble，將所選音軌匯出為 WAV，或傳送至 StemDeck 和 Audacity。 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#stem-separation)
+
 ## 下載與相容性
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 預覽字幕文字和時間碼，在清單上方選 Receiving window，再按 Send to host。從宿主啟動時預選原視窗。直接開啟時，宿主須開啟相同路徑的媒體，包括 URL 的下載原檔。也可用 Save as a new subtitle file 匯出 SRT，留待匯入或重開。 使用網址時，複製「輸入媒體」下顯示的下載檔案路徑，在宿主開啟同一檔案。
 
-![OpenCC 1.2.1 · 預覽文字與時間碼](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · 預覽文字與時間碼](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## 在宿主中使用
 

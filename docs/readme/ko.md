@@ -50,6 +50,10 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
   </tbody>
 </table>
 
+## 새 소식
+
+**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 또는 Ensemble로 로컬 파일이나 지원되는 URL의 음원을 7개 트랙으로 분리할 수 있습니다. 선택한 트랙은 WAV로 저장하거나 StemDeck 또는 Audacity로 보낼 수 있습니다. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html#stem-separation)
+
 ## 다운로드
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Apple 칩과 macOS 26을 사용하는 Mac에서 arm64 DMG와 OpenCC Setup을 차
 
 미리보기 목록 위에서 Receiving window를 고르고 Send to host를 누릅니다. 호스트에서 열면 기존 창이 선택됩니다. 직접 열었다면 대상에서 URL 다운로드 원본을 포함해 경로가 같은 파일을 열어야 합니다. Save as a new subtitle file로 별도 SRT를 저장할 수 있습니다. URL을 사용한 경우 입력 미디어에 표시된 다운로드 파일 경로를 복사해 호스트 앱에서 해당 파일을 엽니다.
 
-![OpenCC 1.2.1 · 타임코드 미리보기](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · 타임코드 미리보기](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## 호스트에서 사용
 

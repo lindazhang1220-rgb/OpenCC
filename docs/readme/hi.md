@@ -50,6 +50,10 @@ OpenCC समय-कोड वाले सबटाइटल बनाने �
   </tbody>
 </table>
 
+## नया क्या है
+
+**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 या Ensemble से स्थानीय फ़ाइल या समर्थित URL के ऑडियो को सात ट्रैक में बाँटें। चुने हुए ट्रैक WAV में सहेजें या StemDeck या Audacity में भेजें। [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#stem-separation)
+
 ## डाउनलोड
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Apple चिप और macOS 26 वाले Mac पर arm64 DMG खोले�
 
 पूर्वावलोकन सूची के ऊपर Receiving window चुनें और Send to host दबाएँ। होस्ट से खोलने पर वही विंडो पहले से चुनी होती है। अन्यथा लक्ष्य में ठीक उसी पथ की फ़ाइल खोलें, URL से डाउनलोड की गई मूल फ़ाइल सहित। अलग SRT के लिए Save as a new subtitle file चुनें। URL इस्तेमाल करने पर इनपुट मीडिया में दिख रहा डाउनलोड की गई फ़ाइल का पथ कॉपी करें और वही फ़ाइल होस्ट ऐप में खोलें।
 
-![OpenCC 1.2.1 · टाइमकोड पूर्वावलोकन](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · टाइमकोड पूर्वावलोकन](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## दूसरे ऐप में उपयोग
 

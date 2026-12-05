@@ -50,6 +50,10 @@ Untuk masukan yang sama, RTF yang lebih rendah berarti inferensi lebih cepat. Wa
   </tbody>
 </table>
 
+## Berita
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Pisahkan audio dari berkas lokal atau URL yang didukung menjadi tujuh trek dengan B400, B62, atau Ensemble. Ekspor trek pilihan sebagai WAV atau kirim ke StemDeck atau Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#stem-separation)
+
 ## Unduhan
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Pilih berkas lokal atau tempel URL yang didukung. Periksa bahasa ucapan, model r
 
 Pilih Receiving window di atas daftar, lalu Send to host. Jendela asal dipilih jika OpenCC dibuka dari aplikasi. Jika tidak, buka berkas dengan jalur yang sama di penerima, termasuk berkas unduhan dari URL. Save as a new subtitle file menyimpan SRT terpisah. Saat memakai URL, salin jalur berkas unduhan yang ditampilkan di bagian media masukan dan buka berkas tersebut di aplikasi penerima.
 
-![OpenCC 1.2.1 · Pratinjau teks dan waktu](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · Pratinjau teks dan waktu](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Memakai OpenCC di aplikasi lain
 

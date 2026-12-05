@@ -50,6 +50,10 @@ Với cùng dữ liệu đầu vào, RTF thấp hơn nghĩa là suy luận nhanh
   </tbody>
 </table>
 
+## Tin mới
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Tách âm thanh từ tệp cục bộ hoặc URL được hỗ trợ thành bảy rãnh bằng B400, B62 hoặc Ensemble. Xuất các rãnh đã chọn sang WAV hoặc gửi tới StemDeck hay Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html#stem-separation)
+
 ## Tải xuống
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Chọn tệp cục bộ hay dán URL được hỗ trợ. Kiểm tra ngôn ngữ
 
 Chọn Receiving window phía trên danh sách, rồi bấm Send to host. Nếu mở từ ứng dụng, cửa sổ gốc được chọn trước. Nếu mở trực tiếp, ứng dụng đích phải mở đúng đường dẫn tệp, kể cả bản gốc tải từ URL. Dùng Save as a new subtitle file để lưu SRT riêng. Khi dùng URL, hãy sao chép đường dẫn của tệp đã tải trong mục phương tiện đầu vào và mở chính tệp đó trong ứng dụng nhận.
 
-![OpenCC 1.2.1 · Xem trước nội dung và thời gian](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · Xem trước nội dung và thời gian](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Dùng trong ứng dụng khác
 

@@ -50,6 +50,10 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
   </tbody>
 </table>
 
+## ข่าวสาร
+
+**[1.2.1](../RELEASE-v1.2.1.md)** แยกเสียงจากไฟล์ในเครื่องหรือ URL ที่รองรับเป็นเจ็ดแทร็กด้วย B400, B62 หรือ Ensemble บันทึกแทร็กที่เลือกเป็นไฟล์ WAV หรือส่งไปยัง StemDeck หรือ Audacity [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html#stem-separation)
+
 ## ดาวน์โหลด
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 
 เลือก Receiving window เหนือรายการแล้วกด Send to host หากเปิดจากโปรแกรมจะเลือกหน้าต่างต้นทางไว้ หากเปิดโดยตรง ให้เปิดไฟล์เส้นทางเดียวกันในปลายทาง รวมถึงไฟล์ต้นฉบับที่ดาวน์โหลดจาก URL ใช้ Save as a new subtitle file เพื่อบันทึก SRT แยก เมื่อใช้ URL ให้คัดลอกพาธของไฟล์ที่ดาวน์โหลดจากส่วนสื่ออินพุต แล้วเปิดไฟล์นั้นในแอปโฮสต์
 
-![OpenCC 1.2.1 · ตัวอย่างข้อความพร้อมเวลา](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · ตัวอย่างข้อความพร้อมเวลา](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## ใช้งานในโปรแกรมอื่น
 

@@ -51,7 +51,7 @@ RTF measures how much native inference time a model needs per second of input. T
 > [!TIP]
 > **OpenCC 1.2.1 highlights**
 >
-> Generate subtitles once, then choose the receiving window above the result preview. Seven desktop apps have OpenCC integrations.
+> Generate subtitles once, then choose the receiving window above the result preview. Seven subtitle editors and players receive timed text. StemDeck and Audacity receive separated audio tracks.
 >
 > Compare models using two-decimal Accuracy and Speed scores. The Settings gear gives you control over interface language, model location, download source and default subtitle folder.
 
@@ -60,7 +60,7 @@ RTF measures how much native inference time a model needs per second of input. T
 - **Offline transcription.** Select a local file, choose the language spoken in it, and transcribe the full recording or a time range. After the required resources are on disk, this workflow runs offline.
 - **URL input.** Paste a supported media URL to download the media and generate timed subtitles. OpenCC shows the downloaded file path so a player can open the same file.
 - **Translation.** Choose a target language and an available translation model. Review the translation and its cue timings before sending or saving it.
-- **Stem separation.** Choose B400, B62, or the BS-Karaoke + BS-SW ensemble for a local file or supported media URL. Export selected parts as separate WAVs, combine the rest into Other, and optionally enhance to 48 kHz. Send tracks to a song in StemDeck or a project in Audacity. [Windows guide](docs/user-manual/windows.html#stem-separation) · [macOS guide](docs/user-manual/macos.html#stem-separation)
+- **Stem separation.** Choose B400, B62, or the BS-Karaoke + BS-SW ensemble for a local file or supported media URL. Export selected parts as separate WAVs, combine the rest into Other, and optionally enhance to 48 kHz. Send tracks to a song in StemDeck or a project in Audacity. [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [macOS guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation)
 - **Audio preparation.** Track 0 mixes the channels of the first audio stream for recognition. For a multilingual video with several audio streams, select the stream carrying the dialogue you want.
 - **Native host integration.** Editors receive timed text you can edit and save. Players load a selectable subtitle track. With several hosts open, choose the destination by application and window title.
 
@@ -78,9 +78,11 @@ For a URL, wait for the media download and use the local file shown under **Inpu
 
 ## News
 
+**[1.2.1](docs/RELEASE-v1.2.1.md)** adds seven-stem separation for local media and supported URLs. Choose B400, B62 or Ensemble, export the parts you need, and send them to StemDeck or Audacity. Models download on first use and stay available offline. This release also fixes Windows Buzz upgrades and macOS separation downloads.
+
 **1.1.0** adds Aegisub, VLC, PotPlayer and IINA alongside AutoSubs, Subtitle Edit and Buzz. Settings can discover a compatible application installed after OpenCC. In Result preview, a separate scan refreshes open receiving windows. For AutoSubs and Subtitle Edit, open the source media in the receiving window. In Aegisub, review the replacement prompt if the window contains different media.
 
-**1.0.0** established the same-machine Windows CPU, Windows CUDA and Apple Silicon Metal benchmarks reproduced below. [Release notes](RELEASE-v1.0.0.md)
+**1.0.0** established the same-machine Windows CPU, Windows CUDA and Apple Silicon Metal benchmarks summarized above. [Release notes](RELEASE-v1.0.0.md)
 
 ## Supported models
 
@@ -131,12 +133,12 @@ These measurements cover native separation. OpenCC accepts local media and suppo
 
 Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
 
-| Platform | Backends | 1.1.0 installer filename |
+| Platform | Backends | Installer |
 | --- | --- | --- |
 | Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.2.1-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) |
 | macOS 26 on Apple Silicon | Metal | [OpenCC-1.2.1-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) |
 
-[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt) · [OpenCC 1.2.1 release notes](RELEASE-v1.1.0.md) · [Previous release notes](RELEASE-v1.0.0.md)
+[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt) · [OpenCC 1.2.1 release notes](docs/RELEASE-v1.2.1.md) · [1.1.0 notes](RELEASE-v1.1.0.md)
 
 ### Windows installation
 
@@ -159,7 +161,7 @@ After installing a new host, open **Settings → Host integrations → Scan inst
 4. Open **Result preview** to check the subtitle text and timecodes. Use **Save as a new subtitle file** to keep an SRT, or use **Send to host** above the subtitle list. Confirm the **Receiving window**. If several windows match, choose the intended app and window title.
 5. To send a URL result to a file-based host, open the exact downloaded media file shown under **Input media**. In Buzz, open its History window. After sending, check the editor's subtitle rows or play through a cue in the player.
 
-![OpenCC 1.2.1 result preview with English subtitles, timestamps, Aegisub as the receiving window and the Send to host button](docs/screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC result preview with English subtitles, timestamps, Aegisub as the receiving window and the Send to host button](docs/screenshots/opencc-1.1.0-result-preview.png)
 
 ### Send to an editor
 
@@ -188,9 +190,11 @@ OpenCC 1.2.1 integrates with the desktop apps below. Setup checks compatibility 
 | VLC | Yes | Yes | **OpenCC** menu. Play through a cue and check the selected subtitle track. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#vlc) · [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#vlc) |
 | PotPlayer | Yes | — | Right-click the video and choose **Subtitles → Subtitle Searching → Search Subtitles on OpenCC**. Check the loaded track and playback. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#potplayer) |
 | IINA | — | Yes | **OpenCC** menu. Play through a cue, or reopen the video and select the saved track. [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#iina) |
+| [StemDeck](https://github.com/stemdeckapp/stemdeck) | Yes | Yes | Click **OpenCC** in the Studio toolbar. Send the WAV tracks to the selected song. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation) |
+| [Audacity](https://github.com/audacity/audacity) | Yes | Yes | Choose **Tools → OpenCC**. Send the WAV tracks to the selected project, then save and reopen it. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation) |
 
 <details>
-<summary>Desktop builds used for OpenCC 1.2.1 acceptance testing</summary>
+<summary>Desktop builds used for subtitle integration checks</summary>
 
 AutoSubs 3.11.0 · Subtitle Edit 5.4.0 · Buzz 1.4.5 · Aegisub 3.5.1 · VLC 3.0.24 · PotPlayer 261021 x64 · IINA 1.5.2
 

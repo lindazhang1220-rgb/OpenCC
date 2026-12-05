@@ -50,6 +50,10 @@ Pour une entrée identique, un RTF plus faible indique une inférence plus rapid
   </tbody>
 </table>
 
+## Nouveautés
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Séparez un fichier local ou un média en ligne compatible en sept pistes avec B400, B62 ou Ensemble. Exportez les pistes choisies en WAV ou envoyez-les vers StemDeck ou Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html#stem-separation)
+
 ## Téléchargements
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Sélectionnez un fichier audio ou vidéo ou collez une URL prise en charge. Choi
 
 Dans l’aperçu, choisissez Receiving window au-dessus de la liste puis Send to host. Si vous êtes parti d’une autre application, sa fenêtre est présélectionnée. Sinon, ouvrez exactement le même fichier, y compris l’original téléchargé depuis l’URL. Save as a new subtitle file crée un SRT que vous pouvez rouvrir. Avec une URL, copiez le chemin du fichier téléchargé affiché sous le média d’entrée et ouvrez ce fichier dans l’application hôte.
 
-![OpenCC 1.2.1 · Aperçu du texte et des temps](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · Aperçu du texte et des temps](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Utiliser OpenCC dans une application
 

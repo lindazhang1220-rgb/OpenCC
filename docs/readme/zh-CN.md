@@ -50,6 +50,10 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
   </tbody>
 </table>
 
+## 版本动态
+
+**[1.2.1](../RELEASE-v1.2.1.md)** 本地文件和支持的 URL 可分离为七轨。选择 B400、B62 或 Ensemble，将选中的音轨导出为 WAV，或发送到 StemDeck 和 Audacity。 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#stem-separation)
+
 ## 选择下载
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 在字幕列表上方选择 Receiving window，再点击 Send to host。从宿主打开时默认选发起窗口；同时有多个目标时核对应用和窗口标题。直接打开 OpenCC 时，目标应打开完全相同路径的媒体，包括 URL 下载的原件。也可用 Save as a new subtitle file 导出 SRT，再导入或放到视频旁以同名重开。 使用 URL 时，复制「输入媒体」下显示的下载文件路径，在宿主打开同一文件。
 
-![OpenCC 1.2.1 · 预览时码与文字](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · 预览时码与文字](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## 使用宿主
 

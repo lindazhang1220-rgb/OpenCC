@@ -50,6 +50,10 @@ OpenCC — настільна програма для створення суб�
   </tbody>
 </table>
 
+## Новини
+
+**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 та Ensemble розділяють локальні файли й аудіо за підтримуваними посиланнями на сім доріжок. Вибрані доріжки можна зберегти у WAV або надіслати до StemDeck чи Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html#stem-separation)
+
 ## Завантаження
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ OpenCC — настільна програма для створення суб�
 
 Виберіть Receiving window над списком і натисніть Send to host. Після запуску з програми вибране вихідне вікно. Інакше відкрийте в одержувачі файл із тим самим шляхом, включно з оригіналом завантаження з URL. Save as a new subtitle file зберігає окремий SRT. Під час роботи з URL скопіюйте шлях до завантаженого файлу з розділу вхідних медіа й відкрийте цей файл у програмі-отримувачі.
 
-![OpenCC 1.2.1 · Перегляд тексту й часу](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · Перегляд тексту й часу](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Робота в інших програмах
 

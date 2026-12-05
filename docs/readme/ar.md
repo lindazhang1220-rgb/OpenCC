@@ -50,6 +50,10 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
   </tbody>
 </table>
 
+## الجديد
+
+**[1.2.1](../RELEASE-v1.2.1.md)** افصل الصوت من ملف محلي أو رابط مدعوم إلى سبعة مسارات باستخدام B400 أو B62 أو Ensemble. صدّر المسارات المختارة بصيغة WAV أو أرسلها إلى StemDeck أو Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html#stem-separation)
+
 ## التنزيلات
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 
 اختر Receiving window أعلى قائمة الترجمة ثم Send to host. تُحدّد نافذة المصدر مسبقاً عند الفتح منها. وإلا افتح في التطبيق المستقبِل الملف نفسه بالمسار نفسه، بما في ذلك ملف الرابط الذي نزّله OpenCC. لحفظ SRT مستقل استخدم Save as a new subtitle file. عند استخدام رابط، انسخ مسار الملف الذي تم تنزيله من قسم الوسائط المدخلة وافتح الملف نفسه في التطبيق المضيف.
 
-![OpenCC 1.2.1 · معاينة النص وتوقيتاته](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · معاينة النص وتوقيتاته](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## الاستخدام في تطبيق آخر
 

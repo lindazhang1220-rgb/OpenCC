@@ -50,6 +50,10 @@ Para una misma entrada, un RTF menor significa una inferencia más rápida. La c
   </tbody>
 </table>
 
+## Novedades
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Separa archivos locales o medios de URL compatibles en siete pistas con B400, B62 o Ensemble. Exporta las pistas elegidas en WAV o envíalas a StemDeck o Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html#stem-separation)
+
 ## Descargas
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Selecciona un archivo de audio o vídeo o pega una URL compatible. Elige el idio
 
 En la vista previa, elige Receiving window encima de la lista y pulsa Send to host. Si abriste OpenCC desde otra aplicación, se preselecciona su ventana. De lo contrario, abre exactamente el mismo archivo, incluida la copia descargada de la URL. Usa Save as a new subtitle file para guardar un SRT aparte y abrirlo después. Si usas una URL, copia la ruta del archivo descargado que aparece en el apartado de entrada y abre ese archivo en la aplicación receptora.
 
-![OpenCC 1.2.1 · Vista previa con marcas de tiempo](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · Vista previa con marcas de tiempo](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Usar OpenCC en otra aplicación
 

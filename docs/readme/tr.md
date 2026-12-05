@@ -50,6 +50,10 @@ Aynı girdi için düşük RTF, çıkarımın daha hızlı olduğunu gösterir. 
   </tbody>
 </table>
 
+## Yenilikler
+
+**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 veya Ensemble ile yerel dosyalardaki ya da desteklenen bağlantılardaki sesi yedi kanala ayırın. Seçtiğiniz kanalları WAV olarak kaydedin veya StemDeck ya da Audacity’ye gönderin. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html#stem-separation)
+
 ## İndirmeler
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Yerel dosya seçin ya da desteklenen bağlantıyı yapıştırın. Konuşma dili
 
 Listenin üstündeki Receiving window ile hedefi seçip Send to host’a tıklayın. Uygulamadan başlatınca kaynak pencere seçilir. Aksi durumda alıcı, bağlantıdan indirilen dosya dahil olmak üzere birebir aynı dosya yolunu açmalıdır. Ayrı bir SRT için Save as a new subtitle file kullanın. URL kullandığınızda girdi medyası bölümündeki indirilmiş dosya yolunu kopyalayın ve aynı dosyayı alıcı uygulamada açın.
 
-![OpenCC 1.2.1 · Metin ve zaman kodu önizlemesi](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · Metin ve zaman kodu önizlemesi](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Başka uygulamalarda kullanım
 

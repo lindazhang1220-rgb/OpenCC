@@ -50,6 +50,10 @@ A parità di input, un RTF più basso indica un’inferenza più veloce. Il cari
   </tbody>
 </table>
 
+## Novità
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Separa i file locali o i contenuti degli URL supportati in sette tracce con B400, B62 o Ensemble. Esporta le tracce scelte in WAV o inviale a StemDeck o Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html#stem-separation)
+
 ## Download
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Scegli un file audio o video oppure incolla un URL supportato. Seleziona la ling
 
 Nell’anteprima scegli Receiving window sopra l’elenco, quindi Send to host. L’app di origine è preselezionata. Se apri direttamente OpenCC, la destinazione deve usare lo stesso percorso del file, anche per un URL scaricato. Save as a new subtitle file salva un SRT che puoi riaprire. Se usi un URL, copia il percorso del file scaricato mostrato nella sezione di input e apri quel file nell’app host.
 
-![OpenCC 1.2.1 · Anteprima con tempi](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · Anteprima con tempi](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Usare OpenCC in un’altra applicazione
 

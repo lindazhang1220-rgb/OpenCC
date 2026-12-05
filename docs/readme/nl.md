@@ -50,6 +50,10 @@ Bij dezelfde invoer betekent een lagere RTF snellere inferentie. Het laden van h
   </tbody>
 </table>
 
+## Nieuws
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Splits audio uit lokale bestanden of ondersteunde URL’s in zeven sporen met B400, B62 of Ensemble. Exporteer de gekozen sporen als WAV of stuur ze naar StemDeck of Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html#stem-separation)
+
 ## Downloads
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
@@ -86,7 +90,7 @@ Kies een bestand of plak een ondersteunde URL. Controleer de gesproken taal, aan
 
 Kies boven de lijst Receiving window en klik op Send to host. Vanuit een app is het oorspronkelijke venster voorgeselecteerd. Anders moet het doel exact hetzelfde bestandspad openen, ook voor een download via URL. Sla een los SRT-bestand op met Save as a new subtitle file. Kopieer bij gebruik van een URL het pad van het gedownloade bestand onder de invoermedia en open dat bestand in de ontvangende app.
 
-![OpenCC 1.2.1 · Voorbeeld met tijdcodes](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC · Voorbeeld met tijdcodes](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## OpenCC in andere apps
 
