@@ -8,6 +8,28 @@ const WORKER_HASH:&str="be4301e0283cc90b1b6de3a50aa1c3ee1f4a659a323adad25228ae04
 struct Process {child:Child,input:ChildStdin,last:Option<(Value,Value,Value)>}
 struct MediaGuard{_files:Vec<fs::File>,source:String,source_sha:String,audio:Option<(String,String)>}
 struct ToolProcess{child:Child,input:Option<ChildStdin>,lease_id:String,session:String,operation:String,ready:bool}
+
+impl ToolProcess {
+    fn finish(mut self, cancel: bool) {
+        if let Some(mut input) = self.input.take() {
+            let action = if cancel || !self.ready { "cancel" } else { "release" };
+            let _ = writeln!(input, "{action}:{}", self.lease_id);
+            let _ = input.flush();
+        }
+        thread::spawn(move || {
+            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(15);
+            while std::time::Instant::now() < deadline {
+                match self.child.try_wait() {
+                    Ok(Some(_)) => return,
+                    Ok(None) => thread::sleep(std::time::Duration::from_millis(40)),
+                    Err(_) => break,
+                }
+            }
+            let _ = self.child.kill();
+            let _ = self.child.wait();
+        });
+    }
+}
 pub struct WorkerState {inner:Mutex<Option<Process>>,catalog:Mutex<Option<Value>>,media_guard:Mutex<Option<MediaGuard>>,tool_guard:Mutex<Option<ToolProcess>>}
 impl Default for WorkerState{fn default()->Self{Self{inner:Mutex::new(None),catalog:Mutex::new(None),media_guard:Mutex::new(None),tool_guard:Mutex::new(None)}}}
 fn error(message:&str)->String{message.to_string()}
@@ -231,13 +253,18 @@ impl WorkerState{
     pub fn release_media_tool(&self,id:&str)->Result<(),String>{
         let mut slot=self.tool_guard.lock().map_err(|_|"媒体工具状态不可用")?;
         if slot.as_ref().is_some_and(|v|v.lease_id!=id){return Err("媒体工具租约身份不匹配".into());}
-        if let Some(mut held)=slot.take(){if let Some(mut input)=held.input.take(){let _=writeln!(input,"{}:{}",if held.ready{"release"}else{"cancel"},held.lease_id);let _=input.flush();}}
+        let held = slot.take();
+        drop(slot);
+        if let Some(held) = held { held.finish(false); }
         Ok(())
     }
     pub fn cancel_media_tool(&self,session:&str,operation:&str)->Result<(),String>{
         let mut slot=self.tool_guard.lock().map_err(|_|"媒体工具状态不可用")?;
         if slot.as_ref().is_some_and(|v|v.session!=session||v.operation!=operation){return Err("媒体工具任务身份不匹配".into());}
-        if let Some(mut held)=slot.take(){if let Some(mut input)=held.input.take(){let _=writeln!(input,"cancel:{}",held.lease_id);let _=input.flush();}}Ok(())
+        let held = slot.take();
+        drop(slot);
+        if let Some(held) = held { held.finish(true); }
+        Ok(())
     }
     pub fn verify_prepared(&self,prepared:Value,source:&str)->Result<(),String>{
         {let mut state=self.inner.lock().map_err(|_|error("任务状态不可用"))?;let p=state.as_mut().ok_or("媒体任务已退出")?;if p.child.try_wait().map_err(|e|e.to_string())?.is_some(){return Err("媒体任务已退出".into());}}

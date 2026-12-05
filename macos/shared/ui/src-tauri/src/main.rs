@@ -17,6 +17,8 @@ mod folder_preferences;
 #[path = "../../../../../integrations/file-host/desktop_delivery.rs"]
 mod desktop_delivery;
 mod current_media;
+#[path = "../../../../../integrations/stem-separation/stem_task.rs"]
+mod stem_task;
 mod url_media;
 #[cfg(target_os="macos")] mod macos_channel;
 
@@ -453,10 +455,16 @@ fn read_native_host()->(Option<serde_json::Value>,Option<std::sync::Arc<bridge::
 
 fn build_application(context:Option<serde_json::Value>,bridge:Option<std::sync::Arc<bridge::HostBridge>>,is_buzz:bool,file_host:Option<file_host::FileHost>){
     #[cfg(target_os="macos")] let closing_bridge=bridge.clone();
-    let builder=tauri::Builder::default().manage(SourceContext(std::sync::Arc::new(current_media::SourceState::new(context.or_else(|| Some(current_media::SourceState::desktop_context())))))).manage(BridgeState(bridge)).manage(FileHostState(file_host)).manage(WorkerManager(std::sync::Arc::new(worker::WorkerState::default()))).manage(UrlMediaManager(std::sync::Arc::new(url_media::State::default())));
+    let builder=tauri::Builder::default()
+        .manage(std::sync::Arc::new(stem_task::StemManager::default()))
+        .register_asynchronous_uri_scheme_protocol("opencc-stem", |context, request, responder| {
+            let manager = context.app_handle().state::<std::sync::Arc<stem_task::StemManager>>().inner().clone();
+            tauri::async_runtime::spawn_blocking(move || responder.respond(stem_task::audio_response(&manager, request)));
+        })
+        .manage(SourceContext(std::sync::Arc::new(current_media::SourceState::new(context.or_else(|| Some(current_media::SourceState::desktop_context())))))).manage(BridgeState(bridge)).manage(FileHostState(file_host)).manage(WorkerManager(std::sync::Arc::new(worker::WorkerState::default()))).manage(UrlMediaManager(std::sync::Arc::new(url_media::State::default())));
     #[cfg(target_os="macos")]
     let builder=builder.setup(move|app|{runtime_paths::initialize(app.path().app_data_dir()?).map_err(std::io::Error::other)?;folder_preferences::initialize(app.path().app_data_dir()?, app.path().document_dir().ok(), app.path().download_dir().ok());if let Some(channel)=closing_bridge{if is_buzz {if let Some(window)=app.get_webview_window("main"){window.set_title("OpenCC")?;}}let handle=app.handle().clone();channel.on_close(Box::new(move||{handle.exit(0);}));}Ok(())});
     builder
-        .invoke_handler(tauri::generate_handler![scan_installed_hosts,install_host_integration,folder_preferences,choose_folder_preference,open_folder_preference,reset_folder_preference,return_file_host_result,list_desktop_targets,send_desktop_result,get_source_context,choose_input_media,host_request,get_runtime_status,resource_sources,fetch_url_media,cancel_url_media,release_url_media,start_generation,start_text_translation,cancel_generation,retry_generation,record_apply,record_cancel,record_state_probe,record_start,verify_prepared,verify_direct,verify_last_direct,release_media,save_result_srt,ensure_media_tool,release_media_tool,cancel_media_tool])
+        .invoke_handler(tauri::generate_handler![stem_task::list_stem_models,stem_task::start_stem_separation,stem_task::cancel_stem_separation,stem_task::discard_stem_result,stem_task::save_stem_result,scan_installed_hosts,install_host_integration,folder_preferences,choose_folder_preference,open_folder_preference,reset_folder_preference,return_file_host_result,list_desktop_targets,send_desktop_result,get_source_context,choose_input_media,host_request,get_runtime_status,resource_sources,fetch_url_media,cancel_url_media,release_url_media,start_generation,start_text_translation,cancel_generation,retry_generation,record_apply,record_cancel,record_state_probe,record_start,verify_prepared,verify_direct,verify_last_direct,release_media,save_result_srt,ensure_media_tool,release_media_tool,cancel_media_tool])
         .run(tauri::generate_context!()).expect("OpenCC prototype failed");
 }

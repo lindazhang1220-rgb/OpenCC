@@ -1,6 +1,6 @@
 //! P03 URL acquisition. The normal media-preparation route owns host adoption.
 mod connectivity;
-mod process;
+pub(crate) mod process;
 mod tools;
 
 use serde_json::{json, Value};

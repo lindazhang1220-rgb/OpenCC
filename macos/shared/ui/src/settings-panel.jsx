@@ -10,7 +10,7 @@ const unavailableSelection = 'unavailable-model';
 const pickerValue = (modelId, output) =>
   modelId && output && !output.models.some(model => model.id === modelId) ? unavailableSelection : modelId;
 
-export function SettingsPanel({ t = value=>value, runtime, settings, setSettings, plan, busy, mode, setMode, hostSnapshot, scope, setScope, source }) {
+export function SettingsPanel({ t = value=>value, runtime, settings, setSettings, plan, busy, mode, setMode, hostSnapshot, scope, setScope, source, stemSettings, stemModeLabel = "Stem Separation" }) {
   const update = (key, value) => setSettings((s) => patchSettings(s, key, value));
   const matchingSourceAndTarget = sameTranslationLanguage(settings);
   const choice = (key, value) => update(key, value ? policy({ kind: 'choice', action: 'manual', modelId: value }) : { modelId: null, origin: 'automatic' });
@@ -49,10 +49,13 @@ export function SettingsPanel({ t = value=>value, runtime, settings, setSettings
   const scopes = translationScopes(hostSnapshot);
   const selectedAvailability = selectedTranslationAvailability(hostSnapshot, source);
   const diarValue = pickerValue(settings.auxiliaryChoices.diar.origin === 'automatic' ? '' : settings.auxiliaryChoices.diar.modelId ?? '', plan.diar);
-  return <section className="settings"><h2>{t("\u6A21\u578B\u4E0E\u5904\u7406\u8BBE\u7F6E")}</h2><div className="fields">
-    <label>{t("\u5904\u7406\u65B9\u5F0F")}<select value={mode === 'existing' ? 'existing' : settings.translate ? 'both' : 'asr'} onChange={(e) => {if (e.target.value === 'existing') setMode('existing');else {setMode('generate');update('translate', e.target.value === 'both');}}} disabled={busy}>
+  const taskSelect = <label>{t("\u5904\u7406\u65B9\u5F0F")}<select value={mode === 'stems' ? 'stems' : mode === 'existing' ? 'existing' : settings.translate ? 'both' : 'asr'} onChange={(e) => {if (e.target.value === 'stems') setMode('stems');else if (e.target.value === 'existing') setMode('existing');else {setMode('generate');update('translate', e.target.value === 'both');}}} disabled={busy}>
       <option value="asr">{t("\u4EC5\u8BC6\u522B")}</option><option value="both">{t("\u8BC6\u522B\u540E\u7FFB\u8BD1")}</option>{source !== 'Buzz' && <option value="existing" disabled={!hostSnapshot?.capabilities?.translate}>{t("\u7FFB\u8BD1\u5DF2\u6709\u5B57\u5E55")}{!hostSnapshot?.capabilities?.translate ? t("\uFF08\u5F53\u524D\u6587\u6863\u4E0D\u53EF\u7528\uFF09") : source === 'AutoSubs' ? t("\uFF08\u521B\u5EFA\u65B0\u6587\u6863\uFF0C\u539F\u6587\u6863\u4FDD\u7559\uFF09") : ''}</option>}
-    </select></label>
+      <option value="stems">{stemModeLabel}</option>
+    </select></label>;
+  if (mode === 'stems') return <section className="settings"><div className="fields">{taskSelect}</div>{stemSettings}</section>;
+  return <section className="settings"><h2>{t("\u6A21\u578B\u4E0E\u5904\u7406\u8BBE\u7F6E")}</h2><div className="fields">
+    {taskSelect}
     {mode === 'existing' && <div><label>{t("\u7FFB\u8BD1\u8303\u56F4")}<select value={scope} onChange={(e) => setScope(e.target.value)} disabled={busy} aria-describedby={selectedAvailability === 'selection-required' ? 'selected-translation-guidance' : undefined}><option value="all" disabled={!scopes.includes('all')}>{t("\u5168\u90E8\u5B57\u5E55")}</option><option value="selected" disabled={selectedAvailability !== 'available'}>{t("\u9009\u4E2D\u5B57\u5E55")}{selectedAvailability !== 'unsupported' ? '' : t("\uFF08\u5F53\u524D\u5BBF\u4E3B\u4E0D\u652F\u6301\uFF09")}</option></select></label>
       {selectedAvailability === 'selection-required' && <p id="selected-translation-guidance" className="note" role="status">{t('请先在编辑器中选择要翻译的正文字幕行。')}</p>}
     </div>}

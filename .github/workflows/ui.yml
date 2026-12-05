@@ -59,6 +59,8 @@ jobs:
         run: |
           rustup toolchain install "${{ matrix.rust }}" --profile minimal
           rustup override set "${{ matrix.rust }}"
+      - name: Verify local and URL input reach stem separation
+        run: node build/check-stem-entry.cjs ${{ matrix.platform }}
       - name: Test stem selection and audio grouping
         run: cargo test --locked --manifest-path integrations/stem-separation/worker/Cargo.toml
       - name: Build the isolated stem separation worker

@@ -1,0 +1,131 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const Module = require('node:module');
+const React = require('react');
+const { create, act } = require('react-test-renderer');
+const esbuild = require('esbuild');
+
+const platform = process.argv[2];
+assert(['windows', 'macos'].includes(platform), 'Pass windows or macos.');
+const directory = path.resolve(__dirname, '..', platform, 'shared/ui');
+const runtime = JSON.parse(fs.readFileSync(path.join(directory, 'test-runtime-status.fixture.json')));
+const url = 'https://example.org/short-video';
+const mediaPath = platform === 'windows' ? 'D:/OpenCC Media/Short.mp4' : '/tmp/OpenCC Media/Short.mp4';
+
+async function loadApp() {
+  const bundle = await esbuild.build({
+    entryPoints: [path.join(directory, 'src/main.jsx')],
+    bundle: true, platform: 'node', format: 'cjs', write: false,
+    external: ['react', 'react-dom/client'], loader: { '.css': 'empty' },
+    plugins: [{
+      name: 'listen-fixture',
+      setup(build) {
+        build.onResolve({ filter: /^@tauri-apps\/api\/event$/ }, () => ({ path: 'event', namespace: 'fixture' }));
+        build.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({
+          contents: 'export const listen = async () => () => {};',
+        }));
+      },
+    }],
+  });
+  const filename = path.join(directory, 'check-stem-entry-fixture.cjs');
+  const fixture = new Module(filename, module);
+  fixture.filename = filename;
+  fixture.paths = Module._nodeModulePaths(directory);
+  fixture._compile(bundle.outputFiles[0].text, filename);
+  return fixture.exports.App;
+}
+
+const tick = () => new Promise(resolve => setTimeout(resolve, 10));
+
+async function exercise(App, input) {
+  const file = { mode: 'file', filePath: mediaPath, sha256: 'a'.repeat(64) };
+  let media = input === 'file' ? file : { mode: 'none' };
+  const context = { source: 'Standalone', sessionId: 'source-session', media };
+  let nativeRequest;
+  const calls = [];
+  global.localStorage = { getItem: key => key === 'opencc.ui-language.v1' ? 'en' : null, setItem() {} };
+  global.window = {
+    addEventListener() {}, removeEventListener() {},
+    __TAURI_INTERNALS__: {
+      convertFileSrc: (name, scheme) => scheme + '://localhost/' + name,
+      invoke: async (command, args) => {
+        calls.push(command);
+        switch (command) {
+          case 'get_source_context': return { ...context, media };
+          case 'get_runtime_status': return { status: runtime };
+          case 'list_desktop_targets': return [];
+          case 'host_request': {
+            if (args.action !== 'snapshot') return { status: 'unsupported' };
+            return { status: 'ok', payload: {
+              sourceSessionId: context.sessionId, documentId: 'doc', documentRevision: 'r',
+              visible: { media, subtitles: [], speakers: [] }, capabilities: {},
+            }};
+          }
+          case 'list_stem_models': return [{ id: 'B400', label: 'B400', backend: 'cpu' }];
+          case 'fetch_url_media':
+            assert.equal(args.url, url);
+            media = file;
+            return {
+              schema: 'OpenCC.UrlMedia/1', sourceSessionId: context.sessionId,
+              operationId: args.operationId, leaseId: 'lease',
+              filePath: mediaPath, sha256: file.sha256, bytes: 123,
+            };
+          case 'start_stem_separation':
+            nativeRequest = args;
+            return {
+              id: args.requestId, audio: { sampleRate: 44100, frames: 88200 },
+              tracks: [{ id: 'lead_vocals' }, { id: 'other' }],
+            };
+          case 'save_stem_result':
+            assert.equal(args.requestId, nativeRequest.requestId);
+            return 'Saved Stems';
+          case 'discard_stem_result':
+            assert.equal(args.requestId, nativeRequest.requestId);
+            return;
+          case 'start_generation': assert.fail('Stem mode invoked the subtitle worker'); break;
+          default: return {};
+        }
+      },
+    },
+  };
+  let tree;
+  await act(async () => { tree = create(React.createElement(App)); await tick(); });
+  const mode = tree.root.findAllByType('select').find(node =>
+    node.findAllByType('option').some(option => option.props.value === 'stems'));
+  assert(mode);
+  await act(async () => { mode.props.onChange({ target: { value: 'stems' } }); await tick(); });
+  if (input === 'url') {
+    const source = tree.root.findAllByType('select').find(node =>
+      node.findAllByType('option').some(option => option.props.value === 'url'));
+    await act(async () => { source.props.onChange({ target: { value: 'url' } }); await tick(); });
+    const address = tree.root.findAllByType('input').find(node => node.props.type === 'url');
+    assert(address);
+    await act(async () => { address.props.onChange({ target: { value: url } }); await tick(); });
+  }
+  const fieldset = tree.root.findByType('fieldset');
+  const inputs = fieldset.findAllByType('input');
+  assert.equal(inputs.length, 6);
+  for (const node of inputs.slice(1)) {
+    await act(async () => { node.props.onChange({ target: { checked: false } }); });
+  }
+  const button = text => tree.root.findAllByType('button').find(node => node.children.includes(text));
+  assert(button('Separate') && !button('Separate').props.disabled);
+  await act(async () => { await button('Separate').props.onClick(); await tick(); });
+  assert(nativeRequest);
+  assert.equal(nativeRequest.mediaPath, mediaPath);
+  assert.deepEqual(nativeRequest.selection, {
+    model: 'B400', selected: ['lead_vocals'], audioTrack: 0, clipStartMs: 0, clipEndMs: null,
+  });
+  assert.equal(calls.includes('fetch_url_media'), input === 'url');
+  assert.deepEqual(tree.root.findAllByType('audio').map(x => x.props.src.split('/').at(-1)), ['lead_vocals', 'other']);
+  await act(async () => { await button('Save WAV stems').props.onClick(); });
+  await act(async () => { await button('Close stem results').props.onClick(); tree.unmount(); });
+  console.log('PASS ' + platform + ' ' + input + ': reaches native separation with the selected audio, previews both outputs and saves the same result.');
+}
+
+(async () => {
+  const App = await loadApp();
+  await exercise(App, 'file');
+  await exercise(App, 'url');
+})().catch(error => { console.error(error); process.exitCode = 1; });

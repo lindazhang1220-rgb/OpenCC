@@ -21,7 +21,7 @@ enum Frame {
     Fault,
 }
 
-pub(super) enum Activity<'a> {
+pub(crate) enum Activity<'a> {
     Line { bytes: &'a [u8], stderr: bool },
     Poll,
 }
@@ -61,12 +61,20 @@ fn stream(
     });
 }
 
-pub(super) struct Options {
+pub(crate) struct Options {
     deadline: Duration,
     line_limit: u64,
     control_stdin: bool,
 }
 impl Options {
+    pub(crate) fn separation() -> Self {
+        Self {
+            deadline: Duration::from_secs(24 * 60 * 60),
+            line_limit: LINE_LIMIT,
+            control_stdin: false,
+        }
+    }
+
     pub(super) fn connectivity() -> Self {
         Self {
             deadline: Duration::from_secs(7),
@@ -97,7 +105,7 @@ impl Options {
         }
     }
 }
-pub(super) fn run(
+pub(crate) fn run(
     executable: &Path,
     args: &[String],
     directory: &Path,
