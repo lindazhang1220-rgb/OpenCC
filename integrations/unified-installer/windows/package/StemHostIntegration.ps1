@@ -30,7 +30,8 @@ function Get-OpenCCStemHosts([string]$Root) {
     $backend=Join-Path $directory 'backend'
     if(!(Test-Path -LiteralPath $launcher -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf) -or
        !(Test-Path -LiteralPath $pythonBase -PathType Leaf)){continue}
-    if((Hash $launcher) -cne '4964d741d2837dd252cda2f51295bf0f66c9b0bb7fe5486e0d4da4b86cd1831d' -or
+    if((Hash $launcher) -cnotin @('4964d741d2837dd252cda2f51295bf0f66c9b0bb7fe5486e0d4da4b86cd1831d',
+                                 'b147519db313c9a565a185563ccf6b08b952a6aa0ceef0373c5f3fc2ccb5bd9c') -or
        (Hash $python) -cne '2204195cec25879507d958a8b6949add67091244b8b4da9cf3672f993548fa49' -or
        (Hash $pythonBase) -cne '372c2eae555b344520bf147be0096e009069aeca4e7f78d6aecea6d53158056a'){continue}
     $line=& $python -I -B $scriptPath status $backend 2>$null

@@ -5,7 +5,7 @@ if((Hash $stockModule) -cne '140b6b72f7bc7224532c1e743901e7d578d6349babaa430eb94
 . $stockModule
 
 $script:OpenCCStockBuzzPluginSha='e333f77d0b0499c1d03e0683b83e109e47590a5609886c0c7ac325ce2fdb7068'
-$script:OpenCCStockBuzzUiSha='edeeaf3a6f25e335bb17fa1e3265a3fb415f72780dbd63c80043f5036baad05d'
+$script:OpenCCStockBuzzUiSha='28fe542e079e888ebf5f632f51fe5785ac2ba7be7da17b6135f758b514e34dee'
 
 function Assert-OpenCCStockBuzzIdle([string]$Root){
   foreach($process in @(Get-Process -Name 'Buzz','OpenCC' -ErrorAction SilentlyContinue)){
