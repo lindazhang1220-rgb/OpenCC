@@ -48,6 +48,8 @@ async function exercise(App, input, enhancement = null) {
   const stemDeck = { ...audacity, host: 'StemDeck', title: 'Song' };
   let deliveryChecks = 0;
   const calls = [];
+  const speed = platform === 'windows' ? 3.04 : 4.24;
+  const backend = platform === 'windows' ? 'CPU' : 'Metal';
   global.localStorage = { getItem: key => key === 'opencc.ui-language.v1' ? 'en' : null, setItem() {} };
   global.window = {
     addEventListener() {}, removeEventListener() {},
@@ -71,7 +73,7 @@ async function exercise(App, input, enhancement = null) {
               visible: { media, subtitles: [], speakers: [] }, capabilities: {},
             }};
           }
-          case 'list_stem_models': return [{ id: 'B400', label: 'B400', backend: 'cpu', canEnhance: true }];
+          case 'list_stem_models': return [{ id: 'B400', label: 'B400', backend, accuracy: 4.38, speed, canEnhance: true }];
           case 'fetch_url_media':
             assert.equal(args.url, url);
             media = file;
@@ -108,6 +110,10 @@ async function exercise(App, input, enhancement = null) {
     node.findAllByType('option').some(option => option.props.value === 'stems'));
   assert(mode);
   await act(async () => { mode.props.onChange({ target: { value: 'stems' } }); await tick(); });
+  const model = tree.root.findAllByType('option').find(option => option.props.value === 'B400');
+  assert(model);
+  const label = model.children.join('').replace(/\s+/g, ' ').trim();
+  assert.equal(label, "B400 · " + backend + " · Quality 4.38 · Speed " + speed.toFixed(2));
   if (input === 'url') {
     const source = tree.root.findAllByType('select').find(node =>
       node.findAllByType('option').some(option => option.props.value === 'url'));

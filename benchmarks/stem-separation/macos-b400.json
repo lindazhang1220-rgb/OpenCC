@@ -1,0 +1,177 @@
+{
+  "schema": "OpenCC.StemBenchmarks/1",
+  "os": "macOS-26.6.2-arm64-arm-64bit",
+  "architecture": "arm64",
+  "hardware": "Apple M5, .21",
+  "workerSha256": "ac351724cf30a0db0e1ba13f0b4d3f7118a52d2739227ce0c79527d1507f13c2",
+  "source": {
+    "license": "CC BY-SA 4.0",
+    "creator": "OnAir Music",
+    "tracks": [
+      {
+        "track": "Under My Skin",
+        "archive": "OnAir-Music-Dataset-v0.zip",
+        "sha256": "e0750b14367e9c1e5571a000ae24663cf8c3354c419d7541407c2cc0076f906b",
+        "url": "https://github.com/sevagh/OnAir-Music-Dataset/tree/v0"
+      },
+      {
+        "track": "Set Me Free",
+        "archive": "OnAir-Music-Dataset-v4-misc.zip",
+        "sha256": "bf2d6b8e460e523134fd9228c9bf3314d0be055bd9f93f4c40cfe92238b64765",
+        "url": "https://github.com/sevagh/OnAir-Music-Dataset/tree/v4"
+      }
+    ]
+  },
+  "routes": [
+    {
+      "model": "B400",
+      "backend": "Metal",
+      "bundleSha256": "1db8076408119014b9a63a4567bff7111bf8a0c1c9c0fb6164a77c2d80cd1cda",
+      "modelVersion": "step38200",
+      "rtf": 0.05115650000000001,
+      "speed": 4.24,
+      "qualityImprovementDb": 14.499286661311437,
+      "accuracy": 4.38,
+      "groups": {
+        "vocals": 12.440210588046687,
+        "drums": 18.320844337350533,
+        "bass": 15.966835485899551,
+        "other": 11.269256233948976
+      },
+      "runs": [
+        {
+          "case": "under-my-skin-045",
+          "inputSha256": "497469665145a9e0297fb1ef3a62e4061e15ab8cb764a0c0fd75ae7aae3ee758",
+          "inputFrames": 882000,
+          "modelVersion": "step38200",
+          "nativeSeconds": [
+            1.07853,
+            1.05557
+          ],
+          "medianRtf": 0.053352500000000004,
+          "groups": {
+            "vocals": {
+              "mixtureSiSdrDb": -6.16476407933016,
+              "outputSiSdrDb": 5.069462327386372,
+              "improvementDb": 11.234226406716532
+            },
+            "drums": {
+              "mixtureSiSdrDb": -3.7312358237440457,
+              "outputSiSdrDb": 14.392491890893574,
+              "improvementDb": 18.12372771463762
+            },
+            "bass": {
+              "mixtureSiSdrDb": -0.631815579619681,
+              "outputSiSdrDb": 13.9652896432981,
+              "improvementDb": 14.597105222917781
+            },
+            "other": {
+              "mixtureSiSdrDb": -12.544875907203519,
+              "outputSiSdrDb": -3.352239968708697,
+              "improvementDb": 9.192635938494822
+            }
+          }
+        },
+        {
+          "case": "under-my-skin-099",
+          "inputSha256": "5feebe5a36d9db5bc4c70971d7252667020f0d0a907cb85a69e1a4beb2ee405a",
+          "inputFrames": 882000,
+          "modelVersion": "step38200",
+          "nativeSeconds": [
+            1.01952,
+            1.03141
+          ],
+          "medianRtf": 0.051273250000000006,
+          "groups": {
+            "vocals": {
+              "mixtureSiSdrDb": -5.153781351199225,
+              "outputSiSdrDb": 6.986848671448519,
+              "improvementDb": 12.140630022647745
+            },
+            "drums": {
+              "mixtureSiSdrDb": -5.829826191196058,
+              "outputSiSdrDb": 12.688134768867386,
+              "improvementDb": 18.517960960063444
+            },
+            "bass": {
+              "mixtureSiSdrDb": -0.3462752937371408,
+              "outputSiSdrDb": 14.428951958421923,
+              "improvementDb": 14.775227252159064
+            },
+            "other": {
+              "mixtureSiSdrDb": -10.425661452759773,
+              "outputSiSdrDb": 0.25377091336530067,
+              "improvementDb": 10.679432366125074
+            }
+          }
+        },
+        {
+          "case": "set-me-free-035",
+          "inputSha256": "1770facbc9c69d79ae605fce4b358ddea79436f6e26dd937a6afff2d1fc4694c",
+          "inputFrames": 882000,
+          "modelVersion": "step38200",
+          "nativeSeconds": [
+            1.02197,
+            1.01635
+          ],
+          "medianRtf": 0.050958,
+          "groups": {
+            "vocals": {
+              "mixtureSiSdrDb": -3.7623879593402973,
+              "outputSiSdrDb": 8.977403194105333,
+              "improvementDb": 12.73979115344563
+            },
+            "drums": {
+              "mixtureSiSdrDb": -4.070754576948817,
+              "outputSiSdrDb": 15.318645376261717,
+              "improvementDb": 19.389399953210535
+            },
+            "bass": {
+              "mixtureSiSdrDb": -2.1212917831802582,
+              "outputSiSdrDb": 15.037151936459782,
+              "improvementDb": 17.15844371964004
+            },
+            "other": {
+              "mixtureSiSdrDb": -14.004939180385405,
+              "outputSiSdrDb": -2.1458590786125242,
+              "improvementDb": 11.85908010177288
+            }
+          }
+        },
+        {
+          "case": "set-me-free-075",
+          "inputSha256": "0a9acae4cb4e1ef6b60fe2d06bc22a3e6248dc6f120af2773c220e883f385056",
+          "inputFrames": 882000,
+          "modelVersion": "step38200",
+          "nativeSeconds": [
+            1.01047,
+            1.03112
+          ],
+          "medianRtf": 0.05103975000000001,
+          "groups": {
+            "vocals": {
+              "mixtureSiSdrDb": -0.21124153208698176,
+              "outputSiSdrDb": 13.122167419587107,
+              "improvementDb": 13.33340895167409
+            },
+            "drums": {
+              "mixtureSiSdrDb": -12.103089686886648,
+              "outputSiSdrDb": 4.961871868538391,
+              "improvementDb": 17.06496155542504
+            },
+            "bass": {
+              "mixtureSiSdrDb": -2.2833527853775855,
+              "outputSiSdrDb": 22.05764838099952,
+              "improvementDb": 24.341001166377104
+            },
+            "other": {
+              "mixtureSiSdrDb": -10.287628883159057,
+              "outputSiSdrDb": 4.142887219157496,
+              "improvementDb": 14.430516102316552
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

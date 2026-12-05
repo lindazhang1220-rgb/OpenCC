@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -21,7 +22,25 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def assemble(inventory, worker, output, verify_only=False):
+def apply_ratings(runtime, report_path):
+    report = read_json(report_path)
+    if report["schema"] != "OpenCC.StemBenchmarks/1" or report["workerSha256"] != runtime["executableSha256"]:
+        raise ValueError("stem ratings were measured with a different worker")
+    results = {(row["model"], row["backend"], row["bundleSha256"]): row for row in report["routes"]}
+    expected = {(route["id"], route["backend"], route["bundleSha256"]) for route in runtime["models"]}
+    if set(results) != expected or len(results) != len(report["routes"]):
+        raise ValueError("the stem ratings must cover every packaged model and backend once")
+    for route in runtime["models"]:
+        rated = results[(route["id"], route["backend"], route["bundleSha256"])]
+        for name in ("accuracy", "speed"):
+            value = rated[name]
+            if type(value) not in (int, float) or not math.isfinite(value) or not 1 <= value <= 5:
+                raise ValueError(f"invalid stem {name} score")
+            route[name] = value
+    runtime["ratingsEvidenceSha256"] = digest(report_path)
+
+
+def assemble(inventory, worker, output, verify_only=False, ratings=None):
     runtime = read_json(inventory)
     if runtime["schema"] != "OpenCC.StemRuntime/1":
         raise ValueError("incompatible stem runtime manifest")
@@ -91,6 +110,8 @@ def assemble(inventory, worker, output, verify_only=False):
 
     runtime["dataRoot"] = "data"
     runtime["executableSha256"] = digest(worker)
+    if ratings:
+        apply_ratings(runtime, ratings)
     if not verify_only:
         if output.exists():
             raise FileExistsError(output)
@@ -103,6 +124,8 @@ def assemble(inventory, worker, output, verify_only=False):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)
             shutil.copy2(worker, temp / worker_name)
+            if ratings:
+                shutil.copy2(ratings, temp / "benchmark.json")
             (temp / "runtime.json").write_text(json.dumps(runtime, indent=2) + "\n", encoding="utf-8")
             os.rename(temp, output)
     total = sum(source.stat().st_size for source, _ in destinations.values())
@@ -116,5 +139,6 @@ if __name__ == "__main__":
     parser.add_argument("worker", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--ratings", type=Path, help="Verified report for these exact runtime profiles")
     options = parser.parse_args()
-    print(json.dumps(assemble(options.inventory, options.worker, options.output, options.verify_only)))
+    print(json.dumps(assemble(options.inventory, options.worker, options.output, options.verify_only, options.ratings)))
