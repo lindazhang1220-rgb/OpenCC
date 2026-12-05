@@ -60,12 +60,13 @@ function Get-OpenCCStemHosts([string]$Root) {
     if((Hash $launcher) -cne $release.launcherSha256 -or
        (Hash $python) -cne $release.pythonSha256 -or
        (Hash $pythonBase) -cne $release.pythonBaseSha256){continue}
-    $line=& $python -I -B $scriptPath status $backend 2>$null
+    # The bundled venv is relocated by StemDeck at launch. The receiver uses the pinned base Python.
+    $line=& $pythonBase -I -B $scriptPath status $backend 2>$null
     if($LASTEXITCODE -ne 0){continue}
     try{$report=$line|ConvertFrom-Json -ErrorAction Stop}catch{continue}
     if($report.host -cne 'StemDeck' -or $report.status -cnotin @('ready','connected')){continue}
     @{id='StemDeck';name='StemDeck';version=$release.version;status=$report.status;
-      running=[bool](Get-Process -Name 'StemDeck' -ErrorAction SilentlyContinue);python=$python;backend=$backend}
+      running=[bool](Get-Process -Name 'StemDeck' -ErrorAction SilentlyContinue);python=$pythonBase;backend=$backend}
     break
   }
 }

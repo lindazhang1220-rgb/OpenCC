@@ -80,8 +80,13 @@ static NSArray<NSDictionary *> *OCStemReceivers(NSDictionary *layout) {
     NSData *identity=[NSData dataWithContentsOfFile:[support stringByAppendingPathComponent:@"stemdeck/macos-release.json"]];
     NSDictionary *release=identity?[NSJSONSerialization JSONObjectWithData:identity options:0 error:NULL]:nil;
     NSString *version=[release isKindOfClass:NSDictionary.class] ? release[@"version"] : nil;
+    NSData *installedIdentity=[NSData dataWithContentsOfFile:[runtime stringByAppendingPathComponent:@"runtime-manifest.json"]];
+    NSDictionary *installed=installedIdentity?[NSJSONSerialization JSONObjectWithData:installedIdentity options:0 error:NULL]:nil;
     NSString *host=nil;
-    if([version isEqual:@"0.21.0"] && [release[@"launcherSha256"] isKindOfClass:NSString.class]){
+    if([version isEqual:@"0.21.0"] && [release[@"launcherSha256"] isKindOfClass:NSString.class] &&
+       [release[@"runtimeArchiveSha256"] isKindOfClass:NSString.class] &&
+       [installed isKindOfClass:NSDictionary.class] && [installed[@"arch"] isEqual:@"arm64"] &&
+       [installed[@"version"] isEqual:version] && [installed[@"runtimeSha256"] isEqual:release[@"runtimeArchiveSha256"]]){
         for(NSString *path in @[[NSHomeDirectory() stringByAppendingPathComponent:@"Applications/StemDeck.app"],@"/Applications/StemDeck.app"]){
             NSBundle *bundle=[NSBundle bundleWithPath:path];
             if([bundle.bundleIdentifier isEqual:@"app.stemdeck.desktop"] &&
