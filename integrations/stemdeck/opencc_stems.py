@@ -9,17 +9,18 @@ from pathlib import Path
 import re
 import secrets
 import shutil
+import subprocess
 import tempfile
 import time
 
-import numpy as np
 import soundfile as sf
+from fastapi import HTTPException
 
 from app.api.takes import _commit, _refresh_peaks, _song_frames
 from app.core.config import JOB_ID_RE, JOBS_DIR, TAKE_MAX_PER_JOB, TRACK_MAX_PER_JOB
 from app.core.registry import get as find_job
 from app.core.takes import make_track, take_entry, write_json_atomic
-from app.pipeline.take_render import TAKE_RATE
+from app.pipeline.take_render import TAKE_RATE, render_take_audio
 
 
 log = logging.getLogger(__name__)
@@ -97,31 +98,16 @@ def wav_paths(folder, result):
     return found
 
 
-def align(raw, playable, rate, frames, offset):
-    with sf.SoundFile(raw) as source:
-        if source.samplerate != rate or source.channels != 2 or source.frames != frames:
-            raise ValueError("WAV does not match the separation result")
-        if not offset:
-            os.link(raw, playable)
-            return
-        with sf.SoundFile(playable, "w", rate, 2, format="WAV", subtype="FLOAT") as destination:
-            silence = np.zeros((min(offset, 65536), 2), dtype=np.float32)
-            while offset:
-                blocksize = min(offset, len(silence))
-                destination.write(silence[:blocksize])
-                offset -= blocksize
-            for block in source.blocks(blocksize=65536, dtype="float32", always_2d=True):
-                destination.write(block)
-
-
 def stage(job_id, operation, paths, result):
     audio = result["audio"]
     rate, frames = int(audio["sampleRate"]), int(audio["frames"])
     start = int(result["source"]["startMs"])
     if rate not in (44100, 48000) or frames <= 0 or start < 0:
         raise ValueError("invalid audio shape")
-    song_length = _song_frames(job_id) / TAKE_RATE
-    if start / 1000 + frames / rate > song_length + 0.25:
+    song_frames = _song_frames(job_id)
+    song_length = song_frames / TAKE_RATE
+    placement = start / 1000
+    if placement >= song_length or placement + frames / rate > song_length + 0.25:
         raise ValueError("separation is longer than the destination song")
     job_dir = (JOBS_DIR / job_id).resolve()
     if not job_dir.is_relative_to(JOBS_DIR.resolve()) or not job_dir.is_dir():
@@ -135,12 +121,16 @@ def stage(job_id, operation, paths, result):
             lane.mkdir()
             raw = lane / "audio.raw.wav"
             shutil.copyfile(path, raw)
-            align(raw, lane / "audio.wav", rate, frames, round(start * rate / 1000))
+            source = sf.info(raw)
+            if (source.samplerate, source.channels, source.frames) != (rate, 2, frames):
+                raise ValueError("WAV does not match the separation result")
+            # Keep the source WAV for rerendering and use StemDeck's native lane format for playback.
+            render_take_audio(raw, lane / "audio.wav", placement, song_frames, rate, 2)
             label = f"OpenCC · {STEMS[stem]}"
             sidecar = {
                 "id": take_id, "track_id": track_id, "label": label, "openccOperation": operation,
                 "created_at": time.time(), "capture": {"rate": rate, "channels": 2},
-                "timeline": {"first_sample_song_sec": start / 1000, "tempo": 1},
+                "timeline": {"first_sample_song_sec": placement, "tempo": 1},
             }
             write_json_atomic(lane / "take.json", sidecar)
             prepared.append((track_id, lane, sidecar))
@@ -217,7 +207,7 @@ async def receive(folder):
                         except (OSError, RuntimeError, ValueError):
                             log.warning("Could not generate stem peaks", exc_info=True)
                     LAST_IMPORT[job.id] = operation
-    except (KeyError, TypeError, ValueError, OSError, RuntimeError):
+    except (KeyError, TypeError, ValueError, OSError, RuntimeError, HTTPException, subprocess.SubprocessError):
         log.warning("Could not import OpenCC stems", exc_info=True)
         status = "rejected"
     finally:

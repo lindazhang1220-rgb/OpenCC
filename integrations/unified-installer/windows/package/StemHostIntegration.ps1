@@ -41,6 +41,13 @@ function Get-OpenCCStemHosts([string]$Root) {
   $registered=Get-ItemProperty -Path $uninstall -ErrorAction SilentlyContinue |
     Where-Object DisplayName -eq 'StemDeck' | ForEach-Object InstallLocation
   $default=@(Join-Path $env:LOCALAPPDATA 'Programs/StemDeck')+@(Join-Path $env:ProgramW6432 'StemDeck')
+  $downloads=(Get-ItemProperty -LiteralPath 'HKCU:/Software/Microsoft/Windows/CurrentVersion/Explorer/User Shell Folders' -ErrorAction SilentlyContinue).'{374DE290-123F-4565-9164-39C4925E467B}'
+  if(!$downloads){$downloads=Join-Path $env:USERPROFILE 'Downloads'}
+  $userRoots=@([Environment]::ExpandEnvironmentVariables($downloads),[Environment]::GetFolderPath('DesktopDirectory'))
+  foreach($parent in $userRoots | Where-Object {$_} | Select-Object -Unique){
+    $default+=Join-Path $parent 'StemDeck-Windows-x64'
+    $default+=Join-Path $parent 'StemDeck'
+  }
   $driveRoots=Get-PSDrive -PSProvider FileSystem | Where-Object DisplayRoot -eq $null |
     ForEach-Object {Join-Path $_.Root 'StemDeck'}
   foreach($directory in @($registered)+$default+@($driveRoots) | Where-Object {$_} | Select-Object -Unique) {
