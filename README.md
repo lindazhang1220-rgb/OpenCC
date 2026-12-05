@@ -57,6 +57,7 @@ RTF measures how much native inference time a model needs per second of input. T
 
 ## Features
 
+- **Stem separation.** Choose B400, B62, or the BS-Karaoke + BS-SW ensemble for a local file or supported media URL. Export selected parts as separate WAVs, combine the rest into Other, and optionally enhance to 48 kHz. Send tracks to a song in StemDeck or a project in Audacity. [Windows guide](docs/user-manual/windows.html#stem-separation) · [macOS guide](docs/user-manual/macos.html#stem-separation)
 - **Offline transcription.** Select a local file, choose the language spoken in it, and transcribe the full recording or a time range. After the required resources are on disk, this workflow runs offline.
 - **URL input.** Paste a supported media URL to download the media and generate timed subtitles. OpenCC shows the downloaded file path so a player can open the same file.
 - **Translation.** Choose a target language and an available translation model. Review the translation and its cue timings before sending or saving it.
