@@ -28,7 +28,7 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination):
         with seal.mounted(baseline, work / "baseline") as mounted:
             parent = mounted.with_name(installer.name)
             seal.verify(parent)
-            seal.run("/usr/bin/ditto", parent, installer, timeout=120)
+            seal.run("/usr/bin/ditto", "--noqtn", parent, installer, timeout=120)
         resources = installer / "Contents/Resources"
         desktop = installer / "Contents/Helpers/OpenCC.app"
         desktop_resources = desktop / "Contents/Resources"
@@ -57,9 +57,19 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination):
         seal.sign(installer)
         if seal.inventory(staged_stems) != expected_stems:
             raise ValueError("signed setup changed one or more stem resources")
+        # The local build should not inherit the downloaded baseline's launch metadata.
+        attrs = seal.run("/usr/bin/xattr", installer).splitlines()
+        if b"com.apple.quarantine" in attrs:
+            seal.run("/usr/bin/xattr", "-d", "com.apple.quarantine", installer)
+        launch = installer / "Contents/MacOS/OpenCCPluginInstaller"
+        check = json.loads(seal.run(launch, "--self-check", timeout=30))
+        if not check.get("layoutResolved") or check.get("modelRuns") != 0:
+            raise ValueError("staged setup failed its built-in layout check")
+        seal.run(desktop / "Contents/MacOS/OpenCC", "--verify-worker-identity", worker, timeout=30)
         installer.rename(destination)
     return {"baselineSha256": expected_sha, "stemFiles": len(expected_stems),
-            "bundleSignatureVerified": True, "sourceWorkerBindingVerified": True}
+            "bundleSignatureVerified": True, "sourceWorkerBindingVerified": True,
+            "setupSelfCheck": check}
 
 
 if __name__ == "__main__":
