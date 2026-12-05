@@ -73,21 +73,34 @@ static NSArray<NSDictionary *> *OCStemReceivers(NSDictionary *layout) {
         }
     }
 
-    NSString *runtime=[NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/StemDeck Ultra/runtime"];
-    NSString *host=@"/Applications/StemDeck Ultra.app/Contents/MacOS/stemdeck";
-    NSString *python=[runtime stringByAppendingPathComponent:@"python/bin/python3.12"];
+    NSString *runtime=[NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/StemDeck/runtime"];
+    NSString *python=[runtime stringByAppendingPathComponent:@"python/bin/python"];
     NSString *backend=[runtime stringByAppendingPathComponent:@"backend"];
     NSString *script=[support stringByAppendingPathComponent:@"stemdeck/install-receiver.py"];
-    if([NSFileManager.defaultManager fileExistsAtPath:script] &&
-       OCReceiverFileMatches(host,@"3dc7b20ee1dba4ad955d3f8381003c3c1074d6cca3602de6de10c4276485242d") &&
-       OCReceiverFileMatches(python,@"01564940172b2811e1f39a4dc90e84c7a26a19cf071bbc5de67e456d82627bec")){
+    NSData *identity=[NSData dataWithContentsOfFile:[support stringByAppendingPathComponent:@"stemdeck/macos-release.json"]];
+    NSDictionary *release=identity?[NSJSONSerialization JSONObjectWithData:identity options:0 error:NULL]:nil;
+    NSString *version=[release isKindOfClass:NSDictionary.class] ? release[@"version"] : nil;
+    NSString *host=nil;
+    if([version isEqual:@"0.21.0"] && [release[@"launcherSha256"] isKindOfClass:NSString.class]){
+        for(NSString *path in @[[NSHomeDirectory() stringByAppendingPathComponent:@"Applications/StemDeck.app"],@"/Applications/StemDeck.app"]){
+            NSBundle *bundle=[NSBundle bundleWithPath:path];
+            if([bundle.bundleIdentifier isEqual:@"app.stemdeck.desktop"] &&
+               [bundle.infoDictionary[@"CFBundleShortVersionString"] isEqual:version] &&
+               OCReceiverFileMatches(bundle.executablePath,release[@"launcherSha256"])){
+                host=bundle.executablePath;
+                break;
+            }
+        }
+    }
+    if(host && [NSFileManager.defaultManager fileExistsAtPath:script] &&
+       [release[@"pythonSha256"] isKindOfClass:NSString.class] && OCReceiverFileMatches(python,release[@"pythonSha256"])){
         int status;
         NSData *body=OCReceiverTask(python,@[@"-I",@"-B",script,@"status",backend],&status);
         NSDictionary *report=body&&status==0?[NSJSONSerialization JSONObjectWithData:body options:0 error:NULL]:nil;
         if([report isKindOfClass:NSDictionary.class] && [report[@"host"] isEqual:@"StemDeck"] &&
            [@[@"ready",@"connected"] containsObject:report[@"status"] ?: @""]){
-            BOOL running=[NSRunningApplication runningApplicationsWithBundleIdentifier:@"app.stemdeck.ultra"].count>0;
-            [rows addObject:@{@"id":@"StemDeck",@"name":@"StemDeck Ultra",@"version":@"",
+            BOOL running=[NSRunningApplication runningApplicationsWithBundleIdentifier:@"app.stemdeck.desktop"].count>0;
+            [rows addObject:@{@"id":@"StemDeck",@"name":@"StemDeck",@"version":version,
                 @"status":report[@"status"],@"running":@(running),@"python":python,@"backend":backend,@"script":script}];
         }
     }

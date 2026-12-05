@@ -1,18 +1,10 @@
 {
-  "windows-x64": {
-    "app/main.py": "983820b6e4cb36562b435c543d5ae963b8bcc9a21f19a910a241b653c35803a8",
-    "app/core/takes.py": "a326b6799a23d32d93c60b93e36c6fb193a926ad9cb23681e2f93d17c34c4ed3",
-    "static/js/main.js": "0a4ee80ebb7687530b5320374c1769134b8e394c7a998273b730a8156abf4ee7",
-    "app/api/takes.py": "14854f9f7425fef79a4520d27cb1e953d8165326b3693a8f2ac0b6c00edeee80",
-    "static/js/capture/takeLanes.js": "526aaa3f14763bbf997b704eb74f089ce2920a2557b7059afc7d473590bfcab7",
-    "static/js/catalog.js": "34567f8e9794b3f3f1296ed4e9ed8cdb4b004ddaa859f7e121e250faa651aeaf"
-  },
-  "macos-arm64": {
-    "app/main.py": "4ce80daed3d9e3c5a0b57751d25326cf5c330780bbda0dd31e381713d6923711",
-    "app/core/takes.py": "a326b6799a23d32d93c60b93e36c6fb193a926ad9cb23681e2f93d17c34c4ed3",
-    "static/js/main.js": "b24cdd85d8d226d2af408e8a5225dbc66595b84a477a0c6a1272616c04f81c7c",
-    "app/api/takes.py": "aea95d7501c6912183862fb3026ca83b15ba5b16a93d3c2c3e9d6ccc7cf54433",
-    "static/js/capture/takeLanes.js": "526aaa3f14763bbf997b704eb74f089ce2920a2557b7059afc7d473590bfcab7",
-    "static/js/catalog.js": "becf566d24a5eba70adaab49299d2df08ffe90f6746927ddf1748d1732a51955"
+  "github-v0.21.0": {
+    "app/main.py": "8335b55e5bbc898804c8dff6ee78cef54cb1ddb766ff34d676b4b08100604f2b",
+    "app/core/takes.py": "d8d527468ee99e595a6c57d84376e17fd44a6cb45143cc94bfae6489794602df",
+    "static/js/main.js": "a1f4fbdf5f2d3c904a549664291a45ba8d9916e7ca58426f3d475736225e0398",
+    "app/api/takes.py": "769dd6f89adcaec11f41f432349c6b05a832f9af0f6db6bea9c2a9cfe44d317e",
+    "static/js/capture/takeLanes.js": "a5e7bd02722ea0f9c768d6aa5a12923b0eac4415f8ab7a8b4aee7e439c0c82d8",
+    "static/js/catalog.js": "3d537c172a777bd03c389c18ede728deba49d6c409f0f5c919cf24e749bc40c8"
   }
 }

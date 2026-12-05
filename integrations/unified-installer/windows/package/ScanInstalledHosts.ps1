@@ -9,7 +9,7 @@ $ErrorActionPreference='Stop'
 
 $root=Normalize-OpenCCInstallRoot $InstallRoot
 $state=Get-OpenCCInstallationJournal $root
-if(!$state -or $state.status -cne 'installed'){throw 'OpenCC installation requires attention.'}
+if(!(Test-OpenCCStemHostCore $state $root)){throw 'OpenCC installation requires attention.'}
 $apps=(Get-OpenCCApplications $root).applications
 $processNames=@('Buzz')+@($script:OpenCCDiscoveredExecutables.Keys|ForEach-Object {[IO.Path]::GetFileNameWithoutExtension($_)})
 $running=@(Get-Process -Name $processNames -ErrorAction SilentlyContinue | ForEach-Object {try{$_.Path}catch{}})

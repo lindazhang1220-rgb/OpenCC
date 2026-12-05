@@ -18,8 +18,11 @@ try{
   try{$held=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$held=$true}
   if(!$held){exit 73}
   $state=Get-OpenCCInstallationJournal $root
+  if($HostKind -in @('Audacity','StemDeck')){
+    if(!(Test-OpenCCStemHostCore $state $root)){exit 1}
+    exit (Connect-OpenCCStemHost $root $HostKind)
+  }
   if(!$state -or $state.status -ne 'installed'){exit 1}
-  if($HostKind -in @('Audacity','StemDeck')){exit (Connect-OpenCCStemHost $root $HostKind)}
   $buzz=$null
   $target=$null
   if($HostKind -eq 'Buzz'){

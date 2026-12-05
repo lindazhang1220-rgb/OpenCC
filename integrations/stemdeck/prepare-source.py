@@ -1,4 +1,4 @@
-"""Install the OpenCC receiver into a compatible StemDeck Ultra source tree."""
+"""Install the OpenCC receiver into the official StemDeck desktop source tree."""
 
 import argparse
 from pathlib import Path
@@ -11,7 +11,7 @@ def insert(source, relative, before, after):
     if after in text:
         return
     if text.count(before) != 1:
-        raise SystemExit(f"Unrecognized StemDeck Ultra source at {relative}")
+        raise SystemExit(f"Unrecognized StemDeck source at {relative}")
     path.write_text(text.replace(before, after), encoding="utf-8")
 
 
@@ -24,7 +24,7 @@ def prepare(source):
         ("static/js/catalog.js", "function getCurrentTrackInfo("),
     ):
         if symbol not in (source / relative).read_text(encoding="utf-8"):
-            raise SystemExit(f"Unsupported StemDeck Ultra source at {relative}")
+            raise SystemExit(f"Unsupported StemDeck source at {relative}")
 
     here = Path(__file__).resolve().parent
     shutil.copyfile(here / "opencc_stems.py", source / "app/core/opencc_stems.py")
@@ -41,7 +41,7 @@ def prepare(source):
             sidecar["id"] = folder.name
 ''')
     insert(source, "app/main.py",
-           "    yield\n    analysis_startup.stop()\n",
+           "    yield\n    await tls_listener.stop()\n",
            '''    stem_receiver = None
     if os.environ.get("STEMDECK_DESKTOP") == "1":
         from app.core.opencc_stems import receive_opencc
@@ -53,7 +53,7 @@ def prepare(source):
         if stem_receiver is not None:
             stem_receiver.cancel()
             await asyncio.gather(stem_receiver, return_exceptions=True)
-    analysis_startup.stop()
+    await tls_listener.stop()
 ''')
     endpoint = '''
 

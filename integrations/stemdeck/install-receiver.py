@@ -1,4 +1,4 @@
-"""Connect or disconnect a supported desktop installation of StemDeck Ultra."""
+"""Connect or disconnect a supported GitHub release of StemDeck."""
 
 import argparse
 from contextlib import contextmanager
@@ -49,14 +49,14 @@ def ensure_closed():
         tool = Path(os.environ["SystemRoot"]) / "System32/tasklist.exe"
         result = subprocess.run([tool, "/fo", "csv", "/nh"], capture_output=True,
                                 check=True, creationflags=subprocess.CREATE_NO_WINDOW)
-        running = b'"stemdeck ultra.exe"' in result.stdout.lower()
+        running = b'"stemdeck.exe"' in result.stdout.lower()
     else:
         result = subprocess.run(["/usr/bin/pgrep", "-x", "stemdeck"], capture_output=True)
         if result.returncode not in (0, 1):
-            raise RuntimeError("Unable to check if StemDeck Ultra is open.")
+            raise RuntimeError("Unable to check if StemDeck is open.")
         running = result.returncode == 0
     if running:
-        raise BlockingIOError("Close StemDeck Ultra before connecting OpenCC.")
+        raise BlockingIOError("Close StemDeck before connecting OpenCC.")
 
 
 @contextmanager
@@ -74,17 +74,22 @@ def exclusive(root):
 
                 fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as error:
-            raise BlockingIOError("A StemDeck Ultra receiver change is already running.") from error
+            raise BlockingIOError("A StemDeck receiver change is already running.") from error
         yield
 
 
 def profile(root, book, saved=None):
     for name, hashes in book.items():
-        if all((saved.get(relative) if saved is not None and relative in REPLACED
-                else optional_digest(member(root, relative))) == expected
-               for relative, expected in hashes.items()):
+        if all(source_digest(member(saved if saved is not None and relative in REPLACED else root,
+                                    relative)) == expected for relative, expected in hashes.items()):
             return name
-    raise ValueError("This StemDeck Ultra build is outside the supported receiver versions.")
+    raise ValueError("This StemDeck build is outside the supported GitHub releases.")
+
+
+def source_digest(path):
+    if not path.is_file():
+        return None
+    return sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def journal(root):
@@ -105,7 +110,7 @@ def journal(root):
 
 def prepare(root, hashes):
     if any(member(root, path).exists() for path in ADDED):
-        raise ValueError("A separate StemDeck Ultra receiver is already present.")
+        raise ValueError("A separate StemDeck receiver is already present.")
     with tempfile.TemporaryDirectory(prefix=".opencc-stems-", dir=root) as tmp:
         staged = Path(tmp) / "record"
         before, after = staged / "before", staged / "after"
@@ -134,7 +139,7 @@ def prepare(root, hashes):
 def validate_current(root, rows):
     for name, item in rows.items():
         if optional_digest(member(root, name)) not in (item["before"], item["after"]):
-            raise ValueError("StemDeck Ultra changed after the receiver was connected.")
+            raise ValueError("StemDeck changed after the receiver was connected.")
 
 
 def apply(root, rows, side):
@@ -162,7 +167,7 @@ def run(root, book, action):
         rows = journal(root)
         if rows is None:
             return profile(root, book), "ready"
-        platform = profile(root, book, {name: item["before"] for name, item in rows.items()})
+        platform = profile(root, book, root / JOURNAL / "before")
         validate_current(root, rows)
         connected = all(optional_digest(member(root, name)) == item["after"] for name, item in rows.items())
         return platform, "connected" if connected else "ready"
@@ -175,7 +180,7 @@ def run(root, book, action):
             if action == "remove":
                 return platform, "ready"
             rows = prepare(root, book[platform])
-        platform = profile(root, book, {name: item["before"] for name, item in rows.items()})
+        platform = profile(root, book, root / JOURNAL / "before")
         ensure_closed()
         if action == "install":
             try:

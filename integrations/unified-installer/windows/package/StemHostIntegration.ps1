@@ -1,3 +1,20 @@
+function Test-OpenCCStemHostCore($State,[string]$Root) {
+  if(!$State -or $State.status -cnotin @('installed','partial')){return $false}
+  if($State.status -ceq 'installed'){return $true}
+  $files=@('ui/OpenCC.exe','ui/stem-separation/runtime.json','StemHostIntegration.ps1',
+           'ui/stem-hosts/OpenCCAudacityReceiver.exe','ui/stem-hosts/stemdeck/install-receiver.py',
+           'ui/stem-hosts/stemdeck/desktop-profiles.json','ui/stem-hosts/stemdeck/windows-release.json',
+           'ui/stem-hosts/stemdeck/prepare-source.py',
+           'ui/stem-hosts/stemdeck/opencc-stems.js','ui/stem-hosts/stemdeck/opencc_stems.py')
+  foreach($relative in $files){
+    $path=Join-Path $Root $relative
+    $records=@($State.files | Where-Object path -ieq $path)
+    if($records.Count -ne 1 -or !(Test-Path -LiteralPath $path -PathType Leaf) -or
+       (Hash $path) -cne $records[0].sha256){return $false}
+  }
+  return $true
+}
+
 function Get-OpenCCStemHosts([string]$Root) {
   $assets=Join-Path $Root 'ui/stem-hosts'
   $audacity=Join-Path $env:ProgramW6432 'Audacity/Audacity.exe'
@@ -14,32 +31,34 @@ function Get-OpenCCStemHosts([string]$Root) {
   }
 
   $scriptPath=Join-Path $assets 'stemdeck/install-receiver.py'
-  if(!(Test-Path -LiteralPath $scriptPath -PathType Leaf)){return}
+  $identity=Join-Path $assets 'stemdeck/windows-release.json'
+  if(!(Test-Path -LiteralPath $scriptPath -PathType Leaf) -or !(Test-Path -LiteralPath $identity -PathType Leaf)){return}
+  $release=Get-Content -LiteralPath $identity -Encoding UTF8 -Raw | ConvertFrom-Json
+  if($release.version -cne '0.21.0'){return}
   $uninstall=@('HKLM:/SOFTWARE/Microsoft/Windows/CurrentVersion/Uninstall/*',
               'HKLM:/SOFTWARE/WOW6432Node/Microsoft/Windows/CurrentVersion/Uninstall/*',
               'HKCU:/SOFTWARE/Microsoft/Windows/CurrentVersion/Uninstall/*')
   $registered=Get-ItemProperty -Path $uninstall -ErrorAction SilentlyContinue |
-    Where-Object DisplayName -eq 'StemDeck Ultra' | ForEach-Object InstallLocation
-  $default=@(Join-Path $env:LOCALAPPDATA 'StemDeck Ultra')+@(Join-Path $env:ProgramW6432 'StemDeck Ultra')
+    Where-Object DisplayName -eq 'StemDeck' | ForEach-Object InstallLocation
+  $default=@(Join-Path $env:LOCALAPPDATA 'Programs/StemDeck')+@(Join-Path $env:ProgramW6432 'StemDeck')
   $driveRoots=Get-PSDrive -PSProvider FileSystem | Where-Object DisplayRoot -eq $null |
-    ForEach-Object {Join-Path $_.Root 'StemDeck Ultra'}
+    ForEach-Object {Join-Path $_.Root 'StemDeck'}
   foreach($directory in @($registered)+$default+@($driveRoots) | Where-Object {$_} | Select-Object -Unique) {
-    $launcher=Join-Path $directory 'StemDeck Ultra.exe'
+    $launcher=Join-Path $directory 'StemDeck.exe'
     $python=Join-Path $directory 'python/Scripts/python.exe'
     $pythonBase=Join-Path $directory 'python/base/python.exe'
     $backend=Join-Path $directory 'backend'
     if(!(Test-Path -LiteralPath $launcher -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf) -or
        !(Test-Path -LiteralPath $pythonBase -PathType Leaf)){continue}
-    if((Hash $launcher) -cnotin @('4964d741d2837dd252cda2f51295bf0f66c9b0bb7fe5486e0d4da4b86cd1831d',
-                                 'b147519db313c9a565a185563ccf6b08b952a6aa0ceef0373c5f3fc2ccb5bd9c') -or
-       (Hash $python) -cne '2204195cec25879507d958a8b6949add67091244b8b4da9cf3672f993548fa49' -or
-       (Hash $pythonBase) -cne '372c2eae555b344520bf147be0096e009069aeca4e7f78d6aecea6d53158056a'){continue}
+    if((Hash $launcher) -cne $release.launcherSha256 -or
+       (Hash $python) -cne $release.pythonSha256 -or
+       (Hash $pythonBase) -cne $release.pythonBaseSha256){continue}
     $line=& $python -I -B $scriptPath status $backend 2>$null
     if($LASTEXITCODE -ne 0){continue}
     try{$report=$line|ConvertFrom-Json -ErrorAction Stop}catch{continue}
     if($report.host -cne 'StemDeck' -or $report.status -cnotin @('ready','connected')){continue}
-    @{id='StemDeck';name='StemDeck Ultra';version='';status=$report.status;
-      running=[bool](Get-Process -Name 'StemDeck Ultra' -ErrorAction SilentlyContinue);python=$python;backend=$backend}
+    @{id='StemDeck';name='StemDeck';version=$release.version;status=$report.status;
+      running=[bool](Get-Process -Name 'StemDeck' -ErrorAction SilentlyContinue);python=$python;backend=$backend}
     break
   }
 }
