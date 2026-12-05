@@ -6,7 +6,20 @@
 
 OpenCC transcribes speech, translates subtitles and separates music into seven stems on your computer. Open a local recording or a supported media URL, then send timed subtitles to an editor or player, or send audio tracks to StemDeck or Audacity.
 
-**▶ Watch the 59-second OpenCC introduction** · [English](https://lindazhang1220-rgb.github.io/OpenCC/assets/story/OpenCC-1.2.1-Story-EN.mp4) · [中文](https://lindazhang1220-rgb.github.io/OpenCC/assets/story/OpenCC-1.2.1-Story-ZH.mp4)
+**Watch the 59-second OpenCC introduction**
+
+<table>
+<tr><th>English</th><th>中文</th></tr>
+<tr><td width="230">
+
+https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+
+</td><td width="230">
+
+https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+
+</td></tr>
+</table>
 
 [Download OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 

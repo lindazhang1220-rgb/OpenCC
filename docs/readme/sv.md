@@ -4,7 +4,20 @@
 
 OpenCC är ett skrivbordsprogram som skapar tidskodade undertexter. Öppna programmet direkt eller från en kompatibel redigerare eller spelare. När modellerna har hämtats behandlas lokala filer på din enhet.
 
-**▶ Se OpenCC på 59 sekunder** · [English](https://lindazhang1220-rgb.github.io/OpenCC/assets/story/OpenCC-1.2.1-Story-EN.mp4) · [中文](https://lindazhang1220-rgb.github.io/OpenCC/assets/story/OpenCC-1.2.1-Story-ZH.mp4)
+**Se OpenCC på 59 sekunder**
+
+<table>
+<tr><th>English</th><th>中文</th></tr>
+<tr><td width="230">
+
+https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+
+</td><td width="230">
+
+https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+
+</td></tr>
+</table>
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
