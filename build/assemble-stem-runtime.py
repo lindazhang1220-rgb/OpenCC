@@ -1,0 +1,120 @@
+"""Assemble a relocatable OpenCC stem runtime from a verified platform inventory."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+
+
+def digest(path):
+    result = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            result.update(block)
+    return result.hexdigest()
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def assemble(inventory, worker, output, verify_only=False):
+    runtime = read_json(inventory)
+    if runtime["schema"] != "OpenCC.StemRuntime/1":
+        raise ValueError("incompatible stem runtime manifest")
+    root = Path(runtime["dataRoot"])
+    if not root.is_absolute():
+        root = inventory.parent / root
+    root = root.resolve(strict=True)
+    destinations = {}
+
+    def record(source, relative, sha):
+        previous = destinations.get(relative)
+        if previous is not None:
+            if previous[1] != sha:
+                raise ValueError(f"conflicting stem resource: {relative}")
+            return
+        if digest(source) != sha:
+            raise ValueError(f"stem resource checksum mismatch: {relative}")
+        destinations[relative] = (source, sha)
+
+    def collect(row):
+        relative = Path(row["path"])
+        if not relative.parts or relative.anchor or ".." in relative.parts:
+            raise ValueError("invalid bundled resource path")
+        source = (root / relative).resolve(strict=True)
+        if not source.is_relative_to(root):
+            raise ValueError(f"stem resource escapes its bundle: {relative}")
+        record(source, relative, row["sha256"])
+        return source
+
+    platforms = set()
+    for route in runtime["models"]:
+        manifest = read_json(collect({"path": route["bundle"], "sha256": route["bundleSha256"]}))
+        platforms.add(manifest["platform"])
+        model = manifest["models"][route["id"]]
+        collect(model["config"])
+        collect(model["weights"])
+        if model.get("constants"):
+            collect(model["constants"])
+        collect(manifest.get("model_engines", {}).get(route["id"], manifest["engine"]))
+        for asset in manifest["runtime"]:
+            collect(asset)
+    if len(platforms) != 1:
+        raise ValueError("expected one platform per stem runtime")
+    platform = platforms.pop()
+    worker_name = {
+        "windows-x64": "opencc-stem-worker.exe", "macos-aarch64": "opencc-stem-worker",
+    }[platform]
+
+    enhancement = runtime.get("enhancement")
+    if enhancement:
+        manifest = read_json(collect({"path": enhancement["bundle"], "sha256": enhancement["bundleSha256"]}))
+        collect(manifest["library"])
+        collect(manifest["model"])
+        for file in enhancement["runtimeFiles"]:
+            original = Path(file["path"])
+            if original.is_absolute():
+                if original.is_relative_to(root):
+                    relative = original.relative_to(root)
+                elif platform == "windows-x64":
+                    relative = Path("lavasr-runtime") / original.name
+                else:
+                    raise ValueError("the macOS LavaSR libraries must retain their installed layout")
+                record(original.resolve(strict=True), relative, file["sha256"])
+                file["path"] = relative.as_posix()
+            else:
+                collect(file)
+
+    runtime["dataRoot"] = "data"
+    runtime["executableSha256"] = digest(worker)
+    if not verify_only:
+        if output.exists():
+            raise FileExistsError(output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=".opencc-stem-", dir=output.parent) as directory:
+            temp = Path(directory) / "stem-separation"
+            temp.mkdir()
+            for relative, (source, _) in destinations.items():
+                target = temp / "data" / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, target)
+            shutil.copy2(worker, temp / worker_name)
+            (temp / "runtime.json").write_text(json.dumps(runtime, indent=2) + "\n", encoding="utf-8")
+            os.rename(temp, output)
+    total = sum(source.stat().st_size for source, _ in destinations.values())
+    return {"platform": platform, "resourceFiles": len(destinations), "resourceBytes": total,
+            "models": [route["id"] for route in runtime["models"]], "enhancement": bool(enhancement)}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("inventory", type=Path)
+    parser.add_argument("worker", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--verify-only", action="store_true")
+    options = parser.parse_args()
+    print(json.dumps(assemble(options.inventory, options.worker, options.output, options.verify_only)))

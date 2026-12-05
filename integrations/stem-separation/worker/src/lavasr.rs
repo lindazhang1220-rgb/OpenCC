@@ -192,12 +192,10 @@ pub fn child(job_path: &Path) -> JobResult<()> {
         .runtime_files
         .iter()
         .map(|file| {
-            let path = if file.path.is_absolute() {
-                file.path.clone()
-            } else {
-                root.join(&file.path)
-            };
-            let canonical = path.canonicalize()?;
+            if !file.path.is_absolute() {
+                return bundle::verified_path(&root, &file.path, &file.sha256);
+            }
+            let canonical = file.path.canonicalize()?;
             bundle::verify_hash(&canonical, &file.sha256)?;
             Ok(canonical)
         })

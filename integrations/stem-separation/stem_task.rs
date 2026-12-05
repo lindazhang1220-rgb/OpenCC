@@ -123,11 +123,12 @@ fn runtime() -> Result<(PathBuf, Runtime), String> {
     });
     let raw = fs::read(installed.join("runtime.json"))
         .map_err(|_| "Stem Separation resources are not installed.")?;
-    let runtime: Runtime =
+    let mut runtime: Runtime =
         serde_json::from_slice(&raw).map_err(|_| "Stem Separation resources could not be read.")?;
-    if runtime.schema != "OpenCC.StemRuntime/1" || !runtime.data_root.is_absolute() {
+    if runtime.schema != "OpenCC.StemRuntime/1" {
         return Err("Stem Separation resources are incompatible.".into());
     }
+    runtime.data_root = runtime_data_root(&installed, &runtime.data_root)?;
     let exe = installed.join(if cfg!(windows) {
         "opencc-stem-worker.exe"
     } else {
@@ -137,6 +138,30 @@ fn runtime() -> Result<(PathBuf, Runtime), String> {
         return Err("Stem Separation resources are not installed.".into());
     }
     Ok((exe, runtime))
+}
+
+fn runtime_data_root(installed: &Path, configured: &Path) -> Result<PathBuf, String> {
+    if configured.is_absolute() {
+        return Ok(configured.to_path_buf());
+    }
+    if configured.as_os_str().is_empty()
+        || configured
+            .components()
+            .any(|part| !matches!(part, std::path::Component::Normal(_)))
+    {
+        return Err("Stem Separation resources are incompatible.".into());
+    }
+    let installed = installed
+        .canonicalize()
+        .map_err(|_| "Stem Separation resources are not installed.")?;
+    let candidate = installed
+        .join(configured)
+        .canonicalize()
+        .map_err(|_| "Stem Separation resources are not installed.")?;
+    if !candidate.starts_with(installed) {
+        return Err("Stem Separation resources are incompatible.".into());
+    }
+    Ok(candidate)
 }
 
 #[tauri::command]
@@ -643,4 +668,24 @@ pub fn audio_response(
         return missing();
     }
     builder.header("Content-Length", size).body(bytes).unwrap()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn installed_stem_resources_resolve_inside_the_runtime_kit() {
+        let kit = std::env::temp_dir().join(format!("opencc-stem-kit-{}", uuid::Uuid::new_v4()));
+        let _cleanup = Unpublished(Some(kit.clone()));
+        let data = kit.join("data");
+        fs::create_dir_all(&data).unwrap();
+        assert_eq!(
+            runtime_data_root(&kit, Path::new("data")).unwrap(),
+            data.canonicalize().unwrap()
+        );
+        assert!(runtime_data_root(&kit, Path::new("../data")).is_err());
+        assert!(runtime_data_root(&kit, Path::new("")).is_err());
+        assert!(runtime_data_root(&kit, Path::new("missing")).is_err());
+    }
 }
