@@ -43,6 +43,10 @@ async function exercise(App, input, enhancement = null) {
   let media = input === 'file' ? file : { mode: 'none' };
   const context = { source: 'Standalone', sessionId: 'source-session', media };
   let nativeRequest;
+  const audacity = { host: 'Audacity', id: 'a'.repeat(32), session: '1'.repeat(32), revision: '1', title: 'Selected project' };
+  const otherTarget = { ...audacity, id: 'b'.repeat(32), title: 'Another project' };
+  const stemDeck = { ...audacity, host: 'StemDeck', title: 'Song' };
+  let deliveryChecks = 0;
   const calls = [];
   global.localStorage = { getItem: key => key === 'opencc.ui-language.v1' ? 'en' : null, setItem() {} };
   global.window = {
@@ -55,6 +59,11 @@ async function exercise(App, input, enhancement = null) {
           case 'get_source_context': return { ...context, media };
           case 'get_runtime_status': return { status: runtime };
           case 'list_desktop_targets': return [];
+          case 'list_stem_targets': return [otherTarget, audacity, stemDeck];
+          case 'send_stem_result':
+            assert.equal(args.requestId, nativeRequest.requestId);
+            assert.deepEqual(args.target, audacity);
+            return ++deliveryChecks === 1 ? 'pending' : 'applied';
           case 'host_request': {
             if (args.action !== 'snapshot') return { status: 'unsupported' };
             return { status: 'ok', payload: {
@@ -128,11 +137,23 @@ async function exercise(App, input, enhancement = null) {
   });
   assert.equal(calls.includes('fetch_url_media'), input === 'url');
   assert.deepEqual(tree.root.findAllByType('audio').map(x => x.props.src.split('/').at(-1)), ['lead_vocals', 'other']);
+  const destination = tree.root.findAllByType('select').find(select =>
+    select.findAllByType('option').some(option => option.children.join('') === 'Audacity · Selected project'));
+  assert(destination);
+  const option = destination.findAllByType('option').find(node =>
+    node.children.join('') === 'Audacity · Selected project');
+  await act(async () => { destination.props.onChange({ target: { value: option.props.value } }); });
   if (enhancement === 'failed') {
+    assert.equal(button('Send to host').props.disabled, true);
     assert.equal(button('Save WAV stems').props.disabled, true);
     await act(async () => { await button('Keep 44.1 kHz stems').props.onClick(); });
     assert(calls.includes('accept_original_stems'));
   }
+  assert.equal(button('Send to host').props.disabled, false);
+  await act(async () => { await button('Send to host').props.onClick(); });
+  assert(button('Check delivery status'));
+  await act(async () => { await button('Check delivery status').props.onClick(); });
+  assert.equal(deliveryChecks, 2);
   assert.equal(button('Save WAV stems').props.disabled, false);
   await act(async () => { await button('Save WAV stems').props.onClick(); });
   await act(async () => { await button('Close stem results').props.onClick(); tree.unmount(); });

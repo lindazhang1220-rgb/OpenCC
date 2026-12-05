@@ -453,6 +453,24 @@ pub fn accept_original_stems(
     Ok(())
 }
 
+
+#[tauri::command]
+pub async fn send_stem_result(
+    manager: State<'_, Arc<StemManager>>,
+    request_id: String,
+    target: crate::stem_delivery::Target,
+) -> Result<&'static str, &'static str> {
+    let result = current_result(manager.inner(), &request_id).ok_or("unavailable")?;
+    if result.needs_original_confirmation.load(Ordering::Acquire) {
+        return Err("confirmOriginal");
+    }
+    tauri::async_runtime::spawn_blocking(move || {
+        crate::stem_delivery::send(&result.request_id, &result.name, &result.root, &result.files, &target)
+    })
+    .await
+    .map_err(|_| "unavailable")?
+}
+
 #[tauri::command]
 pub async fn save_stem_result(
     window: tauri::WebviewWindow,

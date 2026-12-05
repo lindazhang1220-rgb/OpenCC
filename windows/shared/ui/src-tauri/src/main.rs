@@ -19,6 +19,8 @@ mod potplayer;
 mod current_media;
 #[path = "../../../../../integrations/stem-separation/stem_task.rs"]
 mod stem_task;
+#[path = "../../../../../integrations/stem-separation/stem_delivery.rs"]
+mod stem_delivery;
 mod url_media;
 
 #[link(name="kernel32")]
@@ -469,6 +471,6 @@ fn build_application(context:Option<serde_json::Value>,bridge:Option<std::sync::
                 }
             }
         })
-        .invoke_handler(tauri::generate_handler![stem_task::list_stem_models,stem_task::start_stem_separation,stem_task::cancel_stem_separation,stem_task::discard_stem_result,stem_task::accept_original_stems,stem_task::save_stem_result,scan_installed_hosts,install_host_integration,folder_preferences,choose_folder_preference,open_folder_preference,reset_folder_preference,return_file_host_result,list_desktop_targets,send_desktop_result,get_source_context,choose_input_media,host_request,get_runtime_status,resource_sources,fetch_url_media,cancel_url_media,release_url_media,start_generation,start_text_translation,cancel_generation,retry_generation,record_apply,record_cancel,record_state_probe,verify_prepared,verify_direct,verify_last_direct,release_media,save_result_srt,ensure_media_tool,release_media_tool,cancel_media_tool,record_start])
+        .invoke_handler(tauri::generate_handler![stem_task::list_stem_models,stem_task::start_stem_separation,stem_task::cancel_stem_separation,stem_task::discard_stem_result,stem_task::accept_original_stems,stem_task::save_stem_result,stem_delivery::list_stem_targets,stem_task::send_stem_result,scan_installed_hosts,install_host_integration,folder_preferences,choose_folder_preference,open_folder_preference,reset_folder_preference,return_file_host_result,list_desktop_targets,send_desktop_result,get_source_context,choose_input_media,host_request,get_runtime_status,resource_sources,fetch_url_media,cancel_url_media,release_url_media,start_generation,start_text_translation,cancel_generation,retry_generation,record_apply,record_cancel,record_state_probe,verify_prepared,verify_direct,verify_last_direct,release_media,save_result_srt,ensure_media_tool,release_media_tool,cancel_media_tool,record_start])
         .run(tauri::generate_context!()).expect("OpenCC prototype failed");
 }

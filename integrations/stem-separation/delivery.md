@@ -1,0 +1,12 @@
+# Stem delivery
+
+OpenCC sends a completed separation result to one host project or song. The app gives the user a choice of live destinations. An unsuccessful delivery leaves the result available for WAV export.
+
+The shared directory is %LOCALAPPDATA%/OpenCC/StemDelivery on Windows and ~/Library/Application Support/OpenCC/StemDelivery on macOS. Each host uses its own Audacity or StemDeck subdirectory.
+
+1. The host atomically publishes receivers/<id>.json. It contains schema opencc.stems.receiver.v1, host, id, session, revision and title. Use lowercase 32-digit hex values for id and session, a new session on every process start, and distinct IDs for simultaneous projects. Update the marker at least every two seconds and remove it when the project closes. Titles should distinguish identical project names.
+2. OpenCC rechecks the selected session and revision before publishing requests/<operation>/request.json and the canonical WAV files in a single rename. The request has schema opencc.stems.request.v1, operation, target, expiresAtMs, name, source, audio and tracks. source.startMs is the absolute start on the source timeline. The operation includes the original result and target identities. WAV files are read-only inputs for the host. A staged file can share storage with OpenCC's preview.
+3. The host verifies that the request belongs to its session and atomically moves request.json to applying.json. After taking ownership, it checks expiry and resolves the exact project and revision on its own event loop. A second simultaneous window may be in front. Import only basename WAV files from this request directory.
+4. The host writes receipt.json atomically with schema opencc.stems.receipt.v1, operation, host, id, session and revision from the original request, and status applied, targetChanged or rejected. It publishes applied after the tracks are available in the selected destination. It can remove transferred WAVs after the import owns its data. Keep the receipt available while OpenCC may need to check the operation again. A still-queued expired request can be withdrawn by OpenCC without racing with a host that already claimed it.
+
+Syntax examples and a simulated second project are in the native sender regression. Audacity's native LOF importer and its .aup3 save and reopen path have been exercised separately on macOS. Both receiver integrations must pass the formal package checks before they are listed as supported.

@@ -1,6 +1,16 @@
 import React from 'react';
 
 const english = {
+  '质量': 'Quality', '速度': 'Speed',
+  '接收宿主': 'Destination', '选择宿主': 'Choose a host', '扫描宿主': 'Scan for hosts',
+  '发送到宿主': 'Send to host', '查看发送状态': 'Check delivery status',
+  '未检测到可接收分轨的宿主。': 'No open hosts can receive stems.',
+  '正在发送分轨…': 'Sending stems…', '正在等待宿主确认。': 'Waiting for the host to confirm.',
+  '分轨已送到所选宿主。': 'Stems sent to the selected host.',
+  '宿主未接收分轨，请重新打开宿主后再试。': 'The host did not receive the stems. Reopen the host and try again.',
+  '所选宿主已关闭或当前项目已更改，请重新选择。': 'The selected host has closed or the project has changed. Choose a destination again.',
+  '宿主未能导入分轨。你仍可保存 WAV 文件。': 'The host could not import the stems. You can still save the WAV files.',
+  '无法发送分轨。你仍可保存 WAV 文件。': 'Could not send the stems. You can still save the WAV files.',
   '音轨分离': 'Stem Separation', '分离模型': 'Separation model', '暂无可用分离模型': 'No separation models available',
   '单独输出的声部': 'Export as separate tracks', '主唱': 'Lead vocals', '和声': 'Backing vocals',
   '吉他': 'Guitar', '鼓': 'Drums', '贝斯': 'Bass', '钢琴': 'Piano', '其他（Other）': 'Other',
@@ -60,7 +70,79 @@ export function StemSettings({ t, models, model, setModel, selected, setSelected
   </>;
 }
 
+
+function StemDelivery({ t, result, busy, onBusyChange }) {
+  const [targets, setTargets] = React.useState([]);
+  const [selected, setSelected] = React.useState('');
+  const [pending, setPending] = React.useState(null);
+  const [status, setStatus] = React.useState('');
+  const invoke = window.__TAURI_INTERNALS__.invoke;
+  const key = item => JSON.stringify([item.host, item.id, item.session, item.revision]);
+  const target = targets.find(item => key(item) === selected);
+
+  const scan = React.useCallback(async () => {
+    try {
+      const found = await invoke('list_stem_targets');
+      setTargets(found);
+      setSelected(current => found.some(item => key(item) === current) ? current : '');
+      setStatus(current => found.length && current === '未检测到可接收分轨的宿主。' ? '' : current);
+    } catch {
+      setTargets([]);
+      setSelected('');
+    }
+  }, [invoke]);
+
+  React.useEffect(() => {
+    void scan();
+    const timer = setInterval(scan, 3000);
+    return () => clearInterval(timer);
+  }, [scan]);
+
+  async function send() {
+    const destination = pending ?? target;
+    if (!destination) return;
+    onBusyChange(true);
+    setStatus('正在发送分轨…');
+    try {
+      const state = await invoke('send_stem_result', { requestId: result.id, target: destination });
+      setPending(state === 'pending' ? destination : null);
+      setStatus({
+        applied: '分轨已送到所选宿主。',
+        pending: '正在等待宿主确认。',
+        expired: '宿主未接收分轨，请重新打开宿主后再试。',
+        targetChanged: '所选宿主已关闭或当前项目已更改，请重新选择。',
+        rejected: '宿主未能导入分轨。你仍可保存 WAV 文件。',
+      }[state] ?? '无法发送分轨。你仍可保存 WAV 文件。');
+      if (state === 'targetChanged' || state === 'expired') await scan();
+    } catch {
+      setStatus('无法发送分轨。你仍可保存 WAV 文件。');
+    } finally {
+      onBusyChange(false);
+    }
+  }
+
+  return <>
+    <div className="actions">
+      <label>{t('接收宿主')}
+        <select disabled={busy || !!pending || !targets.length} value={selected} onChange={event => {
+          setSelected(event.target.value);
+          setStatus('');
+        }}>
+          <option value="">{t(targets.length ? '选择宿主' : '未检测到可接收分轨的宿主。')}</option>
+          {targets.map(item => <option value={key(item)} key={key(item)}>{item.host} · {item.title}</option>)}
+        </select>
+      </label>
+      <button className="secondary" disabled={busy} onClick={scan}>{t('扫描宿主')}</button>
+      <button disabled={busy || (!pending && !target) || result.needsOriginalConfirmation} onClick={send}>
+        {t(pending ? '查看发送状态' : '发送到宿主')}
+      </button>
+    </div>
+    {status && <p role="status">{t(status)}</p>}
+  </>;
+}
+
 export function StemPreview({ t, result, saving, savedPath, onSave, onClose, onKeepOriginal }) {
+  const [sending, setSending] = React.useState(false);
   const names = Object.fromEntries([...namedStems, ['other', '其他（Other）']]);
   const base = window.__TAURI_INTERNALS__.convertFileSrc(result.id, 'opencc-stem');
   return <section aria-label={t('分离结果')}>
@@ -72,10 +154,11 @@ export function StemPreview({ t, result, saving, savedPath, onSave, onClose, onK
         controls preload="none" src={base + '/' + track.id} />
     </div>)}
     {result.needsOriginalConfirmation && <p role="alert">{t('48 kHz 超分失败。所有分轨仍以原始 44.1 kHz 保留。')}</p>}
+    <StemDelivery key={result.id} t={t} result={result} busy={sending} onBusyChange={setSending} />
     <div className="actions">
       {result.needsOriginalConfirmation && <button onClick={onKeepOriginal}>{t('保留 44.1 kHz 分轨')}</button>}
       <button disabled={saving || result.needsOriginalConfirmation} onClick={onSave}>{t('保存 WAV 分轨')}</button>
-      <button className="secondary" disabled={saving} onClick={onClose}>{t('关闭分离结果')}</button>
+      <button className="secondary" disabled={saving || sending} onClick={onClose}>{t('关闭分离结果')}</button>
     </div>
     {savedPath && <p role="status"><bdi>{savedPath}</bdi></p>}
   </section>;
