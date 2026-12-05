@@ -39,13 +39,16 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
       <td align="center" width="116"><a href="https://github.com/tmoroney/auto-subs"><img src="../host-icons/autosubs.png" width="44" height="44" alt=""><br>AutoSubs</a></td>
       <td align="center" width="116"><a href="https://github.com/SubtitleEdit/subtitleedit"><img src="../host-icons/subtitle-edit.png" width="44" height="44" alt=""><br>Subtitle&nbsp;Edit</a></td>
       <td align="center" width="116"><a href="https://github.com/chidiwilliams/buzz"><img src="../host-icons/buzz.png" width="44" height="44" alt=""><br>Buzz</a></td>
-      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
     </tr>
     <tr>
+      <td align="center" width="116"><a href="https://github.com/TypesettingTools/Aegisub"><img src="../host-icons/aegisub.png" width="44" height="44" alt=""><br>Aegisub</a></td>
       <td align="center" width="116"><a href="https://www.videolan.org/vlc/"><img src="../host-icons/vlc.png" width="44" height="44" alt=""><br>VLC</a></td>
       <td align="center" width="116"><a href="https://potplayer.tv/"><img src="../host-icons/potplayer.png" width="44" height="44" alt=""><br>PotPlayer</a></td>
+    </tr>
+    <tr>
       <td align="center" width="116"><a href="https://github.com/iina/iina"><img src="../host-icons/iina.png" width="44" height="44" alt=""><br>IINA</a></td>
-      <td></td>
+      <td align="center" width="116"><a href="https://github.com/stemdeckapp/stemdeck"><img src="../host-icons/stemdeck.png" width="44" height="44" alt=""><br>StemDeck</a></td>
+      <td align="center" width="116"><a href="https://github.com/audacity/audacity"><img src="../host-icons/audacity.png" width="44" height="44" alt=""><br>Audacity</a></td>
     </tr>
   </tbody>
 </table>
@@ -121,6 +124,10 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 **IINA** · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#iina)
 
 從 OpenCC 選單啟動，傳送後查看畫面。重開同一影片以恢復字幕，需要通用檔案時另行匯出 SRT。
+
+**[StemDeck](https://github.com/stemdeckapp/stemdeck)** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#stem-separation)
+
+**[Audacity](https://github.com/audacity/audacity)** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#stem-separation)
 
 ## OpenCC 設定
 
