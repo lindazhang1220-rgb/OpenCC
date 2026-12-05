@@ -20,6 +20,20 @@ Run the native command for the current platform. Add `--web-only` to compile eit
 
 The CI workflow builds the native UI on each matching platform with locked inputs and read-only permissions. Installer assembly, tests that launch original hosts, benchmark workloads, publish actions and signing are outside the workflow. See [integration sources](integrations/README.md) for the host adapters.
 
+## Stem separation worker
+
+Build and test the isolated worker on the target Windows x64 or Apple Silicon host.
+
+~~~sh
+cargo test --locked --manifest-path integrations/stem-separation/worker/Cargo.toml
+cargo build --release --locked --manifest-path integrations/stem-separation/worker/Cargo.toml
+~~~
+
+The worker reads one JSON job file. OpenCC should supply the verified, local path after either choosing a local file or downloading a supported URL. The job also names the installed resource root, the versioned separation manifest and its SHA-256, the managed FFmpeg path, the zero-based audio stream, the chosen model and stems, and a fresh output directory. Optional `clipStartMs` and `clipEndMs` bound the selected audio.
+
+The worker checks engine, dependency, configuration, and weight hashes and publishes `stems.json` with the WAV files after all outputs pass format and length checks. See the [job request and result structures](integrations/stem-separation/worker/src/main.rs). Native engine libraries and weights come from the independently versioned runtime bundle.
+
+
 ## AutoSubs bridge build check
 
 After installing the locked JavaScript dependencies, verify the AutoSubs startup scripts with the commands below. Use any supported AutoSubs version from 3.8.0, 3.9.0, 3.10.0, 3.10.1 or 3.11.0. CI checks all five versions on both platforms.
