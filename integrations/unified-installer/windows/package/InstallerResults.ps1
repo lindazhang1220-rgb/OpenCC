@@ -10,13 +10,15 @@ function Write-OpenCCOperationResults(
     $name=if($row.kind -eq 'SubtitleEdit'){'Subtitle Edit'}else{$row.kind}
     $phase=$TargetProgress[[string]$row.path]
     $status=switch($phase){
+      'committed' {Get-OpenCCSetupText 'installed' 'Installed'}
       'installed' {Get-OpenCCSetupText 'installed' 'Installed'}
       'uninstalled' {Get-OpenCCSetupText 'removed' 'Removed'}
       'repaired' {Get-OpenCCSetupText 'updated' 'Updated'}
       'retained' {Get-OpenCCSetupText 'installed' 'Installed'}
       default {
         if($row.label -in @('OpenCC built in','OpenCC installed')){Get-OpenCCSetupText 'installed' 'Installed'}
-        elseif(!$Succeeded -and $InstallStarted){Get-OpenCCSetupText 'failure' 'Installation incomplete'}
+        elseif($phase){Get-OpenCCSetupText 'failure' 'Installation incomplete'}
+        elseif(!$Succeeded -and $InstallStarted){Get-OpenCCSetupText 'ready' 'Ready to install'}
       }
     }
     if($status){$lines.Add($name+' '+$row.version+' - '+$status)}

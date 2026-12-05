@@ -28,6 +28,7 @@ if($PSCmdlet.ParameterSetName -eq 'Discover'){
 . "$PSScriptRoot/InstallerResults.ps1"
 . "$PSScriptRoot/HostTransactions.ps1"
 . "$PSScriptRoot/HostAppend.ps1"
+. "$PSScriptRoot/ReleaseUpgrade.ps1"
 . "$PSScriptRoot/StockBuzzSetup.ps1"
 $openccProgressOwned=$false;$openccProgressSucceeded=$false
 $mutex=$null;$held=$false
@@ -59,6 +60,7 @@ if($installBuzz -or $recoverInterruptedBuzz){
 }
 $skipNative=$values.Action -eq 'install' -and $values.InstallNative -eq '0'
 $applications=@(Resolve-OpenCCApplications $values.DiscoveryFile $root $values.Action -IncludePreview:($values.IncludeBeta -eq '1') -SkipNative:$skipNative -AllowEmpty:($values.Action -eq 'install' -or $existingBuzz -or $existing.standaloneOnly))
+if($values.Action -eq 'install'){Assert-OpenCCInstallLocation $applications $root}
 Assert-OpenCCSelectedIdle $applications $root
 $fileHostTargets=@($applications | Where-Object {$_.kind -in @('Aegisub','VLC','PotPlayer')})
 $applications=@($applications | Where-Object {$_.kind -notin @('Aegisub','VLC','PotPlayer')})
@@ -68,6 +70,7 @@ Set-InstallerProgress 'dispatch' 'Checking installed applications and action'
 if($values.Action -eq 'install'){
   $installStarted=$true
   if($existing){
+    if(!$PlanOnly){Update-OpenCCRelease $existing $PSScriptRoot}
     foreach($row in $existing.hosts){$targetProgress[$row.path]='retained'}
     Add-OpenCCApplications $existing $applications $buzz $PSScriptRoot $targetProgress $operation -PlanOnly:$PlanOnly
   }else{

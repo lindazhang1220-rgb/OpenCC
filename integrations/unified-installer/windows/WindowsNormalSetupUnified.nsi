@@ -99,6 +99,13 @@ Function .onInit
   File "${PACKAGE}\BuzzConnection.ps1"
   File "${PACKAGE}\WindowsSetup.ps1"
   File "${PACKAGE}\Initialize-WindowsPowerShell.ps1"
+  File "${PACKAGE}\Resolve-SetupRoot.ps1"
+  nsExec::Exec '"$NativePowerShell" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Discovery\Resolve-SetupRoot.ps1" -RegisteredRoot "$InstallRoot" -OutputPath "$PLUGINSDIR\owner.ini"'
+  Pop $0
+  ReadINIStr $0 "$PLUGINSDIR\owner.ini" "Location" "Root"
+  ${If} $0 != ""
+    StrCpy $InstallRoot $0
+  ${EndIf}
 FunctionEnd
 ; NSIS activates the selected string table after .onInit returns.
 Function SetSetupLanguage
@@ -203,6 +210,9 @@ Function ShowApplicationScope
   ${If} $Action == "Install"
     ${If} $AppendBlocked == 1
       ${NSD_SetText} $Status "$(OC_failure) $(OC_repair) / $(OC_uninstall)"
+    ${ElseIf} $1 == 0
+    ${AndIf} $HostCount > 0
+      ${NSD_SetText} $Status "$(OC_hosts) ($HostCount). $(OC_installed)"
     ${ElseIf} $1 == 0
       ${NSD_SetText} $Status "$(OC_nohosts)"
     ${ElseIf} $OwnedCount > 0
@@ -474,6 +484,7 @@ ${AndIf} $PartialOperation == 0
     ${EndIf}
     StrCpy $FinishMessage "$(OC_removed). $(OC_retained)"
   ${ElseIf} $Action != "Uninstall"
+  ${AndIf} $PartialOperation == 0
     CreateDirectory "$LOCALAPPDATA\OpenCC\Installer"
     StrCpy $CachedSetup "$LOCALAPPDATA\OpenCC\Installer\OpenCCPluginSetup.exe"
     ${If} $EXEPATH != $CachedSetup
