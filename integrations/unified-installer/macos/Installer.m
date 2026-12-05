@@ -24,13 +24,94 @@ static NSDictionary *OCLayout(NSError **error){
     for(NSString *key in @[@"sharedRoot",@"sharedManifest",@"engineRoot",@"nodeExecutable",@"subtitleEditBackend",@"autoSubsRoot",@"buzzConnection"]){
         NSString *file=OCInside(contents,layout[key]);if(!file||![NSFileManager.defaultManager fileExistsAtPath:file])return nil;resolved[key]=file;
     }
-    for(NSString *key in @[@"fileHostAdapter",@"vlcAdapter",@"nativeFileHosts"]){
+    for(NSString *key in @[@"fileHostAdapter",@"vlcAdapter",@"nativeFileHosts",@"stemReceiversRoot"]){
         if(!layout[key])continue;
         NSString *entry=OCInside(contents,layout[key]);
         if(!entry||![NSFileManager.defaultManager fileExistsAtPath:entry])return nil;
         resolved[key]=entry;
     }
     return resolved;
+}
+
+static NSData *OCReceiverTask(NSString *program,NSArray<NSString *> *arguments,int *status) {
+    NSTask *task=[NSTask new];
+    task.executableURL=[NSURL fileURLWithPath:program];
+    task.arguments=arguments;
+    NSPipe *pipe=[NSPipe pipe];
+    task.standardOutput=pipe;
+    task.standardError=NSFileHandle.fileHandleWithNullDevice;
+    if(![task launchAndReturnError:NULL]){*status=1;return nil;}
+    NSData *body=[pipe.fileHandleForReading readDataToEndOfFile];
+    [task waitUntilExit];
+    *status=task.terminationStatus;
+    return body;
+}
+
+static BOOL OCReceiverFileMatches(NSString *path,NSString *pin) {
+    if(![NSFileManager.defaultManager fileExistsAtPath:path])return NO;
+    int status;
+    NSData *result=OCReceiverTask(@"/usr/bin/shasum",@[@"-a",@"256",path],&status);
+    if(status!=0 || !result)return NO;
+    NSString *line=[[NSString alloc] initWithData:result encoding:NSUTF8StringEncoding];
+    return [line hasPrefix:[pin stringByAppendingString:@" "]];
+}
+
+static NSArray<NSDictionary *> *OCStemReceivers(NSDictionary *layout) {
+    NSString *support=layout[@"stemReceiversRoot"];
+    if(!support)return @[];
+    NSMutableArray *rows=[NSMutableArray array];
+    NSString *audacity=@"/Applications/Audacity.app/Contents/MacOS/Audacity";
+    NSString *module=@"/Library/Application Support/audacity/modules/mod-opencc-stems.so";
+    NSString *pkg=[support stringByAppendingPathComponent:@"OpenCC Audacity Receiver.pkg"];
+    if([NSFileManager.defaultManager fileExistsAtPath:pkg] &&
+       OCReceiverFileMatches(audacity,@"1a36678fddc87243b96670291c9482796643595f32a5ce9a794a0123834c4df2")){
+        BOOL connected=OCReceiverFileMatches(module,@"07aa7fd14c85390e07bc430fbca360fdefaf4ffc4ef6dccc11e073e0b4a9af9a");
+        if(connected || ![NSFileManager.defaultManager fileExistsAtPath:module]){
+            BOOL running=[NSRunningApplication runningApplicationsWithBundleIdentifier:@"org.audacityteam.audacity"].count>0;
+            [rows addObject:@{@"id":@"Audacity",@"name":@"Audacity",@"version":@"3.7.7",
+                @"status":connected?@"connected":@"ready",@"running":@(running),@"package":pkg}];
+        }
+    }
+
+    NSString *runtime=[NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/StemDeck Ultra/runtime"];
+    NSString *host=@"/Applications/StemDeck Ultra.app/Contents/MacOS/stemdeck";
+    NSString *python=[runtime stringByAppendingPathComponent:@"python/bin/python3.12"];
+    NSString *backend=[runtime stringByAppendingPathComponent:@"backend"];
+    NSString *script=[support stringByAppendingPathComponent:@"stemdeck/install-receiver.py"];
+    if([NSFileManager.defaultManager fileExistsAtPath:script] &&
+       OCReceiverFileMatches(host,@"3dc7b20ee1dba4ad955d3f8381003c3c1074d6cca3602de6de10c4276485242d") &&
+       OCReceiverFileMatches(python,@"01564940172b2811e1f39a4dc90e84c7a26a19cf071bbc5de67e456d82627bec")){
+        int status;
+        NSData *body=OCReceiverTask(python,@[@"-I",@"-B",script,@"status",backend],&status);
+        NSDictionary *report=body&&status==0?[NSJSONSerialization JSONObjectWithData:body options:0 error:NULL]:nil;
+        if([report isKindOfClass:NSDictionary.class] && [report[@"host"] isEqual:@"StemDeck"] &&
+           [@[@"ready",@"connected"] containsObject:report[@"status"] ?: @""]){
+            BOOL running=[NSRunningApplication runningApplicationsWithBundleIdentifier:@"app.stemdeck.ultra"].count>0;
+            [rows addObject:@{@"id":@"StemDeck",@"name":@"StemDeck Ultra",@"version":@"",
+                @"status":report[@"status"],@"running":@(running),@"python":python,@"backend":backend,@"script":script}];
+        }
+    }
+    return rows;
+}
+
+static int OCConnectStemReceiver(NSDictionary *layout,NSString *identity) {
+    for(NSDictionary *row in OCStemReceivers(layout)){
+        if(![row[@"id"] isEqual:identity])continue;
+        if([row[@"status"] isEqual:@"connected"])return 0;
+        if([row[@"running"] boolValue])return 73;
+        int status;
+        if([identity isEqual:@"Audacity"]){
+            OCReceiverTask(@"/usr/bin/open",@[@"-W",@"-a",@"Installer",row[@"package"]],&status);
+        }else{
+            OCReceiverTask(row[@"python"],@[@"-I",@"-B",row[@"script"],@"install",row[@"backend"]],&status);
+        }
+        if(status!=0)return status;
+        for(NSDictionary *installed in OCStemReceivers(layout)){
+            if([installed[@"id"] isEqual:identity] && [installed[@"status"] isEqual:@"connected"])return 0;
+        }
+        return 1;
+    }
+    return 1;
 }
 static NSString *OCDesktopPath(void) {
     return [NSHomeDirectory() stringByAppendingPathComponent:@"Applications/OpenCC.app"];
@@ -833,6 +914,15 @@ int main(int argc,const char *argv[]){@autoreleasepool{
         if(!layout)return 1;
         NSString *wanted=installHost ? [NSString stringWithUTF8String:argv[2]] : nil;
         NSMutableArray *rows=[NSMutableArray array];
+        if(installHost && [@[@"Audacity",@"StemDeck"] containsObject:wanted ?: @""]){
+            return OCConnectStemReceiver(layout,wanted);
+        }
+        if(scanInstalled){
+            for(NSDictionary *row in OCStemReceivers(layout)){
+                [rows addObject:@{@"id":row[@"id"],@"name":row[@"name"],@"version":row[@"version"],
+                                  @"status":row[@"status"],@"running":row[@"running"]}];
+            }
+        }
         if(![wanted isEqual:@"Buzz"]) {
             for(NSDictionary *app in OCProductApplications(OCApplications(layout,OCDiskImageMounts()))){
                 NSString *name=app[@"host"];

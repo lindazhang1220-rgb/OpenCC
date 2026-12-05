@@ -23,7 +23,7 @@ def encode(value):
     return (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
 
 
-def bind_core(baseline, app, runtime, destination):
+def bind_core(baseline, app, runtime, destination, stem_hosts=None):
     archive_name = "Core.store.zip"
     manifest_name = "CORE-MANIFEST.json"
     pin_name = "CORE-ARCHIVE.json"
@@ -38,11 +38,15 @@ def bind_core(baseline, app, runtime, destination):
             or digest(runtime / "opencc-stem-worker.exe") != rated["executableSha256"]):
         raise ValueError("stem runtime does not match its worker or ratings evidence")
     replacements = {"ui/OpenCC.exe": app}
-    for asset in sorted(runtime.rglob("*")):
-        if asset.is_symlink() or not asset.resolve().is_relative_to(runtime):
-            raise ValueError(f"stem resource escapes the release directory: {asset}")
-        if asset.is_file():
-            replacements[f"ui/stem-separation/{asset.relative_to(runtime).as_posix()}"] = asset
+    roots = {"stem-separation": runtime}
+    if stem_hosts is not None:
+        roots["stem-hosts"] = stem_hosts
+    for name, root in roots.items():
+        for asset in sorted(root.rglob("*")):
+            if asset.is_symlink() or not asset.resolve().is_relative_to(root):
+                raise ValueError(f"stem resource escapes the release directory: {asset}")
+            if asset.is_file():
+                replacements[f"ui/{name}/{asset.relative_to(root).as_posix()}"] = asset
     for name in replacements:
         if "\\" in name or ".." in PurePosixPath(name).parts:
             raise ValueError(f"invalid core member: {name}")
@@ -99,7 +103,12 @@ def bind_core(baseline, app, runtime, destination):
         pin["archiveSha256"] = digest(staged / archive_name)
         (staged / pin_name).write_bytes(encode(pin))
         staged.rename(destination)
-    return {"files": len(entries), "stemFiles": len(replacements) - 1, **pin}
+    return {
+        "files": len(entries),
+        "stemFiles": sum(name.startswith("ui/stem-separation/") for name in replacements),
+        "receiverFiles": sum(name.startswith("ui/stem-hosts/") for name in replacements),
+        **pin,
+    }
 
 
 if __name__ == "__main__":
@@ -108,5 +117,7 @@ if __name__ == "__main__":
     parser.add_argument("app", type=Path)
     parser.add_argument("runtime", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--stem-hosts", type=Path)
     inputs = parser.parse_args()
-    print(json.dumps(bind_core(inputs.baseline, inputs.app, inputs.runtime.resolve(), inputs.destination)))
+    print(json.dumps(bind_core(inputs.baseline, inputs.app, inputs.runtime.resolve(), inputs.destination,
+                               inputs.stem_hosts.resolve(strict=True) if inputs.stem_hosts else None)))

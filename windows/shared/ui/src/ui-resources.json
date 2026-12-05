@@ -1,5 +1,6 @@
 {
   "en": {
+    "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "In Audacity, open Preferences → Modules, enable mod-opencc-stems, then restart Audacity.",
     "覆盖媒体和字幕？": "Replace media and subtitles?",
     "宿主当前媒体": "Current media",
     "即将发送的媒体": "Media to send",
@@ -372,6 +373,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "en-US": {
+    "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "In Audacity, open Preferences → Modules, enable mod-opencc-stems, then restart Audacity.",
     "覆盖媒体和字幕？": "Replace media and subtitles?",
     "宿主当前媒体": "Current media",
     "即将发送的媒体": "Media to send",
@@ -731,6 +733,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "zh": {
+    "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。",
     "覆盖媒体和字幕？": "覆盖媒体和字幕？",
     "宿主当前媒体": "宿主当前媒体",
     "即将发送的媒体": "即将发送的媒体",
@@ -1082,6 +1085,7 @@
     "url_download_folder_unavailable": "无法写入音视频下载文件夹。请在设置中选择可写入的文件夹。"
   },
   "zh-Hans": {
+    "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。",
     "覆盖媒体和字幕？": "覆盖媒体和字幕？",
     "宿主当前媒体": "宿主当前媒体",
     "即将发送的媒体": "即将发送的媒体",
@@ -3141,6 +3145,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "zh-Hant": {
+    "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "在 Audacity 的偏好設定中開啟模組，啟用 mod-opencc-stems 後重新啟動 Audacity。",
     "覆盖媒体和字幕？": "覆寫媒體和字幕？",
     "宿主当前媒体": "視窗目前的媒體",
     "即将发送的媒体": "即將傳送的媒體",

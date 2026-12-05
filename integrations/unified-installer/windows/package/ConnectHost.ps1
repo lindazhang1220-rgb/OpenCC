@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory)][string]$InstallRoot,
-  [Parameter(Mandatory)][ValidateSet('Aegisub','AutoSubs','SubtitleEdit','VLC','PotPlayer','Buzz')][string]$HostKind
+  [Parameter(Mandatory)][ValidateSet('Aegisub','AutoSubs','SubtitleEdit','VLC','PotPlayer','Buzz','Audacity','StemDeck')][string]$HostKind
 )
 $ErrorActionPreference='Stop'
 . "$PSScriptRoot/Initialize-WindowsPowerShell.ps1"
@@ -10,6 +10,7 @@ $ErrorActionPreference='Stop'
 . "$PSScriptRoot/HostTransactions.ps1"
 . "$PSScriptRoot/HostAppend.ps1"
 . "$PSScriptRoot/StockBuzzSetup.ps1"
+. "$PSScriptRoot/StemHostIntegration.ps1"
 $root=Normalize-OpenCCInstallRoot $InstallRoot
 $mutex=[Threading.Mutex]::new($false,('Global\OpenCC.Plugin.Install.'+(Hash-Bytes ([Text.Encoding]::UTF8.GetBytes($root.ToUpperInvariant())))))
 $held=$false
@@ -18,6 +19,7 @@ try{
   if(!$held){exit 73}
   $state=Get-OpenCCInstallationJournal $root
   if(!$state -or $state.status -ne 'installed'){exit 1}
+  if($HostKind -in @('Audacity','StemDeck')){exit (Connect-OpenCCStemHost $root $HostKind)}
   $buzz=$null
   $target=$null
   if($HostKind -eq 'Buzz'){

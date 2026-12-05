@@ -158,7 +158,7 @@ async fn scan_installed_hosts() -> Result<Vec<serde_json::Value>, String> {
 #[tauri::command]
 async fn install_host_integration(app: tauri::AppHandle, host: String) -> Result<(), String> {
     use tauri::Manager;
-    if !matches!(host.as_str(), "Aegisub" | "AutoSubs" | "SubtitleEdit" | "VLC" | "PotPlayer" | "Buzz") {
+    if !matches!(host.as_str(), "Aegisub" | "AutoSubs" | "SubtitleEdit" | "VLC" | "PotPlayer" | "Buzz" | "Audacity" | "StemDeck") {
         return Err("请重新扫描已安装宿主。".into());
     }
     worker::host_installation_root()?;

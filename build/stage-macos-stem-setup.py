@@ -9,7 +9,7 @@ import shutil
 import tempfile
 
 
-def stage_setup(seal, baseline, expected_sha, app, runtime, destination):
+def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_hosts=None, installer_source=None):
     if seal.digest(baseline) != expected_sha:
         raise ValueError("the Mac baseline does not match the released image")
     settings = json.loads((runtime / "runtime.json").read_bytes())
@@ -53,6 +53,21 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination):
         seal.update_buzz(resources, work)
         staged_stems = desktop_resources / "stem-separation"
         shutil.copytree(runtime, staged_stems)
+        if stem_hosts is not None:
+            receivers = resources / "Integrations/stem-hosts"
+            shutil.copytree(stem_hosts, receivers)
+            if seal.inventory(receivers) != seal.inventory(stem_hosts):
+                raise ValueError("the staged StemDeck and Audacity resources do not match")
+            layout_path = resources / "installer-layout.json"
+            layout = json.loads(layout_path.read_bytes())
+            layout["stemReceiversRoot"] = receivers.relative_to(installer / "Contents").as_posix()
+            seal.replace(layout_path, seal.encode(layout))
+            launch = installer / "Contents/MacOS/OpenCCPluginInstaller"
+            executable = work / "OpenCCPluginInstaller"
+            seal.run("/usr/bin/xcrun", "clang", "-fobjc-arc", "-O2", "-arch", "arm64",
+                     "-mmacosx-version-min=15.0", installer_source, "-framework", "Cocoa",
+                     "-o", executable, timeout=90)
+            seal.replace(launch, executable.read_bytes())
         seal.sign(desktop)
         seal.sign(installer)
         if seal.inventory(staged_stems) != expected_stems:
@@ -80,10 +95,16 @@ if __name__ == "__main__":
     parser.add_argument("app", type=Path)
     parser.add_argument("runtime", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--stem-hosts", type=Path)
+    parser.add_argument("--installer-source", type=Path)
     options = parser.parse_args()
+    if bool(options.stem_hosts) != bool(options.installer_source):
+        parser.error("--stem-hosts and --installer-source must be provided together")
     spec = importlib.util.spec_from_file_location("mac_release_sealer", options.sealer)
     sealer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(sealer)
     print(json.dumps(stage_setup(sealer, options.baseline.resolve(strict=True), options.baseline_sha256,
                                  options.app.resolve(strict=True), options.runtime.resolve(strict=True),
-                                 options.destination.resolve())))
+                                  options.destination.resolve(),
+                                  options.stem_hosts.resolve(strict=True) if options.stem_hosts else None,
+                                  options.installer_source.resolve(strict=True) if options.installer_source else None)))

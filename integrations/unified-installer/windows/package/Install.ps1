@@ -74,7 +74,8 @@ foreach($h in $hosts){
   if($install.StartsWith($dir.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase) -or $dir.StartsWith($install.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Install root and host directory must be separate.'}
   if($null -ne $TargetProgress){$TargetProgress.Remove($h.path)}
 }
-foreach($relative in @($manifest.files|ForEach-Object path)+@('Common.ps1','Recover.ps1','Repair.ps1','Uninstall.ps1','Initialize-WindowsPowerShell.ps1','InstallerDiscovery.ps1','AegisubIntegration.ps1','VlcIntegration.ps1','PotPlayerIntegration.ps1','BuzzConnection.ps1','ScanInstalledHosts.ps1')+@('install-state.json')){if(Test-FSPath -LiteralPath (Join-Path $install $relative)){throw "Preserve existing file at the new installation destination: $relative"}}
+$maintenance=@('Common.ps1','Recover.ps1','Repair.ps1','Uninstall.ps1','Initialize-WindowsPowerShell.ps1','InstallerDiscovery.ps1','AegisubIntegration.ps1','VlcIntegration.ps1','PotPlayerIntegration.ps1','BuzzConnection.ps1','ScanInstalledHosts.ps1','StemHostIntegration.ps1')
+foreach($relative in @($manifest.files|ForEach-Object path)+$maintenance+@('install-state.json')){if(Test-FSPath -LiteralPath (Join-Path $install $relative)){throw "Preserve existing file at the new installation destination: $relative"}}
 if($PlanOnly){foreach($h in $hosts){Assert-OpenCCHostIntegrationReady $h $PSScriptRoot};[pscustomobject]@{mode='plan';installRoot=$install;modelCache=$cache;hosts=$hosts;buzzConnection=[bool]$BuzzSelection;stockBuzzToolbar=[bool]$stockBuzz;payloadFiles=$manifest.files.Count;uiSha256=$uiHash}|ConvertTo-Json -Depth 6;return}
 Assert-NewInstallRoot $install
 New-FSDirectory $cache|Out-Null;Assert-DirectoryChain $cache
@@ -127,8 +128,8 @@ try {
   Set-InstallerProgress 'install-runtime'  '安装与核对运行库' (4*@(Vc-Names).Count)
   foreach($subdirectory in @('ui','runtime','worker','adapters/se/patcher')){foreach($name in (Vc-Names)){$from=Join-Path $PSScriptRoot ('Support/VC/'+$name);$to=Join-Path $install ($subdirectory+'/'+$name);$expected=Hash $from;if(Test-FSPath -LiteralPath $to){if((Hash $to) -ne $expected){throw 'Core runtime conflicts with private CRT.'};Complete-InstallerProgressItem;continue};Publish-InstallFile $to $expected -Source $from;Complete-InstallerProgressItem}}
 
-  Set-InstallerProgress 'install-maintenance' '安装维护脚本' 11
-  foreach($name in @('Common.ps1','Recover.ps1','Repair.ps1','Uninstall.ps1','Initialize-WindowsPowerShell.ps1','InstallerDiscovery.ps1','AegisubIntegration.ps1','VlcIntegration.ps1','PotPlayerIntegration.ps1','BuzzConnection.ps1','ScanInstalledHosts.ps1')){$to=Join-Path $install $name;$from=Join-Path $PSScriptRoot $name;Publish-InstallFile $to (Hash $from) -Source $from;Complete-InstallerProgressItem}
+  Set-InstallerProgress 'install-maintenance' '安装维护脚本' $maintenance.Count
+  foreach($name in $maintenance){$to=Join-Path $install $name;$from=Join-Path $PSScriptRoot $name;Publish-InstallFile $to (Hash $from) -Source $from;Complete-InstallerProgressItem}
   Set-InstallerProgress 'configure-runtime' '配置并校验运行环境'
   $runtime=Join-Path $install 'runtime';$config=@{workerExecutable=(Join-Path $install 'worker/opencc-se-worker.exe');resourceDirectory=(Join-Path $install 'resources');cacheDirectory=$cache;taskHostExecutable=(Join-Path $runtime 'TaskHostRunner.exe');diagnosticsDirectory=(Join-Path $install 'observations');taskHostFiles=@(Get-FSChildren -LiteralPath $runtime -File|Sort-Object Name|ForEach-Object{@{name=$_.Name;sha256=Hash $_.FullName}})}
   $configBytes=[Text.UTF8Encoding]::new($false).GetBytes(($config|ConvertTo-Json -Depth 10));$configHash=(Hash-Bytes $configBytes)

@@ -95,6 +95,8 @@ function HostIntegrations({ t, busy }) {
         </button>}
       {host.status === "ready" && host.running &&
         <small>{t("请先关闭宿主，再点击安装。")}</small>}
+      {host.id === "Audacity" && host.status === "connected" &&
+        <small>{t("在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。")}</small>}
     </li>)}</ul>}
   </section>;
 }

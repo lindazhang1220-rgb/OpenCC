@@ -80,7 +80,7 @@ function Sync-OpenCCInstalledScanner($State,[string]$PackageRoot,[switch]$PlanOn
   $root=$State.installRoot
   Assert-DirectoryChain $root
   foreach($name in @('Initialize-WindowsPowerShell.ps1','AegisubIntegration.ps1','VlcIntegration.ps1',
-      'PotPlayerIntegration.ps1','InstallerDiscovery.ps1','BuzzConnection.ps1','ScanInstalledHosts.ps1')){
+      'PotPlayerIntegration.ps1','InstallerDiscovery.ps1','BuzzConnection.ps1','ScanInstalledHosts.ps1','StemHostIntegration.ps1')){
     $source=Join-Path $PackageRoot $name
     $path=Join-Path $root $name
     $expected=Hash $source

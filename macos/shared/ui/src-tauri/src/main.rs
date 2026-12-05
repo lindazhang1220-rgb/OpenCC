@@ -204,7 +204,7 @@ async fn scan_installed_hosts() -> Result<Vec<serde_json::Value>, String> {
 
 #[tauri::command]
 async fn install_host_integration(host: String) -> Result<(), String> {
-    if !matches!(host.as_str(), "Aegisub" | "AutoSubs" | "SubtitleEdit" | "VLC" | "IINA" | "Buzz") {
+    if !matches!(host.as_str(), "Aegisub" | "AutoSubs" | "SubtitleEdit" | "VLC" | "IINA" | "Buzz" | "Audacity" | "StemDeck") {
         return Err("请重新扫描已安装宿主。".into());
     }
     tauri::async_runtime::spawn_blocking(move || {

@@ -5,6 +5,7 @@ $ErrorActionPreference='Stop'
 . "$PSScriptRoot/Common.ps1"
 . "$PSScriptRoot/InstallerDiscovery.ps1"
 . "$PSScriptRoot/BuzzConnection.ps1"
+. "$PSScriptRoot/StemHostIntegration.ps1"
 
 $root=Normalize-OpenCCInstallRoot $InstallRoot
 $state=Get-OpenCCInstallationJournal $root
@@ -22,6 +23,9 @@ $rows=@(
   if($buzz.Count){
     $status=if($state.stockBuzz.status -eq 'committed' -or $state.buzzConnection -eq $true){'connected'}else{'ready'}
     @{id='Buzz';name='Buzz';version=$buzz[0].version;status=$status;running=($buzz[0].path -in $running)}
+  }
+  foreach($stemHost in @(Get-OpenCCStemHosts $root)){
+    @{id=$stemHost.id;name=$stemHost.name;version=$stemHost.version;status=$stemHost.status;running=$stemHost.running}
   }
 )
 ConvertTo-Json -InputObject $rows -Depth 4 -Compress
