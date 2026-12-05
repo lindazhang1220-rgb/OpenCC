@@ -12,6 +12,19 @@ import tempfile
 
 
 def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_hosts=None, installer_source=None):
+    if stem_hosts is not None:
+        required = (
+            "OpenCC Audacity Receiver.pkg",
+            "stemdeck/macos-release.json",
+            "stemdeck/desktop-profiles.json",
+            "stemdeck/install-receiver.py",
+            "stemdeck/prepare-source.py",
+            "stemdeck/opencc_stems.py",
+            "stemdeck/opencc-stems.js",
+        )
+        for name in required:
+            if not (stem_hosts / name).is_file():
+                raise ValueError(f"Missing macOS host integration resource: {name}")
     if seal.digest(baseline) != expected_sha:
         raise ValueError("the Mac baseline does not match the released image")
     settings = json.loads((runtime / "runtime.json").read_bytes())

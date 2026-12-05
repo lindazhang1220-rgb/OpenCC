@@ -40,6 +40,34 @@ def root():
     return base / "OpenCC/StemDelivery/StemDeck"
 
 
+def opencc_command():
+    if os.name == "nt":
+        import winreg
+
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\OpenCC\Plugin") as key:
+                root_path, _ = winreg.QueryValueEx(key, "InstallRoot")
+        except OSError:
+            return None
+        executable = Path(root_path) / "ui" / "OpenCC.exe"
+        return [str(executable)] if executable.is_absolute() and executable.is_file() else None
+    if os.sys.platform == "darwin":
+        app = Path.home() / "Applications" / "OpenCC.app"
+        return ["/usr/bin/open", "-a", str(app)] if app.is_dir() else None
+    return None
+
+
+def launch_opencc():
+    command = opencc_command()
+    if not command:
+        raise HTTPException(status_code=409)
+    try:
+        subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError as error:
+        log.warning("Could not open OpenCC: %s", error)
+        raise HTTPException(status_code=503) from error
+
+
 def observe(client, job_id):
     if not HEX32.fullmatch(client):
         return None

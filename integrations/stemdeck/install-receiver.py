@@ -160,6 +160,17 @@ def apply(root, rows, side):
             raise ValueError("The installed StemDeck receiver could not be verified.")
 
 
+def current_receiver(rows):
+    return all(rows[name]["after"] == digest(HERE / Path(name).name) for name in ADDED)
+
+
+def detach(root, rows):
+    # Restore verified upstream files before retiring the previous receiver record.
+    apply(root, rows, "before")
+    with tempfile.TemporaryDirectory(prefix=".opencc-stems-", dir=root) as tmp:
+        ordinary(root / JOURNAL).rename(Path(tmp) / "record")
+
+
 def run(root, book, action):
     root = root.absolute()
     ordinary(root)
@@ -170,7 +181,7 @@ def run(root, book, action):
         platform = profile(root, book, root / JOURNAL / "before")
         validate_current(root, rows)
         connected = all(optional_digest(member(root, name)) == item["after"] for name, item in rows.items())
-        return platform, "connected" if connected else "ready"
+        return platform, "connected" if connected and current_receiver(rows) else "ready"
 
     ensure_closed()
     with exclusive(root):
@@ -183,17 +194,16 @@ def run(root, book, action):
         platform = profile(root, book, root / JOURNAL / "before")
         ensure_closed()
         if action == "install":
+            if not current_receiver(rows):
+                detach(root, rows)
+                rows = prepare(root, book[platform])
             try:
                 apply(root, rows, "after")
             except (OSError, ValueError):
                 apply(root, rows, "before")
                 raise
             return platform, "connected"
-        apply(root, rows, "before")
-        state = ordinary(root / JOURNAL)
-        with tempfile.TemporaryDirectory(prefix=".opencc-stems-", dir=root) as tmp:
-            # Detach the record atomically after all original host files are restored.
-            state.rename(Path(tmp) / "record")
+        detach(root, rows)
         return platform, "ready"
 
 

@@ -1,3 +1,5 @@
+#include "CommonCommandFlags.h"
+#include "MenuRegistry.h"
 #include "ModuleConstants.h"
 #include "Project.h"
 #include "ProjectFileManager.h"
@@ -8,7 +10,12 @@
 #include <rapidjson/document.h>
 #include <rapidjson/stringbuffer.h>
 #include <rapidjson/writer.h>
+#include <wx/filename.h>
+#include <wx/msgdlg.h>
 #include <wx/timer.h>
+#ifdef _WIN32
+#include <wx/msw/registry.h>
+#endif
 #include <wx/utils.h>
 
 #include <algorithm>
@@ -44,6 +51,36 @@ fs::path Root()
    return profile ? fs::path(profile) / "Library/Application Support/OpenCC/StemDelivery/Audacity" : fs::path{};
 #endif
 }
+
+void OnOpenCC(const CommandContext&)
+{
+   long process = 0;
+#ifdef _WIN32
+   wxRegKey installation(wxRegKey::HKCU, L"Software\\OpenCC\\Plugin", wxRegKey::WOW64ViewMode_64);
+   wxString root;
+   if (installation.QueryValue(L"InstallRoot", root)) {
+      const auto executable = wxFileName(root + L"\\ui", L"OpenCC.exe").GetFullPath();
+      if (wxFileName::FileExists(executable)) {
+         const wxChar* arguments[] = {executable.wc_str(), nullptr};
+         process = wxExecute(arguments, wxEXEC_ASYNC);
+      }
+   }
+#elif defined(__APPLE__)
+   const auto app = wxGetHomeDir() + "/Applications/OpenCC.app";
+   if (wxFileName::DirExists(app)) {
+      const wxChar* arguments[] = {wxT("/usr/bin/open"), wxT("-a"), app.wc_str(), nullptr};
+      process = wxExecute(arguments, wxEXEC_ASYNC);
+   }
+#endif
+   if (process <= 0)
+      wxMessageBox(XO("OpenCC could not be opened. Check that OpenCC is installed.").Translation(),
+         wxT("OpenCC"), wxOK | wxICON_ERROR);
+}
+
+MenuRegistry::AttachedItem openccCommand{
+   MenuRegistry::Command(wxT("OpenCC"), XXO("OpenCC"), OnOpenCC, AlwaysEnabledFlag),
+   wxT("Tools/Other")
+};
 
 std::string NewId()
 {

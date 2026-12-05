@@ -65,8 +65,8 @@ static NSArray<NSDictionary *> *OCStemReceivers(NSDictionary *layout) {
     NSString *pkg=[support stringByAppendingPathComponent:@"OpenCC Audacity Receiver.pkg"];
     if([NSFileManager.defaultManager fileExistsAtPath:pkg] &&
        OCReceiverFileMatches(audacity,@"1a36678fddc87243b96670291c9482796643595f32a5ce9a794a0123834c4df2")){
-        BOOL connected=OCReceiverFileMatches(module,@"00bef859c37278a3943935aaaa11d474075d257a8e1bc5ec8f597074151eca97");
-        if(connected || OCReceiverFileMatches(module,@"07aa7fd14c85390e07bc430fbca360fdefaf4ffc4ef6dccc11e073e0b4a9af9a") || ![NSFileManager.defaultManager fileExistsAtPath:module]){
+        BOOL connected=OCReceiverFileMatches(module,@"6e33729c270c3c229f5564f671af2b1dc8dd694382151cc7dbe4c743fdb0e1c2");
+        if(connected || OCReceiverFileMatches(module,@"00bef859c37278a3943935aaaa11d474075d257a8e1bc5ec8f597074151eca97") || OCReceiverFileMatches(module,@"07aa7fd14c85390e07bc430fbca360fdefaf4ffc4ef6dccc11e073e0b4a9af9a") || ![NSFileManager.defaultManager fileExistsAtPath:module]){
             BOOL running=[NSRunningApplication runningApplicationsWithBundleIdentifier:@"org.audacityteam.audacity"].count>0;
             [rows addObject:@{@"id":@"Audacity",@"name":@"Audacity",@"version":@"3.7.7",
                 @"status":connected?@"connected":@"ready",@"running":@(running),@"package":pkg}];

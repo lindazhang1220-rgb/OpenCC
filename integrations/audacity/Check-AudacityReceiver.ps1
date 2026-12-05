@@ -1,7 +1,8 @@
 param(
   [Parameter(Mandatory)][string]$Root,
   [Parameter(Mandatory)][string]$AudacitySha256,
-  [Parameter(Mandatory)][string]$ModuleSha256
+  [Parameter(Mandatory)][string]$ModuleSha256,
+  [Parameter(Mandatory)][string]$NewModule
 )
 $ErrorActionPreference='Stop'
 function Get-ReceiverFileSha256([string]$Path) {
@@ -19,9 +20,30 @@ try {
   $link=[IO.FileAttributes]::ReparsePoint
   if(((Get-Item -LiteralPath $exe -Force).Attributes -band $link) -or
       (Get-ReceiverFileSha256 $exe) -ne $AudacitySha256){exit 14}
-  if((Test-Path -LiteralPath $module) -and
-      (((Get-Item -LiteralPath $module -Force).Attributes -band $link) -or
-       (Get-ReceiverFileSha256 $module) -ne $ModuleSha256)){exit 15}
+  $present=Test-Path -LiteralPath $module
+  if($present){
+    $current=Get-ReceiverFileSha256 $module
+    if(((Get-Item -LiteralPath $module -Force).Attributes -band $link) -or
+        $current -notin @($ModuleSha256,'20a4fdac7c07762d94089ba97934774859c9d8223aebdb1e28492fa2f5fc3994')){exit 15}
+  }
+  if((Get-ReceiverFileSha256 $NewModule) -ne $ModuleSha256){exit 16}
+  if($current -eq $ModuleSha256){exit 0}
+  $folder=Split-Path $module -Parent
+  $stage=Join-Path $folder ('.opencc-stems-'+[Guid]::NewGuid().ToString('N')+'.tmp')
+  try{
+    [IO.File]::Copy($NewModule,$stage)
+    if((Get-ReceiverFileSha256 $stage) -ne $ModuleSha256){exit 16}
+    if(Get-Process -Name Audacity -ErrorAction SilentlyContinue){exit 73}
+    if($present){
+      if((Get-ReceiverFileSha256 $module) -ne $current){exit 15}
+      [IO.File]::Replace($stage,$module,[NullString]::Value)
+    }else{
+      [IO.File]::Move($stage,$module)
+    }
+    if((Get-ReceiverFileSha256 $module) -ne $ModuleSha256){exit 16}
+  }finally{
+    [IO.File]::Delete($stage)
+  }
   exit 0
 } catch {
   [Console]::Error.WriteLine($_.Exception.Message)

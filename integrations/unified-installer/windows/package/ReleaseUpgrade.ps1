@@ -69,7 +69,12 @@ function Update-OpenCCRelease($State,[string]$PackageRoot) {
   $uiEntry=@($manifest.files|Where-Object path -ceq 'payload/ui/OpenCC.exe')
   if($uiEntry.Count -ne 1){throw 'The release manifest has no unique OpenCC app.'}
   $newSha=$uiEntry[0].sha256
-  if(!$State.releaseUpdate -and $rows[$ui].sha256 -ceq $newSha){return}
+  $files=@($manifest.files|Where-Object {$_.path -clike 'payload/ui/stem-separation/*' -or $_.path -clike 'payload/ui/stem-hosts/*'})
+  $changed=@($files|Where-Object {
+    $destination=[IO.Path]::GetFullPath((Join-Path $root $_.path.Substring(8)))
+    $rows[$destination].sha256 -cne $_.sha256
+  })
+  if(!$State.releaseUpdate -and $rows[$ui].sha256 -ceq $newSha -and !$changed.Count){return}
   if($State.releaseUpdate -and $State.releaseUpdate -cne $newSha){throw 'Finish the pending OpenCC update first.'}
   Confirm-OpenCCHostTransactions $State
   $bound=@(Get-OpenCCInstalledBindings $root)
@@ -78,7 +83,6 @@ function Update-OpenCCRelease($State,[string]$PackageRoot) {
   if(!(Test-FSPath -LiteralPath (Join-Path $PackageRoot 'Core/PAYLOAD.json'))){& (Join-Path $PackageRoot 'Extract-Core.ps1')|Out-Null}
   $State|Add-Member -NotePropertyName releaseUpdate -NotePropertyValue $newSha -Force
   Save-OpenCCHostTransactions $State
-  $files=@($manifest.files|Where-Object {$_.path -clike 'payload/ui/stem-separation/*' -or $_.path -clike 'payload/ui/stem-hosts/*'})
   if(!$files.Count){throw 'Stem Separation files are missing from the release.'}
   Set-InstallerProgress 'install-payload' 'Updating OpenCC' $files.Count
   foreach($file in $files){

@@ -4,7 +4,7 @@ set -eu
 app=/Applications/Audacity.app
 data="/Library/Application Support"
 receiver="$data/audacity/modules/mod-opencc-stems.so"
-expected=00bef859c37278a3943935aaaa11d474075d257a8e1bc5ec8f597074151eca97
+expected=6e33729c270c3c229f5564f671af2b1dc8dd694382151cc7dbe4c743fdb0e1c2
 previous=07aa7fd14c85390e07bc430fbca360fdefaf4ffc4ef6dccc11e073e0b4a9af9a
 
 [ "${3:-/}" = "/" ] || exit 1
@@ -24,5 +24,5 @@ for path in "$data" "$data/audacity" "$data/audacity/modules" "$receiver"; do
 done
 if [ -e "$receiver" ]; then
   current=$(/usr/bin/shasum -a 256 "$receiver" | /usr/bin/awk '{print $1}')
-  [ "$current" = "$expected" ] || [ "$current" = "$previous" ] || exit 1
+  [ "$current" = "$expected" ] || [ "$current" = "$previous" ] || [ "$current" = "00bef859c37278a3943935aaaa11d474075d257a8e1bc5ec8f597074151eca97" ] || exit 1
 fi

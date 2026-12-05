@@ -39,7 +39,8 @@ Section
   InitPluginsDir
   SetOutPath "$PLUGINSDIR"
   File "${__FILEDIR__}\Check-AudacityReceiver.ps1"
-  nsExec::Exec /TIMEOUT=12000 '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Check-AudacityReceiver.ps1" -Root "$R0" -AudacitySha256 "${AUDACITY_SHA256}" -ModuleSha256 "${MODULE_SHA256}"'
+  File /oname=mod-opencc-stems.dll "${MODULE_DLL}"
+  nsExec::Exec /TIMEOUT=12000 '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Check-AudacityReceiver.ps1" -Root "$R0" -AudacitySha256 "${AUDACITY_SHA256}" -ModuleSha256 "${MODULE_SHA256}" -NewModule "$PLUGINSDIR\mod-opencc-stems.dll"'
   Pop $0
   ${If} $0 == 73
     SetErrorLevel 73
@@ -48,18 +49,12 @@ Section
   ${If} $0 != 0
     ${If} $0 == 14
     ${OrIf} $0 == 15
+    ${OrIf} $0 == 16
       StrCpy $R2 $0
     ${EndIf}
     Goto Unsupported
   ${EndIf}
 
-  StrCpy $R2 16
-  SetOutPath "$R1"
-  SetOverwrite off
-  ClearErrors
-  File /oname=mod-opencc-stems.dll "${MODULE_DLL}"
-  IfErrors Unsupported
-  IfFileExists "$R1\mod-opencc-stems.dll" 0 Unsupported
   SetErrorLevel 0
   Quit
 
