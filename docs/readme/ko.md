@@ -4,6 +4,8 @@
 
 OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 직접 또는 호환 편집기나 플레이어에서 열 수 있습니다. 모델 다운로드 후 로컬 파일은 기기에서 처리합니다.
 
+**▶ 59초로 보는 OpenCC 소개** · [English](https://lindazhang1220-rgb.github.io/OpenCC/assets/story/OpenCC-1.2.1-Story-EN.mp4) · [中文](https://lindazhang1220-rgb.github.io/OpenCC/assets/story/OpenCC-1.2.1-Story-ZH.mp4)
+
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html) · [OpenCC 1.2.1 사용 설명서](https://lindazhang1220-rgb.github.io/OpenCC/ko/)

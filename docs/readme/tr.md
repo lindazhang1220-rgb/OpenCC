@@ -4,6 +4,8 @@
 
 OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğrudan veya uyumlu bir düzenleyici ya da oynatıcıdan açabilirsiniz. Modeller indirildikten sonra yerel dosyalar cihazınızda işlenir.
 
+**▶ OpenCC’yi 59 saniyede tanıyın** · [English](https://lindazhang1220-rgb.github.io/OpenCC/assets/story/OpenCC-1.2.1-Story-EN.mp4) · [中文](https://lindazhang1220-rgb.github.io/OpenCC/assets/story/OpenCC-1.2.1-Story-ZH.mp4)
+
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.2.1 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
