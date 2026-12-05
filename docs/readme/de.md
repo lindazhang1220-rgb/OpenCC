@@ -8,10 +8,6 @@ OpenCC ist eine Desktop-App für zeitcodierte Untertitel. Sie starten sie direkt
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html) · [OpenCC 1.2.1 Benutzerhandbuch](https://lindazhang1220-rgb.github.io/OpenCC/de/)
 
-## Selbst trainierter BS-RoFormer für sieben Spuren
-
-Wir haben B400 trainiert, um Hauptgesang, Begleitgesang, Gitarre, Schlagzeug, Bass, Klavier und weitere Instrumente in einem Durchlauf zu trennen. B400 ist das kleinste und schnellste Sieben-Spur-Modell von OpenCC. Die FP32-Gewichte für Windows sind 206,4 MB groß. Die gemessene Trennung erreicht das 5,0-Fache der Echtzeit auf der Windows-CPU, 7,3× mit CUDA und 17,3× auf Apple M5 mit Metal. [Messwerte zur Trennung](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## CPU-Beschleunigung unter Windows
 
 Auf demselben Intel Core i7-14700KF senkte OpenCC den RTF der nativen Inferenz in zehn optimierten Spracherkennungskonfigurationen um 47,20 bis 70,83 % gegenüber den ursprünglichen Engines. Bei CPU-Übersetzungen sank der RTF für HY-MT2 1.8B um 22,89 % und für Index-Translate 2B um 21,87 %.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### Selbst trainierter BS-RoFormer für sieben Spuren
+
+Wir haben B400 trainiert, um Hauptgesang, Begleitgesang, Gitarre, Schlagzeug, Bass, Klavier und weitere Instrumente in einem Durchlauf zu trennen. B400 ist das kleinste und schnellste Sieben-Spur-Modell von OpenCC. Die FP32-Gewichte für Windows sind 206,4 MB groß. Die gemessene Trennung erreicht das 5,0-Fache der Echtzeit auf der Windows-CPU, 7,3× mit CUDA und 17,3× auf Apple M5 mit Metal. [Messwerte zur Trennung](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Oberfläche erstellen
 

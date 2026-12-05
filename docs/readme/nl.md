@@ -8,10 +8,6 @@ OpenCC is een desktopapp voor ondertitels met tijdcodes. Open de app rechtstreek
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html) · [OpenCC 1.2.1 Gebruikershandleiding](https://lindazhang1220-rgb.github.io/OpenCC/nl/)
 
-## Zelfgetrainde BS-RoFormer voor zeven audiosporen
-
-We trainden B400 om leadzang, achtergrondzang, gitaar, drums, bas, piano en andere instrumenten in één keer te scheiden. Het is het kleinste en snelste model voor zeven sporen in OpenCC. De FP32-gewichten voor Windows zijn 206,4 MB. De gemeten snelheid was 5,0× realtime op Windows-CPU, 7,3× met CUDA en 17,3× op Apple M5 Metal. [Metingen voor audioscheiding](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## CPU-versnelling op Windows
 
 Op dezelfde Intel Core i7-14700KF verlaagde OpenCC de RTF van native inferentie met 47,20 tot 70,83% in tien geoptimaliseerde herkenningsconfiguraties ten opzichte van de oorspronkelijke engines. Bij vertaling op de CPU daalde de RTF met 22,89% voor HY-MT2 1.8B en met 21,87% voor Index-Translate 2B.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### Zelfgetrainde BS-RoFormer voor zeven audiosporen
+
+We trainden B400 om leadzang, achtergrondzang, gitaar, drums, bas, piano en andere instrumenten in één keer te scheiden. Het is het kleinste en snelste model voor zeven sporen in OpenCC. De FP32-gewichten voor Windows zijn 206,4 MB. De gemeten snelheid was 5,0× realtime op Windows-CPU, 7,3× met CUDA en 17,3× op Apple M5 Metal. [Metingen voor audioscheiding](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## De interface bouwen
 

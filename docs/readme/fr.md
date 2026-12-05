@@ -8,10 +8,6 @@ OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvre
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html) · [OpenCC 1.2.1 Manuel d’utilisation](https://lindazhang1220-rgb.github.io/OpenCC/fr/)
 
-## BS-RoFormer entraîné en interne pour séparer sept pistes
-
-Nous avons entraîné B400 pour séparer en un passage voix principale, chœurs, guitare, batterie, basse, piano et autres instruments. C’est le modèle BS-RoFormer à sept pistes le plus léger et le plus rapide d’OpenCC. Ses poids FP32 pour Windows occupent 206,4 Mo. La séparation atteint 5,0× le temps réel sur CPU Windows, 7,3× sur CUDA et 17,3× sur Apple M5 Metal. [Mesures de séparation](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Accélération sur CPU sous Windows
 
 Sur le même Intel Core i7-14700KF, le RTF de l’inférence native a baissé de 47,20 à 70,83 % pour dix configurations de reconnaissance optimisées par rapport à leurs moteurs d’origine. En traduction sur CPU, la baisse atteint 22,89 % pour HY-MT2 1.8B et 21,87 % pour Index-Translate 2B.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### BS-RoFormer entraîné en interne pour séparer sept pistes
+
+Nous avons entraîné B400 pour séparer en un passage voix principale, chœurs, guitare, batterie, basse, piano et autres instruments. C’est le modèle BS-RoFormer à sept pistes le plus léger et le plus rapide d’OpenCC. Ses poids FP32 pour Windows occupent 206,4 Mo. La séparation atteint 5,0× le temps réel sur CPU Windows, 7,3× sur CUDA et 17,3× sur Apple M5 Metal. [Mesures de séparation](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Compiler l’interface
 

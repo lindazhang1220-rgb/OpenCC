@@ -8,10 +8,6 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.2.1 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
 
-## 自研 BS-RoFormer 七軌分離
-
-OpenCC 的 B400 是我們自行訓練的七軌 BS-RoFormer，可一次分出主唱、和聲、吉他、鼓、貝斯、鋼琴及其他樂器。B400 是 OpenCC 目前提供的最小、最快的七軌模型，Windows FP32 權重僅 206.4 MB。同機實測原生分離速度為 Windows CPU 5.0 倍、CUDA 7.3 倍、Apple M5 Metal 17.3 倍即時速度。 [查看分離效能實測](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Windows CPU 加速
 
 **OpenCC 在 Windows CPU 上取得離線辨識效能突破。同一台 i7-14700KF 上，Qwen3-ASR 1.7B 的原生推論速度達到 audio.cpp 的 3.43 倍。** 在基準報告的 12 項語音辨識同機比較中，OpenCC 全部領先。僅用 CPU 就有 7 款模型的推論耗時減少超過 60%。字幕翻譯中，Index-Translate 9B 比 llama.cpp 少用 44.10% 的推論時間。
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### 自研 BS-RoFormer 七軌分離
+
+OpenCC 的 B400 是我們自行訓練的七軌 BS-RoFormer，可一次分出主唱、和聲、吉他、鼓、貝斯、鋼琴及其他樂器。B400 是 OpenCC 目前提供的最小、最快的七軌模型，Windows FP32 權重僅 206.4 MB。同機實測原生分離速度為 Windows CPU 5.0 倍、CUDA 7.3 倍、Apple M5 Metal 17.3 倍即時速度。 [查看分離效能實測](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## 建置介面
 

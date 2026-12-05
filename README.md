@@ -4,21 +4,9 @@
 
 [![Windows x64](https://img.shields.io/badge/Windows_x64-CPU_%7C_CUDA-1665A7)](#prebuilt-binaries) [![Apple Silicon](https://img.shields.io/badge/macOS_26-Metal-42454B)](#mac-installation) [![License](https://img.shields.io/badge/license-Apache_2.0-486344)](LICENSE)
 
-OpenCC turns audio, video and media URLs into timed subtitles on your own computer. Open a file on the desktop or in a supported host, transcribe it offline, then send the subtitles to your editor or player.
+OpenCC transcribes speech, translates subtitles and separates music into seven stems on your computer. Open a local recording or a supported media URL, then send timed subtitles to an editor or player, or send audio tracks to StemDeck or Audacity.
 
 [Download OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
-
-## In-house BS-RoFormer · Seven-stem separation
-
-**B400 is our smallest and fastest seven-stem BS-RoFormer.** We trained it in-house to separate lead vocals, backing vocals, guitar, drums, bass, piano, and other instruments in a single pass. Its FP32 Windows weights are **206.4 MB**, about a quarter of B62’s. In the same-device benchmark, B400 was the fastest of the three separation options on Windows CPU, Windows CUDA, and Apple M5 Metal. [OpenStems model card](https://huggingface.co/OpenStems/OpenStems-Models) · [Windows measurements](benchmarks/stem-separation/windows-cpu-cuda.json) · [Apple Silicon measurements](benchmarks/stem-separation/macos-metal.json)
-
-| B400 native separation | Real-time factor | Throughput |
-| --- | ---: | ---: |
-| Intel Core i9-13900HX CPU | 0.20048 | 5.0× real time |
-| NVIDIA RTX 4080 Laptop GPU | 0.13709 | 7.3× real time |
-| Apple M5 Metal | 0.05785 | 17.3× real time |
-
-These measurements cover native separation. OpenCC accepts local media and supported URLs, exports the stems you select as WAVs, and combines the rest into **Other**. You can optionally enhance the output to 48 kHz or send the stems straight to StemDeck or Audacity. The installer ships without weights. After the first download, cached models can split local files offline. [Windows stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [Mac stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation)
 
 ## Native inference performance
 
@@ -69,10 +57,10 @@ RTF measures how much native inference time a model needs per second of input. T
 
 ## Features
 
-- **Stem separation.** Choose B400, B62, or the BS-Karaoke + BS-SW ensemble for a local file or supported media URL. Export selected parts as separate WAVs, combine the rest into Other, and optionally enhance to 48 kHz. Send tracks to a song in StemDeck or a project in Audacity. [Windows guide](docs/user-manual/windows.html#stem-separation) · [macOS guide](docs/user-manual/macos.html#stem-separation)
 - **Offline transcription.** Select a local file, choose the language spoken in it, and transcribe the full recording or a time range. After the required resources are on disk, this workflow runs offline.
 - **URL input.** Paste a supported media URL to download the media and generate timed subtitles. OpenCC shows the downloaded file path so a player can open the same file.
 - **Translation.** Choose a target language and an available translation model. Review the translation and its cue timings before sending or saving it.
+- **Stem separation.** Choose B400, B62, or the BS-Karaoke + BS-SW ensemble for a local file or supported media URL. Export selected parts as separate WAVs, combine the rest into Other, and optionally enhance to 48 kHz. Send tracks to a song in StemDeck or a project in Audacity. [Windows guide](docs/user-manual/windows.html#stem-separation) · [macOS guide](docs/user-manual/macos.html#stem-separation)
 - **Audio preparation.** Track 0 mixes the channels of the first audio stream for recognition. For a multilingual video with several audio streams, select the stream carrying the dialogue you want.
 - **Native host integration.** Editors receive timed text you can edit and save. Players load a selectable subtitle track. With several hosts open, choose the destination by application and window title.
 
@@ -126,6 +114,18 @@ Compare models using the Accuracy and Speed scores. Both use a five-point scale 
 | Windows x64 | Apple Silicon Mac |
 | --- | --- |
 | <img src="docs/screenshots/opencc-1.1.0-model-scores-windows.png" alt="Windows OpenCC model selection with numeric Accuracy and Speed scores" width="440"> | <img src="docs/screenshots/opencc-1.1.0-model-scores-macos.png" alt="Mac OpenCC model selection with numeric Accuracy and Speed scores" width="440"> |
+
+### In-house BS-RoFormer · Seven-stem separation
+
+**B400 is our smallest and fastest seven-stem BS-RoFormer.** We trained it in-house to separate lead vocals, backing vocals, guitar, drums, bass, piano, and other instruments in a single pass. Its FP32 Windows weights are **206.4 MB**, about a quarter of B62’s. In the same-device benchmark, B400 was the fastest of the three separation options on Windows CPU, Windows CUDA, and Apple M5 Metal. [OpenStems model card](https://huggingface.co/OpenStems/OpenStems-Models) · [Windows measurements](benchmarks/stem-separation/windows-cpu-cuda.json) · [Apple Silicon measurements](benchmarks/stem-separation/macos-metal.json)
+
+| B400 native separation | Real-time factor | Throughput |
+| --- | ---: | ---: |
+| Intel Core i9-13900HX CPU | 0.20048 | 5.0× real time |
+| NVIDIA RTX 4080 Laptop GPU | 0.13709 | 7.3× real time |
+| Apple M5 Metal | 0.05785 | 17.3× real time |
+
+These measurements cover native separation. OpenCC accepts local media and supported URLs, exports the stems you select as WAVs, and combines the rest into **Other**. You can optionally enhance the output to 48 kHz or send the stems straight to StemDeck or Audacity. The installer ships without weights. After the first download, cached models can split local files offline. [Windows stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [Mac stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation)
 
 ## Prebuilt binaries
 

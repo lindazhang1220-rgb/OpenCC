@@ -8,10 +8,6 @@ OpenCC — настільна програма для створення суб�
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html) · [OpenCC 1.2.1 Посібник користувача](https://lindazhang1220-rgb.github.io/OpenCC/uk/)
 
-## Власна модель BS-RoFormer для поділу на сім доріжок
-
-Ми навчили B400 за один прохід виділяти основний вокал, бек-вокал, гітару, барабани, бас, фортепіано та інші інструменти. Це найкомпактніша й найшвидша семидоріжкова модель OpenCC. Ваги FP32 для Windows займають 206,4 МБ. Виміряна швидкість поділу становить 5,0× від реального часу на CPU Windows, 7,3× із CUDA та 17,3× на Apple M5 Metal. [Результати вимірювань](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Прискорення на CPU у Windows
 
 На тому самому Intel Core i7-14700KF OpenCC знизив RTF нативного інференсу на 47,20–70,83 % у десяти оптимізованих конфігураціях розпізнавання порівняно з початковими рушіями. Для перекладу на CPU RTF знизився на 22,89 % у HY-MT2 1.8B і на 21,87 % у Index-Translate 2B.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### Власна модель BS-RoFormer для поділу на сім доріжок
+
+Ми навчили B400 за один прохід виділяти основний вокал, бек-вокал, гітару, барабани, бас, фортепіано та інші інструменти. Це найкомпактніша й найшвидша семидоріжкова модель OpenCC. Ваги FP32 для Windows займають 206,4 МБ. Виміряна швидкість поділу становить 5,0× від реального часу на CPU Windows, 7,3× із CUDA та 17,3× на Apple M5 Metal. [Результати вимірювань](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Збирання інтерфейсу
 

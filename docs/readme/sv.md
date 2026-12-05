@@ -8,10 +8,6 @@ OpenCC är ett skrivbordsprogram som skapar tidskodade undertexter. Öppna progr
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html) · [OpenCC 1.2.1 Användarhandbok](https://lindazhang1220-rgb.github.io/OpenCC/sv/)
 
-## Eget tränad BS-RoFormer för separering i sju spår
-
-Vi tränade B400 för att i en körning separera huvudsång, körsång, gitarr, trummor, bas, piano och andra instrument. Det är OpenCC:s minsta och snabbaste sjuspårsmodell. FP32-vikterna för Windows är 206,4 MB. Uppmätt hastighet är 5,0× realtid på Windows CPU, 7,3× med CUDA och 17,3× på Apple M5 Metal. [Mätningar av separering](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## CPU-acceleration i Windows
 
 På samma Intel Core i7-14700KF sänkte OpenCC RTF för nativ inferens med 47,20–70,83 % i tio optimerade konfigurationer för taligenkänning jämfört med de ursprungliga motorerna. Vid översättning på CPU sjönk RTF med 22,89 % för HY-MT2 1.8B och med 21,87 % för Index-Translate 2B.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### Eget tränad BS-RoFormer för separering i sju spår
+
+Vi tränade B400 för att i en körning separera huvudsång, körsång, gitarr, trummor, bas, piano och andra instrument. Det är OpenCC:s minsta och snabbaste sjuspårsmodell. FP32-vikterna för Windows är 206,4 MB. Uppmätt hastighet är 5,0× realtid på Windows CPU, 7,3× med CUDA och 17,3× på Apple M5 Metal. [Mätningar av separering](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Bygg gränssnittet
 

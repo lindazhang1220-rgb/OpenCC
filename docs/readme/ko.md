@@ -8,10 +8,6 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html) · [OpenCC 1.2.1 사용 설명서](https://lindazhang1220-rgb.github.io/OpenCC/ko/)
 
-## 자체 학습한 BS-RoFormer 7트랙 분리
-
-B400은 리드 보컬, 백킹 보컬, 기타, 드럼, 베이스, 피아노, 기타 악기를 한 번에 분리하도록 자체 학습한 BS-RoFormer입니다. OpenCC의 7트랙 모델 중 가장 작고 빠르며 Windows FP32 가중치는 206.4 MB입니다. 분리 실측 속도는 실시간 대비 Windows CPU 5.0배, CUDA 7.3배, Apple M5 Metal 17.3배입니다. [분리 벤치마크](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Windows CPU 가속
 
 같은 Intel Core i7-14700KF에서 최적화한 음성 인식 경로 10개의 네이티브 추론 RTF가 각 원본 엔진보다 47.20~70.83% 낮았습니다. CPU 번역에서는 HY-MT2 1.8B가 22.89%, Index-Translate 2B가 21.87% 낮았습니다.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### 자체 학습한 BS-RoFormer 7트랙 분리
+
+B400은 리드 보컬, 백킹 보컬, 기타, 드럼, 베이스, 피아노, 기타 악기를 한 번에 분리하도록 자체 학습한 BS-RoFormer입니다. OpenCC의 7트랙 모델 중 가장 작고 빠르며 Windows FP32 가중치는 206.4 MB입니다. 분리 실측 속도는 실시간 대비 Windows CPU 5.0배, CUDA 7.3배, Apple M5 Metal 17.3배입니다. [분리 벤치마크](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## 인터페이스 빌드
 

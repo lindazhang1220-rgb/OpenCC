@@ -8,10 +8,6 @@ OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn 
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html) · [OpenCC 1.2.1 Hướng dẫn sử dụng](https://lindazhang1220-rgb.github.io/OpenCC/vi/)
 
-## BS-RoFormer do chúng tôi huấn luyện để tách bảy rãnh
-
-Chúng tôi huấn luyện B400 để tách giọng chính, bè, guitar, trống, bass, piano và các nhạc cụ khác trong một lượt. Đây là mô hình tách bảy rãnh nhỏ nhất và nhanh nhất của OpenCC. Trọng số FP32 cho Windows có dung lượng 206,4 MB. Tốc độ đo được đạt 5,0× thời gian thực trên CPU Windows, 7,3× trên CUDA và 17,3× trên Apple M5 Metal. [Kết quả đo tốc độ tách](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Tăng tốc bằng CPU trên Windows
 
 Trên cùng Intel Core i7-14700KF, OpenCC giảm RTF suy luận gốc từ 47,20% đến 70,83% ở mười cấu hình nhận dạng giọng nói đã tối ưu so với các bộ máy gốc. Khi dịch bằng CPU, RTF giảm 22,89% với HY-MT2 1.8B và 21,87% với Index-Translate 2B.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### BS-RoFormer do chúng tôi huấn luyện để tách bảy rãnh
+
+Chúng tôi huấn luyện B400 để tách giọng chính, bè, guitar, trống, bass, piano và các nhạc cụ khác trong một lượt. Đây là mô hình tách bảy rãnh nhỏ nhất và nhanh nhất của OpenCC. Trọng số FP32 cho Windows có dung lượng 206,4 MB. Tốc độ đo được đạt 5,0× thời gian thực trên CPU Windows, 7,3× trên CUDA và 17,3× trên Apple M5 Metal. [Kết quả đo tốc độ tách](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Biên dịch giao diện
 

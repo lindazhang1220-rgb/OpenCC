@@ -8,10 +8,6 @@ OpenCC はタイムコード付き字幕を作成するデスクトップアプ�
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html) · [OpenCC 1.2.1 ユーザーマニュアル](https://lindazhang1220-rgb.github.io/OpenCC/ja/)
 
-## 自社学習した BS-RoFormer による7ステム分離
-
-B400 は自社で学習した7ステム対応の BS-RoFormer です。リードボーカル、コーラス、ギター、ドラム、ベース、ピアノ、その他を一度に分離します。OpenCC で最小かつ最速の7ステムモデルで、Windows の FP32 重みは 206.4 MB。実測速度は Windows CPU で実時間の5.0倍、CUDA で7.3倍、Apple M5 Metal で17.3倍です。 [分離ベンチマーク](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Windows CPU での高速化
 
 同じ Intel Core i7-14700KF で比較したところ、最適化した 10 通りの音声認識構成で、元のエンジンよりネイティブ推論の RTF が 47.20～70.83% 低下しました。CPU 翻訳では HY-MT2 1.8B が 22.89%、Index-Translate 2B が 21.87% 低下しました。
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### 自社学習した BS-RoFormer による7ステム分離
+
+B400 は自社で学習した7ステム対応の BS-RoFormer です。リードボーカル、コーラス、ギター、ドラム、ベース、ピアノ、その他を一度に分離します。OpenCC で最小かつ最速の7ステムモデルで、Windows の FP32 重みは 206.4 MB。実測速度は Windows CPU で実時間の5.0倍、CUDA で7.3倍、Apple M5 Metal で17.3倍です。 [分離ベンチマーク](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## インターフェースのビルド
 

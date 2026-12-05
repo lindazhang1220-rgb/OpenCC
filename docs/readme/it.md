@@ -8,10 +8,6 @@ OpenCC è un’app desktop che crea sottotitoli con codici temporali. Puoi aprir
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html) · [OpenCC 1.2.1 Manuale utente](https://lindazhang1220-rgb.github.io/OpenCC/it/)
 
-## BS-RoFormer addestrato in casa per separare sette tracce
-
-Abbiamo addestrato B400 per separare in un solo passaggio voce principale, cori, chitarra, batteria, basso, pianoforte e altri strumenti. È il modello a sette tracce più piccolo e veloce di OpenCC. I pesi FP32 per Windows occupano 206,4 MB. La separazione misurata raggiunge 5,0× il tempo reale su CPU Windows, 7,3× su CUDA e 17,3× su Apple M5 Metal. [Misure di separazione](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Accelerazione su CPU in Windows
 
 Sullo stesso Intel Core i7-14700KF, OpenCC ha ridotto l’RTF dell’inferenza nativa dal 47,20% al 70,83% in dieci configurazioni di riconoscimento ottimizzate rispetto ai motori originali. Nella traduzione su CPU l’RTF è sceso del 22,89% per HY-MT2 1.8B e del 21,87% per Index-Translate 2B.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### BS-RoFormer addestrato in casa per separare sette tracce
+
+Abbiamo addestrato B400 per separare in un solo passaggio voce principale, cori, chitarra, batteria, basso, pianoforte e altri strumenti. È il modello a sette tracce più piccolo e veloce di OpenCC. I pesi FP32 per Windows occupano 206,4 MB. La separazione misurata raggiunge 5,0× il tempo reale su CPU Windows, 7,3× su CUDA e 17,3× su Apple M5 Metal. [Misure di separazione](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Compilare l’interfaccia
 

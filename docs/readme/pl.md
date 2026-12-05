@@ -8,10 +8,6 @@ OpenCC to aplikacja komputerowa do tworzenia napisów z kodem czasowym. Uruchom 
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html) · [OpenCC 1.2.1 Instrukcja użytkownika](https://lindazhang1220-rgb.github.io/OpenCC/pl/)
 
-## Samodzielnie wytrenowany BS-RoFormer do rozdzielania siedmiu ścieżek
-
-Wytrenowaliśmy B400, by w jednym przebiegu rozdzielał wokal główny, chórki, gitarę, perkusję, bas, fortepian i pozostałe instrumenty. To najmniejszy i najszybszy model siedmiościeżkowy OpenCC. Wagi FP32 dla Windows zajmują 206,4 MB. Zmierzona prędkość wynosi 5,0× w czasie rzeczywistym na CPU Windows, 7,3× z CUDA oraz 17,3× na Apple M5 Metal. [Pomiary separacji](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Przyspieszenie na CPU w Windows
 
 Na tym samym procesorze Intel Core i7-14700KF OpenCC obniżył RTF natywnej inferencji o 47,20–70,83% w dziesięciu zoptymalizowanych konfiguracjach rozpoznawania w porównaniu z silnikami źródłowymi. Przy tłumaczeniu na CPU RTF spadł o 22,89% dla HY-MT2 1.8B i o 21,87% dla Index-Translate 2B.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### Samodzielnie wytrenowany BS-RoFormer do rozdzielania siedmiu ścieżek
+
+Wytrenowaliśmy B400, by w jednym przebiegu rozdzielał wokal główny, chórki, gitarę, perkusję, bas, fortepian i pozostałe instrumenty. To najmniejszy i najszybszy model siedmiościeżkowy OpenCC. Wagi FP32 dla Windows zajmują 206,4 MB. Zmierzona prędkość wynosi 5,0× w czasie rzeczywistym na CPU Windows, 7,3× z CUDA oraz 17,3× na Apple M5 Metal. [Pomiary separacji](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Kompilacja interfejsu
 

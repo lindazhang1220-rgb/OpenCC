@@ -8,10 +8,6 @@ OpenCC es una aplicación de escritorio que genera subtítulos con códigos de t
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html) · [OpenCC 1.2.1 Manual de usuario](https://lindazhang1220-rgb.github.io/OpenCC/es/)
 
-## BS-RoFormer propio para separar siete pistas
-
-Entrenamos B400 para separar en un solo paso voz principal, coros, guitarra, batería, bajo, piano y otros instrumentos. Es el BS-RoFormer de siete pistas más pequeño y rápido de OpenCC. Sus pesos FP32 para Windows ocupan 206,4 MB. La separación medida alcanzó 5,0× el tiempo real en CPU de Windows, 7,3× en CUDA y 17,3× en Metal con Apple M5. [Pruebas de separación](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Aceleración por CPU en Windows
 
 En el mismo Intel Core i7-14700KF, OpenCC redujo el RTF de inferencia nativa entre un 47,20 % y un 70,83 % en diez configuraciones de reconocimiento optimizadas frente a sus motores originales. En traducción por CPU, el RTF bajó un 22,89 % con HY-MT2 1.8B y un 21,87 % con Index-Translate 2B.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### BS-RoFormer propio para separar siete pistas
+
+Entrenamos B400 para separar en un solo paso voz principal, coros, guitarra, batería, bajo, piano y otros instrumentos. Es el BS-RoFormer de siete pistas más pequeño y rápido de OpenCC. Sus pesos FP32 para Windows ocupan 206,4 MB. La separación medida alcanzó 5,0× el tiempo real en CPU de Windows, 7,3× en CUDA y 17,3× en Metal con Apple M5. [Pruebas de separación](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Compilar la interfaz
 

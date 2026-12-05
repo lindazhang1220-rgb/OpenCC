@@ -8,10 +8,6 @@ OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsu
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.2.1 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
 
-## BS-RoFormer yang kami latih untuk memisahkan tujuh trek
-
-Kami melatih B400 untuk memisahkan vokal utama, vokal latar, gitar, drum, bas, piano, dan instrumen lain dalam satu kali proses. Ini model tujuh trek terkecil dan tercepat di OpenCC. Bobot FP32 untuk Windows berukuran 206,4 MB. Kecepatan terukur mencapai 5,0× waktu nyata pada CPU Windows, 7,3× pada CUDA, dan 17,3× pada Apple M5 Metal. [Tolok ukur pemisahan](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Akselerasi CPU di Windows
 
 Pada Intel Core i7-14700KF yang sama, OpenCC menurunkan RTF inferensi native sebesar 47,20–70,83% pada sepuluh konfigurasi pengenalan ucapan yang dioptimalkan dibandingkan dengan mesin asalnya. Pada penerjemahan dengan CPU, RTF turun 22,89% untuk HY-MT2 1.8B dan 21,87% untuk Index-Translate 2B.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### BS-RoFormer yang kami latih untuk memisahkan tujuh trek
+
+Kami melatih B400 untuk memisahkan vokal utama, vokal latar, gitar, drum, bas, piano, dan instrumen lain dalam satu kali proses. Ini model tujuh trek terkecil dan tercepat di OpenCC. Bobot FP32 untuk Windows berukuran 206,4 MB. Kecepatan terukur mencapai 5,0× waktu nyata pada CPU Windows, 7,3× pada CUDA, dan 17,3× pada Apple M5 Metal. [Tolok ukur pemisahan](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Membangun antarmuka
 

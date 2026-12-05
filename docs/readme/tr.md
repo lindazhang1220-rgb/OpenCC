@@ -8,10 +8,6 @@ OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğru
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.2.1 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
 
-## Yedi kanalı ayırmak için kendi eğittiğimiz BS-RoFormer
-
-B400’ü ana vokal, geri vokal, gitar, davul, bas, piyano ve diğer enstrümanları tek geçişte ayırması için eğittik. OpenCC’nin en küçük ve en hızlı yedi kanallı modelidir. Windows için FP32 ağırlıkları 206,4 MB boyutundadır. Ölçülen hız Windows CPU’da gerçek zamanın 5,0 katı, CUDA’da 7,3 katı, Apple M5 Metal’de 17,3 katıdır. [Ayırma performansı ölçümleri](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Windows’ta CPU hızlandırması
 
 Aynı Intel Core i7-14700KF üzerinde OpenCC, on optimize edilmiş konuşma tanıma yapılandırmasında yerel çıkarım RTF’sini özgün motorlara göre %47,20–70,83 düşürdü. CPU ile çeviride RTF, HY-MT2 1.8B için %22,89, Index-Translate 2B için %21,87 düştü.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### Yedi kanalı ayırmak için kendi eğittiğimiz BS-RoFormer
+
+B400’ü ana vokal, geri vokal, gitar, davul, bas, piyano ve diğer enstrümanları tek geçişte ayırması için eğittik. OpenCC’nin en küçük ve en hızlı yedi kanallı modelidir. Windows için FP32 ağırlıkları 206,4 MB boyutundadır. Ölçülen hız Windows CPU’da gerçek zamanın 5,0 katı, CUDA’da 7,3 katı, Apple M5 Metal’de 17,3 katıdır. [Ayırma performansı ölçümleri](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Arayüzü derleme
 

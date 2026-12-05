@@ -8,10 +8,6 @@ OpenCC समय-कोड वाले सबटाइटल बनाने �
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.2.1 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
 
-## सात ट्रैक अलग करने के लिए हमारा प्रशिक्षित BS-RoFormer
-
-हमने B400 को एक बार में मुख्य गायन, सहायक गायन, गिटार, ड्रम, बास, पियानो और अन्य वाद्य अलग करने के लिए प्रशिक्षित किया। यह OpenCC का सबसे छोटा और तेज़ सात-ट्रैक मॉडल है। Windows के लिए FP32 वेट 206.4 MB के हैं। मापी गई गति रियल टाइम से Windows CPU पर 5.0×, CUDA पर 7.3× और Apple M5 Metal पर 17.3× है। [सेपरेशन बेंचमार्क](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## Windows CPU पर तेज़ इन्फ़रेंस
 
 उसी Intel Core i7-14700KF पर, मूल इंजनों की तुलना में दस अनुकूलित वाक् पहचान कॉन्फ़िगरेशन का नेटिव इन्फ़रेंस RTF 47.20% से 70.83% कम हुआ। CPU अनुवाद का RTF HY-MT2 1.8B के लिए 22.89% और Index-Translate 2B के लिए 21.87% कम हुआ।
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### सात ट्रैक अलग करने के लिए हमारा प्रशिक्षित BS-RoFormer
+
+हमने B400 को एक बार में मुख्य गायन, सहायक गायन, गिटार, ड्रम, बास, पियानो और अन्य वाद्य अलग करने के लिए प्रशिक्षित किया। यह OpenCC का सबसे छोटा और तेज़ सात-ट्रैक मॉडल है। Windows के लिए FP32 वेट 206.4 MB के हैं। मापी गई गति रियल टाइम से Windows CPU पर 5.0×, CUDA पर 7.3× और Apple M5 Metal पर 17.3× है। [सेपरेशन बेंचमार्क](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## इंटरफ़ेस बिल्ड करें
 

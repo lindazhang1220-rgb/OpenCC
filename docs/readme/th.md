@@ -8,10 +8,6 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html) · [OpenCC 1.2.1 คู่มือผู้ใช้](https://lindazhang1220-rgb.github.io/OpenCC/th/)
 
-## BS-RoFormer ที่เราฝึกเองสำหรับแยกเสียงเจ็ดแทร็ก
-
-เราฝึก B400 ให้แยกเสียงร้องหลัก เสียงประสาน กีตาร์ กลอง เบส เปียโน และเครื่องดนตรีอื่นในครั้งเดียว เป็นโมเดลเจ็ดแทร็กที่เล็กและเร็วที่สุดของ OpenCC โดยน้ำหนัก FP32 สำหรับ Windows มีขนาด 206.4 MB ผลทดสอบแยกเสียงได้เร็วกว่าเวลาจริง 5.0 เท่าบน CPU ของ Windows, 7.3 เท่าบน CUDA และ 17.3 เท่าบน Apple M5 Metal [ผลทดสอบการแยกเสียง](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## การเร่งความเร็วด้วย CPU บน Windows
 
 เมื่อทดสอบบน Intel Core i7-14700KF เครื่องเดียวกัน ค่า RTF ของการอนุมานแบบเนทีฟลดลง 47.20–70.83% ในการตั้งค่าการรู้จำเสียงพูดที่ปรับแต่งแล้ว 10 แบบเมื่อเทียบกับเอนจินเดิม ส่วนการแปลด้วย CPU มีค่า RTF ลดลง 22.89% สำหรับ HY-MT2 1.8B และ 21.87% สำหรับ Index-Translate 2B
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### BS-RoFormer ที่เราฝึกเองสำหรับแยกเสียงเจ็ดแทร็ก
+
+เราฝึก B400 ให้แยกเสียงร้องหลัก เสียงประสาน กีตาร์ กลอง เบส เปียโน และเครื่องดนตรีอื่นในครั้งเดียว เป็นโมเดลเจ็ดแทร็กที่เล็กและเร็วที่สุดของ OpenCC โดยน้ำหนัก FP32 สำหรับ Windows มีขนาด 206.4 MB ผลทดสอบแยกเสียงได้เร็วกว่าเวลาจริง 5.0 เท่าบน CPU ของ Windows, 7.3 เท่าบน CUDA และ 17.3 เท่าบน Apple M5 Metal [ผลทดสอบการแยกเสียง](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## คอมไพล์ส่วนติดต่อผู้ใช้
 

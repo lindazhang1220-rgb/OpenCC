@@ -8,10 +8,6 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html) · [OpenCC 1.2.1 دليل المستخدم](https://lindazhang1220-rgb.github.io/OpenCC/ar/)
 
-## نموذج BS-RoFormer مدرّب داخليًا لفصل سبعة مسارات
-
-درّبنا B400 لفصل الغناء الرئيسي والغناء المساند والغيتار والطبول والباس والبيانو والآلات الأخرى في مرور واحد. وهو أصغر وأسرع نموذج بسبعة مسارات في OpenCC. حجم أوزان FP32 لنظام Windows هو 206.4 ميغابايت. بلغت سرعة الفصل المقاسة 5.0 أضعاف الزمن الحقيقي على معالج Windows، و7.3 على CUDA، و17.3 على Apple M5 Metal. [قياسات أداء الفصل](../../README.md#in-house-bs-roformer--seven-stem-separation)
-
 ## تسريع الاستدلال على معالج Windows
 
 على معالج Intel Core i7-14700KF نفسه، خفّض OpenCC معامل الزمن الحقيقي (RTF) للاستدلال الأصلي بنسبة 47.20% إلى 70.83% في عشرة إعدادات محسّنة للتعرّف على الكلام مقارنة بمحركاتها الأصلية. وفي الترجمة على المعالج المركزي، انخفض المعامل بنسبة 22.89% مع HY-MT2 1.8B و21.87% مع Index-Translate 2B.
@@ -178,6 +174,10 @@ python benchmarks/verify_metrics.py
 python benchmarks/mt-source/replay_windows.py --check-fixtures
 python benchmarks/mt-source/replay_metal.py --check-fixtures
 ~~~
+
+### نموذج BS-RoFormer مدرّب داخليًا لفصل سبعة مسارات
+
+درّبنا B400 لفصل الغناء الرئيسي والغناء المساند والغيتار والطبول والباس والبيانو والآلات الأخرى في مرور واحد. وهو أصغر وأسرع نموذج بسبعة مسارات في OpenCC. حجم أوزان FP32 لنظام Windows هو 206.4 ميغابايت. بلغت سرعة الفصل المقاسة 5.0 أضعاف الزمن الحقيقي على معالج Windows، و7.3 على CUDA، و17.3 على Apple M5 Metal. [قياسات أداء الفصل](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## بناء الواجهة
 
