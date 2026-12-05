@@ -3,9 +3,11 @@
 import math
 
 
-def check_catalog(runtime, benchmark, devices):
+def check_catalog(runtime, benchmark, devices, optional_devices=()):
     if benchmark.get("workerSha256") != runtime["executableSha256"]:
         raise ValueError("stem scores must match the packaged worker")
+    offered_devices = {route["backend"].casefold() for route in runtime["models"]}
+    devices = (*devices, *(device for device in optional_devices if device in offered_devices))
     required = {(model, device) for model in ("b400", "b62", "ensemble") for device in devices}
     measured = {(row["model"].casefold(), row["backend"].casefold()): row for row in benchmark["routes"]}
     offered = {(row.get("modelKey", row["id"]).casefold(), row["backend"].casefold()): row for row in runtime["models"]}

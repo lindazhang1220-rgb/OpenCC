@@ -18,7 +18,7 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
     if (seal.digest(runtime / "opencc-stem-worker") != settings["executableSha256"]
             or seal.digest(runtime / "benchmark.json") != settings["ratingsEvidenceSha256"]):
         raise ValueError("stem runtime does not match its worker or ratings evidence")
-    check_catalog(settings, json.loads((runtime / "benchmark.json").read_bytes()), ("cpu", "metal"))
+    check_catalog(settings, json.loads((runtime / "benchmark.json").read_bytes()), ("metal",), optional_devices=("cpu",))
     expected_stems = seal.inventory(runtime)
     if any("link" in asset for asset in expected_stems.values()):
         raise ValueError("stem runtime must contain regular release files")
