@@ -1,4 +1,5 @@
 $script:OpenCCPotPlayerCompatibleUi=@(
+  'edeeaf3a6f25e335bb17fa1e3265a3fb415f72780dbd63c80043f5036baad05d',
   '4f911d334d4e8b8fbec39e112f23f5636ba74ccb492872a6e2006f65528a64e4',
   '4405f55b782d2665dc0e25cad62f3a89fe0f2c98001f37993a4443dce95663b5',
   '4cc9d55a368c0a315d99fb55d87ed541c91ba36868041868a4adda0d98335442',
@@ -90,7 +91,7 @@ function Set-OpenCCPotPlayerIntegration($State,$Selection,[string]$PackageRoot,[
   $adapter=Join-Path $extension 'SubtitleSearch - OpenCC.as'
   $launcher=Join-Path $extension 'OpenCC-launcher.txt'
   $ui=Get-OpenCCSharedHostSource $State 'ui/OpenCC.exe'
-  if(!$Remove -and $ui.sha256 -cnotin $script:OpenCCPotPlayerCompatibleUi){throw 'Choose the OpenCC 1.1.0 folder containing this release to connect PotPlayer.'}
+  if(!$Remove -and $ui.sha256 -cnotin $script:OpenCCPotPlayerCompatibleUi){throw 'Choose the folder containing the current OpenCC app to connect PotPlayer.'}
   $data=[Text.UTF8Encoding]::new($false).GetBytes($ui.path)
   $launcherHash=Hash-Bytes $data
   if($record -and $record.launcher -cne $launcherHash){throw 'PotPlayer launcher ownership changed.'}

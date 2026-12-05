@@ -204,7 +204,7 @@ function Get-OpenCCApplications([string]$InstallRoot,[string[]]$PreviouslyRunnin
       }else{$journal.status -eq 'installed' -or $commit}
       $updateAvailable=$ownedHere -and $record -and [bool]$record.updateAvailable
       $label=if($builtIn){'OpenCC built in'}elseif($updateAvailable){'OpenCC update available'}elseif($ownedHere -and $record -and $integrated){'OpenCC installed'}elseif($ownedHere){'OpenCC installation needs attention'}elseif($record){'Ready to install'}elseif($descriptor.pending){'Host installed.'}else{'Unsupported, skipped'}
-      if($olderVlcUi){$label='Host installed. Choose the OpenCC 1.1.0 application folder to connect VLC.'}
+      if($olderVlcUi){$label='Host installed. Choose the folder containing the current OpenCC app to connect VLC.'}
       $rows+=,[pscustomobject]@{identity=$identity;origin=$candidate.origin;name=$name;kind=$kind;version=$version;path=$candidate.path;sha256=$hash;owned=$ownedHere;supported=($null -ne $record);updateAvailable=$updateAvailable;label=$label}
     }catch{$problems+=$_.Exception.Message}
   }

@@ -1,5 +1,6 @@
 $script:OpenCCVlcExe='63d0d02df6e466d642b824dc66be6b5a134bf98b26747ffac8ec0d879dc180d7'
 $script:OpenCCVlcCompatibleUi=@(
+  'edeeaf3a6f25e335bb17fa1e3265a3fb415f72780dbd63c80043f5036baad05d',
   '4f911d334d4e8b8fbec39e112f23f5636ba74ccb492872a6e2006f65528a64e4',
   '4405f55b782d2665dc0e25cad62f3a89fe0f2c98001f37993a4443dce95663b5',
   '4cc9d55a368c0a315d99fb55d87ed541c91ba36868041868a4adda0d98335442',
@@ -95,7 +96,7 @@ function Set-OpenCCVlcIntegration($State,$Selection,[string]$PackageRoot,[switch
     $userLua=Join-Path $env:APPDATA 'vlc/lua/extensions/opencc.lua'
     if(Test-FSPath -LiteralPath $userLua){throw "An existing VLC user extension must be moved before installation: $userLua"}
     $ui=Get-OpenCCSharedHostSource $State 'ui/OpenCC.exe'
-    if($ui.sha256 -notin $script:OpenCCVlcCompatibleUi){throw 'VLC requires the OpenCC 1.1.0 app. Choose the folder containing this release.'}
+    if($ui.sha256 -notin $script:OpenCCVlcCompatibleUi){throw 'Choose the folder containing the current OpenCC app to connect VLC.'}
     $bytes=[Text.UTF8Encoding]::new($false).GetBytes($ui.path)
     $settingsHash=Hash-Bytes $bytes
     if($record -and $settingsHash -cne $record.settings){throw 'VLC launcher ownership changed.'}
