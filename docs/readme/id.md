@@ -6,7 +6,7 @@ OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsu
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.1.0 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.2.1 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
 
 ## Akselerasi CPU di Windows
 
@@ -52,7 +52,7 @@ Untuk masukan yang sama, RTF yang lebih rendah berarti inferensi lebih cepat. Wa
 
 ## Unduhan
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Pilih berkas lokal atau tempel URL yang didukung. Periksa bahasa ucapan, model r
 
 Pilih Receiving window di atas daftar, lalu Send to host. Jendela asal dipilih jika OpenCC dibuka dari aplikasi. Jika tidak, buka berkas dengan jalur yang sama di penerima, termasuk berkas unduhan dari URL. Save as a new subtitle file menyimpan SRT terpisah. Saat memakai URL, salin jalur berkas unduhan yang ditampilkan di bagian media masukan dan buka berkas tersebut di aplikasi penerima.
 
-![OpenCC 1.1.0 · Pratinjau teks dan waktu](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Pratinjau teks dan waktu](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Memakai OpenCC di aplikasi lain
 
@@ -120,7 +120,7 @@ Gunakan menu OpenCC dan periksa teks saat diputar. Buka video yang sama untuk me
 
 ## Pengaturan OpenCC
 
-Pilih ikon roda gigi di kanan atas. Bagian atas pengaturan menampilkan OpenCC 1.1.0.
+Pilih ikon roda gigi di kanan atas. Bagian atas pengaturan menampilkan OpenCC 1.2.1.
 
 - Pilih bahasa antarmuka atau ikuti aplikasi induk atau sistem. Tampilan mengikuti sistem.
 - Pilih Otomatis, Hugging Face, atau ModelScope. Setiap folder model menyimpan sumbernya sendiri. Folder baru memakai Otomatis.

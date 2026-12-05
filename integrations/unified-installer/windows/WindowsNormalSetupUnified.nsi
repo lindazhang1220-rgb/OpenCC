@@ -8,9 +8,9 @@ Name "OpenCC"
 OutFile "${OUTPUT}"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-SetCompressorDictSize 32
+SetCompressorDictSize 64
 ShowInstDetails nevershow
-BrandingText "OpenCC 1.2.0"
+BrandingText "OpenCC 1.2.1"
 !define MUI_ICON "${__FILEDIR__}\..\..\..\windows\shared\ui\src-tauri\icons\icon.ico"
 !define MUI_ABORTWARNING
 !define MUI_LANGDLL_ALLLANGUAGES
@@ -27,11 +27,11 @@ Page custom ChoicesCreate ChoicesLeave
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShowApplicationResults
 !insertmacro MUI_PAGE_FINISH
 !include "${__FILEDIR__}\InstallerLanguages.nsh"
-VIProductVersion "1.2.0.0"
+VIProductVersion "1.2.1.0"
 VIAddVersionKey /LANG=1033 "ProductName" "OpenCC"
-VIAddVersionKey /LANG=1033 "ProductVersion" "1.2.0"
+VIAddVersionKey /LANG=1033 "ProductVersion" "1.2.1"
 VIAddVersionKey /LANG=1033 "FileDescription" "OpenCC Installer"
-VIAddVersionKey /LANG=1033 "FileVersion" "1.2.0"
+VIAddVersionKey /LANG=1033 "FileVersion" "1.2.1"
 
 Var Action
 Var InstallRoot
@@ -405,7 +405,12 @@ Section "OpenCC"
   StrCpy $OperationStartedTick $0
   SetOutPath "$PLUGINSDIR\Package"
   File "${__FILEDIR__}\..\setup-locales.json"
+!ifdef STOCK_BUZZ_SETUP
+  File /x StockBuzzSetup.ps1 "${PACKAGE}\*.ps1"
+  File "/oname=StockBuzzSetup.ps1" "${STOCK_BUZZ_SETUP}"
+!else
   File "${PACKAGE}\*.ps1"
+!endif
   File "${PACKAGE}\CORE-MANIFEST.json"
   File "${PACKAGE}\CORE-ARCHIVE.json"
 !ifdef STREAM_CORE

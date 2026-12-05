@@ -6,7 +6,7 @@ OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğru
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.1.0 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.2.1 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
 
 ## Windows’ta CPU hızlandırması
 
@@ -52,7 +52,7 @@ Aynı girdi için düşük RTF, çıkarımın daha hızlı olduğunu gösterir. 
 
 ## İndirmeler
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Yerel dosya seçin ya da desteklenen bağlantıyı yapıştırın. Konuşma dili
 
 Listenin üstündeki Receiving window ile hedefi seçip Send to host’a tıklayın. Uygulamadan başlatınca kaynak pencere seçilir. Aksi durumda alıcı, bağlantıdan indirilen dosya dahil olmak üzere birebir aynı dosya yolunu açmalıdır. Ayrı bir SRT için Save as a new subtitle file kullanın. URL kullandığınızda girdi medyası bölümündeki indirilmiş dosya yolunu kopyalayın ve aynı dosyayı alıcı uygulamada açın.
 
-![OpenCC 1.1.0 · Metin ve zaman kodu önizlemesi](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Metin ve zaman kodu önizlemesi](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Başka uygulamalarda kullanım
 
@@ -120,7 +120,7 @@ OpenCC menüsünü kullanın ve gönderildikten sonra altyazıyı oynatırken ko
 
 ## OpenCC ayarları
 
-Sağ üstteki dişli simgesini seçin. Ayarlar başlığında OpenCC 1.1.0 görünür.
+Sağ üstteki dişli simgesini seçin. Ayarlar başlığında OpenCC 1.2.1 görünür.
 
 - Arayüz dilini seçin veya ana uygulamanın ya da sistemin dilini kullanın. Görünüm sistemi izler.
 - Otomatik, Hugging Face veya ModelScope’u seçin. Her model klasörü kendi kaynağını hatırlar. Yeni klasörler Otomatik ile başlar.

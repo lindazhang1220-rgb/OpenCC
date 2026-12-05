@@ -6,7 +6,7 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html) · [OpenCC 1.1.0 دليل المستخدم](https://lindazhang1220-rgb.github.io/OpenCC/ar/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html) · [OpenCC 1.2.1 دليل المستخدم](https://lindazhang1220-rgb.github.io/OpenCC/ar/)
 
 ## تسريع الاستدلال على معالج Windows
 
@@ -52,7 +52,7 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 
 ## التنزيلات
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 
 اختر Receiving window أعلى قائمة الترجمة ثم Send to host. تُحدّد نافذة المصدر مسبقاً عند الفتح منها. وإلا افتح في التطبيق المستقبِل الملف نفسه بالمسار نفسه، بما في ذلك ملف الرابط الذي نزّله OpenCC. لحفظ SRT مستقل استخدم Save as a new subtitle file. عند استخدام رابط، انسخ مسار الملف الذي تم تنزيله من قسم الوسائط المدخلة وافتح الملف نفسه في التطبيق المضيف.
 
-![OpenCC 1.1.0 · معاينة النص وتوقيتاته](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · معاينة النص وتوقيتاته](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## الاستخدام في تطبيق آخر
 
@@ -120,7 +120,7 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 
 ## إعدادات OpenCC
 
-اضغط رمز الترس أعلى يمين OpenCC. يعرض عنوان الإعدادات OpenCC 1.1.0.
+اضغط رمز الترس أعلى يمين OpenCC. يعرض عنوان الإعدادات OpenCC 1.2.1.
 
 - اختر لغة الواجهة أو اتبع لغة التطبيق المضيف أو النظام. يتبع المظهر إعداد النظام.
 - اختر تلقائي أو Hugging Face أو ModelScope. يحفظ كل مجلد نماذج مصدره، ويبدأ المجلد الجديد على تلقائي.

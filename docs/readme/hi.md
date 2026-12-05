@@ -6,7 +6,7 @@ OpenCC समय-कोड वाले सबटाइटल बनाने �
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.1.0 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.2.1 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
 
 ## Windows CPU पर तेज़ इन्फ़रेंस
 
@@ -52,7 +52,7 @@ OpenCC समय-कोड वाले सबटाइटल बनाने �
 
 ## डाउनलोड
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Apple चिप और macOS 26 वाले Mac पर arm64 DMG खोले�
 
 पूर्वावलोकन सूची के ऊपर Receiving window चुनें और Send to host दबाएँ। होस्ट से खोलने पर वही विंडो पहले से चुनी होती है। अन्यथा लक्ष्य में ठीक उसी पथ की फ़ाइल खोलें, URL से डाउनलोड की गई मूल फ़ाइल सहित। अलग SRT के लिए Save as a new subtitle file चुनें। URL इस्तेमाल करने पर इनपुट मीडिया में दिख रहा डाउनलोड की गई फ़ाइल का पथ कॉपी करें और वही फ़ाइल होस्ट ऐप में खोलें।
 
-![OpenCC 1.1.0 · टाइमकोड पूर्वावलोकन](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · टाइमकोड पूर्वावलोकन](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## दूसरे ऐप में उपयोग
 
@@ -120,7 +120,7 @@ OpenCC मेनू से खोलें और भेजने के बा�
 
 ## OpenCC की सेटिंग्स
 
-ऊपर दाईं ओर गियर चुनें। सेटिंग्स के शीर्षक में OpenCC 1.1.0 दिखता है।
+ऊपर दाईं ओर गियर चुनें। सेटिंग्स के शीर्षक में OpenCC 1.2.1 दिखता है।
 
 - इंटरफ़ेस की भाषा चुनें या होस्ट ऐप या सिस्टम की भाषा अपनाएँ। रंग-रूप सिस्टम के अनुसार रहता है।
 - स्वतः, Hugging Face या ModelScope चुनें। हर मॉडल फ़ोल्डर अपना स्रोत याद रखता है। नए फ़ोल्डर में स्वतः लागू होता है।

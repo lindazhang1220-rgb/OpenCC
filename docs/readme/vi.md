@@ -6,7 +6,7 @@ OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn 
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html) · [OpenCC 1.1.0 Hướng dẫn sử dụng](https://lindazhang1220-rgb.github.io/OpenCC/vi/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html) · [OpenCC 1.2.1 Hướng dẫn sử dụng](https://lindazhang1220-rgb.github.io/OpenCC/vi/)
 
 ## Tăng tốc bằng CPU trên Windows
 
@@ -52,7 +52,7 @@ Với cùng dữ liệu đầu vào, RTF thấp hơn nghĩa là suy luận nhanh
 
 ## Tải xuống
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Chọn tệp cục bộ hay dán URL được hỗ trợ. Kiểm tra ngôn ngữ
 
 Chọn Receiving window phía trên danh sách, rồi bấm Send to host. Nếu mở từ ứng dụng, cửa sổ gốc được chọn trước. Nếu mở trực tiếp, ứng dụng đích phải mở đúng đường dẫn tệp, kể cả bản gốc tải từ URL. Dùng Save as a new subtitle file để lưu SRT riêng. Khi dùng URL, hãy sao chép đường dẫn của tệp đã tải trong mục phương tiện đầu vào và mở chính tệp đó trong ứng dụng nhận.
 
-![OpenCC 1.1.0 · Xem trước nội dung và thời gian](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Xem trước nội dung và thời gian](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Dùng trong ứng dụng khác
 
@@ -120,7 +120,7 @@ Dùng menu OpenCC, gửi rồi kiểm tra phụ đề khi phát. Mở lại cùn
 
 ## Cài đặt OpenCC
 
-Chọn biểu tượng bánh răng ở góc trên bên phải. Tiêu đề cài đặt hiển thị OpenCC 1.1.0.
+Chọn biểu tượng bánh răng ở góc trên bên phải. Tiêu đề cài đặt hiển thị OpenCC 1.2.1.
 
 - Chọn ngôn ngữ giao diện hoặc dùng ngôn ngữ của ứng dụng chủ hay hệ thống. Giao diện theo chủ đề hệ thống.
 - Chọn Tự động, Hugging Face hoặc ModelScope. Mỗi thư mục mô hình lưu nguồn riêng. Thư mục mới dùng Tự động.

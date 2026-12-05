@@ -6,7 +6,7 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.1.0 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.2.1 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
 
 ## Windows CPU 加速
 
@@ -52,7 +52,7 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 ## 下載與相容性
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 預覽字幕文字和時間碼，在清單上方選 Receiving window，再按 Send to host。從宿主啟動時預選原視窗。直接開啟時，宿主須開啟相同路徑的媒體，包括 URL 的下載原檔。也可用 Save as a new subtitle file 匯出 SRT，留待匯入或重開。 使用網址時，複製「輸入媒體」下顯示的下載檔案路徑，在宿主開啟同一檔案。
 
-![OpenCC 1.1.0 · 預覽文字與時間碼](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · 預覽文字與時間碼](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## 在宿主中使用
 
@@ -120,7 +120,7 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 ## OpenCC 設定
 
-點選右上角齒輪。設定標題下方會顯示 OpenCC 1.1.0。
+點選右上角齒輪。設定標題下方會顯示 OpenCC 1.2.1。
 
 - 選擇介面語言，或跟隨宿主應用程式或系統。外觀跟隨系統。
 - 下載來源可選自動、Hugging Face 或 ModelScope。各模型資料夾分別記錄下載來源，新資料夾預設為自動。

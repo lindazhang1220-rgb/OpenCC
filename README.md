@@ -6,7 +6,9 @@
 
 OpenCC turns audio, video and media URLs into timed subtitles on your own computer. Open a file on the desktop or in a supported host, transcribe it offline, then send the subtitles to your editor or player.
 
-[Download OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
+[Download OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
+
+The Windows and Apple Silicon installers ship without model weights. OpenCC downloads the resources for your selected stem model and processing device on first use. Once those resources are cached, you can split local media offline.
 
 ## Native inference performance
 
@@ -49,7 +51,7 @@ RTF measures how much native inference time a model needs per second of input. T
 <p><strong>Players</strong> &nbsp; <a href="https://www.videolan.org/vlc/"><img src="docs/host-icons/vlc.png" alt="" width="24"> VLC</a> &nbsp; <a href="https://potplayer.tv/"><img src="docs/host-icons/potplayer.png" alt="" width="24"> PotPlayer</a> &nbsp; <a href="https://github.com/iina/iina"><img src="docs/host-icons/iina.png" alt="" width="24"> IINA</a></p>
 
 > [!TIP]
-> **OpenCC 1.1.0 highlights**
+> **OpenCC 1.2.1 highlights**
 >
 > Generate subtitles once, then choose the receiving window above the result preview. Seven desktop apps have OpenCC integrations.
 >
@@ -117,14 +119,14 @@ Compare models using the Accuracy and Speed scores. Both use a five-point scale 
 
 ## Prebuilt binaries
 
-Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
+Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
 
 | Platform | Backends | 1.1.0 installer filename |
 | --- | --- | --- |
 | Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.1.0-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) |
 | macOS 26 on Apple Silicon | Metal | [OpenCC-1.1.0-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) |
 
-[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt) · [OpenCC 1.1.0 release notes](RELEASE-v1.1.0.md) · [Previous release notes](RELEASE-v1.0.0.md)
+[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt) · [OpenCC 1.2.1 release notes](RELEASE-v1.1.0.md) · [Previous release notes](RELEASE-v1.0.0.md)
 
 ### Windows installation
 
@@ -147,7 +149,7 @@ After installing a new host, open **Settings → Host integrations → Scan inst
 4. Open **Result preview** to check the subtitle text and timecodes. Use **Save as a new subtitle file** to keep an SRT, or use **Send to host** above the subtitle list. Confirm the **Receiving window**. If several windows match, choose the intended app and window title.
 5. To send a URL result to a file-based host, open the exact downloaded media file shown under **Input media**. In Buzz, open its History window. After sending, check the editor's subtitle rows or play through a cue in the player.
 
-![OpenCC 1.1.0 result preview with English subtitles, timestamps, Aegisub as the receiving window and the Send to host button](docs/screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 result preview with English subtitles, timestamps, Aegisub as the receiving window and the Send to host button](docs/screenshots/opencc-1.1.0-result-preview.png)
 
 ### Send to an editor
 
@@ -165,7 +167,7 @@ If a player is missing from the receiving list after a URL job, open the exact l
 
 ## Supported hosts
 
-OpenCC 1.1.0 integrates with the desktop apps below. Setup checks compatibility with the installed build.
+OpenCC 1.2.1 integrates with the desktop apps below. Setup checks compatibility with the installed build.
 
 | Host | Windows x64 | macOS 26 | Where to open OpenCC and what to check |
 | --- | --- | --- | --- |
@@ -178,7 +180,7 @@ OpenCC 1.1.0 integrates with the desktop apps below. Setup checks compatibility 
 | IINA | — | Yes | **OpenCC** menu. Play through a cue, or reopen the video and select the saved track. [Mac](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#iina) |
 
 <details>
-<summary>Desktop builds used for OpenCC 1.1.0 acceptance testing</summary>
+<summary>Desktop builds used for OpenCC 1.2.1 acceptance testing</summary>
 
 AutoSubs 3.11.0 · Subtitle Edit 5.4.0 · Buzz 1.4.5 · Aegisub 3.5.1 · VLC 3.0.24 · PotPlayer 261021 x64 · IINA 1.5.2
 

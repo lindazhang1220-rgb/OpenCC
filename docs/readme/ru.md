@@ -6,7 +6,7 @@ OpenCC — настольное приложение для создания с�
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html) · [OpenCC 1.1.0 Руководство пользователя](https://lindazhang1220-rgb.github.io/OpenCC/ru/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html) · [OpenCC 1.2.1 Руководство пользователя](https://lindazhang1220-rgb.github.io/OpenCC/ru/)
 
 ## Ускорение на CPU в Windows
 
@@ -52,7 +52,7 @@ OpenCC — настольное приложение для создания с�
 
 ## Загрузка
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ OpenCC — настольное приложение для создания с�
 
 В предварительном просмотре выберите Receiving window над списком и нажмите Send to host. При запуске из приложения исходное окно выбрано. Иначе откройте в получателе файл с тем же путём, включая скачанный исходник URL. Save as a new subtitle file сохраняет отдельный SRT. При работе с URL скопируйте путь к скачанному файлу из раздела исходного медиа и откройте этот файл в принимающем приложении.
 
-![OpenCC 1.1.0 · Просмотр текста и тайм-кодов](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Просмотр текста и тайм-кодов](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Работа в приложениях
 
@@ -120,7 +120,7 @@ OpenCC — настольное приложение для создания с�
 
 ## Настройки OpenCC
 
-Нажмите на шестерёнку справа вверху. В заголовке настроек указано OpenCC 1.1.0.
+Нажмите на шестерёнку справа вверху. В заголовке настроек указано OpenCC 1.2.1.
 
 - Выберите язык интерфейса или используйте язык программы-хоста либо системы. Оформление соответствует настройкам системы.
 - Выберите Авто, Hugging Face или ModelScope. Источник сохраняется отдельно для каждой папки моделей. Для новой папки действует Авто.

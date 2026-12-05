@@ -6,7 +6,7 @@ OpenCC to aplikacja komputerowa do tworzenia napisów z kodem czasowym. Uruchom 
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html) · [OpenCC 1.1.0 Instrukcja użytkownika](https://lindazhang1220-rgb.github.io/OpenCC/pl/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html) · [OpenCC 1.2.1 Instrukcja użytkownika](https://lindazhang1220-rgb.github.io/OpenCC/pl/)
 
 ## Przyspieszenie na CPU w Windows
 
@@ -52,7 +52,7 @@ Przy tych samych danych wejściowych niższy RTF oznacza szybszą inferencję. C
 
 ## Pobieranie
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Wybierz plik lokalny lub wklej obsługiwany URL. Sprawdź język nagrania, zalec
 
 Nad listą wybierz Receiving window i kliknij Send to host. Przy starcie z programu wybrane jest okno źródłowe. W pozostałych przypadkach odbiorca musi otworzyć plik o tej samej ścieżce, również dla pobrania z URL. Użyj Save as a new subtitle file, aby zapisać osobny SRT. Jeśli używasz adresu URL, skopiuj ścieżkę pobranego pliku widoczną w sekcji mediów wejściowych i otwórz ten plik w aplikacji docelowej.
 
-![OpenCC 1.1.0 · Podgląd tekstu i czasu](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Podgląd tekstu i czasu](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Obsługa w innych aplikacjach
 
@@ -120,7 +120,7 @@ Użyj menu OpenCC. Sprawdź napisy podczas odtwarzania. Ponownie otwórz to samo
 
 ## Ustawienia OpenCC
 
-Kliknij koło zębate w prawym górnym rogu. Nagłówek ustawień pokazuje OpenCC 1.1.0.
+Kliknij koło zębate w prawym górnym rogu. Nagłówek ustawień pokazuje OpenCC 1.2.1.
 
 - Wybierz język interfejsu lub użyj języka aplikacji nadrzędnej albo systemu. Wygląd odpowiada ustawieniom systemu.
 - Wybierz Automatycznie, Hugging Face lub ModelScope. Każdy folder modeli zapamiętuje źródło. Nowe foldery używają opcji Automatycznie.

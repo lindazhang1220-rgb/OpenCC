@@ -6,7 +6,7 @@ OpenCC ist eine Desktop-App für zeitcodierte Untertitel. Sie starten sie direkt
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html) · [OpenCC 1.1.0 Benutzerhandbuch](https://lindazhang1220-rgb.github.io/OpenCC/de/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html) · [OpenCC 1.2.1 Benutzerhandbuch](https://lindazhang1220-rgb.github.io/OpenCC/de/)
 
 ## CPU-Beschleunigung unter Windows
 
@@ -52,7 +52,7 @@ Bei gleicher Eingabe bedeutet ein niedrigerer RTF eine schnellere Inferenz. Das 
 
 ## Downloads
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Wählen Sie eine lokale Datei oder eine unterstützte URL. Prüfen Sie die gespr
 
 Wählen Sie oberhalb der Untertitel das Ziel unter Receiving window und klicken Sie Send to host. Wenn Sie über eine Anwendung gestartet haben, ist deren Fenster vorausgewählt. Sonst muss das Ziel genau dieselbe Mediendatei einschließlich des Download-Pfads öffnen. Mit Save as a new subtitle file können Sie eine separate SRT-Datei speichern und später öffnen. Kopieren Sie bei einer URL den unter Eingabemedien angezeigten Pfad der heruntergeladenen Datei und öffnen Sie diese Datei in der Host-Anwendung.
 
-![OpenCC 1.1.0 · Vorschau mit Zeitcodes](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Vorschau mit Zeitcodes](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## OpenCC in anderen Apps
 
@@ -120,7 +120,7 @@ Starten Sie über das OpenCC-Menü. Prüfen Sie nach der Übergabe die Anzeige u
 
 ## OpenCC-Einstellungen
 
-Klicken Sie oben rechts auf das Zahnrad. In den Einstellungen steht OpenCC 1.1.0.
+Klicken Sie oben rechts auf das Zahnrad. In den Einstellungen steht OpenCC 1.2.1.
 
 - Wählen Sie die Oberflächensprache oder übernehmen Sie die Sprache des Hosts oder Systems. Das Erscheinungsbild folgt dem System.
 - Wählen Sie Automatisch, Hugging Face oder ModelScope. Jeder Modellordner speichert seine Quelle. Neue Ordner beginnen mit Automatisch.

@@ -6,7 +6,7 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html) · [OpenCC 1.1.0 사용 설명서](https://lindazhang1220-rgb.github.io/OpenCC/ko/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html) · [OpenCC 1.2.1 사용 설명서](https://lindazhang1220-rgb.github.io/OpenCC/ko/)
 
 ## Windows CPU 가속
 
@@ -52,7 +52,7 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
 
 ## 다운로드
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Apple 칩과 macOS 26을 사용하는 Mac에서 arm64 DMG와 OpenCC Setup을 차
 
 미리보기 목록 위에서 Receiving window를 고르고 Send to host를 누릅니다. 호스트에서 열면 기존 창이 선택됩니다. 직접 열었다면 대상에서 URL 다운로드 원본을 포함해 경로가 같은 파일을 열어야 합니다. Save as a new subtitle file로 별도 SRT를 저장할 수 있습니다. URL을 사용한 경우 입력 미디어에 표시된 다운로드 파일 경로를 복사해 호스트 앱에서 해당 파일을 엽니다.
 
-![OpenCC 1.1.0 · 타임코드 미리보기](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · 타임코드 미리보기](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## 호스트에서 사용
 
@@ -120,7 +120,7 @@ OpenCC 메뉴에서 열고 받은 자막이 보이는지 확인합니다. 같은
 
 ## OpenCC 설정
 
-오른쪽 위의 톱니바퀴를 선택하세요. 설정 제목에 OpenCC 1.1.0이 표시됩니다.
+오른쪽 위의 톱니바퀴를 선택하세요. 설정 제목에 OpenCC 1.2.1이 표시됩니다.
 
 - 인터페이스 언어를 선택하거나 호스트 앱 또는 시스템의 언어를 따르세요. 테마는 시스템을 따릅니다.
 - 자동, Hugging Face 또는 ModelScope를 선택하세요. 다운로드 소스는 모델 폴더별로 저장되며 새 폴더는 자동으로 시작합니다.

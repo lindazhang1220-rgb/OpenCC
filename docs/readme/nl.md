@@ -6,7 +6,7 @@ OpenCC is een desktopapp voor ondertitels met tijdcodes. Open de app rechtstreek
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html) · [OpenCC 1.1.0 Gebruikershandleiding](https://lindazhang1220-rgb.github.io/OpenCC/nl/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html) · [OpenCC 1.2.1 Gebruikershandleiding](https://lindazhang1220-rgb.github.io/OpenCC/nl/)
 
 ## CPU-versnelling op Windows
 
@@ -52,7 +52,7 @@ Bij dezelfde invoer betekent een lagere RTF snellere inferentie. Het laden van h
 
 ## Downloads
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Kies een bestand of plak een ondersteunde URL. Controleer de gesproken taal, aan
 
 Kies boven de lijst Receiving window en klik op Send to host. Vanuit een app is het oorspronkelijke venster voorgeselecteerd. Anders moet het doel exact hetzelfde bestandspad openen, ook voor een download via URL. Sla een los SRT-bestand op met Save as a new subtitle file. Kopieer bij gebruik van een URL het pad van het gedownloade bestand onder de invoermedia en open dat bestand in de ontvangende app.
 
-![OpenCC 1.1.0 · Voorbeeld met tijdcodes](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Voorbeeld met tijdcodes](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## OpenCC in andere apps
 
@@ -120,7 +120,7 @@ Gebruik het OpenCC-menu en controleer na het versturen de weergave. Open dezelfd
 
 ## OpenCC-instellingen
 
-Selecteer het tandwiel rechtsboven. Boven in de instellingen staat OpenCC 1.1.0.
+Selecteer het tandwiel rechtsboven. Boven in de instellingen staat OpenCC 1.2.1.
 
 - Kies de interfacetaal of volg de host-app of het systeem. Het uiterlijk volgt het systeem.
 - Kies Automatisch, Hugging Face of ModelScope. Elke modellenmap onthoudt zijn eigen bron. Een nieuwe map begint op Automatisch.

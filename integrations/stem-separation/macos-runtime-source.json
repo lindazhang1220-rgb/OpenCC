@@ -1,0 +1,46 @@
+{
+  "sha256": "ebc7c45da6e39d7a6dfb07b9dfba21844fdd1721cd3f047f8466bddbc436f203",
+  "bytes": 255560392,
+  "urls": {
+    "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/f10f75fa1edf642e63291c6671806b9ca9622986/ultra-mac-20261109-normal2/assets/ebc7c45da6e39d7a6dfb07b9dfba21844fdd1721cd3f047f8466bddbc436f203/StemDeck-Ultra-Mac-core-20261109-normal2.tar.zst",
+    "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=9d4fbadcfe157cea87aebdddb700e77e04528508&FilePath=ultra-mac-20261109-normal2%2Fassets%2Febc7c45da6e39d7a6dfb07b9dfba21844fdd1721cd3f047f8466bddbc436f203%2FStemDeck-Ultra-Mac-core-20261109-normal2.tar.zst"
+  },
+  "members": {
+    "native-sdk/v8-stable-20260930-app/v8/mini/lib/libjaccl.dylib": "a993b2a143e46798351f6efc718aeaf44a9df77c4b0fd55c6953c099a3425a32",
+    "native-sdk/v8-stable-20260930-app/v8/mini/lib/libmlx.dylib": "2ee6fbd32ff22e22e1301ebe3c3bece95584104ff9cbc900513d41a095211bbd",
+    "native-sdk/v8-stable-20260930-app/v8/mini/lib/libopenstems_engine.dylib": "c29190bb242bb4bc00cba22418b764a9aa248e93c47666bd828a142d00836c8c",
+    "native-sdk/v8-stable-20260930-app/v8/mini/lib/mlx.metallib": "8c8bfcece8c0610745b68879771e5aa1b92b29fa5e17172e5508e4f5153d8d15",
+    "native-sdk/v8-stable-20260930-app/v8/b62/lib/libjaccl.dylib": "a993b2a143e46798351f6efc718aeaf44a9df77c4b0fd55c6953c099a3425a32",
+    "native-sdk/v8-stable-20260930-app/v8/b62/lib/libmlx.dylib": "2ee6fbd32ff22e22e1301ebe3c3bece95584104ff9cbc900513d41a095211bbd",
+    "native-sdk/v8-stable-20260930-app/v8/b62/lib/libopenstems_engine.dylib": "44fd19c38a076fae5c97a1dd460199d2717b59dfc8e713f1ba99cc1eca6fb9f7",
+    "native-sdk/v8-stable-20260930-app/v8/b62/lib/mlx.metallib": "8c8bfcece8c0610745b68879771e5aa1b92b29fa5e17172e5508e4f5153d8d15",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/include/pymss_bs_native.h": "86510380a0a13aa8ae76fd13ddfd3edf06f89b4483dd5240cb6e54020894e6d9",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/lib/libjaccl.dylib": "9cfd72679ff35c593a1d46fd30d995cc4a131eed15733617efb1118001e74084",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/lib/libmlx.dylib": "d24c7a9b9d55a76bfd3bbcd1d042251a185cbadcb6340c3244a6ffa3dcb7c7e8",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/lib/libopenstems_engine.dylib": "4dad72eeef65ca71148372f0cda41c33b3cbf2550758096c2dd89a75781e99e0",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/lib/libpymss_bs_lr3.dylib": "9a6628a742d7558de5072494748ac8d6eaed4c5649f296e6e4abd1edcdd650bf",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/lib/libpymss_bs_native.dylib": "91fd95ae0cff94f206b388c5bedb9630e001010098811f16016b44dc4a54ccfa",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/lib/mlx.metallib": "dc59d1cceb1a5c7e578232e6e41e28e2c73c9463ac6dbc3886c3ee17ffc270ed",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/licenses/MLX-MIT.txt": "ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/licenses/MLX-Metal-MIT.txt": "ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/licenses/nlohmann-json-MIT.txt": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/licenses/pymss-MIT.txt": "9d847a024c8ac7c8183232dfb6b0c71d68648062915bd661481cc36ddde10b67",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/licenses/pymss-core-MIT.txt": "9d847a024c8ac7c8183232dfb6b0c71d68648062915bd661481cc36ddde10b67",
+    "native-sdk/lavasr-cpu-optimized-20260930/libopenstems_lavasr.dylib": "e2285ab7db13080f352c2a2779c09d94a15cae0f0602155665b673a77b8fe7f1",
+    "native-sdk/lavasr-cpu-optimized-20260930/torch-lib/libtorch_python.dylib": "b233a8e4ea0c7e50aae029b81d2e90f38f14dc673f16c1c18a25ff75bdab9df9",
+    "native-sdk/lavasr-cpu-optimized-20260930/torch-lib/libtorch.dylib": "6d36d4b9a84b40cc91b45d5549aecd656113eacc21f6e7b331398cda73af8190",
+    "native-sdk/lavasr-cpu-optimized-20260930/torch-lib/libtorch_global_deps.dylib": "ce0e694d89f80acdbdf470b67e44ca0aa859213791921530bb68a77217f941c8",
+    "native-sdk/lavasr-cpu-optimized-20260930/torch-lib/libomp.dylib": "def839a00fd8cab0ee576014fe177423889d003b637f236f9854d05962b53dd0",
+    "native-sdk/lavasr-cpu-optimized-20260930/torch-lib/libtorch_cpu.dylib": "2e8440c8fce900f0e8a5fcdd435be9d59236fddd6744e689bac9920d32068a8a",
+    "native-sdk/lavasr-cpu-optimized-20260930/torch-lib/libc10.dylib": "f107cb0729d2cd777d2275a9f4c98f32a8081343832c55a862964790d6cdfe9b",
+    "native-sdk/lavasr-cpu-optimized-20260930/torch-lib/libshm.dylib": "06c74f951867ef5d158e982eb5732f5ed93ea128d5c8726c797695fc74821371"
+  },
+  "archiveMembers": {
+    "native-sdk/v8-stable-20260930-app/v8/mini/lib/libjaccl.dylib": "native-sdk/v8-stable-20260930-app/v8/b62/lib/libjaccl.dylib",
+    "native-sdk/v8-stable-20260930-app/v8/mini/lib/libmlx.dylib": "native-sdk/v8-stable-20260930-app/v8/b62/lib/libmlx.dylib",
+    "native-sdk/v8-stable-20260930-app/v8/mini/lib/mlx.metallib": "native-sdk/v8-stable-20260930-app/v8/b62/lib/mlx.metallib",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/licenses/MLX-Metal-MIT.txt": "native-sdk/v8-stable-20260930-app/v8/pymss/licenses/MLX-MIT.txt",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/licenses/pymss-core-MIT.txt": "native-sdk/v8-stable-20260930-app/v8/pymss/licenses/pymss-MIT.txt",
+    "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/manifest.json": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/manifest-lr5-fallback.json"
+  }
+}

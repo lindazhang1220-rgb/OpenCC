@@ -73,7 +73,8 @@ def bind_core(baseline, app, runtime, destination, stem_hosts=None):
                 name.removeprefix("payload/") for name in names if name.startswith("payload/")
             }:
                 raise ValueError("installed payload manifest does not match its archive")
-            for member in origin.infolist():
+            # Adjacent copies of the same SDK binary fit in the installer's LZMA dictionary.
+            for member in sorted(origin.infolist(), key=lambda item: entries.get(item.filename, {}).get("sha256", "")):
                 if member.filename == "PAYLOAD.json":
                     continue
                 if member.filename.startswith("payload/") and member.filename.removeprefix("payload/") in replacements:

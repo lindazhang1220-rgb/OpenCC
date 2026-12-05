@@ -11,6 +11,8 @@ use std::{
     },
 };
 use tauri::{http, Emitter, Manager, State};
+#[path = "stem_resources.rs"]
+mod stem_resources;
 
 const IDS: [&str; 7] = [
     "lead_vocals",
@@ -59,6 +61,7 @@ struct Runtime {
     schema: String,
     executable_sha256: String,
     data_root: PathBuf,
+    downloads_sha256: Option<String>,
     enhancement: Option<Value>,
     models: Vec<ModelRoute>,
 }
@@ -67,6 +70,8 @@ struct Runtime {
 #[serde(rename_all = "camelCase")]
 pub struct Selection {
     model: String,
+    #[serde(skip)]
+    download_source: String,
     selected: Vec<String>,
     audio_track: u16,
     clip_start_ms: u64,
@@ -236,6 +241,12 @@ pub async fn start_stem_separation(
     let context = context.0.clone();
     tauri::async_runtime::spawn_blocking(move || {
         let (exe, installed) = runtime()?;
+        let mut selection = selection;
+        if installed.downloads_sha256.is_some() {
+            let sources = tools.sources("read".into())?;
+            selection.download_source = sources.pointer("/status/mode").and_then(Value::as_str)
+                .unwrap_or("auto").to_owned();
+        }
         let model = installed
             .models
             .iter()
@@ -334,6 +345,20 @@ fn run(
     let work = root.join(uuid::Uuid::new_v4().to_string());
     fs::create_dir(&work).map_err(|_| "Could not create the separation working folder.")?;
     let mut uncommitted = Unpublished(Some(work.clone()));
+    let resource_root = if let Some(digest) = &installed.downloads_sha256 {
+        #[cfg(windows)]
+        let default_directory = crate::worker::default_model_directory;
+        #[cfg(target_os = "macos")]
+        let default_directory = crate::runtime_paths::default_model_directory;
+        let cache = crate::folder_preferences::active_model_directory().map(Ok).unwrap_or_else(default_directory)?;
+        stem_resources::prepare(&installed.data_root, digest, &cache, &work, &model.id, selection.enhance,
+            token, &selection.download_source, |name, received, total| {
+                let _ = window.emit("opencc-stem-progress", json!({"requestId":request, "phase":"download",
+                    "resource":name.split('/').next_back(), "received":received, "total":total}));
+            })?
+    } else {
+        installed.data_root.clone()
+    };
     let out = work.join("tracks");
     let job = work.join("request.json");
     let enhancement = if selection.enhance {
@@ -347,7 +372,7 @@ fn run(
         None
     };
     let spec = json!({
-        "dataRoot": installed.data_root, "bundle": model.bundle, "bundleSha256": model.bundle_sha256,
+        "dataRoot": resource_root, "bundle": model.bundle, "bundleSha256": model.bundle_sha256,
         "media": source, "ffmpeg": ffmpeg, "audioTrack": selection.audio_track, "clipStartMs": selection.clip_start_ms,
         "clipEndMs": selection.clip_end_ms, "model": model.model_key(), "selected": selection.selected, "output": out, "enhancement": enhancement,
     });

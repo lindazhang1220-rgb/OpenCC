@@ -17,7 +17,7 @@ def check_catalog(runtime, benchmark, devices, optional_devices=()):
         raise ValueError("duplicate stem model and device combination")
     for key, route in offered.items():
         result = measured[key]
-        if route["bundleSha256"] != result["bundleSha256"]:
+        if route.get("ratedBundleSha256", route["bundleSha256"]) != result["bundleSha256"]:
             raise ValueError(f"stem score was measured with another bundle: {key}")
         for field in ("accuracy", "speed"):
             value = route.get(field)

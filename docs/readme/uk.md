@@ -6,7 +6,7 @@ OpenCC — настільна програма для створення суб�
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html) · [OpenCC 1.1.0 Посібник користувача](https://lindazhang1220-rgb.github.io/OpenCC/uk/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html) · [OpenCC 1.2.1 Посібник користувача](https://lindazhang1220-rgb.github.io/OpenCC/uk/)
 
 ## Прискорення на CPU у Windows
 
@@ -52,7 +52,7 @@ OpenCC — настільна програма для створення суб�
 
 ## Завантаження
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ OpenCC — настільна програма для створення суб�
 
 Виберіть Receiving window над списком і натисніть Send to host. Після запуску з програми вибране вихідне вікно. Інакше відкрийте в одержувачі файл із тим самим шляхом, включно з оригіналом завантаження з URL. Save as a new subtitle file зберігає окремий SRT. Під час роботи з URL скопіюйте шлях до завантаженого файлу з розділу вхідних медіа й відкрийте цей файл у програмі-отримувачі.
 
-![OpenCC 1.1.0 · Перегляд тексту й часу](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Перегляд тексту й часу](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Робота в інших програмах
 
@@ -120,7 +120,7 @@ OpenCC — настільна програма для створення суб�
 
 ## Налаштування OpenCC
 
-Натисніть шестірню праворуч угорі. У заголовку налаштувань відображається OpenCC 1.1.0.
+Натисніть шестірню праворуч угорі. У заголовку налаштувань відображається OpenCC 1.2.1.
 
 - Виберіть мову інтерфейсу або використовуйте мову основної програми чи системи. Вигляд відповідає налаштуванням системи.
 - Виберіть Автоматично, Hugging Face або ModelScope. Кожна папка моделей зберігає власне джерело. Для нової папки діє Автоматично.

@@ -1,0 +1,32 @@
+{
+  "sha256": "9434051c6af5c5ea128e797a903dca64cf75e55b1d5122f5224e32156770d704",
+  "bytes": 140696380,
+  "path": "stems/1.2.0/OpenCC-1.2.0-Windows-CUDA-dependencies.zip",
+  "members": {
+    "native/gpu/bs_gpu/cudart64_12.dll": "9d9b868955149875ac4ef43442aaaa8913d4a7b3e4d6dd60ee871626aa045768",
+    "native/gpu/bs_gpu/ggml-base.dll": "32f84133ff6e410f500593f4cbf22b29b5bc8d2952b5452bdf87f37beca78d30",
+    "native/gpu/bs_gpu/ggml-cpu.dll": "821c84064e4ebbd45b3bd56bf1a66c9ddd88a841cfc2f461a23e2616e5a8820d",
+    "native/gpu/bs_gpu/ggml-cuda.dll": "6d576a8e3df61072edd2f2697d8a1a77c13d8f5f5d820efbdba4f8901f0585e8",
+    "native/gpu/bs_gpu/ggml.dll": "09161bfbe1194c9bc6b318a6456615a5aec1386255c9a53796bc3f5a0a75224b",
+    "native/gpu/bs_gpu/msvcp140.dll": "8f141b4454fa78db34bc1f28c571b4da0e00cd2c43f7ad0e282f313036826aae",
+    "native/gpu/bs_gpu/vcomp140.dll": "e7e50211906ab1c6226a3133fda8d8c8e35a23a8b6c6133c9606601604680b85",
+    "native/gpu/bs_gpu/vcruntime140.dll": "0205071c36c17f1efbd70178c852cb7d49985c484202752b8704b7ac6b184e60",
+    "native/gpu/bs_gpu/vcruntime140_1.dll": "963e45edd064545962e216c12d68071ced94dc8e11862a18f07f14eb2690a57c"
+  },
+  "urls": {
+    "huggingface": "https://huggingface.co/OpenStems/OpenCC-Models/resolve/38635f9cdbb45011d9209e751f4a07ef6d6b37b4/stems/1.2.0/OpenCC-1.2.0-Windows-CUDA-dependencies.zip",
+    "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenCC-Models/repo?Revision=2f179f1984d203a5038d5583a71ffe1cd6400288&FilePath=stems%2F1.2.0%2FOpenCC-1.2.0-Windows-CUDA-dependencies.zip"
+  },
+  "engineRevisions": {
+    "huggingface": "640e1f4c4161c7155502ef63118e8b119028f486",
+    "modelscope": "d2b909ef4b8cb9e509dee44b71abe82c20ebd383"
+  },
+  "engineFiles": [
+    "64eda39e79589aedb16f58e5547eb599f0b5855505d56b9d40022e2eee354a0b",
+    "ac32a348ef3d640fcc78d0e4bf656c1098ff5531fb821a8275688f85e2245fb5",
+    "423710f61218f8c1cd0925ade050d95cdb2c702666911349b838c48935b01f80",
+    "ac7425ee09031b27127b895a8aa6c5add576bf8670b091405d7f16f9bb434618",
+    "90ebd40f350111d18bf5ba1f266cde0f62240fe235b5c3e030d2f3915d810956",
+    "006ff2e9c284c635317c9db90d3551c3d0932ae43fbfc1a245133f43483f1bdf"
+  ]
+}

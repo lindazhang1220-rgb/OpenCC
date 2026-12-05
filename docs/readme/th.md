@@ -6,7 +6,7 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html) · [OpenCC 1.1.0 คู่มือผู้ใช้](https://lindazhang1220-rgb.github.io/OpenCC/th/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html) · [OpenCC 1.2.1 คู่มือผู้ใช้](https://lindazhang1220-rgb.github.io/OpenCC/th/)
 
 ## การเร่งความเร็วด้วย CPU บน Windows
 
@@ -52,7 +52,7 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 
 ## ดาวน์โหลด
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 
 เลือก Receiving window เหนือรายการแล้วกด Send to host หากเปิดจากโปรแกรมจะเลือกหน้าต่างต้นทางไว้ หากเปิดโดยตรง ให้เปิดไฟล์เส้นทางเดียวกันในปลายทาง รวมถึงไฟล์ต้นฉบับที่ดาวน์โหลดจาก URL ใช้ Save as a new subtitle file เพื่อบันทึก SRT แยก เมื่อใช้ URL ให้คัดลอกพาธของไฟล์ที่ดาวน์โหลดจากส่วนสื่ออินพุต แล้วเปิดไฟล์นั้นในแอปโฮสต์
 
-![OpenCC 1.1.0 · ตัวอย่างข้อความพร้อมเวลา](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · ตัวอย่างข้อความพร้อมเวลา](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## ใช้งานในโปรแกรมอื่น
 
@@ -120,7 +120,7 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 
 ## การตั้งค่า OpenCC
 
-เลือกไอคอนเฟืองด้านขวาบน หัวข้อการตั้งค่าจะแสดง OpenCC 1.1.0
+เลือกไอคอนเฟืองด้านขวาบน หัวข้อการตั้งค่าจะแสดง OpenCC 1.2.1
 
 - เลือกภาษาของหน้าจอหรือใช้ภาษาของโปรแกรมโฮสต์หรือระบบ รูปลักษณ์จะตามการตั้งค่าระบบ
 - เลือกอัตโนมัติ, Hugging Face หรือ ModelScope แต่ละโฟลเดอร์โมเดลจะจำแหล่งดาวน์โหลดของตนเอง โฟลเดอร์ใหม่เริ่มที่อัตโนมัติ

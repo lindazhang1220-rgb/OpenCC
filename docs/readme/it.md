@@ -6,7 +6,7 @@ OpenCC è un’app desktop che crea sottotitoli con codici temporali. Puoi aprir
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html) · [OpenCC 1.1.0 Manuale utente](https://lindazhang1220-rgb.github.io/OpenCC/it/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html) · [OpenCC 1.2.1 Manuale utente](https://lindazhang1220-rgb.github.io/OpenCC/it/)
 
 ## Accelerazione su CPU in Windows
 
@@ -52,7 +52,7 @@ A parità di input, un RTF più basso indica un’inferenza più veloce. Il cari
 
 ## Download
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Scegli un file audio o video oppure incolla un URL supportato. Seleziona la ling
 
 Nell’anteprima scegli Receiving window sopra l’elenco, quindi Send to host. L’app di origine è preselezionata. Se apri direttamente OpenCC, la destinazione deve usare lo stesso percorso del file, anche per un URL scaricato. Save as a new subtitle file salva un SRT che puoi riaprire. Se usi un URL, copia il percorso del file scaricato mostrato nella sezione di input e apri quel file nell’app host.
 
-![OpenCC 1.1.0 · Anteprima con tempi](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Anteprima con tempi](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Usare OpenCC in un’altra applicazione
 
@@ -120,7 +120,7 @@ Usa il menu OpenCC, invia e verifica il testo sul video. Riapri lo stesso video 
 
 ## Impostazioni di OpenCC
 
-Seleziona l’ingranaggio in alto a destra. L’intestazione mostra OpenCC 1.1.0.
+Seleziona l’ingranaggio in alto a destra. L’intestazione mostra OpenCC 1.2.1.
 
 - Scegli la lingua dell’interfaccia o segui quella dell’app host o del sistema. L’aspetto segue il sistema.
 - Scegli Automatico, Hugging Face o ModelScope. Ogni cartella dei modelli conserva la propria fonte. Una nuova cartella usa Automatico.

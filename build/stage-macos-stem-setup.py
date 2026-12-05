@@ -1,6 +1,7 @@
-"""Stage the OpenCC 1.2.0 Apple Silicon setup bundle with the existing Mac sealer."""
+"""Stage the OpenCC 1.2.1 Apple Silicon setup bundle with the existing Mac sealer."""
 
 from stem_release_catalog import check_catalog
+from installer_payload import check_no_weights
 
 import argparse
 import importlib.util
@@ -33,6 +34,7 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
         raise ValueError("stem runtime does not match its worker or ratings evidence")
     check_catalog(settings, json.loads((runtime / "benchmark.json").read_bytes()), ("metal",), optional_devices=("cpu",))
     expected_stems = seal.inventory(runtime)
+    check_no_weights((name, row.get("sha256")) for name, row in expected_stems.items())
     if any("link" in asset for asset in expected_stems.values()):
         raise ValueError("stem runtime must contain regular release files")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -54,8 +56,8 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
         for bundle in (installer, desktop, template):
             path = bundle / "Contents/Info.plist"
             info = plistlib.loads(path.read_bytes())
-            info["CFBundleVersion"] = "1.2.0"
-            info["CFBundleShortVersionString"] = "1.2.0"
+            info["CFBundleVersion"] = "1.2.1"
+            info["CFBundleShortVersionString"] = "1.2.1"
             seal.replace(path, plistlib.dumps(info))
         shared = resources / "Shared/OpenCC"
         seal.replace(shared, app.read_bytes())
@@ -68,6 +70,10 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
             seal.replace(binary, shared.read_bytes())
         seal.update_buzz(resources, work)
         staged_stems = desktop_resources / "stem-separation"
+        if staged_stems.exists():
+            if staged_stems.is_symlink() or not staged_stems.resolve().is_relative_to(installer.resolve()):
+                raise ValueError("Invalid staged stem directory")
+            shutil.rmtree(staged_stems)
         shutil.copytree(runtime, staged_stems)
         if stem_hosts is not None:
             receivers = resources / "Integrations/stem-hosts"
@@ -86,6 +92,7 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
             seal.replace(launch, executable.read_bytes())
         seal.sign(desktop)
         seal.sign(installer)
+        check_no_weights((name, row.get("sha256")) for name, row in seal.inventory(installer).items())
         if seal.inventory(staged_stems) != expected_stems:
             raise ValueError("signed setup changed one or more stem resources")
         # The local build should not inherit the downloaded baseline's launch metadata.

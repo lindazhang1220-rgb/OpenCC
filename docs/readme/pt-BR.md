@@ -6,7 +6,7 @@ O OpenCC é um aplicativo de desktop que gera legendas com marcações de tempo.
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html) · [OpenCC 1.1.0 Manual do usuário](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html) · [OpenCC 1.2.1 Manual do usuário](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/)
 
 ## Aceleração por CPU no Windows
 
@@ -52,7 +52,7 @@ Com a mesma entrada, um RTF menor indica inferência mais rápida. O carregament
 
 ## Downloads
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Escolha um arquivo ou cole uma URL compatível. Confira o idioma falado, o model
 
 Na prévia, selecione Receiving window acima da lista e clique em Send to host. A janela de origem vem selecionada. Ao abrir OpenCC diretamente, o destino precisa ter aberto o mesmo arquivo, incluindo o caminho do download da URL. Use Save as a new subtitle file para salvar o SRT e abrir depois. Ao usar uma URL, copie o caminho do arquivo baixado mostrado na seção de mídia de entrada e abra esse arquivo no aplicativo de destino.
 
-![OpenCC 1.1.0 · Prévia de texto e horários](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Prévia de texto e horários](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Usar OpenCC em outro aplicativo
 
@@ -120,7 +120,7 @@ Use o menu OpenCC e confira a legenda durante a reprodução. Reabra o mesmo ví
 
 ## Configurações do OpenCC
 
-Selecione a engrenagem no canto superior direito. O cabeçalho mostra OpenCC 1.1.0.
+Selecione a engrenagem no canto superior direito. O cabeçalho mostra OpenCC 1.2.1.
 
 - Escolha o idioma da interface ou siga o aplicativo hospedeiro ou o sistema. O visual acompanha o sistema.
 - Escolha Automático, Hugging Face ou ModelScope. Cada pasta de modelos guarda sua própria fonte. Pastas novas começam em Automático.

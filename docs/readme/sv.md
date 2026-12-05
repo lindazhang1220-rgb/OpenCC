@@ -6,7 +6,7 @@ OpenCC är ett skrivbordsprogram som skapar tidskodade undertexter. Öppna progr
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html) · [OpenCC 1.1.0 Användarhandbok](https://lindazhang1220-rgb.github.io/OpenCC/sv/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html) · [OpenCC 1.2.1 Användarhandbok](https://lindazhang1220-rgb.github.io/OpenCC/sv/)
 
 ## CPU-acceleration i Windows
 
@@ -52,7 +52,7 @@ För samma indata innebär ett lägre RTF snabbare inferens. Tiden för att läs
 
 ## Nedladdningar
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Välj en lokal fil eller klistra in en URL som stöds. Kontrollera talets språk
 
 Välj Receiving window ovanför listan och klicka på Send to host. Startar du från ett värdprogram är ursprungsfönstret förvalt. Annars behöver mottagaren öppna exakt samma sökväg, även för en fil hämtad från en URL. Spara en separat SRT med Save as a new subtitle file. När du använder en URL kopierar du sökvägen till den hämtade filen under indatamedier och öppnar den filen i värdprogrammet.
 
-![OpenCC 1.1.0 · Förhandsvisning med tidskoder](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · Förhandsvisning med tidskoder](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Arbeta i andra program
 
@@ -120,7 +120,7 @@ Använd OpenCC-menyn och kontrollera uppspelningen. Öppna samma video igen för
 
 ## Inställningar för OpenCC
 
-Välj kugghjulet uppe till höger. I inställningarnas rubrik står OpenCC 1.1.0.
+Välj kugghjulet uppe till höger. I inställningarnas rubrik står OpenCC 1.2.1.
 
 - Välj gränssnittsspråk eller följ värdprogrammet eller systemet. Utseendet följer systemet.
 - Välj Automatiskt, Hugging Face eller ModelScope. Varje modellmapp sparar sin egen källa. Nya mappar använder Automatiskt.

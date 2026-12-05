@@ -6,7 +6,7 @@ OpenCC はタイムコード付き字幕を作成するデスクトップアプ�
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html) · [OpenCC 1.1.0 ユーザーマニュアル](https://lindazhang1220-rgb.github.io/OpenCC/ja/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html) · [OpenCC 1.2.1 ユーザーマニュアル](https://lindazhang1220-rgb.github.io/OpenCC/ja/)
 
 ## Windows CPU での高速化
 
@@ -52,7 +52,7 @@ OpenCC はタイムコード付き字幕を作成するデスクトップアプ�
 
 ## ダウンロード
 
-[OpenCC 1.1.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.1.0)
+[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
 
@@ -86,7 +86,7 @@ Apple シリコン搭載の macOS 26 で arm64 DMG を開き、OpenCC Setup を�
 
 プレビューの字幕一覧の上にある Receiving window で選択し、Send to host を押します。ホストから開いたときは元のウィンドウが選ばれます。直接開いたときは URL のダウンロード元ファイルを含め、パスが一致するファイルをホストで開きます。Save as a new subtitle file で SRT を保存できます。 URL を使う場合は、入力メディアに表示されたダウンロード済みファイルのパスをコピーし、そのファイルをホストアプリで開きます。
 
-![OpenCC 1.1.0 · タイムコードのプレビュー](../screenshots/opencc-1.1.0-result-preview.png)
+![OpenCC 1.2.1 · タイムコードのプレビュー](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## ホストでの使い方
 
@@ -120,7 +120,7 @@ OpenCC メニューを使い、送信後に画面を確認します。同じ動�
 
 ## OpenCC の設定
 
-右上の歯車を選びます。設定の見出しに OpenCC 1.1.0 が表示されます。
+右上の歯車を選びます。設定の見出しに OpenCC 1.2.1 が表示されます。
 
 - 表示言語を選ぶか、ホストアプリまたはシステムに合わせます。外観はシステムに従います。
 - 自動、Hugging Face、ModelScope から選びます。ダウンロード元はモデルフォルダーごとに記憶され、新規フォルダーでは自動になります。

@@ -126,7 +126,9 @@ export function App() {
         prepare: '正在准备分离资源…', decode: '正在读取音轨…',
         separate: '正在分离音轨…', output: '正在准备分轨文件…', enhance: '正在执行 48 kHz 超分…',
       };
-      if (['separate', 'enhance'].includes(payload.phase) && payload.chunks > 0 && Number.isInteger(payload.chunk)) {
+      if (payload.phase === 'download' && payload.total > 0) {
+        setStatus(stemT(statuses.prepare) + ' ' + payload.resource + ' ' + Math.min(100, Math.floor(100 * payload.received / payload.total)) + '%');
+      } else if (['separate', 'enhance'].includes(payload.phase) && payload.chunks > 0 && Number.isInteger(payload.chunk)) {
         setStatus(stemT(statuses[payload.phase]) + ' ' + Math.round(100 * payload.chunk / payload.chunks) + '%');
       } else if (statuses[payload.phase]) setStatus(stemT(statuses[payload.phase]));
     }).then(fn => { if (disposed) fn(); else unlisten = fn; }).catch(() => {});
