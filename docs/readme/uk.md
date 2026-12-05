@@ -4,9 +4,13 @@
 
 OpenCC — настільна програма для створення субтитрів із часовими мітками. Її можна відкрити окремо або з сумісного редактора чи програвача. Після завантаження моделей локальні файли обробляються на пристрої.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html) · [OpenCC 1.2.1 Посібник користувача](https://lindazhang1220-rgb.github.io/OpenCC/uk/)
+
+## Власна модель BS-RoFormer для поділу на сім доріжок
+
+Ми навчили B400 за один прохід виділяти основний вокал, бек-вокал, гітару, барабани, бас, фортепіано та інші інструменти. Це найкомпактніша й найшвидша семидоріжкова модель OpenCC. Ваги FP32 для Windows займають 206,4 МБ. Виміряна швидкість поділу становить 5,0× від реального часу на CPU Windows, 7,3× із CUDA та 17,3× на Apple M5 Metal. [Результати вимірювань](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Прискорення на CPU у Windows
 
@@ -54,7 +58,7 @@ OpenCC — настільна програма для створення суб�
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 ## Встановлення
 

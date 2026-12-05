@@ -4,9 +4,13 @@
 
 OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvrez-la directement ou depuis un éditeur ou lecteur compatible. Après le téléchargement des modèles, les fichiers locaux sont traités sur votre appareil.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html) · [OpenCC 1.2.1 Manuel d’utilisation](https://lindazhang1220-rgb.github.io/OpenCC/fr/)
+
+## BS-RoFormer entraîné en interne pour séparer sept pistes
+
+Nous avons entraîné B400 pour séparer en un passage voix principale, chœurs, guitare, batterie, basse, piano et autres instruments. C’est le modèle BS-RoFormer à sept pistes le plus léger et le plus rapide d’OpenCC. Ses poids FP32 pour Windows occupent 206,4 Mo. La séparation atteint 5,0× le temps réel sur CPU Windows, 7,3× sur CUDA et 17,3× sur Apple M5 Metal. [Mesures de séparation](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Accélération sur CPU sous Windows
 
@@ -54,7 +58,7 @@ Pour une entrée identique, un RTF plus faible indique une inférence plus rapid
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 ## Installation
 

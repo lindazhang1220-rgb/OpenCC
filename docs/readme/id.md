@@ -4,9 +4,13 @@
 
 OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsung atau dari editor maupun pemutar yang kompatibel. Setelah model diunduh, file lokal diproses di perangkat Anda.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.2.1 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
+
+## BS-RoFormer yang kami latih untuk memisahkan tujuh trek
+
+Kami melatih B400 untuk memisahkan vokal utama, vokal latar, gitar, drum, bas, piano, dan instrumen lain dalam satu kali proses. Ini model tujuh trek terkecil dan tercepat di OpenCC. Bobot FP32 untuk Windows berukuran 206,4 MB. Kecepatan terukur mencapai 5,0× waktu nyata pada CPU Windows, 7,3× pada CUDA, dan 17,3× pada Apple M5 Metal. [Tolok ukur pemisahan](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Akselerasi CPU di Windows
 
@@ -54,7 +58,7 @@ Untuk masukan yang sama, RTF yang lebih rendah berarti inferensi lebih cepat. Wa
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 ## Pemasangan
 

@@ -8,7 +8,17 @@ OpenCC turns audio, video and media URLs into timed subtitles on your own comput
 
 [Download OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 
-The Windows and Apple Silicon installers ship without model weights. OpenCC downloads the resources for your selected stem model and processing device on first use. Once those resources are cached, you can split local media offline.
+## In-house BS-RoFormer · Seven-stem separation
+
+**B400 is our smallest and fastest seven-stem BS-RoFormer.** We trained it in-house to separate lead vocals, backing vocals, guitar, drums, bass, piano, and other instruments in a single pass. Its FP32 Windows weights are **206.4 MB**, about a quarter of B62’s. In the same-device benchmark, B400 was the fastest of the three separation options on Windows CPU, Windows CUDA, and Apple M5 Metal. [OpenStems model card](https://huggingface.co/OpenStems/OpenStems-Models) · [Windows measurements](benchmarks/stem-separation/windows-cpu-cuda.json) · [Apple Silicon measurements](benchmarks/stem-separation/macos-metal.json)
+
+| B400 native separation | Real-time factor | Throughput |
+| --- | ---: | ---: |
+| Intel Core i9-13900HX CPU | 0.20048 | 5.0× real time |
+| NVIDIA RTX 4080 Laptop GPU | 0.13709 | 7.3× real time |
+| Apple M5 Metal | 0.05785 | 17.3× real time |
+
+These measurements cover native separation. OpenCC accepts local media and supported URLs, exports the stems you select as WAVs, and combines the rest into **Other**. You can optionally enhance the output to 48 kHz or send the stems straight to StemDeck or Audacity. The installer ships without weights. After the first download, cached models can split local files offline. [Windows stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [Mac stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation)
 
 ## Native inference performance
 
@@ -123,10 +133,10 @@ Use the installer for your platform and compare its SHA-256 with the matching [G
 
 | Platform | Backends | 1.1.0 installer filename |
 | --- | --- | --- |
-| Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.1.0-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) |
-| macOS 26 on Apple Silicon | Metal | [OpenCC-1.1.0-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) |
+| Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.2.1-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) |
+| macOS 26 on Apple Silicon | Metal | [OpenCC-1.2.1-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) |
 
-[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt) · [OpenCC 1.2.1 release notes](RELEASE-v1.1.0.md) · [Previous release notes](RELEASE-v1.0.0.md)
+[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt) · [OpenCC 1.2.1 release notes](RELEASE-v1.1.0.md) · [Previous release notes](RELEASE-v1.0.0.md)
 
 ### Windows installation
 

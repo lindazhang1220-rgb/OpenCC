@@ -4,9 +4,13 @@
 
 OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開啟，也可從相容的編輯器或播放器啟動同一個應用程式。下載所需模型後，本機影音可離線轉錄。
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.2.1 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
+
+## 自研 BS-RoFormer 七軌分離
+
+OpenCC 的 B400 是我們自行訓練的七軌 BS-RoFormer，可一次分出主唱、和聲、吉他、鼓、貝斯、鋼琴及其他樂器。B400 是 OpenCC 目前提供的最小、最快的七軌模型，Windows FP32 權重僅 206.4 MB。同機實測原生分離速度為 Windows CPU 5.0 倍、CUDA 7.3 倍、Apple M5 Metal 17.3 倍即時速度。 [查看分離效能實測](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## Windows CPU 加速
 
@@ -54,7 +58,7 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 ## 安裝
 

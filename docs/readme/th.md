@@ -4,9 +4,13 @@
 
 OpenCC เป็นแอปเดสก์ท็อปสำหรับสร้างคำบรรยายพร้อมรหัสเวลา เปิดได้โดยตรงหรือจากโปรแกรมตัดต่อหรือเครื่องเล่นที่รองรับ เมื่อดาวน์โหลดโมเดลแล้ว แอปจะประมวลผลไฟล์ในเครื่องของคุณ
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html) · [OpenCC 1.2.1 คู่มือผู้ใช้](https://lindazhang1220-rgb.github.io/OpenCC/th/)
+
+## BS-RoFormer ที่เราฝึกเองสำหรับแยกเสียงเจ็ดแทร็ก
+
+เราฝึก B400 ให้แยกเสียงร้องหลัก เสียงประสาน กีตาร์ กลอง เบส เปียโน และเครื่องดนตรีอื่นในครั้งเดียว เป็นโมเดลเจ็ดแทร็กที่เล็กและเร็วที่สุดของ OpenCC โดยน้ำหนัก FP32 สำหรับ Windows มีขนาด 206.4 MB ผลทดสอบแยกเสียงได้เร็วกว่าเวลาจริง 5.0 เท่าบน CPU ของ Windows, 7.3 เท่าบน CUDA และ 17.3 เท่าบน Apple M5 Metal [ผลทดสอบการแยกเสียง](../../README.md#in-house-bs-roformer--seven-stem-separation)
 
 ## การเร่งความเร็วด้วย CPU บน Windows
 
@@ -54,7 +58,7 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 
 [OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/OpenCC-1.1.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.1.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
 
 ## การติดตั้ง
 
