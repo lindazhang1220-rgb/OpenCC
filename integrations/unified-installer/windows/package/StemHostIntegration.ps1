@@ -47,18 +47,22 @@ function Get-OpenCCStemHosts([string]$Root) {
   $userRoots=@([Environment]::ExpandEnvironmentVariables($downloads),[Environment]::GetFolderPath('DesktopDirectory'))
   foreach($parent in $userRoots | Where-Object {$_} | Select-Object -Unique){
     $default+=Join-Path $parent 'StemDeck-Windows-x64'
+    $default+=Join-Path $parent 'StemDeck-Windows-x64.NVIDIA'
     $default+=Join-Path $parent 'StemDeck'
   }
   $driveRoots=Get-PSDrive -PSProvider FileSystem | Where-Object DisplayRoot -eq $null |
     ForEach-Object {Join-Path $_.Root 'StemDeck'}
-  foreach($directory in @($registered)+$default+@($driveRoots) | Where-Object {$_} | Select-Object -Unique) {
+  $running=@(Get-Process -Name StemDeck -ErrorAction SilentlyContinue)
+  $openDirectories=@($running|ForEach-Object {if($_.Path){Split-Path $_.Path -Parent}})
+  $targets=@(foreach($directory in @($registered)+$default+@($driveRoots)+$openDirectories |
+      Where-Object {$_} | Group-Object | ForEach-Object Name) {
     $launcher=Join-Path $directory 'StemDeck.exe'
     $python=Join-Path $directory 'python/Scripts/python.exe'
     $pythonBase=Join-Path $directory 'python/base/python.exe'
     $backend=Join-Path $directory 'backend'
     if(!(Test-Path -LiteralPath $launcher -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf) -or
        !(Test-Path -LiteralPath $pythonBase -PathType Leaf)){continue}
-    if((Hash $launcher) -cne $release.launcherSha256 -or
+    if((Hash $launcher) -cnotin @($release.launcherSha256,$release.nvidiaLauncherSha256) -or
        (Hash $python) -cne $release.pythonSha256 -or
        (Hash $pythonBase) -cne $release.pythonBaseSha256){continue}
     # The bundled venv is relocated by StemDeck at launch. The receiver uses the pinned base Python.
@@ -66,9 +70,12 @@ function Get-OpenCCStemHosts([string]$Root) {
     if($LASTEXITCODE -ne 0){continue}
     try{$report=$line|ConvertFrom-Json -ErrorAction Stop}catch{continue}
     if($report.host -cne 'StemDeck' -or $report.status -cnotin @('ready','connected')){continue}
-    @{id='StemDeck';name='StemDeck';version=$release.version;status=$report.status;
-      running=[bool](Get-Process -Name 'StemDeck' -ErrorAction SilentlyContinue);python=$pythonBase;backend=$backend}
-    break
+    @{status=$report.status;python=$pythonBase;backend=$backend}
+  })
+  if($targets.Count){
+    $ready=@($targets|Where-Object status -ceq 'ready')
+    @{id='StemDeck';name='StemDeck';version=$release.version;status=$(if($ready.Count){'ready'}else{'connected'});
+      running=[bool]$running.Count;targets=$targets}
   }
 }
 
@@ -84,8 +91,11 @@ function Connect-OpenCCStemHost([string]$Root,[string]$Kind) {
       if($result.ExitCode -ne 0){return $result.ExitCode}
     } catch {return 1}
   } else {
-    $null=& $target.python -I -B (Join-Path $assets 'stemdeck/install-receiver.py') install $target.backend
-    if($LASTEXITCODE -ne 0){return $LASTEXITCODE}
+    $script=Join-Path $assets 'stemdeck/install-receiver.py'
+    foreach($receiver in @($target.targets|Where-Object status -ceq 'ready')){
+      $null=& $receiver.python -I -B $script install $receiver.backend
+      if($LASTEXITCODE -ne 0){return $LASTEXITCODE}
+    }
   }
   $updated=Get-OpenCCStemHosts $Root | Where-Object id -ceq $Kind | Select-Object -First 1
   if($updated.status -ceq 'connected'){return 0}
