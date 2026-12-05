@@ -1,0 +1,729 @@
+{
+  "schema": "OpenCC.StemSources/1",
+  "platforms": {
+    "windows": {
+      "native/models/B400-step38200.gguf": {
+        "bytes": 206407584,
+        "sha256": "293af89efaf9650be656eeac3567ecf1368effae9b9e8660dda0561c44c68690",
+        "urls": {
+          "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/9b3a21e0258ba0b6880297b554430b81242ffbf3/ultra-20261105/assets/293af89efaf9650be656eeac3567ecf1368effae9b9e8660dda0561c44c68690/B400-step38200.gguf",
+          "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=5a172652ddd3f661dd207d74c1233fb4e397e202&FilePath=ultra-20261105%2Fassets%2F293af89efaf9650be656eeac3567ecf1368effae9b9e8660dda0561c44c68690%2FB400-step38200.gguf"
+        }
+      },
+      "native/models/B62-step27000.gguf": {
+        "bytes": 812481984,
+        "sha256": "1ded8095f4f99602766d8f60cf692eebd48da6bb9e8bcafb92b2c3b17468fbc3",
+        "urls": {
+          "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/9b3a21e0258ba0b6880297b554430b81242ffbf3/ultra-20261105/assets/1ded8095f4f99602766d8f60cf692eebd48da6bb9e8bcafb92b2c3b17468fbc3/B62-step27000.gguf",
+          "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=5a172652ddd3f661dd207d74c1233fb4e397e202&FilePath=ultra-20261105%2Fassets%2F1ded8095f4f99602766d8f60cf692eebd48da6bb9e8bcafb92b2c3b17468fbc3%2FB62-step27000.gguf"
+        }
+      },
+      "native/models/b62-hamming.safetensors": {
+        "bytes": 1411288,
+        "sha256": "20e08e4596bd9e4b07245b749b58410821a43fb037d232d7e07c87ac4e2d0da0",
+        "urls": {
+          "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/9b3a21e0258ba0b6880297b554430b81242ffbf3/ultra-20261105/assets/20e08e4596bd9e4b07245b749b58410821a43fb037d232d7e07c87ac4e2d0da0/b62-hamming.safetensors",
+          "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=5a172652ddd3f661dd207d74c1233fb4e397e202&FilePath=ultra-20261105%2Fassets%2F20e08e4596bd9e4b07245b749b58410821a43fb037d232d7e07c87ac4e2d0da0%2Fb62-hamming.safetensors"
+        }
+      },
+      "native/models/karaoke.gguf": {
+        "bytes": 204258848,
+        "sha256": "4804181ac76c3d4fc9b282884cb7b6785dd517ea5e547ee90a4d9bb5eccea338",
+        "urls": {
+          "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/9b3a21e0258ba0b6880297b554430b81242ffbf3/ultra-20261105/assets/4804181ac76c3d4fc9b282884cb7b6785dd517ea5e547ee90a4d9bb5eccea338/karaoke.gguf",
+          "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=5a172652ddd3f661dd207d74c1233fb4e397e202&FilePath=ultra-20261105%2Fassets%2F4804181ac76c3d4fc9b282884cb7b6785dd517ea5e547ee90a4d9bb5eccea338%2Fkaraoke.gguf"
+        }
+      },
+      "native/models/bs_constants.safetensors": {
+        "bytes": 8833400,
+        "sha256": "15380c3bb19d15872e4934232079bd6c07a4bdf828bbc40d8ce3a9bc08fb5c4d",
+        "urls": {
+          "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/9b3a21e0258ba0b6880297b554430b81242ffbf3/ultra-20261105/assets/15380c3bb19d15872e4934232079bd6c07a4bdf828bbc40d8ce3a9bc08fb5c4d/bs_constants.safetensors",
+          "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=5a172652ddd3f661dd207d74c1233fb4e397e202&FilePath=ultra-20261105%2Fassets%2F15380c3bb19d15872e4934232079bd6c07a4bdf828bbc40d8ce3a9bc08fb5c4d%2Fbs_constants.safetensors"
+        }
+      },
+      "native/models/sw.gguf": {
+        "bytes": 698768832,
+        "sha256": "68bed29111b6414a5b441bd147b341dbf311a5bbaf7eac1c1073a6a82e21eb72",
+        "urls": {
+          "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/9b3a21e0258ba0b6880297b554430b81242ffbf3/ultra-20261105/assets/68bed29111b6414a5b441bd147b341dbf311a5bbaf7eac1c1073a6a82e21eb72/sw.gguf",
+          "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=5a172652ddd3f661dd207d74c1233fb4e397e202&FilePath=ultra-20261105%2Fassets%2F68bed29111b6414a5b441bd147b341dbf311a5bbaf7eac1c1073a6a82e21eb72%2Fsw.gguf"
+        }
+      }
+    },
+    "macos": {
+      "fast": {
+        "bytes": 92867860,
+        "sha256": "39e1c97a60ffaaf6927852d81fcc6959aa33c26f36f33e2b5dbcbf5686639e4c",
+        "urls": {
+          "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/9b3a21e0258ba0b6880297b554430b81242ffbf3/ultra-mac-20261105-v8-r5/assets/39e1c97a60ffaaf6927852d81fcc6959aa33c26f36f33e2b5dbcbf5686639e4c/StemDeck-Ultra-Mac-fast-models-20261105-r5.tar.gz",
+          "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=5a172652ddd3f661dd207d74c1233fb4e397e202&FilePath=ultra-mac-20261105-v8-r5%2Fassets%2F39e1c97a60ffaaf6927852d81fcc6959aa33c26f36f33e2b5dbcbf5686639e4c%2FStemDeck-Ultra-Mac-fast-models-20261105-r5.tar.gz"
+        },
+        "files": [
+          {
+            "path": "native/models/B400-step38200-f32.safetensors",
+            "sha256": "0f78e19f011bf77afa47b888594bb8b63513639b132a9582323ac8da014073c4",
+            "bytes": 206432552
+          }
+        ]
+      },
+      "pro": {
+        "bytes": 761598579,
+        "sha256": "f5113ec95def7034c2abc24f625a05ab5811db24ef2e27013fc528c2130c9b47",
+        "urls": {
+          "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/9b3a21e0258ba0b6880297b554430b81242ffbf3/ultra-mac-20261105-v8-r5/assets/f5113ec95def7034c2abc24f625a05ab5811db24ef2e27013fc528c2130c9b47/StemDeck-Ultra-Mac-pro-models-20261105-r5.tar.gz",
+          "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=5a172652ddd3f661dd207d74c1233fb4e397e202&FilePath=ultra-mac-20261105-v8-r5%2Fassets%2Ff5113ec95def7034c2abc24f625a05ab5811db24ef2e27013fc528c2130c9b47%2FStemDeck-Ultra-Mac-pro-models-20261105-r5.tar.gz"
+        },
+        "files": [
+          {
+            "path": "native/models/B62-step27000-f32.safetensors",
+            "sha256": "53d50801ce140cbe45198649a0efc8d44eedf22aaec8b210495ab8f9dcafa682",
+            "bytes": 812602624
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/models/b62_constants.safetensors",
+            "sha256": "124ecccae32187b1a961ceca69dc47d70fac97aefb7338afbbf7a08b4814f4ed",
+            "bytes": 2830824
+          }
+        ]
+      },
+      "ensemble": {
+        "bytes": 472012113,
+        "sha256": "cf145b20b2ac9162ab03a42f04623f27656f8c4abd963b1b26af1c0d3da037ca",
+        "urls": {
+          "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/9b3a21e0258ba0b6880297b554430b81242ffbf3/ultra-mac-20261105-v8-r5/assets/cf145b20b2ac9162ab03a42f04623f27656f8c4abd963b1b26af1c0d3da037ca/StemDeck-Ultra-Mac-ensemble-models-20261105-r5.tar.gz",
+          "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=5a172652ddd3f661dd207d74c1233fb4e397e202&FilePath=ultra-mac-20261105-v8-r5%2Fassets%2Fcf145b20b2ac9162ab03a42f04623f27656f8c4abd963b1b26af1c0d3da037ca%2FStemDeck-Ultra-Mac-ensemble-models-20261105-r5.tar.gz"
+        },
+        "files": [
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/decoder.mlxfn",
+            "sha256": "484dd5a9e5c39d4250b88c8e78fc55f8f4003cf002e592cf31a351ae031e8942",
+            "bytes": 49743080
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/encoder.mlxfn",
+            "sha256": "20479183b7eade72eef0316533b958ee6102fb5ae35b49d2c298692352c4079b",
+            "bytes": 2181669
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/ffn-parameters.safetensors",
+            "sha256": "a5918f59525d1e842e246c70c0ed8d67a8ef7759ae7eb1939144e2ee90b5b84a",
+            "bytes": 25251240
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l0-frequency-b0-attention.mlxfn",
+            "sha256": "fc62b725894d22bfbf1792c3cc6abd118dee9481180048d294b0a7ec24538669",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l0-time-b0-attention.mlxfn",
+            "sha256": "df6c584d8ad757ece625ce0df2641aec24e87b6e9a4064eb199260449d46295b",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l1-frequency-b0-attention.mlxfn",
+            "sha256": "0ce0dbbdadbc0d4a2eab5d9124dfc8d3e0df8402a45e3822c88d3b657b21a86e",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l1-time-b0-attention.mlxfn",
+            "sha256": "98c5aa5a2bd5d2a394cc80320996e94b2197ce38d7f0e434ca84180ffa0c5d77",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l10-frequency-b0-attention.mlxfn",
+            "sha256": "3f1b32e9cfe9640244550ad772aea1cdb3d1800d204826ba171498471995b185",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l10-time-b0-attention.mlxfn",
+            "sha256": "55baa9f3d60f885a501e83c64d58acf4b850cd11b02fd5328f622fb2d3296fdf",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l11-frequency-b0-attention.mlxfn",
+            "sha256": "48b3aa225d5d3057db1b573ac4c4ed53a56f53e669fb58fe85347b0676d96623",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l11-time-b0-attention.mlxfn",
+            "sha256": "8ef74c8fe6ffc02bfd9463f6e372b5dff530225e3a38724eedcba0cb85fc5aac",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l2-frequency-b0-attention.mlxfn",
+            "sha256": "2ed531ff3e02ebe08b17bee4d7579c7f797cecbb35b31a230d070568db4d666d",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l2-time-b0-attention.mlxfn",
+            "sha256": "4875d2b5157a587f6607c778e6bc8bceb64e42f64dca3d8a88165f59d5384a01",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l3-frequency-b0-attention.mlxfn",
+            "sha256": "15ec1502d71fff26c10e715427e8861e92a287ae0aab35bbe840859227a29c06",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l3-time-b0-attention.mlxfn",
+            "sha256": "7d4f001db310e6b41fcd51b37cae57f1d9b6750dfdeea38debd1e70483fa4ff6",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l4-frequency-b0-attention.mlxfn",
+            "sha256": "e964fc2c45d5e50840f2793074202e7e8d4962eea3e50a3d63ddf106c189a499",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l4-time-b0-attention.mlxfn",
+            "sha256": "77cbd515ffba89cd7442755e1e0302c829e8e517680401091edf935c44b60465",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l5-frequency-b0-attention.mlxfn",
+            "sha256": "1957f2b9414d9b0950619e086a2f9a1aa17e19967d938e6db90ecd74e2b55dec",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l5-time-b0-attention.mlxfn",
+            "sha256": "460bf8e8f3e79720dc19dfe9d0d6902c94e0b4f277a8e162b818e744812fc7db",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l6-frequency-b0-attention.mlxfn",
+            "sha256": "7d5faa7fcc3aa49b72d6a69e18974bfc4a502fa03f93901d1aa84e727f375ab5",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l6-time-b0-attention.mlxfn",
+            "sha256": "7a477a634d86fbb320d573322a2a2df31353dd934b757ad6b7bf7452e83fac3c",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l7-frequency-b0-attention.mlxfn",
+            "sha256": "1bb15a768d7613feabe23d210512c2abc54aa9604f66c0c3e40bc60d0bd6fca5",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l7-time-b0-attention.mlxfn",
+            "sha256": "631deff86b6b5d9b50b0699db2d09b9cede9dbc764d65b81d68419c4117fc749",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l8-frequency-b0-attention.mlxfn",
+            "sha256": "9173df73b14d68c82f186bdb5fa4ee9250105ba3de9d7598755f0767d3c25d3d",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l8-time-b0-attention.mlxfn",
+            "sha256": "2e4dfac0e42e5a350aa3fb1d77381741ccb5c4b6c605d510a58fcab85fefc83a",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l9-frequency-b0-attention.mlxfn",
+            "sha256": "ce05e9f933e1892989bf6c3a341e099e6b9b89a781205369fdd818ab5af85018",
+            "bytes": 1069593
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/l9-time-b0-attention.mlxfn",
+            "sha256": "79825a8cabab26a721d2342c69ef62ce90fe19ac43f3360a9ad6a2f5773c7800",
+            "bytes": 1069621
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l0-frequency-b0.mlxfn",
+            "sha256": "17f537e213be2a641b3a6928c92fd0e15f7426af4392d9c31c7fa42748e487f7",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l0-time-b0.mlxfn",
+            "sha256": "60aa4ae2d4596ce372b353f0b91d8d848bc9f76b4fa331ac39f65ea2087f0b04",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l1-frequency-b0.mlxfn",
+            "sha256": "685858ada0281e4335d5d2dc86d57d82469f07b7af3009c3b09bef9c7dc26d60",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l1-time-b0.mlxfn",
+            "sha256": "4a43a73963494f2eed7f579c3d32f01109f21584a9a0d334be04d4c1607849bb",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l10-frequency-b0.mlxfn",
+            "sha256": "502cb9b3720710b8bdfed4d2b4fa5ea006fdf824f8f4dd494089ba158f1e0893",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l10-time-b0.mlxfn",
+            "sha256": "327472a4e4af80d485477d6d25e77181aa5c06ad244ff9a28096e55f3172d43c",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l11-frequency-b0.mlxfn",
+            "sha256": "217aa93e56d425482a6b626f17fee40f118ab48e782e8527ad058f99ddfd7aaf",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l11-time-b0.mlxfn",
+            "sha256": "1cc161d45c7ee643dd4f7df1d33c9d1bca15b2af2d28ecd4d9a770fd87ad5717",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l2-frequency-b0.mlxfn",
+            "sha256": "1a05baff5ac72f32ef1b499b28eb75fe0b83f2b80a79e60c8aad391a7272211d",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l2-time-b0.mlxfn",
+            "sha256": "4428c36bd86268bac85003e64cf843e01011ffb46d55f3fa4f8009368d30cefb",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l3-frequency-b0.mlxfn",
+            "sha256": "e7d9b1ff9a0d9b15a5e0b81b45b48b8dadb475a4775b7f0dbefe8ea685b3d217",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l3-time-b0.mlxfn",
+            "sha256": "5fcb68d2a9af011879a12e42ae16ead320dc01083a7d7e9ac130183298f68315",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l4-frequency-b0.mlxfn",
+            "sha256": "bacbe86f05dfb5029f3baff6d476aa8a7610adea19e7e05d7ad464dce04f1d8a",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l4-time-b0.mlxfn",
+            "sha256": "a07d256b948c81bc62542c000f26afa8904ac986e381aad22428c5bc6a1ba61b",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l5-frequency-b0.mlxfn",
+            "sha256": "f82eb1c831d5300cd7a1b92a5d9ed34299201b880cbd049d296d12ec67d7061e",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l5-time-b0.mlxfn",
+            "sha256": "473262019ad3ce79ca612dfb24c2c3188072f875603a69d1d5e12339b7dcecc3",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l6-frequency-b0.mlxfn",
+            "sha256": "5008f0586b8abbf1708040d4447d99acf5177896b7113cba4dd3a679fa62c9d3",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l6-time-b0.mlxfn",
+            "sha256": "88887f7d7c4ed1b24b62c8434c7b8c94f23a75330e9d3c0e634697824e7b975f",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l7-frequency-b0.mlxfn",
+            "sha256": "304f4f64d43d36a0547b6960fba12f629f407609c8448ea8779ed99623cefb97",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l7-time-b0.mlxfn",
+            "sha256": "7ad21d8c8165e8fc8716c10c75c8158e5bcbb42894299bbd3342310ef9269eaa",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l8-frequency-b0.mlxfn",
+            "sha256": "44d3abd69ce660265b955d02a846b433a46d621b9fe9d02f91ee73e0f23023da",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l8-time-b0.mlxfn",
+            "sha256": "0d64d9493dfd075a36021a693cbd07efaab66e894feb74af92a2cd011d90c4e7",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l9-frequency-b0.mlxfn",
+            "sha256": "b02340882b49add4a211f8857e2359d88807548421c1aba902c902eb9ac5e333",
+            "bytes": 1103751
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr3-wide-all-l9-time-b0.mlxfn",
+            "sha256": "b9fbabc839943f106803c0707421c029e51319abc3c8c836a7f3b68229eb0add",
+            "bytes": 1103765
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr5-capability-probe.mlxfn",
+            "sha256": "627f3f4acec08ce2c1163ee5745602227aac3173d755c68a3ff953606207d0df",
+            "bytes": 674729
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr5-ffn-up-frequency.mlxfn",
+            "sha256": "379e185c9687a33cfe9bac5c8bf8258cd44256fe26c8c200674271f68e177533",
+            "bytes": 50316
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/lr5-ffn-up-time.mlxfn",
+            "sha256": "9cf593af9ebceaf63f79f1766ad2befd650d7f8996c46a782d275e48a5b4ed96",
+            "bytes": 50316
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/manifest-joint-ffn.json",
+            "sha256": "1afd7ead484925a64eb29edf4651af34ebfac8c4a4b49c310adf9ca62147f5cf",
+            "bytes": 24777
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/manifest-low-memory.json",
+            "sha256": "339bd2ccb21ed4305126a3132958b2febe8ad69a78b4b294b33c60eda78df6f3",
+            "bytes": 23552
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/manifest-lr5-fallback.json",
+            "sha256": "4581717454d52fbc8d82234c16a373a34e141a6c77af7c45e36721ff4866dc0a",
+            "bytes": 23306
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/manifest.json",
+            "sha256": "d37c435e98e1e392cb88cab22fc83e038110430cae4a8d670d328186ddf6424e",
+            "bytes": 23313
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/karaoke/validation-missing-probe.json",
+            "sha256": "466544a586106a3f638b86fc63219136ced2e3eba9aebca21beb96fd6a32a88c",
+            "bytes": 24784
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/decoder.mlxfn",
+            "sha256": "a1834a4d433fda6556b2aadfea9e7cd27100bc18924f0a6206e90f4ecbc24edc",
+            "bytes": 297415465
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/encoder.mlxfn",
+            "sha256": "e451551014fb81dd34aac0d1c23bbc9a69404de1952204f5e11c81cf55c6fc30",
+            "bytes": 2160663
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/ffn-parameters.safetensors",
+            "sha256": "43bea3219125f734c126bdb6c3db46f94a830363d8c701007c45957493f8b787",
+            "bytes": 25251240
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l0-frequency-b0-attention.mlxfn",
+            "sha256": "7b9c4eb7e7d0f4656520a406915b17d1bbdb34399149ea9dfaff23f8616632c7",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l0-time-b0-attention.mlxfn",
+            "sha256": "554e1241032ea9010c1a91ee449b53160629ce52458c5083e7e43d47344493ba",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l1-frequency-b0-attention.mlxfn",
+            "sha256": "5be2e30a341cf25e30b305de477857b918a8750fa4162f76fdb632a210067964",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l1-time-b0-attention.mlxfn",
+            "sha256": "18a8835ce8a1e988f88b71d7a6dbb0a08deb07167b5e96d47d3516b7c9f4d290",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l10-frequency-b0-attention.mlxfn",
+            "sha256": "67d5ff96e2dd68cd1f06c84d8b3957501996527651f7032669540fd9a0c8dba6",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l10-time-b0-attention.mlxfn",
+            "sha256": "e171986822c550ed2439255178b073e1a0918afca3b3be4521b5dcb4358c47a2",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l11-frequency-b0-attention.mlxfn",
+            "sha256": "16e2262b1e26fb592e05c7d7ce97eb3eed438e7f1f6ea86fa340b874cbfdbab9",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l11-time-b0-attention.mlxfn",
+            "sha256": "94569d4e03a837a89ae76c203c7fa4ba5a01fa31ed562369ad42a891b843fab5",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l2-frequency-b0-attention.mlxfn",
+            "sha256": "582e862131085419b1051b9f5084b537a4bb7ed5033355f9839a72ee9cb8eaba",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l2-time-b0-attention.mlxfn",
+            "sha256": "37047dcc3344c9a70b9c2798605942d9cba3ebd49839f23718ac8df8ed630810",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l3-frequency-b0-attention.mlxfn",
+            "sha256": "de622b3b52880f306971042c017d52fa96f95d4b484358fad7d40d0561da420b",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l3-time-b0-attention.mlxfn",
+            "sha256": "59c9b5ab91644c40c6a9e3682393a6ea647e2d487583b61c869cc1be37e41b45",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l4-frequency-b0-attention.mlxfn",
+            "sha256": "ff4bf28349d0bca8a8a98a3996f2a868a8d870889164dec264f085765415f005",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l4-time-b0-attention.mlxfn",
+            "sha256": "a20a7154dd1cdaaa62cc9b6857fad2a880f34d574506a1d06dabc28a2bf6e90f",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l5-frequency-b0-attention.mlxfn",
+            "sha256": "c147a69e9760cb9fbdc62e19d69c8b8e216aff2bfca814334cf678163c1fd8aa",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l5-time-b0-attention.mlxfn",
+            "sha256": "84420dd0ecd1e11ead95d53ff591a9d8de47d6e2423f0f4314606dce1cb7c00b",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l6-frequency-b0-attention.mlxfn",
+            "sha256": "0e40de68cffc71d7583884c541eb7991db7a7f3dd2a221c68c1d44f6c2dc70ce",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l6-time-b0-attention.mlxfn",
+            "sha256": "149bc4ad179b27d2b11d855786176e7e864b1585971ccf67aa18d5a8ad29eeaa",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l7-frequency-b0-attention.mlxfn",
+            "sha256": "4cbd1684828b16cea4135299980f7438131961521d1a0faa791b887bbdf09b11",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l7-time-b0-attention.mlxfn",
+            "sha256": "f499a8e3a9f8e5a3206f41f665188d61d2ee21623b6cdfe9fd6ac018ab263dda",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l8-frequency-b0-attention.mlxfn",
+            "sha256": "026abcdc499535f94add2ebb9eeca142f0b09a08a417b37f661ba8ee174fea4d",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l8-time-b0-attention.mlxfn",
+            "sha256": "b9f2415d205a11d7c93f8c244d90d1e9d440753823aa2513c4a74fffb5ee1d76",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l9-frequency-b0-attention.mlxfn",
+            "sha256": "b3fd42f361429e774b3f9ef6817270bed11bda4edd39b76bfc4dc563d043c843",
+            "bytes": 1061531
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/l9-time-b0-attention.mlxfn",
+            "sha256": "051214e44aaf45fc935e0c8acb77f395e252825792c881ed5b22ba63b83de4f5",
+            "bytes": 1061545
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l0-frequency-b0.mlxfn",
+            "sha256": "9ffc3454778530134733cd7f9b883f7db076d3cd4ad8d9f63b3516adda51dc16",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l0-time-b0.mlxfn",
+            "sha256": "035b88d58fda975107d14a8aae9f5f1ea4c527ef2855944eec0a653398f31637",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l1-frequency-b0.mlxfn",
+            "sha256": "f412498c6c80252d3ac5ae3d036f54ab42ebc53a490459aa02dfabfaa5de057b",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l1-time-b0.mlxfn",
+            "sha256": "df7643af7f5e9166bf2f17b217ac63d3780bc48d3f571505675ce97dc671fc67",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l10-frequency-b0.mlxfn",
+            "sha256": "2b878df1432f40b9fa064dcad5f95c145a9f60771e94150bedc40087696e3154",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l10-time-b0.mlxfn",
+            "sha256": "abdc9fa802d7ce3eee23439028c9397c5f0718696dae4e2b8b87160e180f64ef",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l11-frequency-b0.mlxfn",
+            "sha256": "622c1681540954cc0977ac1a66ec5367213b3e4484991104a6415a5c495ed00b",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l11-time-b0.mlxfn",
+            "sha256": "a9b3ed9f60f7ddaca7b8da447998dc2b3ef104e2c44cce676d3c12556c14c4ec",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l2-frequency-b0.mlxfn",
+            "sha256": "af693761ebe4c95938c5058b399851c287c2aaa3a039f8c0c3974b850f1f7252",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l2-time-b0.mlxfn",
+            "sha256": "c3aeddbb481b82ab353871196190159aa7f2821fc3592955f23072a0d9c2f4ca",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l3-frequency-b0.mlxfn",
+            "sha256": "91f63534b37b73c253f4a9ffcc171ae6b465ca8bf1f33fd2fb4c89fb9f509423",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l3-time-b0.mlxfn",
+            "sha256": "75665f0a44b5e3ce3fa1721191d07c3e7aaabbb1d7dce2f6133ee8113b6bef9a",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l4-frequency-b0.mlxfn",
+            "sha256": "f7ae0f59c6aba2bc5a282573f6af52613e5d61e14a2a61feed6796b6548f6703",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l4-time-b0.mlxfn",
+            "sha256": "579f34228acadb1eaac3d3f538a9e59956376dd558b763ad959bc3d7a4c10b3a",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l5-frequency-b0.mlxfn",
+            "sha256": "bfc29550a6576f5078ad3c32c156bbee04a5f74bac41e32efb955839e3a8d641",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l5-time-b0.mlxfn",
+            "sha256": "94a732c13799e030dea20251ee55b8a5778af4a6b93b54c44c4682a68dd1871e",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l6-frequency-b0.mlxfn",
+            "sha256": "4a4d9c6f26210a25c6b2dc2ff4776a9847d74d2807f1099055fcaeb528737eb7",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l6-time-b0.mlxfn",
+            "sha256": "99990d478dc91ced925b2f69f18fe211baccd71e71c77882b1132eb255a2b496",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l7-frequency-b0.mlxfn",
+            "sha256": "6148f7eef554c0bef0c693bbc35879866a8f23ed78f6eac4415a82adf067063e",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l7-time-b0.mlxfn",
+            "sha256": "b52a6ef5a5b7bb4149262a5c7ec73fa7404e533d77a7aea55c7022c89944fc0d",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l8-frequency-b0.mlxfn",
+            "sha256": "1f2f14fc36ae888bc23a0d881e839fb5b8d447940224332a57544dae46418e29",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l8-time-b0.mlxfn",
+            "sha256": "d16fe18af564b12ae939859beff2aecfa5e0b9e8f2018ff6d5a9b87da6c1e573",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l9-frequency-b0.mlxfn",
+            "sha256": "709d1a4de416d0347a36095d30636096d7c475dbeb076255718b49bfd0a3f490",
+            "bytes": 1103503
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr3-storage-bound-l9-time-b0.mlxfn",
+            "sha256": "f98cbfac8e18ab41df49a42f871926e7b21b638c2d5fa71152ac553dc4d4a922",
+            "bytes": 1103517
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr5-capability-probe.mlxfn",
+            "sha256": "f699d75b68a74e8e4455355ff28a152c311453df15bc0aefe6e1199d9623fc63",
+            "bytes": 674293
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr5-ffn-up-frequency.mlxfn",
+            "sha256": "beb7c4976046f09db91dc8079354fe7f42e91e2d1e6d274342b77d220788b93d",
+            "bytes": 50309
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/lr5-ffn-up-time.mlxfn",
+            "sha256": "1e3e8c57c8eb30cfbccb328edd3dba327af5867b88b670d970fdb59c11242ea4",
+            "bytes": 50309
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/manifest-joint-ffn.json",
+            "sha256": "817bfcec24010cbdb2905e37c2221efbbd1f4c3b6916dda12f06bd1c65444048",
+            "bytes": 27468
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/manifest-lr5-fallback.json",
+            "sha256": "a92098dc4636438bab1d1c4745b327f56dc0fd07a08d6f465dd62b53189796e5",
+            "bytes": 25853
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/manifest.json",
+            "sha256": "a92098dc4636438bab1d1c4745b327f56dc0fd07a08d6f465dd62b53189796e5",
+            "bytes": 25853
+          },
+          {
+            "path": "native-sdk/v8-stable-20260930-app/v8/pymss/models/sw/validation-missing-probe.json",
+            "sha256": "57f5378b7a7399e0ad99f9fbfbaa18f19e780f283188e130f60ed88714dba04b",
+            "bytes": 27475
+          }
+        ]
+      }
+    }
+  },
+  "dependencies": {
+    "lavasr_v2.pt": {
+      "bytes": 56389364,
+      "sha256": "8ca5a4c9114761419de20a1d8231337c3ec77e5759a206b3cfa57fbe401e0911",
+      "urls": {
+        "huggingface": "https://huggingface.co/OpenStems/OpenStems-Models/resolve/9b3a21e0258ba0b6880297b554430b81242ffbf3/ultra-20261105/assets/8ca5a4c9114761419de20a1d8231337c3ec77e5759a206b3cfa57fbe401e0911/lavasr_v2.pt",
+        "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenStems-Models/repo?Revision=5a172652ddd3f661dd207d74c1233fb4e397e202&FilePath=ultra-20261105%2Fassets%2F8ca5a4c9114761419de20a1d8231337c3ec77e5759a206b3cfa57fbe401e0911%2Flavasr_v2.pt"
+      }
+    },
+    "a37aa77a02abaa1d-nvidia-cublas-12.8.3.14-win64-runtime.zip.bin": {
+      "bytes": 578203611,
+      "sha256": "a37aa77a02abaa1d69c2a37283347aab8853cb5699e0866bf02acaf486ccba11",
+      "urls": {
+        "huggingface": "https://huggingface.co/OpenStems/OpenCC-Models/resolve/18e5b5b7820d0911697639ba897163f963faeb8c/assets/stemdeck-runtime/a37aa77a02abaa1d-nvidia-cublas-12.8.3.14-win64-runtime.zip.bin",
+        "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenCC-Models/repo?Revision=c60e705d85a889d49cecba23e6bf91e72643bc60&FilePath=assets%2Fstemdeck-runtime%2Fa37aa77a02abaa1d-nvidia-cublas-12.8.3.14-win64-runtime.zip.bin"
+      }
+    },
+    "271ff3f043f610ae-mkl-2023.1.0-win-amd64.whl.bin": {
+      "bytes": 224773751,
+      "sha256": "271ff3f043f610aee798daa2073ce1e4ea8c1d00d71972da6a5e89fc8d935355",
+      "urls": {
+        "huggingface": "https://huggingface.co/OpenStems/OpenCC-Models/resolve/c102466fc38475fee361d5d91b0ac7d99191da8c/assets/stemdeck-runtime/271ff3f043f610ae-mkl-2023.1.0-win-amd64.whl.bin",
+        "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenCC-Models/repo?Revision=7b6f4a4e1fb3c7697ee481dc32ff9660fde0efbf&FilePath=assets%2Fstemdeck-runtime%2F271ff3f043f610ae-mkl-2023.1.0-win-amd64.whl.bin"
+      }
+    },
+    "4027d982eb2781c9-torch-2.6.0_plus_cpu-cp312-cp312-win_amd64.whl.bin": {
+      "bytes": 206493444,
+      "sha256": "4027d982eb2781c93825ab9527f17fbbb12dbabf422298e4b954be60016f87d8",
+      "urls": {
+        "huggingface": "https://huggingface.co/OpenStems/OpenCC-Models/resolve/78bf63b1889bc5c17d14891b201bc536ea6f7d92/assets/stemdeck-runtime/4027d982eb2781c9-torch-2.6.0_plus_cpu-cp312-cp312-win_amd64.whl.bin",
+        "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenCC-Models/repo?Revision=6f872ea8f409a72e4f5d2c999e003a2ec01ab429&FilePath=assets%2Fstemdeck-runtime%2F4027d982eb2781c9-torch-2.6.0_plus_cpu-cp312-cp312-win_amd64.whl.bin"
+      }
+    },
+    "7bd67f60ca3da7db-intel_openmp-2023.1.0-py2.py3-none-win_amd64.whl.bin": {
+      "bytes": 4220776,
+      "sha256": "7bd67f60ca3da7dbe39ab2a296b5322f8e8248d59d7573068deeeb9b0f901895",
+      "urls": {
+        "huggingface": "https://huggingface.co/OpenStems/OpenCC-Models/resolve/78bf63b1889bc5c17d14891b201bc536ea6f7d92/assets/stemdeck-runtime/7bd67f60ca3da7db-intel_openmp-2023.1.0-py2.py3-none-win_amd64.whl.bin",
+        "modelscope": "https://modelscope.cn/api/v1/models/thenextshine/OpenCC-Models/repo?Revision=6f872ea8f409a72e4f5d2c999e003a2ec01ab429&FilePath=assets%2Fstemdeck-runtime%2F7bd67f60ca3da7db-intel_openmp-2023.1.0-py2.py3-none-win_amd64.whl.bin"
+      }
+    }
+  }
+}

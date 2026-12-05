@@ -67,6 +67,8 @@ Function .onInit
     Abort
   ${EndIf}
   SetRegView 64
+  ; Windows PowerShell must initialize its own module paths when setup starts from PowerShell 7.
+  System::Call 'kernel32::SetEnvironmentVariableW(w "PSModulePath", p 0)'
   StrCpy $NativePowerShell "$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
   StrCpy $Action "Install"
   StrCpy $ActionIndex 0
@@ -396,7 +398,11 @@ Section "OpenCC"
   File "${PACKAGE}\*.ps1"
   File "${PACKAGE}\CORE-MANIFEST.json"
   File "${PACKAGE}\CORE-ARCHIVE.json"
+!ifdef STREAM_CORE
+  File "${__FILEDIR__}\Expand-EmbeddedCore.ps1"
+!else
   File "${PACKAGE}\Core.store.zip"
+!endif
   SetOutPath "$PLUGINSDIR\Package\Support"
   File /r "${PACKAGE}\Support\*"
   ${If} $HostToInstall != ""
@@ -409,6 +415,17 @@ Section "OpenCC"
     SetErrorLevel $0
     Quit
   ${EndIf}
+!ifdef STREAM_CORE
+  ${If} $Action != "Uninstall"
+    nsExec::ExecToLog '"$NativePowerShell" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Package\Expand-EmbeddedCore.ps1" -Installer "$EXEPATH" -Package "$PLUGINSDIR\Package"'
+    Pop $0
+    ${If} $0 != 0
+      MessageBox MB_ICONSTOP "$(OC_failure)"
+      SetErrorLevel 1
+      Abort
+    ${EndIf}
+  ${EndIf}
+!endif
   retry_operation:
   StrCpy $PartialOperation 0
   DetailPrint "Checking installed applications and owned plugin files..."

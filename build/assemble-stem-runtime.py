@@ -22,6 +22,18 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def upstream_model_files(platform):
+    pins = read_json(Path(__file__).resolve().parents[1] / "integrations/stem-separation/model-sources.json")
+    if pins.get("schema") != "OpenCC.StemSources/1":
+        raise ValueError("unrecognized OpenStems model catalog")
+    if platform == "windows-x64":
+        return pins["platforms"]["windows"]
+    if platform == "macos-aarch64":
+        return {item["path"]: item for group in pins["platforms"]["macos"].values()
+                for item in group["files"]}
+    raise ValueError("unsupported OpenStems model platform")
+
+
 def apply_ratings(runtime, report_path):
     report = read_json(report_path)
     if report["schema"] != "OpenCC.StemBenchmarks/1" or report["workerSha256"] != runtime["executableSha256"]:
@@ -97,6 +109,11 @@ def assemble(inventory, worker, output, verify_only=False, ratings=None):
     if len(platforms) != 1:
         raise ValueError("expected one platform per stem runtime")
     platform = platforms.pop()
+    if ratings:
+        for relative, pin in upstream_model_files(platform).items():
+            shipped = destinations.get(Path(relative))
+            if not shipped or shipped[1] != pin["sha256"] or shipped[0].stat().st_size != pin["bytes"]:
+                raise ValueError(f"packaged model differs from the published OpenStems resources: {relative}")
     worker_name = {
         "windows-x64": "opencc-stem-worker.exe", "macos-aarch64": "opencc-stem-worker",
     }[platform]
@@ -152,5 +169,10 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--ratings", type=Path, help="Verified report for these exact runtime profiles")
+    parser.add_argument("--model-source", choices=("auto", "huggingface", "modelscope"),
+                        help="Restore missing model files in the SDK staging directory before assembly")
     options = parser.parse_args()
+    if options.model_source:
+        from stem_model_sources import restore_models
+        restore_models(options.inventory, options.model_source)
     print(json.dumps(assemble(options.inventory, options.worker, options.output, options.verify_only, options.ratings)))
