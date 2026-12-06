@@ -1,4 +1,4 @@
-"""Stage the OpenCC 1.2.1 Apple Silicon setup bundle with the existing Mac sealer."""
+"""Stage the OpenCC 1.2.2 Apple Silicon setup bundle with the existing Mac sealer."""
 
 from stem_release_catalog import check_catalog
 from installer_payload import check_no_weights
@@ -56,8 +56,8 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
         for bundle in (installer, desktop, template):
             path = bundle / "Contents/Info.plist"
             info = plistlib.loads(path.read_bytes())
-            info["CFBundleVersion"] = "1.2.1"
-            info["CFBundleShortVersionString"] = "1.2.1"
+            info["CFBundleVersion"] = "1.2.2"
+            info["CFBundleShortVersionString"] = "1.2.2"
             seal.replace(path, plistlib.dumps(info))
         shared = resources / "Shared/OpenCC"
         seal.replace(shared, app.read_bytes())
