@@ -23,7 +23,7 @@ async function loadApp() {
       setup(build) {
         build.onResolve({ filter: /^@tauri-apps\/api\/event$/ }, () => ({ path: 'event', namespace: 'fixture' }));
         build.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({
-          contents: 'export const listen = async () => () => {};',
+          contents: 'export const listen = async (topic, handler) => { if (topic === "opencc-worker") globalThis.openccTestWorker = handler; return () => {}; };',
         }));
       },
     }],
@@ -43,6 +43,8 @@ async function exercise(App, input, enhancement = null) {
   let media = input === 'file' ? file : { mode: 'none' };
   const context = { source: 'Standalone', sessionId: 'source-session', media };
   let nativeRequest;
+  let nextUrl = url;
+  let failSeparation = false;
   const audacity = { host: 'Audacity', id: 'a'.repeat(32), session: '1'.repeat(32), revision: '1', title: 'Selected project' };
   const otherTarget = { ...audacity, id: 'b'.repeat(32), title: 'Another project' };
   const stemDeck = { ...audacity, host: 'StemDeck', title: 'Song' };
@@ -79,7 +81,7 @@ async function exercise(App, input, enhancement = null) {
               accuracy: 4.38, speed: 3.50, canEnhance: true },
           ];
           case 'fetch_url_media':
-            assert.equal(args.url, url);
+            assert.equal(args.url, nextUrl);
             media = file;
             return {
               schema: 'OpenCC.UrlMedia/1', sourceSessionId: context.sessionId,
@@ -87,6 +89,7 @@ async function exercise(App, input, enhancement = null) {
               filePath: mediaPath, sha256: file.sha256, bytes: 123,
             };
           case 'start_stem_separation':
+            if (failSeparation) throw Error('Input could not be processed');
             nativeRequest = args;
             return {
               id: args.requestId, audio: { sampleRate: enhancement === 'applied' ? 48000 : 44100 },
@@ -173,8 +176,138 @@ async function exercise(App, input, enhancement = null) {
   assert.equal(deliveryChecks, 2);
   assert.equal(button('Save WAV stems').props.disabled, false);
   await act(async () => { await button('Save WAV stems').props.onClick(); });
+  const first = nativeRequest.requestId;
+  const changeUrl = async value => {
+    const source = tree.root.findAllByType('select').find(node =>
+      node.findAllByType('option').some(option => option.props.value === 'url'));
+    await act(async () => { source.props.onChange({ target: { value: 'url' } }); });
+    const address = tree.root.findByProps({ type: 'url' });
+    await act(async () => { address.props.onChange({ target: { value } }); });
+  };
+  await changeUrl('');
+  assert.ok(!button('Separate').props.disabled);
+  await act(async () => { await button('Separate').props.onClick(); });
+  assert.equal(nativeRequest.requestId, first);
+  assert.match(JSON.stringify(tree.root.findByProps({ id: 'processing-input-error' }).children), /HTTP or HTTPS/);
+  nextUrl = url + '-2';
+  await changeUrl(nextUrl);
+  failSeparation = true;
+  await act(async () => { await button('Separate').props.onClick(); });
+  assert.ok(tree.root.findAllByType('audio').every(node => node.props.src.includes(first)));
+  failSeparation = false;
+  await act(async () => { await button('Separate').props.onClick(); });
+  assert.notEqual(nativeRequest.requestId, first);
+  assert.ok(tree.root.findAllByType('audio').every(node => node.props.src.includes(nativeRequest.requestId)));
+  const previous = nativeRequest.requestId;
+  const downloads = calls.filter(command => command === 'fetch_url_media').length;
+  await act(async () => { await button('Separate').props.onClick(); });
+  assert.notEqual(nativeRequest.requestId, previous, 'The same source can be separated again');
+  assert.equal(calls.filter(command => command === 'fetch_url_media').length, downloads, 'Reuse the downloaded source');
   await act(async () => { await button('Close stem results').props.onClick(); tree.unmount(); });
   console.log('PASS ' + platform + ' ' + input + ': reaches native separation with the selected audio, previews both outputs and saves the same result.');
+}
+
+async function checkConsecutiveSubtitles(App) {
+  const file = (name) => ({ mode: 'file', filePath: mediaPath.replace('Short.mp4', name), sha256: 'a'.repeat(64) });
+  let media = { mode: 'none' };
+  let fileToPick;
+  const starts = [];
+  const urls = [];
+  global.window = {
+    addEventListener() {}, removeEventListener() {},
+    __TAURI_INTERNALS__: {
+      invoke: async (command, args) => {
+        switch (command) {
+          case 'get_source_context': return { source: 'Standalone', sessionId: 'source-session', media };
+          case 'get_runtime_status': return { status: runtime };
+          case 'list_desktop_targets': return [];
+          case 'host_request': return { status: 'ok', payload: {
+            sourceSessionId: 'source-session', documentId: 'doc', documentRevision: 'r',
+            visible: { media, subtitles: [], speakers: [] }, capabilities: {},
+          } };
+          case 'choose_input_media':
+            media = fileToPick;
+            return { status: 'selected', path: media.filePath };
+          case 'fetch_url_media':
+            urls.push(args.url);
+            media = file('url-' + urls.length + '.mp4');
+            return { schema: 'OpenCC.UrlMedia/1', sourceSessionId: 'source-session', operationId: args.operationId,
+              leaseId: 'lease', filePath: media.filePath, sha256: media.sha256, bytes: 123 };
+          case 'start_generation': starts.push(args); return;
+          default: return {};
+        }
+      },
+    },
+  };
+  let tree;
+  await act(async () => { tree = create(React.createElement(App)); });
+  const button = text => tree.root.findAllByType('button').find(node => node.children.includes(text));
+  const click = async text => {
+    const action = button(text);
+    assert.ok(action, text);
+    assert.ok(!action.props.disabled, text);
+    await act(async () => { await action.props.onClick(); });
+  };
+  const complete = async text => {
+    const result = text
+      ? { status: 'succeeded', transcript: { segments: [{ start: 0, end: 1, text }] } }
+      : { status: 'failed', error: 'Input could not be processed' };
+    await act(async () => {
+      global.openccTestWorker({ payload: { kind: 'terminal', requestId: starts.at(-1).requestId, result } });
+      await tick();
+    });
+  };
+  const previewContains = text =>
+    tree.root.findByProps({ id: 'held-result-preview' }).findAllByType('div').some(node => node.children.includes(text));
+  await click('Generate');
+  assert.equal(starts.length, 0);
+  assert.match(JSON.stringify(tree.root.findByProps({ id: 'processing-input-error' }).children), /Select a media file/);
+  for (const name of ['first.wav', 'second.wav']) {
+    fileToPick = file(name);
+    await click('Choose media file…');
+    await click('Generate');
+    assert.equal(starts.at(-1).mediaPath, fileToPick.filePath);
+    await click('Generate');
+    assert.equal(starts.filter(call => call.mediaPath === fileToPick.filePath).length, 1);
+    await complete('Subtitle from ' + name);
+    assert.ok(previewContains('Subtitle from ' + name));
+  }
+  const source = tree.root.findAllByType('select').find(node =>
+    node.findAllByType('option').some(option => option.props.value === 'url'));
+  await act(async () => { source.props.onChange({ target: { value: 'url' } }); });
+  await click('Generate');
+  assert.equal(starts.length, 2);
+  assert.match(JSON.stringify(tree.root.findByProps({ id: 'processing-input-error' }).children), /HTTP or HTTPS/);
+  const address = tree.root.findByProps({ type: 'url' });
+  for (const [i, link] of [url, url + '-2'].entries()) {
+    await act(async () => { address.props.onChange({ target: { value: link } }); });
+    await click('Generate');
+    assert.equal(starts.length, 3 + i);
+    assert.equal(starts.at(-1).mediaPath, file('url-' + (i + 1) + '.mp4').filePath);
+    await complete(i ? 'Subtitle from second URL' : null);
+    assert.ok(previewContains(i ? 'Subtitle from second URL' : 'Subtitle from second.wav'));
+  }
+  const lastUrlRequest = starts.at(-1);
+  await click('Generate');
+  assert.notEqual(starts.at(-1).requestId, lastUrlRequest.requestId);
+  assert.equal(starts.at(-1).mediaPath, lastUrlRequest.mediaPath);
+  await complete('Subtitle from repeated URL');
+  assert.ok(previewContains('Subtitle from repeated URL'));
+  assert.deepEqual(urls, [url, url + '-2']);
+
+  await act(async () => { source.props.onChange({ target: { value: 'file' } }); });
+  fileToPick = file('repeat.wav');
+  await click('Choose media file…');
+  await click('Generate');
+  const lastFileRequest = starts.at(-1);
+  await complete('Subtitle from repeat.wav');
+  await click('Generate');
+  assert.notEqual(starts.at(-1).requestId, lastFileRequest.requestId);
+  assert.equal(starts.at(-1).mediaPath, lastFileRequest.mediaPath);
+  await complete('Subtitle from repeated file');
+  assert.ok(previewContains('Subtitle from repeated file'));
+  await act(async () => { tree.unmount(); });
+  console.log('PASS ' + platform + ': consecutive files and URLs, empty-input prompts, duplicate click protection and preserving the previous preview on failure.');
 }
 
 (async () => {
@@ -182,4 +315,5 @@ async function exercise(App, input, enhancement = null) {
   await exercise(App, 'file');
   await exercise(App, 'url', 'applied');
   await exercise(App, 'file', 'failed');
+  await checkConsecutiveSubtitles(App);
 })().catch(error => { console.error(error); process.exitCode = 1; });

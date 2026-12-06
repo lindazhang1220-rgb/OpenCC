@@ -119,7 +119,7 @@ async function exercise(App, {
     assert.equal(checkbox().props.checked, !pick && !uncheck && !legacy);
     assert.equal(checkbox().props.disabled, pick || legacy);
     const generate = button(outputChoice ? '识别并翻译' : '生成字幕');
-    assert.equal(generate.props.disabled, false);
+    assert.ok(!generate.props.disabled);
     await act(async () => { await generate.props.onClick(); });
     assert.equal(starts.length, 1);
     assert.equal(preparedGenerationRequest, starts[0].requestId);

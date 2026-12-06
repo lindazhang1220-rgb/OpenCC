@@ -55,6 +55,7 @@ export function App() {
   const [chosenMediaPath,setChosenMediaPath]=useState(null),[pendingMedia,setPendingMedia]=useState(false),[choosingMedia,setChoosingMedia]=useState(false);
   const [inputKind, setInputKind] = useState('file'), [videoUrl, setVideoUrl] = useState('');
   const [readyUrl, setReadyUrl] = useState(null);
+  const [inputError, setInputError] = useState('');
   const [urlListener, setUrlListener] = useState({ status: 'pending', attempt: 0 });
   const activeUrl = useRef(null);
   const mediaChoiceActive = useRef(false), snapshotRefresh = useRef(null);
@@ -260,11 +261,12 @@ export function App() {
     const autoApplyScheduled = Boolean(!alignmentError && hasRequestedChoice && autoTarget && !previousRun.cancelled &&
       automaticGenerationTarget(context?.source, snapshot.current?.capabilities) === autoTarget);
     const held = { variants, autoApplyScheduled, choice, translated: !!previousRun?.translated, source: snapshot.current, sourceSessionId: context.sessionId, preparedAudio: prepared.current, operationId: operation.current, requestId: message.requestId, attempted: false, target: null, payload: null, applied: false, alignmentError };
-    recordSourceGuard(()=>generatedSourceObservation(held));setHeldResult(held);setBusy(false);setCanRetry(false);
-    if (alignmentError) {try {await invoke('release_media');} catch {setObservationWarning(true);}setStatus(`结果已保留，但时间轴校验未通过：${alignmentError}`);return;}
+    recordSourceGuard(()=>generatedSourceObservation(held));setHeldResult(held);setCanRetry(false);
+    if (alignmentError) {try {await invoke('release_media');} catch {setObservationWarning(true);}setStatus(`结果已保留，但时间轴校验未通过：${alignmentError}`);setBusy(false);return;}
     if (autoApplyScheduled) {await sendHeld(held, autoTarget, true);return;}
     try {await invoke('release_media');} catch {setObservationWarning(true);}
     setStatus(previousRun?.cancelled ? '结果已保留，未自动送回。' : '结果已生成，请预览并选择送回方式。');
+    setBusy(false);
     if (context.source === 'Subtitle Edit' && !previousRun?.cancelled) void refreshHostSnapshot();
   };
   async function acceptApply(current,reply) {
@@ -499,7 +501,8 @@ export function App() {
     }
   }
   async function chooseMediaInput(){
-    if(busy||pendingMedia||choosingMedia||mediaChoiceActive.current||isBuzz&&heldResult)return;
+    if(busy||pendingMedia||choosingMedia||mediaChoiceActive.current)return;
+    setInputError('');
     // Returning focus from the original picker must not launch a background
     // snapshot while this same choice is reading/associating its media source.
     mediaChoiceActive.current=true;setChoosingMedia(true);
@@ -543,11 +546,38 @@ export function App() {
       else setStatus(reply.status==='failed'?'请检查设置':'媒体关联状态尚未确认，输入和结果仍保留。');
     }finally{setBusy(false);}
   }
+  async function processInput() {
+    if (processingLocked || runState.current || mediaChoiceActive.current) return;
+    setInputError('');
+    if (mode !== 'existing') {
+      if (inputKind === 'url' && !submittedUrl) {
+        setInputError(hasUrlInput ? '请输入有效的 HTTP 或 HTTPS 视频 URL。' : '请输入 HTTP 或 HTTPS 视频链接。');
+        return;
+      }
+      if (inputKind === 'file' && !inputMediaPath) {
+        setInputError('请先选择媒体文件');
+        return;
+      }
+      if (inputKind === 'url' && urlListener.status !== 'ready') {
+        setInputError(urlListenerMessage);
+        return;
+      }
+    }
+    if (pendingMedia && mode !== 'existing') {
+      await checkMediaInput();
+      return;
+    }
+    if (!listenerReady) {
+      setInputError('无法接收任务状态。');
+      return;
+    }
+    if (mode === 'existing') await startTranslation();
+    else await start();
+  }
+
   async function start() {
     setSaveFormatWarning([]);
-    if (runState.current || mediaChoiceActive.current) return;
-    if (stemMode ? (!stemModel || !stemSelected.length || stemResult) : !plan.selection) {setStatus(stemMode ? stemT('请选择分离模型与声部。') : plan.error || '请检查设置');return;}
-    if (inputKind === 'url' && (!submittedUrl || urlListener.status !== 'ready')) return;
+    if (stemMode ? (!stemModel || !stemSelected.length) : !plan.selection) {setStatus(stemMode ? stemT('请选择分离模型与声部。') : plan.error || '请检查设置');return;}
     let run = null,stage = '准备任务';
     try {
       recordStart('preflight');
@@ -602,6 +632,8 @@ export function App() {
         });
         if (run.cancelled) {
           await invoke('discard_stem_result', { requestId: id });
+          setStemResult(null);
+          setSavedStems('');
           setStatus(stemT('已取消音轨分离。'));
         } else {
           setSavedStems('');
@@ -735,12 +767,13 @@ export function App() {
   const inputMediaPath=chosenMediaPath??(visible?.media?.mode==='file'?visible.media.filePath:null);
   const alternateReceiverSelected = deliverySelection?.id != null && deliverySelection.id !== ORIGINAL_RECEIVER && deliverySelection.path === inputMediaPath;
   const submittedAutoTarget = !busy && autoApply && !alternateReceiverSelected ? automaticTarget : null;
-  const showPreviewGuidance = Boolean(heldResult) && !busy;
+  const processingLocked = busy || choosingMedia || savingStems;
   const showUrlListenerGuidance = mode !== 'existing' && inputKind === 'url' && urlListener.status !== 'ready';
+  const urlListenerMessage = urlListener.status === 'pending' ? '正在准备网址处理。' : '无法接收视频下载进度。可切换到本地文件，或重新打开插件。';
   const showSourceLanguageGuidance = mode === 'generate' && Boolean(plan.sourceLanguageReason);
   const selectedAvailability = selectedTranslationAvailability(hostSnapshot, context?.source);
   const selectedScopeBlocked = mode === 'existing' && scope === 'selected' && selectedAvailability !== 'available';
-  const startGuidance = [selectedScopeBlocked && selectedAvailability === 'selection-required' && 'selected-translation-guidance', showPreviewGuidance && 'held-result-blocks-start', showUrlListenerGuidance && 'url-listener-guidance',
+  const startGuidance = [selectedScopeBlocked && selectedAvailability === 'selection-required' && 'selected-translation-guidance', inputError && 'processing-input-error', showUrlListenerGuidance && 'url-listener-guidance',
     showSourceLanguageGuidance && 'source-language-guidance']
     .filter(Boolean).join(' ') || undefined;
   const existingTranslationLabel = context?.source === 'AutoSubs' && requestedOutput === 'output'
@@ -751,12 +784,10 @@ export function App() {
   const sourceName = hostSnapshot?.visible?.hostState?.sourceName ?? (hostSnapshot ? null : context?.sourceName);
   const safeAuto = mode === 'existing' ? safeExistingAuto : automaticTarget !== null && !alternateReceiverSelected;
   const hasSubmittedGeneration = busy && runState.current !== null;
-  const displayedAutoApply = heldResult
-    ? Boolean(heldResult.autoApplyScheduled)
-    : hasSubmittedGeneration
-      ? Boolean(mode === 'existing' ? runState.current.autoTranslationRequested : runState.current.autoApplyTarget)
-      : safeAuto && autoApply;
-  const needsManualPreview = heldResult || hasSubmittedGeneration ? !displayedAutoApply : !safeAuto;
+  const displayedAutoApply = hasSubmittedGeneration
+    ? Boolean(mode === 'existing' ? runState.current.autoTranslationRequested : runState.current.autoApplyTarget)
+    : safeAuto && autoApply;
+  const needsManualPreview = hasSubmittedGeneration ? !displayedAutoApply : !safeAuto;
   const resultCaps = heldResult && hostSnapshot?.documentId === heldResult.source?.documentId && hostSnapshot?.documentRevision === heldResult.source?.documentRevision ? hostSnapshot.capabilities : null;
   const sourceChanged = ['Subtitle Edit', 'Buzz'].includes(context?.source) && resultSourceChanged(heldResult, hostSnapshot);
   const resultStatus = sourceChanged && status === '结果已生成，请预览并选择送回方式。'
@@ -798,14 +829,14 @@ export function App() {
     </header>
     <ProcessingPanel t={t} status={resultStatus} busy={busy} progress={progress} elapsedMs={elapsedMs} elapsedLabel={progressClock.current === null ? t("\u6700\u8FD1\u5904\u7406\u8017\u65F6") : t("\u672C\u6B21\u64CD\u4F5C\u8017\u65F6")} onCancel={busy && runState.current ? cancel : null} cancelling={!!runState.current?.cancelled} onCancelTool={preparingTool ? cancelToolPreparation : null} />
     {context && mode !== 'existing' && <section><h2>{t('输入媒体')}</h2>
-      {isBuzz && <div className="actions"><button className="secondary" disabled={busy || choosingMedia || !!heldResult} onClick={chooseMediaInput}>{t('选择媒体文件…')}</button>{chosenMediaPath && <p><bdi dir="auto">{chosenMediaPath}</bdi></p>}</div>}
+      {isBuzz && <div className="actions"><button className="secondary" disabled={busy || choosingMedia} onClick={chooseMediaInput}>{t('选择媒体文件…')}</button>{chosenMediaPath && <p><bdi dir="auto">{chosenMediaPath}</bdi></p>}</div>}
       {['Subtitle Edit','AutoSubs','Standalone'].includes(context.source)&&<>
-        <label>{t('输入文件')}<select value={inputKind} disabled={busy || pendingMedia || choosingMedia} onChange={e => setInputKind(e.target.value)}>
+        <label>{t('输入文件')}<select value={inputKind} disabled={busy || pendingMedia || choosingMedia} onChange={e => {setInputKind(e.target.value);setInputError('');}}>
           <option value="file">{t('本地文件')}</option><option value="url">{t('视频 URL')}</option>
         </select></label>
         {inputKind === 'url' ? <div className="fields media-url-field"><div>
           <label>{t('视频 URL')}<input type="url" dir="ltr" value={videoUrl} disabled={busy || pendingMedia || choosingMedia}
-            onChange={e => setVideoUrl(e.target.value)} placeholder="https://…"
+            onChange={e => {setVideoUrl(e.target.value);setInputError('');}} placeholder="https://…"
             aria-describedby={showUrlGuidance ? 'video-url-guidance' : undefined}
             aria-invalid={showUrlGuidance && hasUrlInput} /></label>
           {showUrlGuidance && <p className="note" id="video-url-guidance" role="status">
@@ -825,7 +856,7 @@ export function App() {
       {inputKind === 'file' && !chosenMediaPath&&<p>{visible?.media?.mode === 'file' ? visible.media.filePath || t("\u5C1A\u672A\u9009\u62E9\u5A92\u4F53\u6587\u4EF6") : visible?.media?.mode === 'timeline' ? visible.media.timelineName || t("\u5F53\u524D\u65F6\u95F4\u7EBF") : context.source === 'Standalone' || isBuzz
         ? t("\u5C1A\u672A\u9009\u62E9\u5A92\u4F53\u6587\u4EF6") : t("\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u5F53\u524D\u5A92\u4F53")}</p>}
     </section>}
-    <SettingsPanel t={t} runtime={runtime} settings={settings} setSettings={setSettings} plan={plan} busy={busy} mode={mode} setMode={setMode} hostSnapshot={hostSnapshot} scope={scope} setScope={setScope} source={context?.source}
+    <SettingsPanel t={t} runtime={runtime} settings={settings} setSettings={setSettings} plan={plan} busy={busy} mode={mode} setMode={value => {setMode(value);setInputError('');}} hostSnapshot={hostSnapshot} scope={scope} setScope={setScope} source={context?.source}
       stemModeLabel={stemT('音轨分离')} stemSettings={<StemSettings t={stemT} models={stemModels} model={stemModel} setModel={setStemModel}
         selected={stemSelected} setSelected={setStemSelected} enhance={stemEnhance}
         setEnhance={setStemEnhance} canEnhance={canEnhanceStems} busy={busy} error={stemError} />} />
@@ -836,20 +867,17 @@ export function App() {
         {!stemMode && <>
         <h2>{t("\u5DF2\u5B58\u5B57\u5E55\u6587\u6863")}</h2><p>{visible?.filename || t("\u5C1A\u65E0\u5B57\u5E55\u6587\u6863")}{sourceName ? t(` · 来源 ${sourceName}`) : ''}</p>
         {(!heldResult || Boolean(visible?.filename || visible?.subtitles?.length || visible?.speakers?.length)) && <p>{t("\u5B57\u5E55")}{': '}{visible?.subtitles?.length ?? 0}{' · '}{t("说话人")}{': '}{visible?.speakers?.length ?? 0}</p>}
-        {canChooseOutput && !heldResult && <label>{t('结果内容')}
+        {canChooseOutput && <label>{t('结果内容')}
           <select value={outputChoice} disabled={busy} onChange={event => setOutputChoice(singleTrackChoice(event.target.value))}>
             <option value="output">{t('译文')}</option>
             <option value="source">{t('原文')}</option>
           </select>
         </label>}
-        {!isBuzz && (mode === 'generate' || context.source === 'Subtitle Edit' && mode === 'existing') && <><label><input type="checkbox" checked={displayedAutoApply} disabled={busy || !!heldResult || !safeAuto} onChange={(e) => setAutoApply(e.target.checked)} />{t("\u5B89\u5168\u65F6\u81EA\u52A8\u9001\u56DE")}</label>{needsManualPreview && <p className="note">{t("\u5F53\u524D\u6765\u6E90\u9700\u5148\u9884\u89C8\u7ED3\u679C\uFF0C\u518D\u9009\u62E9\u5B89\u5168\u7684\u4FDD\u5B58\u6216\u9001\u56DE\u65B9\u5F0F\u3002")}</p>}</>}
-        {showPreviewGuidance && <p className="note" id="held-result-blocks-start" role="status">
-          {sourceChanged && <>{t('上次结果仍在预览中。请先保存需要保留的结果，再关闭预览以开始新任务。')}{' '}</>}<a href="#held-result-preview">{t('生成结果预览')}</a>
-        </p>}
+        {!isBuzz && (mode === 'generate' || context.source === 'Subtitle Edit' && mode === 'existing') && <><label><input type="checkbox" checked={displayedAutoApply} disabled={busy || !safeAuto} onChange={(e) => setAutoApply(e.target.checked)} />{t("\u5B89\u5168\u65F6\u81EA\u52A8\u9001\u56DE")}</label>{needsManualPreview && <p className="note">{t("\u5F53\u524D\u6765\u6E90\u9700\u5148\u9884\u89C8\u7ED3\u679C\uFF0C\u518D\u9009\u62E9\u5B89\u5168\u7684\u4FDD\u5B58\u6216\u9001\u56DE\u65B9\u5F0F\u3002")}</p>}</>}
         </>}
         {showUrlListenerGuidance && <div>
           <p className="note" id="url-listener-guidance" role="status">
-            {t(urlListener.status === 'pending' ? '正在准备网址处理。' : '无法接收视频下载进度。可切换到本地文件，或重新打开插件。')}
+            {t(urlListenerMessage)}
           </p>
           {urlListener.status==='failed' && urlListener.attempt===0 && <button className="secondary" onClick={()=>setUrlListener(state=>
             state.status === 'failed' && state.attempt === 0 ? { status: 'pending', attempt: 1 } : state)}>
@@ -859,13 +887,14 @@ export function App() {
         {showSourceLanguageGuidance && <p className="note" id="source-language-guidance" role="status">
           {t(plan.sourceLanguageReason)} {t(plan.error)}
         </p>}
-        <div className="actions"><button aria-describedby={startGuidance} disabled={busy || choosingMedia || pendingMedia || !listenerReady || !!heldResult || (mode === 'existing' ? !plan.options || selectedScopeBlocked : (stemMode ? !stemModel || !stemSelected.length || !!stemResult : !plan.selection) || (inputKind === 'url' ? !videoUrl.trim() || urlListener.status !== 'ready' : !inputMediaPath))} onClick={mode === 'existing' ? startTranslation : start}>{mode === 'existing' ? existingTranslationLabel : stemMode ? stemT('开始分离') : settings.translate ? t("\u8BC6\u522B\u5E76\u7FFB\u8BD1") : t("\u751F\u6210\u5B57\u5E55")}</button>{canRetry && !busy && mode === 'generate' && <button className="secondary" onClick={retry}>{t("\u4EC5\u91CD\u8BD5\u7FFB\u8BD1")}</button>}{undoCandidate && !busy && <button className="secondary" onClick={undo}>{t("\u64A4\u9500\u56DE\u586B")}</button>}</div>
+        <div className="actions"><button aria-describedby={startGuidance} aria-disabled={processingLocked || undefined} onClick={processInput}>{mode === 'existing' ? existingTranslationLabel : stemMode ? stemT('开始分离') : settings.translate ? t("\u8BC6\u522B\u5E76\u7FFB\u8BD1") : t("\u751F\u6210\u5B57\u5E55")}</button>{canRetry && !busy && mode === 'generate' && <button className="secondary" onClick={retry}>{t("\u4EC5\u91CD\u8BD5\u7FFB\u8BD1")}</button>}{undoCandidate && !busy && <button className="secondary" onClick={undo}>{t("\u64A4\u9500\u56DE\u586B")}</button>}</div>
+        {inputError && <p id="processing-input-error" role="alert">{t(inputError)}</p>}
         {!stemMode && !heldResult && delivery}
         {saveFormatWarning.length > 0 && <p role="alert">{localizeFormatWarnings(saveFormatWarning, localization).join(" ")}</p>}{observationWarning && <p>{t("\u9636\u6BB5\u89C2\u6D4B\u8BB0\u5F55\u672A\u4FDD\u5B58\uFF0C\u65E0\u6CD5\u7528\u672C\u6B21\u7ED3\u679C\u6838\u9A8C\u6027\u80FD\u3002")}</p>}</section>
-      {stemMode && stemResult && <StemPreview t={stemT} result={stemResult} saving={savingStems}
+      {stemMode && stemResult && <StemPreview key={stemResult.id} t={stemT} result={stemResult} saving={savingStems} blocked={busy}
         savedPath={savedStems} onSave={saveStems} onClose={closeStems} onKeepOriginal={keepOriginalStems} />}
       {!stemMode && visible?.subtitles?.length > 0 && <section><h2>{t("\u5B57\u5E55\u9884\u89C8")}</h2><ol>{visible.subtitles.slice(0, 12).map((cue, i) => <li key={i}><span className="preview-time" dir="ltr">{previewTime(cue.start)}–{previewTime(cue.end)}</span><div className="preview-text" dir="auto">{cue.text}</div></li>)}</ol></section>}
-      {!stemMode && heldResult && <section id="held-result-preview" tabIndex={-1} aria-labelledby="held-result-title"><h2 id="held-result-title">{t("\u751F\u6210\u7ED3\u679C\u9884\u89C8")}</h2>{previewRows && <p>{t("\u5B57\u5E55")}{': '}{previewRows.length}</p>}<label>{t("\u7ED3\u679C\u5185\u5BB9")}<select value={heldResult.choice} disabled={busy || heldResult.attempted && !heldResult.applied} onChange={(e) => setHeldResult({ ...heldResult, choice: generatedResultChoice(heldResult.variants, e.target.value) })}>{heldResult.variants.output && <option value="output">{heldResult.translated ? t("\u8BD1\u6587") : t("\u8BC6\u522B\u7ED3\u679C")}</option>}{heldResult.variants.source && <option value="source">{t("\u539F\u6587")}</option>}</select></label>{sourceChanged && <p className="note" role="status">{t('来源已变化，结果未覆盖原文档。')}{' '}{t('上次结果仍在预览中。请先保存需要保留的结果，再关闭预览以开始新任务。')}</p>}{currentDocumentResult && <>{!heldResult.applied && resultCaps && !resultCaps.currentNewDocument && <p className="note current-document-note">{t("回填当前窗口（可撤销，需另存）")}{" "}{t("（当前宿主不支持）")}</p>}{heldResult.applied && heldResult.saveAsRequired && heldResult.suggestedFileName && <p className="note current-document-note">{t("建议文件名：")}{" "}<bdi dir="auto">{heldResult.suggestedFileName}</bdi></p>}</>}<p className="note">{t("SRT \u6587\u4EF6\u4FDD\u7559\u6587\u5B57\u548C\u65F6\u95F4\uFF0C\u4E0D\u80FD\u4FDD\u5B58\u8BF4\u8BDD\u4EBA\u6807\u7B7E\u53CA\u6837\u5F0F\u3002")}</p>{delivery}<div className={currentDocumentResult?"actions result-preview-actions current-document-actions":"actions result-preview-actions"}>{context?.fileHost && !fileHostCanReceive && !heldResult.applied && <button disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => returnToFileHost(heldResult)}>{context.source === 'Aegisub' ? t('送回 Aegisub') : ['VLC'].includes(context.source) ? t('保存字幕') : t('保存并载入字幕')}</button>}<button className="secondary" disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => saveResult(heldResult)}>{t("\u4FDD\u5B58\u4E3A\u65B0\u5B57\u5E55\u6587\u4EF6")}</button>{heldResult.attempted && !heldResult.applied && <button className="secondary" disabled={busy} onClick={() => checkPrevious(heldResult)}>{t("\u6838\u5BF9\u4E0A\u6B21\u9001\u56DE")}</button>}<button className="secondary" disabled={busy} onClick={async () => {const fresh = await refreshHostSnapshot();setStatus(fresh ? context?.source === 'Subtitle Edit' && resultSourceChanged(heldResult, fresh)
+      {!stemMode && heldResult && <section id="held-result-preview" tabIndex={-1} aria-labelledby="held-result-title"><h2 id="held-result-title">{t("\u751F\u6210\u7ED3\u679C\u9884\u89C8")}</h2>{previewRows && <p>{t("\u5B57\u5E55")}{': '}{previewRows.length}</p>}<label>{t("\u7ED3\u679C\u5185\u5BB9")}<select value={heldResult.choice} disabled={busy || heldResult.attempted && !heldResult.applied} onChange={(e) => setHeldResult({ ...heldResult, choice: generatedResultChoice(heldResult.variants, e.target.value) })}>{heldResult.variants.output && <option value="output">{heldResult.translated ? t("\u8BD1\u6587") : t("\u8BC6\u522B\u7ED3\u679C")}</option>}{heldResult.variants.source && <option value="source">{t("\u539F\u6587")}</option>}</select></label>{sourceChanged && <p className="note" role="status">{t('来源已变化，结果未覆盖原文档。')}</p>}{currentDocumentResult && <>{!heldResult.applied && resultCaps && !resultCaps.currentNewDocument && <p className="note current-document-note">{t("回填当前窗口（可撤销，需另存）")}{" "}{t("（当前宿主不支持）")}</p>}{heldResult.applied && heldResult.saveAsRequired && heldResult.suggestedFileName && <p className="note current-document-note">{t("建议文件名：")}{" "}<bdi dir="auto">{heldResult.suggestedFileName}</bdi></p>}</>}<p className="note">{t("SRT \u6587\u4EF6\u4FDD\u7559\u6587\u5B57\u548C\u65F6\u95F4\uFF0C\u4E0D\u80FD\u4FDD\u5B58\u8BF4\u8BDD\u4EBA\u6807\u7B7E\u53CA\u6837\u5F0F\u3002")}</p>{delivery}<div className={currentDocumentResult?"actions result-preview-actions current-document-actions":"actions result-preview-actions"}>{context?.fileHost && !fileHostCanReceive && !heldResult.applied && <button disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => returnToFileHost(heldResult)}>{context.source === 'Aegisub' ? t('送回 Aegisub') : ['VLC'].includes(context.source) ? t('保存字幕') : t('保存并载入字幕')}</button>}<button className="secondary" disabled={busy || !!heldResult.alignmentError || !heldResult.choice} onClick={() => saveResult(heldResult)}>{t("\u4FDD\u5B58\u4E3A\u65B0\u5B57\u5E55\u6587\u4EF6")}</button>{heldResult.attempted && !heldResult.applied && <button className="secondary" disabled={busy} onClick={() => checkPrevious(heldResult)}>{t("\u6838\u5BF9\u4E0A\u6B21\u9001\u56DE")}</button>}<button className="secondary" disabled={busy} onClick={async () => {const fresh = await refreshHostSnapshot();setStatus(fresh ? context?.source === 'Subtitle Edit' && resultSourceChanged(heldResult, fresh)
       ? '来源已变化，结果未覆盖原文档。' : '来源状态已刷新。' : '无法刷新来源，结果仍保留。');}}>{t("\u5237\u65B0\u6765\u6E90\u72B6\u6001")}</button><button className="secondary" disabled={busy} onClick={() => {void invoke('release_media').catch(() => setObservationWarning(true));setHeldResult(null);setStatus('已关闭结果预览。');}}>{t("\u5173\u95ED\u7ED3\u679C\u9884\u89C8")}</button></div><ResultPreview key={heldResult.requestId + ":" + heldResult.choice} rows={previewRows} t={t} /></section>}
     </>}
   </main>;

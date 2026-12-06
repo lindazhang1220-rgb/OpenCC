@@ -114,7 +114,7 @@ async function exercise(App, {
     assert.equal(checkbox().props.checked, !pick && !uncheck);
     assert.equal(checkbox().props.disabled, pick);
     const generate = button(outputChoice ? '识别并翻译' : '生成字幕');
-    assert.equal(generate.props.disabled, false);
+    assert.ok(!generate.props.disabled);
     await act(async () => { await generate.props.onClick(); });
     assert.equal(starts.length, 1);
     assert.equal(starts[0].mediaPath, movie.filePath);

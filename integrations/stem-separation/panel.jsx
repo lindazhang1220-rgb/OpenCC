@@ -162,7 +162,7 @@ function StemDelivery({ t, result, busy, onBusyChange }) {
   </>;
 }
 
-export function StemPreview({ t, result, saving, savedPath, onSave, onClose, onKeepOriginal }) {
+export function StemPreview({ t, result, saving, blocked, savedPath, onSave, onClose, onKeepOriginal }) {
   const [sending, setSending] = React.useState(false);
   const names = Object.fromEntries([...namedStems, ['other', '其他（Other）']]);
   const base = window.__TAURI_INTERNALS__.convertFileSrc(result.id, 'opencc-stem');
@@ -175,11 +175,11 @@ export function StemPreview({ t, result, saving, savedPath, onSave, onClose, onK
         controls preload="none" src={base + '/' + track.id} />
     </div>)}
     {result.needsOriginalConfirmation && <p role="alert">{t('48 kHz 超分失败。所有分轨仍以原始 44.1 kHz 保留。')}</p>}
-    <StemDelivery key={result.id} t={t} result={result} busy={sending} onBusyChange={setSending} />
+    <StemDelivery key={result.id} t={t} result={result} busy={blocked || sending} onBusyChange={setSending} />
     <div className="actions">
-      {result.needsOriginalConfirmation && <button onClick={onKeepOriginal}>{t('保留 44.1 kHz 分轨')}</button>}
-      <button disabled={saving || result.needsOriginalConfirmation} onClick={onSave}>{t('保存 WAV 分轨')}</button>
-      <button className="secondary" disabled={saving || sending} onClick={onClose}>{t('关闭分离结果')}</button>
+      {result.needsOriginalConfirmation && <button disabled={blocked} onClick={onKeepOriginal}>{t('保留 44.1 kHz 分轨')}</button>}
+      <button disabled={blocked || saving || result.needsOriginalConfirmation} onClick={onSave}>{t('保存 WAV 分轨')}</button>
+      <button className="secondary" disabled={blocked || saving || sending} onClick={onClose}>{t('关闭分离结果')}</button>
     </div>
     {savedPath && <p role="status"><bdi>{savedPath}</bdi></p>}
   </section>;
