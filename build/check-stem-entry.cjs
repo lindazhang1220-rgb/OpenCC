@@ -267,10 +267,13 @@ async function checkConsecutiveSubtitles(App) {
     await click('Choose media file…');
     await click('Generate');
     assert.equal(starts.at(-1).mediaPath, fileToPick.filePath);
-    await click('Generate');
+    const processing = button('Generate');
+    assert.equal(processing.props.disabled, true);
+    await act(async () => { await processing.props.onClick(); });
     assert.equal(starts.filter(call => call.mediaPath === fileToPick.filePath).length, 1);
     await complete('Subtitle from ' + name);
     assert.ok(previewContains('Subtitle from ' + name));
+    assert.equal(button('Generate').props.disabled, false);
   }
   const source = tree.root.findAllByType('select').find(node =>
     node.findAllByType('option').some(option => option.props.value === 'url'));

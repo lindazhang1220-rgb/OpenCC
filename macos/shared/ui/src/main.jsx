@@ -887,7 +887,7 @@ export function App() {
         {showSourceLanguageGuidance && <p className="note" id="source-language-guidance" role="status">
           {t(plan.sourceLanguageReason)} {t(plan.error)}
         </p>}
-        <div className="actions"><button aria-describedby={startGuidance} aria-disabled={processingLocked || undefined} onClick={processInput}>{mode === 'existing' ? existingTranslationLabel : stemMode ? stemT('开始分离') : settings.translate ? t("\u8BC6\u522B\u5E76\u7FFB\u8BD1") : t("\u751F\u6210\u5B57\u5E55")}</button>{canRetry && !busy && mode === 'generate' && <button className="secondary" onClick={retry}>{t("\u4EC5\u91CD\u8BD5\u7FFB\u8BD1")}</button>}{undoCandidate && !busy && <button className="secondary" onClick={undo}>{t("\u64A4\u9500\u56DE\u586B")}</button>}</div>
+        <div className="actions"><button aria-describedby={startGuidance} disabled={busy} onClick={processInput}>{mode === 'existing' ? existingTranslationLabel : stemMode ? stemT('开始分离') : settings.translate ? t("\u8BC6\u522B\u5E76\u7FFB\u8BD1") : t("\u751F\u6210\u5B57\u5E55")}</button>{canRetry && !busy && mode === 'generate' && <button className="secondary" onClick={retry}>{t("\u4EC5\u91CD\u8BD5\u7FFB\u8BD1")}</button>}{undoCandidate && !busy && <button className="secondary" onClick={undo}>{t("\u64A4\u9500\u56DE\u586B")}</button>}</div>
         {inputError && <p id="processing-input-error" role="alert">{t(inputError)}</p>}
         {!stemMode && !heldResult && delivery}
         {saveFormatWarning.length > 0 && <p role="alert">{localizeFormatWarnings(saveFormatWarning, localization).join(" ")}</p>}{observationWarning && <p>{t("\u9636\u6BB5\u89C2\u6D4B\u8BB0\u5F55\u672A\u4FDD\u5B58\uFF0C\u65E0\u6CD5\u7528\u672C\u6B21\u7ED3\u679C\u6838\u9A8C\u6027\u80FD\u3002")}</p>}</section>
