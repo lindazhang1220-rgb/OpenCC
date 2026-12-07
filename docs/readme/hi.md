@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.2.1 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.2.2 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
 
 ## Windows CPU पर तेज़ इन्फ़रेंस
 
@@ -70,13 +70,17 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## नया क्या है
 
+**[1.2.2](../RELEASE-v1.2.2.md)** · **द्विभाषी उपशीर्षक**. लिप्यंतरण और अनुवाद चुनें, फिर परिणाम में द्विभाषी उपशीर्षक चुनें। हर पंक्ति में मूल पाठ और अनुवाद का समय एक ही होता है। परिणाम चुनी हुई विंडो में भेजें या नई SRT फ़ाइल में सहेजें।
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="द्विभाषी उपशीर्षक">
+
 **[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 या Ensemble से स्थानीय फ़ाइल या समर्थित URL के ऑडियो को सात ट्रैक में बाँटें। चुने हुए ट्रैक WAV में सहेजें या StemDeck या Audacity में भेजें। [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#stem-separation)
 
 ## डाउनलोड
 
-[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
+[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
 ## इंस्टॉल करें
 
@@ -146,7 +150,7 @@ OpenCC मेनू से खोलें और भेजने के बा�
 
 ## OpenCC की सेटिंग्स
 
-ऊपर दाईं ओर गियर चुनें। सेटिंग्स के शीर्षक में OpenCC 1.2.1 दिखता है।
+ऊपर दाईं ओर गियर चुनें। सेटिंग्स के शीर्षक में OpenCC 1.2.2 दिखता है।
 
 - इंटरफ़ेस की भाषा चुनें या होस्ट ऐप या सिस्टम की भाषा अपनाएँ। रंग-रूप सिस्टम के अनुसार रहता है।
 - स्वतः, Hugging Face या ModelScope चुनें। हर मॉडल फ़ोल्डर अपना स्रोत याद रखता है। नए फ़ोल्डर में स्वतः लागू होता है।

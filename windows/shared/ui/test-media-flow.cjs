@@ -19,7 +19,7 @@ async function main(){
   const field=(label,type)=>tree.root.findAllByType('label').find(x=>x.children[0]===label).findByType(type);
   async function change(label,type,value){await act(async()=>{field(label,type).props.onChange({target:{value}});await Promise.resolve()});}
   await change('设备','select','cpu');await change('源语言','select','zh');await change('识别模型','select','qwen17');
-  await change('音轨编号','input','2');await change('开始时间（秒）','input','0.250');await change('结束时间（秒，可留空）','input','0.750');
+  await change('音轨（混合声道）','input','2');await change('开始时间（秒）','input','0.250');await change('结束时间（秒，可留空）','input','0.750');
   const button=tree.root.findAllByType('button').find(x=>x.children.includes('生成字幕'));assert(button&&!button.props.disabled);
   await act(async()=>{button.props.onClick();await new Promise(r=>setTimeout(r,10))});assert(sent);
   const audio={sourcePath:media.filePath,sourceSha256:'b'.repeat(64),normalizedWavPath:'D:/work/normalized.wav',normalizedSha256:'a'.repeat(64),audioTrack:1,clipStartMs:250,clipEndMs:750};

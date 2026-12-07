@@ -1,5 +1,6 @@
 {
   "en": {
+    "双语字幕": "Bilingual subtitles",
     "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "In Audacity, open Preferences → Modules, enable mod-opencc-stems, then restart Audacity.",
     "覆盖媒体和字幕？": "Replace media and subtitles?",
     "宿主当前媒体": "Current media",
@@ -373,6 +374,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "en-US": {
+    "双语字幕": "Bilingual subtitles",
     "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "In Audacity, open Preferences → Modules, enable mod-opencc-stems, then restart Audacity.",
     "覆盖媒体和字幕？": "Replace media and subtitles?",
     "宿主当前媒体": "Current media",
@@ -733,6 +735,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "zh": {
+    "双语字幕": "双语字幕",
     "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。",
     "覆盖媒体和字幕？": "覆盖媒体和字幕？",
     "宿主当前媒体": "宿主当前媒体",
@@ -1085,6 +1088,7 @@
     "url_download_folder_unavailable": "无法写入音视频下载文件夹。请在设置中选择可写入的文件夹。"
   },
   "zh-Hans": {
+    "双语字幕": "双语字幕",
     "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。",
     "覆盖媒体和字幕？": "覆盖媒体和字幕？",
     "宿主当前媒体": "宿主当前媒体",
@@ -1445,6 +1449,7 @@
     "url_download_folder_unavailable": "无法写入音视频下载文件夹。请在设置中选择可写入的文件夹。"
   },
   "ar": {
+    "双语字幕": "ترجمة ثنائية اللغة",
     "覆盖媒体和字幕？": "استبدال الوسائط والترجمة؟",
     "宿主当前媒体": "الوسائط الحالية",
     "即将发送的媒体": "الوسائط المراد إرسالها",
@@ -1785,6 +1790,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "az-AZ": {
+    "双语字幕": "İkidilli subtitrlər",
     "覆盖媒体和字幕？": "Media və subtitrlər əvəz edilsin?",
     "宿主当前媒体": "Cari media",
     "即将发送的媒体": "Göndəriləcək media",
@@ -2125,6 +2131,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "bg-BG": {
+    "双语字幕": "Двуезични субтитри",
     "覆盖媒体和字幕？": "Замяна на медията и субтитрите?",
     "宿主当前媒体": "Текуща медия",
     "即将发送的媒体": "Медия за изпращане",
@@ -2465,6 +2472,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ca-ES": {
+    "双语字幕": "Subtítols bilingües",
     "覆盖媒体和字幕？": "Voleu substituir el fitxer i els subtítols?",
     "宿主当前媒体": "Fitxer actual",
     "即将发送的媒体": "Fitxer que s’enviarà",
@@ -2805,6 +2813,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ckb-IQ": {
+    "双语字幕": "ژێرنووسی دووزمانە",
     "覆盖媒体和字幕？": "میدیا و ژێرنووس بگۆڕدرێن؟",
     "宿主当前媒体": "میدیای ئێستا",
     "即将发送的媒体": "میدیا بۆ ناردن",
@@ -3145,6 +3154,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "zh-Hant": {
+    "双语字幕": "雙語字幕",
     "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "在 Audacity 的偏好設定中開啟模組，啟用 mod-opencc-stems 後重新啟動 Audacity。",
     "覆盖媒体和字幕？": "覆寫媒體和字幕？",
     "宿主当前媒体": "視窗目前的媒體",
@@ -3495,6 +3505,7 @@
     "url_download_folder_unavailable": "无法写入音视频下载文件夹。请在设置中选择可写入的文件夹。"
   },
   "hr-HR": {
+    "双语字幕": "Dvojezični titlovi",
     "覆盖媒体和字幕？": "Zamijeniti medij i titlove?",
     "宿主当前媒体": "Trenutačni medij",
     "即将发送的媒体": "Medij za slanje",
@@ -3835,6 +3846,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "cs-CZ": {
+    "双语字幕": "Dvojjazyčné titulky",
     "覆盖媒体和字幕？": "Nahradit média a titulky?",
     "宿主当前媒体": "Aktuální médium",
     "即将发送的媒体": "Médium k odeslání",
@@ -4175,6 +4187,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "da-DK": {
+    "双语字幕": "Tosprogede undertekster",
     "覆盖媒体和字幕？": "Erstat medie og undertekster?",
     "宿主当前媒体": "Aktuelt medie",
     "即将发送的媒体": "Medie der sendes",
@@ -4515,6 +4528,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "nl-NL": {
+    "双语字幕": "Tweetalige ondertitels",
     "覆盖媒体和字幕？": "Media en ondertitels vervangen?",
     "宿主当前媒体": "Huidige media",
     "即将发送的媒体": "Te verzenden media",
@@ -4855,6 +4869,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "fi-FI": {
+    "双语字幕": "Kaksikieliset tekstitykset",
     "覆盖媒体和字幕？": "Korvataanko media ja tekstitykset?",
     "宿主当前媒体": "Nykyinen media",
     "即将发送的媒体": "Lähetettävä media",
@@ -5195,6 +5210,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "fr-FR": {
+    "双语字幕": "Sous-titres bilingues",
     "覆盖媒体和字幕？": "Remplacer le média et les sous-titres ?",
     "宿主当前媒体": "Média actuel",
     "即将发送的媒体": "Média à envoyer",
@@ -5535,6 +5551,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "de-DE": {
+    "双语字幕": "Zweisprachige Untertitel",
     "覆盖媒体和字幕？": "Medien und Untertitel ersetzen?",
     "宿主当前媒体": "Aktuelle Mediendatei",
     "即将发送的媒体": "Zu sendende Mediendatei",
@@ -5875,6 +5892,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "el-GR": {
+    "双语字幕": "Δίγλωσσοι υπότιτλοι",
     "覆盖媒体和字幕？": "Αντικατάσταση μέσου και υποτίτλων;",
     "宿主当前媒体": "Τρέχον μέσο",
     "即将发送的媒体": "Μέσο προς αποστολή",
@@ -6215,6 +6233,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "he-IL": {
+    "双语字幕": "כתוביות דו־לשוניות",
     "覆盖媒体和字幕？": "להחליף את המדיה והכתוביות?",
     "宿主当前媒体": "המדיה הנוכחית",
     "即将发送的媒体": "המדיה לשליחה",
@@ -6555,6 +6574,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "hu-HU": {
+    "双语字幕": "Kétnyelvű feliratok",
     "覆盖媒体和字幕？": "Lecseréli a médiát és a feliratokat?",
     "宿主当前媒体": "Jelenlegi média",
     "即将发送的媒体": "Küldendő média",
@@ -6895,6 +6915,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "id-ID": {
+    "双语字幕": "Subtitel dwibahasa",
     "覆盖媒体和字幕？": "Ganti media dan subtitel?",
     "宿主当前媒体": "Media saat ini",
     "即将发送的媒体": "Media yang akan dikirim",
@@ -7235,6 +7256,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "it-IT": {
+    "双语字幕": "Sottotitoli bilingui",
     "覆盖媒体和字幕？": "Sostituire il file e i sottotitoli?",
     "宿主当前媒体": "File attuale",
     "即将发送的媒体": "File da inviare",
@@ -7575,6 +7597,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ja-JP": {
+    "双语字幕": "二言語字幕",
     "覆盖媒体和字幕？": "メディアと字幕を置き換えますか？",
     "宿主当前媒体": "現在のメディア",
     "即将发送的媒体": "送信するメディア",
@@ -7915,6 +7938,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ko-KR": {
+    "双语字幕": "이중 언어 자막",
     "覆盖媒体和字幕？": "미디어와 자막을 교체할까요?",
     "宿主当前媒体": "현재 미디어",
     "即将发送的媒体": "보낼 미디어",
@@ -8255,6 +8279,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "mk-MK": {
+    "双语字幕": "Двојазични титлови",
     "覆盖媒体和字幕？": "Да се заменат медиумот и титловите?",
     "宿主当前媒体": "Тековен медиум",
     "即将发送的媒体": "Медиум за испраќање",
@@ -8595,6 +8620,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "nb-NO": {
+    "双语字幕": "Tospråklige undertekster",
     "覆盖媒体和字幕？": "Erstatte medier og undertekster?",
     "宿主当前媒体": "Gjeldende mediefil",
     "即将发送的媒体": "Mediefil som skal sendes",
@@ -8935,6 +8961,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "fa-IR": {
+    "双语字幕": "زیرنویس دوزبانه",
     "覆盖媒体和字幕？": "رسانه و زیرنویس‌ها جایگزین شوند؟",
     "宿主当前媒体": "رسانهٔ کنونی",
     "即将发送的媒体": "رسانهٔ ارسالی",
@@ -9275,6 +9302,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "pl-PL": {
+    "双语字幕": "Napisy dwujęzyczne",
     "覆盖媒体和字幕？": "Zastąpić multimedia i napisy?",
     "宿主当前媒体": "Bieżący plik",
     "即将发送的媒体": "Plik do wysłania",
@@ -9615,6 +9643,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "pt-BR": {
+    "双语字幕": "Legendas bilíngues",
     "覆盖媒体和字幕？": "Substituir o arquivo e as legendas?",
     "宿主当前媒体": "Arquivo atual",
     "即将发送的媒体": "Arquivo a enviar",
@@ -9955,6 +9984,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "pt-PT": {
+    "双语字幕": "Legendas bilíngues",
     "覆盖媒体和字幕？": "Substituir o ficheiro e as legendas?",
     "宿主当前媒体": "Ficheiro atual",
     "即将发送的媒体": "Ficheiro a enviar",
@@ -10295,6 +10325,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ro-RO": {
+    "双语字幕": "Subtitrări bilingve",
     "覆盖媒体和字幕？": "Înlocuiți fișierul media și subtitrările?",
     "宿主当前媒体": "Fișierul actual",
     "即将发送的媒体": "Fișierul de trimis",
@@ -10635,6 +10666,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ru-RU": {
+    "双语字幕": "Двуязычные субтитры",
     "覆盖媒体和字幕？": "Заменить медиафайл и субтитры?",
     "宿主当前媒体": "Текущий медиафайл",
     "即将发送的媒体": "Файл для отправки",
@@ -10975,6 +11007,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "es-ES": {
+    "双语字幕": "Subtítulos bilingües",
     "覆盖媒体和字幕？": "¿Reemplazar el archivo y los subtítulos?",
     "宿主当前媒体": "Archivo actual",
     "即将发送的媒体": "Archivo que se enviará",
@@ -11315,6 +11348,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "sv-SE": {
+    "双语字幕": "Tvåspråkiga undertexter",
     "覆盖媒体和字幕？": "Ersätta mediefilen och undertexterna?",
     "宿主当前媒体": "Aktuell mediefil",
     "即将发送的媒体": "Mediefil att skicka",
@@ -11655,6 +11689,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "th-TH": {
+    "双语字幕": "คำบรรยายสองภาษา",
     "覆盖媒体和字幕？": "แทนที่สื่อและคำบรรยายหรือไม่",
     "宿主当前媒体": "สื่อปัจจุบัน",
     "即将发送的媒体": "สื่อที่จะส่ง",
@@ -11995,6 +12030,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "tr-TR": {
+    "双语字幕": "İki dilli altyazılar",
     "覆盖媒体和字幕？": "Medya ve altyazılar değiştirilsin mi?",
     "宿主当前媒体": "Geçerli medya",
     "即将发送的媒体": "Gönderilecek medya",
@@ -12335,6 +12371,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "uk-UA": {
+    "双语字幕": "Двомовні субтитри",
     "覆盖媒体和字幕？": "Замінити медіафайл і субтитри?",
     "宿主当前媒体": "Поточний медіафайл",
     "即将发送的媒体": "Файл для надсилання",
@@ -12675,6 +12712,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "vi-VN": {
+    "双语字幕": "Phụ đề song ngữ",
     "覆盖媒体和字幕？": "Thay thế nội dung đa phương tiện và phụ đề?",
     "宿主当前媒体": "Tệp hiện tại",
     "即将发送的媒体": "Tệp sẽ gửi",
@@ -13015,6 +13053,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "de": {
+    "双语字幕": "Zweisprachige Untertitel",
     "覆盖媒体和字幕？": "Medien und Untertitel ersetzen?",
     "宿主当前媒体": "Aktuelle Mediendatei",
     "即将发送的媒体": "Zu sendende Mediendatei",
@@ -13355,6 +13394,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "es": {
+    "双语字幕": "Subtítulos bilingües",
     "覆盖媒体和字幕？": "¿Reemplazar el archivo y los subtítulos?",
     "宿主当前媒体": "Archivo actual",
     "即将发送的媒体": "Archivo que se enviará",
@@ -13695,6 +13735,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "fr": {
+    "双语字幕": "Sous-titres bilingues",
     "覆盖媒体和字幕？": "Remplacer le média et les sous-titres ?",
     "宿主当前媒体": "Média actuel",
     "即将发送的媒体": "Média à envoyer",
@@ -14035,6 +14076,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ja": {
+    "双语字幕": "二言語字幕",
     "覆盖媒体和字幕？": "メディアと字幕を置き換えますか？",
     "宿主当前媒体": "現在のメディア",
     "即将发送的媒体": "送信するメディア",
@@ -14375,6 +14417,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ko": {
+    "双语字幕": "이중 언어 자막",
     "覆盖媒体和字幕？": "미디어와 자막을 교체할까요?",
     "宿主当前媒体": "현재 미디어",
     "即将发送的媒体": "보낼 미디어",
@@ -14715,6 +14758,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ru": {
+    "双语字幕": "Двуязычные субтитры",
     "覆盖媒体和字幕？": "Заменить медиафайл и субтитры?",
     "宿主当前媒体": "Текущий медиафайл",
     "即将发送的媒体": "Файл для отправки",

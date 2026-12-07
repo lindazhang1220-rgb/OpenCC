@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html) · [OpenCC 1.2.1 사용 설명서](https://lindazhang1220-rgb.github.io/OpenCC/ko/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html) · [OpenCC 1.2.2 사용 설명서](https://lindazhang1220-rgb.github.io/OpenCC/ko/)
 
 ## Windows CPU 가속
 
@@ -70,13 +70,17 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## 새 소식
 
+**[1.2.2](../RELEASE-v1.2.2.md)** · **이중 언어 자막**. 전사 및 번역을 선택하고 결과 내용에서 이중 언어 자막을 선택하세요. 각 자막의 원문과 번역문은 같은 시간에 표시됩니다. 받을 창을 선택해 보내거나 새 SRT 파일로 저장하세요.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="이중 언어 자막">
+
 **[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 또는 Ensemble로 로컬 파일이나 지원되는 URL의 음원을 7개 트랙으로 분리할 수 있습니다. 선택한 트랙은 WAV로 저장하거나 StemDeck 또는 Audacity로 보낼 수 있습니다. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html#stem-separation)
 
 ## 다운로드
 
-[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
+[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
 ## 설치
 
@@ -146,7 +150,7 @@ OpenCC 메뉴에서 열고 받은 자막이 보이는지 확인합니다. 같은
 
 ## OpenCC 설정
 
-오른쪽 위의 톱니바퀴를 선택하세요. 설정 제목에 OpenCC 1.2.1이 표시됩니다.
+오른쪽 위의 톱니바퀴를 선택하세요. 설정 제목에 OpenCC 1.2.2이 표시됩니다.
 
 - 인터페이스 언어를 선택하거나 호스트 앱 또는 시스템의 언어를 따르세요. 테마는 시스템을 따릅니다.
 - 자동, Hugging Face 또는 ModelScope를 선택하세요. 다운로드 소스는 모델 폴더별로 저장되며 새 폴더는 자동으로 시작합니다.

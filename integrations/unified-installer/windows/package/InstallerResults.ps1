@@ -24,5 +24,11 @@ function Write-OpenCCOperationResults(
     if($status){$lines.Add($name+' '+$row.version+' - '+$status)}
   }
   if($journal.stockBuzz.status -eq 'committed'){$lines.Add('Buzz - '+(Get-OpenCCSetupText 'installed' 'Installed'))}
+  if($Root -and $Action -ne 'uninstall'){
+    foreach($hostRow in @(Get-OpenCCStemHosts $Root)){
+      $status=if($hostRow.status -eq 'connected'){Get-OpenCCSetupText 'installed' 'Installed'}else{Get-OpenCCSetupText 'ready' 'Ready to install'}
+      $lines.Add($hostRow.name+' '+$hostRow.version+' - '+$status)
+    }
+  }
   [IO.File]::WriteAllLines($OutputPath,$lines,[Text.Encoding]::Unicode)
 }

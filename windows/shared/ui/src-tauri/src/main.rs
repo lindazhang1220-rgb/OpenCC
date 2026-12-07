@@ -6,6 +6,7 @@ mod buzz_host;
 mod native_media_choice;
 mod native_media_focus;
 mod audio;
+mod compute_device;
 mod worker;
 mod source_guard_log;
 mod export;

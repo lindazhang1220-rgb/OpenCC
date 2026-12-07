@@ -51,7 +51,7 @@ async function exercise(App, input, enhancement = null) {
   let deliveryChecks = 0;
   const calls = [];
   const speed = platform === 'windows' ? 3.04 : 4.24;
-  const backend = platform === 'windows' ? 'CPU' : 'Metal';
+  const backend = platform === 'windows' ? 'CUDA' : 'Metal';
   global.localStorage = { getItem: key => key === 'opencc.ui-language.v1' ? 'en' : null, setItem() {} };
   global.window = {
     addEventListener() {}, removeEventListener() {},
@@ -76,9 +76,9 @@ async function exercise(App, input, enhancement = null) {
             }};
           }
           case 'list_stem_models': return [
-            { id: 'B400', modelKey: 'B400', label: 'B400', backend, accuracy: 4.38, speed, canEnhance: true },
-            { id: 'B400-alternate', modelKey: 'B400', label: 'B400', backend: backend === 'CPU' ? 'CUDA' : 'CPU',
+            { id: 'B400-alternate', modelKey: 'B400', label: 'B400', backend: 'CPU',
               accuracy: 4.38, speed: 3.50, canEnhance: true },
+            { id: 'B400', modelKey: 'B400', label: 'B400', backend, accuracy: 4.38, speed, canEnhance: true },
           ];
           case 'fetch_url_media':
             assert.equal(args.url, nextUrl);
@@ -123,7 +123,7 @@ async function exercise(App, input, enhancement = null) {
   assert.equal(label, 'B400 · Quality 4.38 · Speed ' + speed.toFixed(2));
   const device = tree.root.findAllByType('select').find(node => node.props.value === backend);
   assert(device);
-  const alternate = backend === 'CPU' ? 'CUDA' : 'CPU';
+  const alternate = 'CPU';
   await act(async () => { device.props.onChange({ target: { value: alternate } }); });
   assert.equal(tree.root.findByProps({ id: 'stem-model-scores' }).children.join(''), 'Quality 4.38 · Speed 3.50');
   await act(async () => { device.props.onChange({ target: { value: backend } }); });

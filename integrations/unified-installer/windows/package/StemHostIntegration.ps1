@@ -15,13 +15,13 @@ function Test-OpenCCStemHostCore($State,[string]$Root) {
   return $true
 }
 
-function Get-OpenCCStemHosts([string]$Root) {
-  $assets=Join-Path $Root 'ui/stem-hosts'
+function Get-OpenCCStemHosts([string]$Root,[string]$SetupAssets) {
+  $assets=if($SetupAssets){$SetupAssets}else{Join-Path $Root 'ui/stem-hosts'}
   $audacity=Join-Path $env:ProgramW6432 'Audacity/Audacity.exe'
   $audacityPin='e8cea9ca2430c7d510d61dd417bfd2edd9a989704562391289f557b1d6574462'
   $modulePin='0ec05c5e7eb2b58fd9c78d4fd99d774ac01b6dcaa0dcfa4c10b56cc2fde91b23'
   $previousModulePin='20a4fdac7c07762d94089ba97934774859c9d8223aebdb1e28492fa2f5fc3994'
-  if((Test-Path -LiteralPath (Join-Path $assets 'OpenCCAudacityReceiver.exe') -PathType Leaf) -and
+  if(($SetupAssets -or (Test-Path -LiteralPath (Join-Path $assets 'OpenCCAudacityReceiver.exe') -PathType Leaf)) -and
      (Test-Path -LiteralPath $audacity -PathType Leaf) -and (Hash $audacity) -ceq $audacityPin) {
     $module=Join-Path (Split-Path $audacity) 'modules/mod-opencc-stems.dll'
     $installed=(Test-Path -LiteralPath $module -PathType Leaf) -and (Hash $module) -ceq $modulePin
@@ -66,7 +66,7 @@ function Get-OpenCCStemHosts([string]$Root) {
        (Hash $python) -cne $release.pythonSha256 -or
        (Hash $pythonBase) -cne $release.pythonBaseSha256){continue}
     # The bundled venv is relocated by StemDeck at launch. The receiver uses the pinned base Python.
-    $line=& $pythonBase -I -B $scriptPath status $backend 2>$null
+    try { $line=& $pythonBase -I -B $scriptPath status $backend 2>$null } catch { continue }
     if($LASTEXITCODE -ne 0){continue}
     try{$report=$line|ConvertFrom-Json -ErrorAction Stop}catch{continue}
     if($report.host -cne 'StemDeck' -or $report.status -cnotin @('ready','connected')){continue}

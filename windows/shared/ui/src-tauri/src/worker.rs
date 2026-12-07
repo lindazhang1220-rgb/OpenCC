@@ -4,7 +4,7 @@ use std::{fs,io::{BufRead,BufReader,Read,Write},os::windows::{process::CommandEx
     process::{Child,ChildStdin,Command,Stdio},sync::Mutex,thread};
 use tauri::{AppHandle,Emitter};
 const MAX_FRAME:usize=16*1024*1024;
-const WORKER_HASH:&str="be4301e0283cc90b1b6de3a50aa1c3ee1f4a659a323adad25228ae040d784403";
+const WORKER_HASH:&str="d4d0814b79872182a0140ac6bff8a470c68372453477c64624a2b7003286f47c";
 struct Process {child:Child,input:ChildStdin,last:Option<(Value,Value,Value)>}
 struct MediaGuard{_files:Vec<fs::File>,source:String,source_sha:String,audio:Option<(String,String)>}
 struct ToolProcess{child:Child,input:Option<ChildStdin>,lease_id:String,session:String,operation:String,ready:bool}
@@ -316,6 +316,14 @@ impl WorkerState{
         let mut result:Value=serde_json::from_slice(&output.stdout).map_err(|e|e.to_string())?;
         if let Ok(distribution)=fs::read(resources.join("distribution.json")) {
             annotate_photon_delivery(&mut result, &distribution);
+        }
+        let cuda_devices = u64::from(crate::compute_device::cuda_device_count());
+        if let Some(profiles) = result["status"]["profiles"].as_array_mut() {
+            for profile in profiles.iter_mut().filter(|profile| profile["backend"] == "cuda") {
+                if !profile["device"].as_u64().is_some_and(|device| device < cuda_devices) {
+                    profile["product_available"] = json!(false);
+                }
+            }
         }
         let catalog=result.get("status").filter(|v|v.get("configured").and_then(Value::as_bool)==Some(true) && v.get("profiles").and_then(Value::as_array).is_some()).ok_or("模型目录不可用")?.clone();
         *self.catalog.lock().map_err(|_|error("模型目录状态不可用"))?=Some(catalog);

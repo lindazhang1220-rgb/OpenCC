@@ -171,22 +171,27 @@ public sealed class GenerationSession(IWorkerExecutor worker, string? diagnostic
         lock (_gate) { _generation=task;_source.Invalidate(); }
         try
         {
-            var outcome=await RunObservedAsync(requestId,task,observe,token,snapshot=>
+            // Complete source alignment before translating individual subtitle cues.
+            var sourceTask = task with {Request = task.Request with {Translation = null}};
+            QuietIntervals? silence=null;
+            var outcome=await RunObservedAsync(requestId,sourceTask,observe,token,snapshot=>
             {
+                silence = QuietIntervals.TryRead(task.Request.Input.NormalizedWavPath, token);
+                if (silence != null) snapshot = snapshot with { Checkpoint = silence.Apply(snapshot.Checkpoint) };
                 lock(_gate) if(_activeId==requestId) _source.Capture(snapshot);
             }).ConfigureAwait(false);
             bool retained;GenerationSourceSnapshot? sourceSnapshot;lock(_gate) retained=_source.TryGet(task.Request.Input,task.Request.Options,out sourceSnapshot);
             JsonElement? transcript=null;
             if(outcome.Status=="succeeded" && outcome.Result is JsonElement raw)
             {
-                if(task.Request.Translation is { } expected)
+                if (task.Request.Translation is { } translation && raw.GetProperty("formattedSegments").GetArrayLength() > 0)
                 {
-                    var translation=raw.GetProperty("translation");
-                    if(translation.ValueKind!=JsonValueKind.Object || translation.GetProperty("modelId").GetString()!=expected.ModelId ||
-                       translation.GetProperty("targetLanguage").GetString()!=expected.TargetLanguage ||
-                       raw.GetProperty("outputLanguage").GetString()!=expected.TargetLanguage)
-                        throw new InvalidDataException("Generation translation identity differs from the request");
+                    if (sourceSnapshot is null) throw new InvalidDataException("Missing aligned source subtitles");
+                    return await TranslateSourceAsync(requestId, task, sourceSnapshot, translation.ModelId,
+                        translation.TargetLanguage, task.Request.Options.Backend, task.Request.Options.Device,
+                        observe, token).ConfigureAwait(false);
                 }
+                if(silence!=null)raw=silence.Apply(raw);
                 var formatted=HostSegments(raw.GetProperty("formattedSegments"));
                 transcript=JsonSerializer.SerializeToElement(new {segments=formatted,
                     originalSegments=HostSegments(raw.GetProperty("rawSegments")),language=raw.GetProperty("outputLanguage"),speakers=Speakers(formatted,task.Request.Options.EnableDiarize),
@@ -202,7 +207,7 @@ public sealed class GenerationSession(IWorkerExecutor worker, string? diagnostic
         var token=Begin(requestId,cancellationToken);
         try
         {
-            TranscribeAudioTask task;TranslateTextTask retry;GenerationSourceSnapshot snapshot;
+            TranscribeAudioTask task;GenerationSourceSnapshot snapshot;
             lock(_gate)
             {
                 task=_generation??throw new InvalidOperationException("No source task to resume");
@@ -210,25 +215,34 @@ public sealed class GenerationSession(IWorkerExecutor worker, string? diagnostic
                 if(!_source.TryGet(task.Request.Input,task.Request.Options,out var retained)||retained is null)
                     throw new InvalidOperationException("No matching source checkpoint");
                 snapshot=retained;
-                retry=_source.CreateTranslationRetry(task.CacheDirectory,task.ResourceDirectory,task.Request.Input,
-                    task.Request.Options,modelId,targetLanguage,backend,device);
             }
-            var translated=await RunObservedAsync(requestId,retry,observe,token,null).ConfigureAwait(false);
-            if(translated.Status!="succeeded")return new(requestId,translated.Status,translated.Stage,translated.Error,null,true,translated.ExitCode,SourceTranscript(snapshot));
-            JsonElement raw;lock(_gate) raw=_source.ApplyTranslationRetry(retry,translated,task.Request.Input,task.Request.Options);
-            var segments=snapshot.Checkpoint.GetProperty("source").GetProperty("rawSegments");
-            double end=segments.EnumerateArray().Max(v=>v.GetProperty("end").GetDouble());
-            var formatted=await RunObservedAsync(requestId,new FormatSubtitlesTask(task.CacheDirectory,task.ResourceDirectory,
-                new(raw,targetLanguage,end,task.Request.Formatting)),observe,token,null).ConfigureAwait(false);
-            if(formatted.Status!="succeeded"||formatted.Result is null)
-                return new(requestId,formatted.Status,formatted.Stage,formatted.Error,null,true,formatted.ExitCode,SourceTranscript(snapshot));
-            var output=HostSegments(formatted.Result.Value.GetProperty("formattedSegments"));
-            var transcript=JsonSerializer.SerializeToElement(new {segments=output,
-                originalSegments=HostSegments(raw),language=targetLanguage,speakers=Speakers(output,task.Request.Options.EnableDiarize),
-                timeBase="normalized-input-relative",inputIdentity=task.Request.Input},OutputJson);
-            return new(requestId,"succeeded",formatted.Stage,null,transcript,true,formatted.ExitCode,SourceTranscript(snapshot));
+            return await TranslateSourceAsync(requestId, task, snapshot, modelId, targetLanguage, backend, device,
+                observe, token).ConfigureAwait(false);
         }
         finally { End(requestId); }
+    }
+
+    private async Task<SessionResult> TranslateSourceAsync(string requestId, TranscribeAudioTask task,
+        GenerationSourceSnapshot snapshot, string modelId, string targetLanguage, string backend, int device,
+        Action<JsonElement>? observe, CancellationToken token)
+    {
+        TranslateTextTask retry;
+        lock (_gate) retry = _source.CreateTranslationRetry(task.CacheDirectory, task.ResourceDirectory,
+            task.Request.Input, task.Request.Options, modelId, targetLanguage, backend, device);
+        var translated=await RunObservedAsync(requestId,retry,observe,token,null).ConfigureAwait(false);
+        if(translated.Status!="succeeded")return new(requestId,translated.Status,translated.Stage,translated.Error,null,true,translated.ExitCode,SourceTranscript(snapshot));
+        JsonElement raw;lock(_gate) raw=_source.ApplyTranslationRetry(retry,translated,task.Request.Input,task.Request.Options);
+        var segments=snapshot.Checkpoint.GetProperty("source").GetProperty("rawSegments");
+        double end=segments.EnumerateArray().Max(v=>v.GetProperty("end").GetDouble());
+        var formatted=await RunObservedAsync(requestId,new FormatSubtitlesTask(task.CacheDirectory,task.ResourceDirectory,
+            new(raw,targetLanguage,end,task.Request.Formatting)),observe,token,null).ConfigureAwait(false);
+        if(formatted.Status!="succeeded"||formatted.Result is null)
+            return new(requestId,formatted.Status,formatted.Stage,formatted.Error,null,true,formatted.ExitCode,SourceTranscript(snapshot));
+        var output=HostSegments(formatted.Result.Value.GetProperty("formattedSegments"));
+        var transcript=JsonSerializer.SerializeToElement(new {segments=output,
+            originalSegments=HostSegments(raw),language=targetLanguage,speakers=Speakers(output,task.Request.Options.EnableDiarize),
+            timeBase="normalized-input-relative",inputIdentity=task.Request.Input},OutputJson);
+        return new(requestId,"succeeded",formatted.Stage,null,transcript,true,formatted.ExitCode,SourceTranscript(snapshot));
     }
     public void Dispose(){lock(_gate){if(_disposed)return;_disposed=true;_active?.Cancel();}}
 }

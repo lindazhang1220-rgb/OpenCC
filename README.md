@@ -21,7 +21,7 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Download OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
+[Download OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 
 ## Native inference performance
 
@@ -65,9 +65,11 @@ RTF measures how much native inference time a model needs per second of input. T
 <p><strong>Stem separation</strong> &nbsp; <a href="https://github.com/stemdeckapp/stemdeck"><img src="docs/host-icons/stemdeck.png" alt="" width="24"> StemDeck</a> &nbsp; <a href="https://github.com/audacity/audacity"><img src="docs/host-icons/audacity.png" alt="" width="24"> Audacity</a></p>
 
 > [!TIP]
-> **OpenCC 1.2.1 highlights**
+> **OpenCC 1.2.2 highlights**
 >
-> Generate subtitles once, then choose the receiving window above the result preview. Seven subtitle editors and players receive timed text. StemDeck and Audacity receive separated audio tracks.
+> Generate a bilingual SRT with both languages timed together. Rerun the same recording or switch sources in the same window. OpenCC initially selects a compatible GPU when available.
+>
+> Choose the receiving window above the result preview. Seven subtitle editors and players receive timed text. StemDeck and Audacity receive separated audio tracks.
 >
 > Compare models using two-decimal Accuracy and Speed scores. The Settings gear gives you control over interface language, model location, download source and default subtitle folder.
 
@@ -93,6 +95,10 @@ Download the [English speech sample](benchmarks/fixtures/fleurs-en-us-sensevoice
 For a URL, wait for the media download and use the local file shown under **Input media** when a host asks for a source. To change where future downloads are saved, open **Settings** and choose the media download folder.
 
 ## News
+
+**[1.2.2](docs/RELEASE-v1.2.2.md)** · **Bilingual subtitles**. Select Transcribe and translate, then choose Bilingual subtitles under Result content. Each cue shows the original and translation at the same time. Choose the receiving window and send the result, or save a new SRT.
+
+<img src="docs/user-manual/assets/windows-bilingual-122.png" width="620" alt="Bilingual subtitles">
 
 **[1.2.1](docs/RELEASE-v1.2.1.md)** adds seven-stem separation for local media and supported URLs. Choose B400, B62 or Ensemble, export the parts you need, and send them to StemDeck or Audacity. Models download on first use and stay available offline. This release also fixes Windows Buzz upgrades and macOS separation downloads.
 
@@ -147,14 +153,14 @@ These measurements cover native separation. OpenCC accepts local media and suppo
 
 ## Prebuilt binaries
 
-Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
+Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
 
 | Platform | Backends | Installer |
 | --- | --- | --- |
-| Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.2.1-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) |
-| macOS 26 on Apple Silicon | Metal | [OpenCC-1.2.1-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) |
+| Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.2.2-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) |
+| macOS 26 on Apple Silicon | Metal | [OpenCC-1.2.2-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) |
 
-[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt) · [OpenCC 1.2.1 release notes](docs/RELEASE-v1.2.1.md) · [1.1.0 notes](RELEASE-v1.1.0.md)
+[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt) · [OpenCC 1.2.2 release notes](docs/RELEASE-v1.2.2.md) · [1.1.0 notes](RELEASE-v1.1.0.md)
 
 ### Windows installation
 
@@ -195,7 +201,7 @@ If a player is missing from the receiving list after a URL job, open the exact l
 
 ## Supported hosts
 
-OpenCC 1.2.1 integrates with the desktop apps below. Setup checks compatibility with the installed build.
+OpenCC 1.2.2 integrates with the desktop apps below. Setup checks compatibility with the installed build.
 
 | Host | Windows x64 | macOS 26 | Where to open OpenCC and what to check |
 | --- | --- | --- | --- |

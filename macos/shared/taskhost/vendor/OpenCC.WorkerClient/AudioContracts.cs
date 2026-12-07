@@ -101,10 +101,22 @@ public sealed class SourceCheckpointStore
         var languages=source.GetProperty("segmentLanguages").EnumerateArray().Select(v=>v.GetString()!).ToArray();
         if (raw.Length==0 || languages.Length!=raw.Length || languages.Any(s=>string.IsNullOrEmpty(s)||s=="auto"))
             throw new InvalidOperationException("Source checkpoint has no complete explicit language/cue mapping for MT");
-        var cues=raw.Select((row,index)=>new TextCue("source-"+index,row.GetProperty("text").GetString()!,
-            Milliseconds(row.GetProperty("start").GetDouble()),Milliseconds(row.GetProperty("end").GetDouble()))).ToArray();
+        var aligned=snapshot.Checkpoint.GetProperty("formattedSegments").EnumerateArray().ToArray();
+        var cues=new List<TextCue>(aligned.Length);
+        var cueLanguages=new List<string>(aligned.Length);
+        int owner=0;
+        foreach (var row in aligned)
+        {
+            var start=row.GetProperty("start").GetDouble();
+            var end=row.GetProperty("end").GetDouble();
+            // Formatting can split one ASR chunk into many timed phrases.
+            while (owner+1<raw.Length && raw[owner].GetProperty("end").GetDouble()<=start) owner++;
+            cueLanguages.Add(languages[owner]);
+            cues.Add(new TextCue("source-"+cues.Count,row.GetProperty("text").GetString()!,
+                Milliseconds(start),Milliseconds(end)));
+        }
         return TranslateTextTask.Snapshot(cacheDirectory,resourceDirectory,
-            new(mtModel,languages[0],targetLanguage,mtBackend,mtDevice),cues,languages) with {HostSourceCheckpointId=_checkpointId};
+            new(mtModel,languages[0],targetLanguage,mtBackend,mtDevice),cues,cueLanguages) with {HostSourceCheckpointId=_checkpointId};
     }
 
     public JsonElement ApplyTranslationRetry(TranslateTextTask request,WorkerOutcome outcome,
@@ -113,8 +125,7 @@ public sealed class SourceCheckpointStore
         if (!TryGet(currentInput,currentSourceOptions,out var snapshot) || snapshot is null || request.HostSourceCheckpointId is null ||
             request.HostSourceCheckpointId!=_checkpointId || outcome.Status!="succeeded" || outcome.Result is null)
             throw new InvalidOperationException("Only a complete matching MT result can update this source");
-        var source=snapshot.Checkpoint.GetProperty("source");
-        var raw=source.GetProperty("rawSegments").EnumerateArray().ToArray();
+        var raw=snapshot.Checkpoint.GetProperty("formattedSegments").EnumerateArray().ToArray();
         var rows=outcome.Result.Value.GetProperty("cues").Deserialize<TranslatedCue[]>(Wire.Json)??[];
         if (SourceCueIdentity.Compute(request.Cues)!=request.InputSha256 ||
             outcome.Result.Value.GetProperty("inputSha256").GetString()!=request.InputSha256 || raw.Length!=rows.Length)

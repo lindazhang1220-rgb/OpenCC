@@ -26,9 +26,17 @@ async function main(){
   assert.deepEqual(submitted.cues,[{id:'1',text:'世界',startMs:1000,endMs:2000}]);assert.equal(submitted.options.modelId,'index2b');
   await act(async()=>{global.__listener({payload:{kind:'terminal',requestId:submitted.requestId,result:{status:'succeeded',transcript:{cues:[{id:'1',sourceText:'世界',translatedText:'world',startMs:1000,endMs:2000}]}}}});await new Promise(r=>setTimeout(r,15))});
   assert.equal(applied,undefined);
+  const bilingual = process.argv.includes('--bilingual');
+  if (bilingual) {
+    const preview = tree.root.findByProps({id:'held-result-preview'});
+    const picker = preview.findAllByType('select').find(field =>
+      field.findAllByType('option').some(option => option.props.value === 'bilingual'));
+    assert(picker);
+    await act(async () => picker.props.onChange({target:{value:'bilingual'}}));
+  }
   const send=tree.root.findAllByType('button').find(x=>x.children.includes('送回字幕'));assert(send);
   await act(async()=>{await send.props.onClick();});
-  assert.equal(applied.payload.scope,'selected');assert.equal(applied.payload.documentRevision,'revision');assert.equal(applied.payload.changes[0].index,1);assert.equal(applied.payload.changes[0].translatedText,'world');
+  assert.equal(applied.payload.scope,'selected');assert.equal(applied.payload.documentRevision,'revision');assert.equal(applied.payload.changes[0].index,1);assert.equal(applied.payload.changes[0].translatedText,bilingual ? '世界\nworld' : 'world');
   assert.equal(tree.root.findAllByProps({role:'status'}).some(x=>x.children.join('').includes('请在编辑器保存')),true);
   assert.equal(tree.root.findAllByProps({role:'alert'}).some(x=>x.children.join('').includes('SRT无法保存说话人标签、样式')),true);
   tree.unmount();console.log('Selected-only translation request and guarded host apply fixture passed.');

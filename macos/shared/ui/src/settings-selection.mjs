@@ -1,3 +1,4 @@
+import {processingDevicePreference} from '../../../../integrations/processing-device.mjs';
 import {modelCatalogueForRequest} from './catalog-profile-readiness.mjs';
 import {OpenCcPolicy} from './shared-policy.mjs';
 export const policy=input=>OpenCcPolicy.evaluate(input);
@@ -7,14 +8,18 @@ export const sameTranslationLanguage = settings =>
 export const sameTranslationLanguageMessage = '源语言与目标语言相同。请选择不同的语言。';
 export function restoreSettings(value) {
   const settings = policy({kind:'settings',action:'restore',value,platform:'macos'});
-  settings.enableGpu = true;
+  settings.devicePreference = processingDevicePreference(value?.devicePreference);
   // A legacy picker index has no record that the user chose the model.
   if (settings.asrChoice.origin === 'legacy-unattributed') {
     settings.asrChoice = {modelId:null,origin:'automatic'};
   }
   return settings;
 }
-export function patchSettings(state,key,value){return {...state,...policy({kind:'settings',action:'patch',state,key,value})};}
+export function patchSettings(state,key,value) {
+  const settings = {...state,...policy({kind:'settings',action:'patch',state,key,value})};
+  if (key === 'enableGpu') settings.devicePreference = value ? 'gpu' : 'cpu';
+  return settings;
+}
 export function translationScopes(snapshot){const c=snapshot?.capabilities;if(!c?.translate)return [];return Array.isArray(c.translationScopes)?c.translationScopes:['all',...(c.translateSelected?['selected']:[])];}
 export function selectedTranslationAvailability(snapshot, host) {
   const capabilities = snapshot?.capabilities;

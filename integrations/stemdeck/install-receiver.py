@@ -12,6 +12,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+from uuid import uuid4
 
 
 HERE = Path(__file__).resolve().parent
@@ -108,11 +109,28 @@ def journal(root):
     return rows
 
 
+@contextmanager
+def staging_for_publish(parent):
+    if os.name != "nt":
+        with tempfile.TemporaryDirectory(prefix=".opencc-stems-", dir=parent) as tmp:
+            yield Path(tmp)
+        return
+
+    # Published files keep the staging directory's DACL after a same-volume move.
+    # Inherit the host directory's ACL so the desktop user can still read them
+    # when the installer is run by an administrator.
+    tmp = parent / (".opencc-stems-" + uuid4().hex)
+    tmp.mkdir(mode=0o777)
+    try:
+        yield tmp
+    finally:
+        shutil.rmtree(tmp)
+
 def prepare(root, hashes):
     if any(member(root, path).exists() for path in ADDED):
         raise ValueError("A separate StemDeck receiver is already present.")
-    with tempfile.TemporaryDirectory(prefix=".opencc-stems-", dir=root) as tmp:
-        staged = Path(tmp) / "record"
+    with staging_for_publish(root) as tmp:
+        staged = tmp / "record"
         before, after = staged / "before", staged / "after"
         for path in hashes:
             target = after / path
@@ -152,7 +170,7 @@ def apply(root, rows, side):
             target.unlink()
             continue
         asset = member(root / JOURNAL, f"{side}/{name}")
-        with tempfile.TemporaryDirectory(prefix=".opencc-stems-", dir=target.parent) as tmp:
+        with staging_for_publish(target.parent) as tmp:
             pending = Path(tmp) / target.name
             shutil.copy2(asset, pending)
             os.replace(pending, target)

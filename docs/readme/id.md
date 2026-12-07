@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.2.1 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.2.2 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
 
 ## Akselerasi CPU di Windows
 
@@ -70,13 +70,17 @@ Untuk masukan yang sama, RTF yang lebih rendah berarti inferensi lebih cepat. Wa
 
 ## Berita
 
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Subtitel dwibahasa**. Pilih transkripsi dan terjemahan, lalu pilih subtitel dwibahasa pada isi hasil. Teks asli dan terjemahan setiap segmen memakai waktu yang sama. Kirim ke jendela tujuan atau simpan sebagai berkas SRT baru.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Subtitel dwibahasa">
+
 **[1.2.1](../RELEASE-v1.2.1.md)** Pisahkan audio dari berkas lokal atau URL yang didukung menjadi tujuh trek dengan B400, B62, atau Ensemble. Ekspor trek pilihan sebagai WAV atau kirim ke StemDeck atau Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#stem-separation)
 
 ## Unduhan
 
-[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
+[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
 ## Pemasangan
 
@@ -146,7 +150,7 @@ Gunakan menu OpenCC dan periksa teks saat diputar. Buka video yang sama untuk me
 
 ## Pengaturan OpenCC
 
-Pilih ikon roda gigi di kanan atas. Bagian atas pengaturan menampilkan OpenCC 1.2.1.
+Pilih ikon roda gigi di kanan atas. Bagian atas pengaturan menampilkan OpenCC 1.2.2.
 
 - Pilih bahasa antarmuka atau ikuti aplikasi induk atau sistem. Tampilan mengikuti sistem.
 - Pilih Otomatis, Hugging Face, atau ModelScope. Setiap folder model menyimpan sumbernya sendiri. Folder baru memakai Otomatis.

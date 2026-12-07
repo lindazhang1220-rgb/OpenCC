@@ -41,9 +41,9 @@ export function describeApply(source, reply, operationId, target=null) {
   return {status,displayed,persisted,message,hostError,presentation,...(currentVerified?{saveAsRequired:true,suggestedFileName:typeof reply.payload.suggestedFileName==='string'?reply.payload.suggestedFileName:null}:{})};
 }
 
-// Only an explicitly selected original overrides the translation default.
+// Translation is the default for a translated result.
 export function singleTrackChoice(value) {
-  return value === 'source' ? 'source' : 'output';
+  return value === 'source' || value === 'bilingual' ? value : 'output';
 }
 
 export function generatedResultChoice(variants, requestedChoice) {

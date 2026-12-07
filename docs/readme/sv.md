@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html) · [OpenCC 1.2.1 Användarhandbok](https://lindazhang1220-rgb.github.io/OpenCC/sv/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html) · [OpenCC 1.2.2 Användarhandbok](https://lindazhang1220-rgb.github.io/OpenCC/sv/)
 
 ## CPU-acceleration i Windows
 
@@ -70,13 +70,17 @@ För samma indata innebär ett lägre RTF snabbare inferens. Tiden för att läs
 
 ## Nyheter
 
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Tvåspråkiga undertexter**. Välj transkribering med översättning och välj sedan tvåspråkiga undertexter som resultatinnehåll. Original och översättning har samma tidskoder för varje replik. Skicka resultatet till valt fönster eller spara en ny SRT-fil.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Tvåspråkiga undertexter">
+
 **[1.2.1](../RELEASE-v1.2.1.md)** Dela upp ljud från en lokal fil eller en webbadress som stöds i sju spår med B400, B62 eller Ensemble. Exportera valda spår som WAV eller skicka dem till StemDeck eller Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#stem-separation)
 
 ## Nedladdningar
 
-[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
+[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
 ## Installation
 
@@ -146,7 +150,7 @@ Använd OpenCC-menyn och kontrollera uppspelningen. Öppna samma video igen för
 
 ## Inställningar för OpenCC
 
-Välj kugghjulet uppe till höger. I inställningarnas rubrik står OpenCC 1.2.1.
+Välj kugghjulet uppe till höger. I inställningarnas rubrik står OpenCC 1.2.2.
 
 - Välj gränssnittsspråk eller följ värdprogrammet eller systemet. Utseendet följer systemet.
 - Välj Automatiskt, Hugging Face eller ModelScope. Varje modellmapp sparar sin egen källa. Nya mappar använder Automatiskt.

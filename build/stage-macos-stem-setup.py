@@ -12,7 +12,7 @@ import shutil
 import tempfile
 
 
-def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_hosts=None, installer_source=None):
+def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_hosts=None, installer_source=None, taskhost=None, speech_worker=None):
     if stem_hosts is not None:
         required = (
             "OpenCC Audacity Receiver.pkg",
@@ -50,6 +50,9 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
         resources = installer / "Contents/Resources"
         desktop = installer / "Contents/Helpers/OpenCC.app"
         desktop_resources = desktop / "Contents/Resources"
+        if speech_worker is not None:
+            from stage_speech_worker import stage_speech_worker
+            stage_speech_worker(seal, resources, desktop_resources, speech_worker)
         worker = desktop_resources / seal.WORKER
         seal.run(app, "--verify-worker-identity", worker, timeout=15)
         template = resources / seal.TEMPLATE
@@ -65,6 +68,21 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
         record = resources / "Shared/shared-input.json"
         shared_manifest = json.loads(record.read_bytes())
         seal.find(shared_manifest["files"], "path", "OpenCC").update(seal.info(shared))
+        if taskhost is not None:
+            names = ("OpenCC.Plugin.TaskHost.dll", "OpenCC.WorkerClient.dll")
+            for name in names:
+                data = (taskhost / name).read_bytes()
+                for folder in (resources / "Shared", desktop_resources):
+                    seal.replace(folder / "TaskHost" / name, data)
+                relative = f"TaskHost/{name}"
+                seal.find(shared_manifest["files"], "path", relative).update(seal.info(resources / "Shared" / relative))
+            for path in (resources / "Shared/runtime-layout.json", resources / seal.NATIVE_LAYOUT,
+                         desktop_resources / "OpenCC/runtime-layout.json"):
+                layout = json.loads(path.read_bytes())
+                for name in names:
+                    seal.find(layout["taskHostFiles"], "name", name)["sha256"] = seal.digest(taskhost / name)
+                seal.replace(path, seal.encode(layout))
+            seal.find(shared_manifest["files"], "path", "runtime-layout.json").update(seal.info(resources / "Shared/runtime-layout.json"))
         seal.replace(record, seal.encode(shared_manifest))
         for binary in (desktop / "Contents/MacOS/OpenCC", template / "Contents/MacOS/OpenCC"):
             seal.replace(binary, shared.read_bytes())
@@ -120,6 +138,8 @@ if __name__ == "__main__":
     parser.add_argument("destination", type=Path)
     parser.add_argument("--stem-hosts", type=Path)
     parser.add_argument("--installer-source", type=Path)
+    parser.add_argument("--speech-worker", type=Path)
+    parser.add_argument("--taskhost", type=Path)
     options = parser.parse_args()
     if bool(options.stem_hosts) != bool(options.installer_source):
         parser.error("--stem-hosts and --installer-source must be provided together")
@@ -130,4 +150,5 @@ if __name__ == "__main__":
                                  options.app.resolve(strict=True), options.runtime.resolve(strict=True),
                                   options.destination.resolve(),
                                   options.stem_hosts.resolve(strict=True) if options.stem_hosts else None,
-                                  options.installer_source.resolve(strict=True) if options.installer_source else None)))
+                                 options.installer_source.resolve(strict=True) if options.installer_source else None,
+                                 options.taskhost, options.speech_worker)))

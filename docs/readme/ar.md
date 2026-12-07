@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html) · [OpenCC 1.2.1 دليل المستخدم](https://lindazhang1220-rgb.github.io/OpenCC/ar/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html) · [OpenCC 1.2.2 دليل المستخدم](https://lindazhang1220-rgb.github.io/OpenCC/ar/)
 
 ## تسريع الاستدلال على معالج Windows
 
@@ -70,13 +70,17 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## الجديد
 
+**[1.2.2](../RELEASE-v1.2.2.md)** · **ترجمة نصية ثنائية اللغة**. اختر النسخ مع الترجمة، ثم اختر عرض النص باللغتين في محتوى النتيجة. يظهر النص الأصلي وترجمته في الفترة الزمنية نفسها. أرسل النتيجة إلى النافذة المطلوبة أو احفظ ملف SRT جديدًا.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="ترجمة نصية ثنائية اللغة">
+
 **[1.2.1](../RELEASE-v1.2.1.md)** افصل الصوت من ملف محلي أو رابط مدعوم إلى سبعة مسارات باستخدام B400 أو B62 أو Ensemble. صدّر المسارات المختارة بصيغة WAV أو أرسلها إلى StemDeck أو Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html#stem-separation)
 
 ## التنزيلات
 
-[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
+[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
 ## التثبيت
 
@@ -146,7 +150,7 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## إعدادات OpenCC
 
-اضغط رمز الترس أعلى يمين OpenCC. يعرض عنوان الإعدادات OpenCC 1.2.1.
+اضغط رمز الترس أعلى يمين OpenCC. يعرض عنوان الإعدادات OpenCC 1.2.2.
 
 - اختر لغة الواجهة أو اتبع لغة التطبيق المضيف أو النظام. يتبع المظهر إعداد النظام.
 - اختر تلقائي أو Hugging Face أو ModelScope. يحفظ كل مجلد نماذج مصدره، ويبدأ المجلد الجديد على تلقائي.

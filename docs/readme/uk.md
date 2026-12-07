@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html) · [OpenCC 1.2.1 Посібник користувача](https://lindazhang1220-rgb.github.io/OpenCC/uk/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html) · [OpenCC 1.2.2 Посібник користувача](https://lindazhang1220-rgb.github.io/OpenCC/uk/)
 
 ## Прискорення на CPU у Windows
 
@@ -70,13 +70,17 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## Новини
 
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Двомовні субтитри**. Виберіть розпізнавання з перекладом, а у вмісті результату — двомовні субтитри. Оригінал і переклад кожної репліки мають спільні часові позначки. Надішліть результат у потрібне вікно або збережіть новий файл SRT.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Двомовні субтитри">
+
 **[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 та Ensemble розділяють локальні файли й аудіо за підтримуваними посиланнями на сім доріжок. Вибрані доріжки можна зберегти у WAV або надіслати до StemDeck чи Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html#stem-separation)
 
 ## Завантаження
 
-[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
+[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
 ## Встановлення
 
@@ -146,7 +150,7 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## Налаштування OpenCC
 
-Натисніть шестірню праворуч угорі. У заголовку налаштувань відображається OpenCC 1.2.1.
+Натисніть шестірню праворуч угорі. У заголовку налаштувань відображається OpenCC 1.2.2.
 
 - Виберіть мову інтерфейсу або використовуйте мову основної програми чи системи. Вигляд відповідає налаштуванням системи.
 - Виберіть Автоматично, Hugging Face або ModelScope. Кожна папка моделей зберігає власне джерело. Для нової папки діє Автоматично.

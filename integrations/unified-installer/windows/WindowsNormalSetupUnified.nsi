@@ -16,7 +16,8 @@ BrandingText "OpenCC 1.2.2"
 !define MUI_LANGDLL_ALLLANGUAGES
 !define MUI_LANGDLL_WINDOWTITLE "OpenCC"
 !define MUI_LANGDLL_INFO "Language"
-!define MUI_WELCOMEPAGE_TEXT "$(OC_busy)"
+Var BusyPrograms
+!define MUI_WELCOMEPAGE_TEXT "$(OC_busy)$\r$\n$BusyPrograms"
 Var FinishMessage
 Var HostToInstall
 !insertmacro MUI_PAGE_WELCOME
@@ -100,12 +101,29 @@ Function .onInit
   File "${PACKAGE}\WindowsSetup.ps1"
   File "${PACKAGE}\Initialize-WindowsPowerShell.ps1"
   File "${PACKAGE}\Resolve-SetupRoot.ps1"
+  File "${PACKAGE}\StemHostIntegration.ps1"
+  File "${PACKAGE}\SetupBusy.ps1"
+  File "${PACKAGE}\CORE-MANIFEST.json"
+  SetOutPath "$PLUGINSDIR\Discovery\StemDiscovery\stemdeck"
+  File "${__FILEDIR__}\..\..\stemdeck\*.py"
+  File "${__FILEDIR__}\..\..\stemdeck\opencc-stems.js"
+  File "${__FILEDIR__}\..\..\stemdeck\desktop-profiles.json"
+  File "${__FILEDIR__}\..\..\stemdeck\windows-release.json"
+  SetOutPath "$PLUGINSDIR\Discovery"
   nsExec::Exec '"$NativePowerShell" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Discovery\Resolve-SetupRoot.ps1" -RegisteredRoot "$InstallRoot" -OutputPath "$PLUGINSDIR\owner.ini"'
   Pop $0
   ReadINIStr $0 "$PLUGINSDIR\owner.ini" "Location" "Root"
   ${If} $0 != ""
     StrCpy $InstallRoot $0
   ${EndIf}
+  IfSilent +2
+  Call ReadBusyPrograms
+FunctionEnd
+Function ReadBusyPrograms
+  Delete "$PLUGINSDIR\busy.ini"
+  nsExec::Exec '"$NativePowerShell" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Discovery\SetupBusy.ps1" -Root "$InstallRoot" -Action "$Action" -Output "$PLUGINSDIR\busy.ini"'
+  Pop $0
+  ReadINIStr $BusyPrograms "$PLUGINSDIR\busy.ini" "Setup" "Running"
 FunctionEnd
 ; NSIS activates the selected string table after .onInit returns.
 Function SetSetupLanguage
@@ -296,6 +314,16 @@ Function ChoicesLeave
   ${NSD_GetText} $RootEdit $InstallRoot
   ${NSD_GetText} $CacheEdit $ModelCacheRoot
   Call ReadSelectedAction
+check_open_programs:
+  Call ReadBusyPrograms
+  ${If} $0 != 0
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(OC_retry)"
+    Abort
+  ${EndIf}
+  ${If} $BusyPrograms != ""
+    MessageBox MB_RETRYCANCEL|MB_ICONINFORMATION "$(OC_busy)$\r$\n$\r$\n$BusyPrograms" IDRETRY check_open_programs
+    Abort
+  ${EndIf}
   ${If} $InstallRoot == ""
     MessageBox MB_OK|MB_ICONEXCLAMATION "$(OC_folder)"
     Abort

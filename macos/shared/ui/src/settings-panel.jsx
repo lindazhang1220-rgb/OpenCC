@@ -1,3 +1,4 @@
+import {availableProcessingBackends} from '../../../../integrations/processing-device.mjs';
 import React from 'react';
 import { languages, patchSettings, policy, translationScopes, selectedTranslationAvailability,
   sameTranslationLanguage, sameTranslationLanguageMessage } from './settings-selection.mjs';
@@ -36,7 +37,7 @@ export function SettingsPanel({ t = value=>value, runtime, settings, setSettings
       </div>}
     </div>;
   };
-  const backends = [...new Set((runtime?.profiles ?? []).filter((p) => p.accepted === true && p.task === 'asr' && p.delivery_ready !== false && p.product_available !== false).map((p) => p.backend))];
+  const backends = availableProcessingBackends(runtime, mode === 'existing' ? 'mt' : 'asr');
   const renderDependency = (label, key, dependency) => {
     const mode = dependency?.mode ?? 'optional';
     if (mode === 'optional') return <label className="check"><input type="checkbox" checked={settings[key]}

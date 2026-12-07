@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html) · [OpenCC 1.2.1 Manuale utente](https://lindazhang1220-rgb.github.io/OpenCC/it/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html) · [OpenCC 1.2.2 Manuale utente](https://lindazhang1220-rgb.github.io/OpenCC/it/)
 
 ## Accelerazione su CPU in Windows
 
@@ -70,13 +70,17 @@ A parità di input, un RTF più basso indica un’inferenza più veloce. Il cari
 
 ## Novità
 
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Sottotitoli bilingui**. Scegli la trascrizione con traduzione, poi i sottotitoli bilingui nel contenuto del risultato. Originale e traduzione condividono gli stessi tempi. Seleziona la finestra di destinazione oppure salva un nuovo file SRT.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Sottotitoli bilingui">
+
 **[1.2.1](../RELEASE-v1.2.1.md)** Separa i file locali o i contenuti degli URL supportati in sette tracce con B400, B62 o Ensemble. Esporta le tracce scelte in WAV o inviale a StemDeck o Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html#stem-separation)
 
 ## Download
 
-[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
+[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
 ## Installazione
 
@@ -146,7 +150,7 @@ Usa il menu OpenCC, invia e verifica il testo sul video. Riapri lo stesso video 
 
 ## Impostazioni di OpenCC
 
-Seleziona l’ingranaggio in alto a destra. L’intestazione mostra OpenCC 1.2.1.
+Seleziona l’ingranaggio in alto a destra. L’intestazione mostra OpenCC 1.2.2.
 
 - Scegli la lingua dell’interfaccia o segui quella dell’app host o del sistema. L’aspetto segue il sistema.
 - Scegli Automatico, Hugging Face o ModelScope. Ogni cartella dei modelli conserva la propria fonte. Una nuova cartella usa Automatico.

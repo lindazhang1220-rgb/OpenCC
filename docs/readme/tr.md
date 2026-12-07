@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.2.1 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.2.2 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
 
 ## Windows’ta CPU hızlandırması
 
@@ -70,13 +70,17 @@ Aynı girdi için düşük RTF, çıkarımın daha hızlı olduğunu gösterir. 
 
 ## Yenilikler
 
+**[1.2.2](../RELEASE-v1.2.2.md)** · **İki dilli altyazılar**. Yazıya dökme ve çeviri seçeneğini, ardından sonuç içeriğinde iki dilli altyazıları seçin. Her altyazıda özgün metin ve çeviri aynı zaman aralığını kullanır. Sonucu seçtiğiniz pencereye gönderin veya yeni bir SRT dosyasına kaydedin.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="İki dilli altyazılar">
+
 **[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 veya Ensemble ile yerel dosyalardaki ya da desteklenen bağlantılardaki sesi yedi kanala ayırın. Seçtiğiniz kanalları WAV olarak kaydedin veya StemDeck ya da Audacity’ye gönderin. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html#stem-separation)
 
 ## İndirmeler
 
-[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
+[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
 ## Kurulum
 
@@ -146,7 +150,7 @@ OpenCC menüsünü kullanın ve gönderildikten sonra altyazıyı oynatırken ko
 
 ## OpenCC ayarları
 
-Sağ üstteki dişli simgesini seçin. Ayarlar başlığında OpenCC 1.2.1 görünür.
+Sağ üstteki dişli simgesini seçin. Ayarlar başlığında OpenCC 1.2.2 görünür.
 
 - Arayüz dilini seçin veya ana uygulamanın ya da sistemin dilini kullanın. Görünüm sistemi izler.
 - Otomatik, Hugging Face veya ModelScope’u seçin. Her model klasörü kendi kaynağını hatırlar. Yeni klasörler Otomatik ile başlar.

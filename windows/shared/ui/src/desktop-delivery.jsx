@@ -71,7 +71,7 @@ export function DesktopDelivery({
     setSending(true);
     try {
       const sourceSha256 = result.preparedAudio?.sourceSha256 ?? transcript.inputIdentity?.normalizedSha256 ?? null;
-      const translated = result.translated && result.choice === 'output';
+      const translated = result.translated && result.choice !== 'source';
       const reply = await invoke('send_desktop_result', {
         targetId: target.id, path: resultPath, transcript, sourceSha256, translated, preparedAudio: result.preparedAudio ?? null,
         confirmedMedia: confirmed?.media ?? null,

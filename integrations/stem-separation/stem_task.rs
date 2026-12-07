@@ -178,12 +178,20 @@ fn runtime_data_root(installed: &Path, configured: &Path) -> Result<PathBuf, Str
 }
 
 #[tauri::command]
-pub fn list_stem_models() -> Result<Vec<Value>, String> {
+pub async fn list_stem_models() -> Result<Vec<Value>, String> {
+    tauri::async_runtime::spawn_blocking(stem_models).await
+        .map_err(|_| "Stem Separation resources could not be read.".to_owned())?
+}
+
+fn stem_models() -> Result<Vec<Value>, String> {
     let (_, runtime) = runtime()?;
     let can_enhance = runtime.enhancement.is_some();
-    Ok(runtime
-        .models
-        .into_iter()
+    let models = runtime.models.into_iter();
+    #[cfg(windows)]
+    let has_cuda = crate::compute_device::cuda_device_count() > 0;
+    #[cfg(windows)]
+    let models = models.filter(|route| route.backend != "CUDA" || has_cuda);
+    Ok(models
         .map(|route| {
             json!({
                 "id": route.id, "modelKey": route.model_key(), "label": route.label, "backend": route.backend,

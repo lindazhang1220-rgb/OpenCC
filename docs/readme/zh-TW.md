@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.2.1 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.2.2 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
 
 ## Windows CPU 加速
 
@@ -70,13 +70,17 @@ https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
 
 ## 版本動態
 
+**[1.2.2](../RELEASE-v1.2.2.md)** · **雙語字幕**. 選擇辨識並翻譯，再於結果內容選擇雙語字幕。每條字幕的原文與譯文共用起訖時間。選取接收視窗後傳送，或另存為 SRT。
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="雙語字幕">
+
 **[1.2.1](../RELEASE-v1.2.1.md)** 本機檔案和支援的 URL 可分離為七軌。選擇 B400、B62 或 Ensemble，將所選音軌匯出為 WAV，或傳送至 StemDeck 和 Audacity。 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#stem-separation)
 
 ## 下載與相容性
 
-[OpenCC 1.2.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.1)
+[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/OpenCC-1.2.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
 
 ## 安裝
 
@@ -146,7 +150,7 @@ https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
 
 ## OpenCC 設定
 
-點選右上角齒輪。設定標題下方會顯示 OpenCC 1.2.1。
+點選右上角齒輪。設定標題下方會顯示 OpenCC 1.2.2。
 
 - 選擇介面語言，或跟隨宿主應用程式或系統。外觀跟隨系統。
 - 下載來源可選自動、Hugging Face 或 ModelScope。各模型資料夾分別記錄下載來源，新資料夾預設為自動。

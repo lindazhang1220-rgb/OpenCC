@@ -1,4 +1,4 @@
-param([Parameter(Mandatory,ParameterSetName='Options')][string]$OptionsPath,[Parameter(Mandatory,ParameterSetName='Discover')][string]$DiscoveryPath,[Parameter(ParameterSetName='Discover')][string]$DiscoveryInstallRoot,[Parameter(ParameterSetName='Discover')][string]$DiscoveryOptionsPath,[switch]$PlanOnly,[long]$ProgressWindow=0,[long]$ProgressLabel=0,[long]$ProgressBar=0,[long]$ProgressStartedTick=0)
+﻿param([Parameter(Mandatory,ParameterSetName='Options')][string]$OptionsPath,[Parameter(Mandatory,ParameterSetName='Discover')][string]$DiscoveryPath,[Parameter(ParameterSetName='Discover')][string]$DiscoveryInstallRoot,[Parameter(ParameterSetName='Discover')][string]$DiscoveryOptionsPath,[switch]$PlanOnly,[long]$ProgressWindow=0,[long]$ProgressLabel=0,[long]$ProgressBar=0,[long]$ProgressStartedTick=0)
 $ErrorActionPreference='Stop'
 . "$PSScriptRoot/Initialize-WindowsPowerShell.ps1"
 . "$PSScriptRoot/Common.ps1"
@@ -86,6 +86,12 @@ if($values.Action -eq 'install'){
       elseif($target.kind -eq 'PotPlayer'){Set-OpenCCPotPlayerIntegration $active $target $PSScriptRoot}
       else{Set-OpenCCAegisubIntegration $active $target $PSScriptRoot}
       $targetProgress[$target.path]='installed'
+    }
+  }
+  if(!$PlanOnly -and !$operation.partial){
+    foreach($hostRow in @(Get-OpenCCStemHosts $root | Where-Object status -eq 'ready')){
+      $exit=Connect-OpenCCStemHost $root $hostRow.id
+      if($exit -ne 0){throw "Could not connect $($hostRow.name). Close it and retry."}
     }
   }
 }else{

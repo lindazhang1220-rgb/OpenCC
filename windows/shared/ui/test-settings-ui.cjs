@@ -53,7 +53,7 @@ async function main(){
   async function set(label,value){await act(async()=>{select(label).props.onChange({target:{value}});await Promise.resolve()});}
   await act(async()=>{tree.root.findByProps({'aria-label':'设置'}).props.onClick();});
   assert.equal(dialogMock.open,true);
-  assert.equal(tree.root.findByProps({className:'app-settings-version'}).children.join(''),'OpenCC 1.1.0');
+  assert.equal(tree.root.findByProps({className:'app-settings-version'}).children.join(''),'OpenCC ' + require('./src-tauri/tauri.conf.json').version);
   const folderSection=kind=>tree.root.findByProps({'aria-labelledby':'folder-'+kind});
   const folderPath=kind=>folderSection(kind).findByProps({className:'app-settings-path'});
   const folderButton=(kind,label)=>folderSection(kind).findAllByType('button').find(button=>button.children.includes(label));

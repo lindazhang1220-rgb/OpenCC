@@ -566,6 +566,8 @@ static NSString *OCWord(NSString *key) { return OCSetupWords[key]; }
 @property(nonatomic,strong) NSAlert *languagePanel;
 @property(nonatomic,strong) NSWindow *window;
 @property(nonatomic,strong) NSArray<NSDictionary *> *applications;
+@property(nonatomic,strong) NSArray<NSDictionary *> *stemHosts;
+@property(nonatomic,strong) NSTextField *welcomeBusy;
 @property(nonatomic,strong) NSTextView *installedList;
 @property(nonatomic,strong) NSTextView *resultsList;
 @property(nonatomic,strong) NSTextField *status;
@@ -664,6 +666,8 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
     NSTextField *instructions=[NSTextField wrappingLabelWithString:
         OCWord(@"busy")];
     instructions.frame=NSMakeRect(176,290,464,109);[self.welcomePage addSubview:instructions];
+    self.welcomeBusy=[NSTextField wrappingLabelWithString:@""];
+    self.welcomeBusy.frame=NSMakeRect(176,210,464,76);[self.welcomePage addSubview:self.welcomeBusy];
     self.next=[NSButton buttonWithTitle:OCWord(@"next") target:self action:@selector(nextPage:)];
     self.next.frame=NSMakeRect(530,19,126,32);self.next.keyEquivalent=@"\r";
     [self.welcomePage addSubview:self.next];
@@ -693,10 +697,11 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
     self.back.frame=NSMakeRect(390,19,118,32);[view addSubview:self.back];
     self.applicationsPage.hidden=YES;
     [self.window makeKeyAndOrderFront:nil];[NSRunningApplication.currentApplication activateWithOptions:0];
+    if(self.layout)[self rescan:nil];
 }
 -(void)nextPage:(id)sender{
     (void)sender;self.welcomePage.hidden=YES;self.applicationsPage.hidden=NO;
-    [self rescan:nil];
+    if(!self.busy)[self rescan:nil];
 }
 -(void)backPage:(id)sender{
     (void)sender;if(self.busy)return;
@@ -743,10 +748,15 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
     (void)sender;
     NSInteger index=self.action.indexOfSelectedItem;
     NSUInteger count=[self targets].count+([self buzzAction]?1:0);
+    if(index==0)for(NSDictionary *row in self.stemHosts)if([row[@"status"] isEqual:@"ready"])count++;
     BOOL canInstallDesktop=index==0 && (OCNeedsDesktopInstall() || (OCOwnedDesktop() && OCNeedsDesktopShortcut()));
     self.execute.title=index==1?OCWord(@"repair"):index==2?OCWord(@"uninstall"):index==3?OCWord(@"recover"):OCWord(@"install");
     self.execute.enabled=self.layout!=nil && !self.busy && (count>0 || canInstallDesktop);
     if(self.busy) return;
+    NSArray *held=[self programsToClose];
+    NSString *notice=held.count ? [NSString stringWithFormat:@"%@\n%@",OCWord(@"busy"),[held componentsJoinedByString:@", "]] : @"";
+    self.welcomeBusy.stringValue=notice;
+    if(held.count){self.status.stringValue=notice;return;}
     id launcher=self.buzzStatus[@"data"][@"launcher"];
     BOOL nativeBuzz=[self.buzzStatus[@"data"][@"nativeInstalled"] boolValue];
     self.startConnection.title=nativeBuzz?@"Buzz":@"Buzz";
@@ -814,7 +824,27 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
         buzzLine=[NSString stringWithFormat:@"Buzz %@ — %@",candidate[@"version"],installed?OCWord(@"installed"):OCWord(@"ready")];
     }
     if(buzzLine) [lines addObject:buzzLine];
+    for(NSDictionary *row in self.stemHosts){
+        NSString *status=[row[@"status"] isEqual:@"connected"] ? OCWord(@"installed") : OCWord(@"ready");
+        [lines addObject:[NSString stringWithFormat:@"%@ %@ — %@",row[@"name"],row[@"version"],status]];
+    }
     self.installedList.string=[lines componentsJoinedByString:@"\n"];
+}
+-(NSArray<NSString *> *)programsToClose {
+    NSMutableOrderedSet<NSString *> *names=[NSMutableOrderedSet orderedSet];
+    if(self.action.indexOfSelectedItem==0 && OCNeedsDesktopInstall() &&
+       OCBusySessions(@{@"path":OCDesktopPath(),@"name":@"OpenCC"}).count)[names addObject:@"OpenCC"];
+    for(NSDictionary *row in [self targets])
+        if(OCBusySessions(row).count)[names addObject:row[@"host"] ?: row[@"name"]];
+    NSDictionary *buzz=self.buzzStatus[@"data"][@"candidate"];
+    if([self buzzAction] && [buzz isKindOfClass:NSDictionary.class] && buzz[@"path"] &&
+       OCBusySessions(@{@"path":buzz[@"path"],@"name":@"Buzz"}).count)[names addObject:@"Buzz"];
+    if(self.action.indexOfSelectedItem==0)for(NSDictionary *row in self.stemHosts){
+        if(![row[@"status"] isEqual:@"ready"])continue;
+        NSString *identifier=[row[@"id"] isEqual:@"Audacity"]?@"org.audacityteam.audacity":@"app.stemdeck.desktop";
+        if([NSRunningApplication runningApplicationsWithBundleIdentifier:identifier].count)[names addObject:row[@"name"]];
+    }
+    return names.array;
 }
 -(void)rescan:(id)sender{
     (void)sender;
@@ -824,7 +854,8 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{
         NSSet *mounts=OCDiskImageMounts();NSArray *apps=OCApplications(layout,mounts);
         NSDictionary *buzz=OCBuzzProbe(layout);
-        dispatch_async(dispatch_get_main_queue(),^{self.applications=apps;self.buzzStatus=buzz;[self showApplications];[self endWork];});
+        NSArray *stems=OCStemReceivers(layout);
+        dispatch_async(dispatch_get_main_queue(),^{self.applications=apps;self.buzzStatus=buzz;self.stemHosts=stems;[self showApplications];[self endWork];});
     });
 }
 -(void)execute:(id)sender{
@@ -834,12 +865,10 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
     NSDictionary *buzzCandidate=[self.buzzStatus[@"data"][@"candidate"] isKindOfClass:NSDictionary.class]?self.buzzStatus[@"data"][@"candidate"]:nil;
     BOOL installDesktop=index==0 && OCNeedsDesktopInstall();
     BOOL addDesktopShortcut=index==0 && (installDesktop || OCOwnedDesktop()) && OCNeedsDesktopShortcut();
-    if((!targets.count && !buzzAction && !installDesktop && !addDesktopShortcut) || index<0 || index>3) return;
-    if(index==0) {
-        NSMutableArray *busy=[NSMutableArray array];
-        for(NSDictionary *row in targets) [busy addObjectsFromArray:OCBusySessions(row)];
-        if(buzzAction && [buzzCandidate[@"path"] isKindOfClass:NSString.class])
-            [busy addObjectsFromArray:OCBusySessions(@{@"path":buzzCandidate[@"path"],@"name":@"Buzz"})];
+    NSArray *readyStems=index==0?[self.stemHosts filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"status == %@",@"ready"]]:@[];
+    if((!targets.count && !buzzAction && !installDesktop && !addDesktopShortcut && !readyStems.count) || index<0 || index>3) return;
+    if(index>=0) {
+        NSArray *busy=[self programsToClose];
         if(busy.count) {
             NSAlert *alert=[NSAlert new];
             alert.messageText=OCWord(@"busy");
@@ -912,9 +941,15 @@ static NSTextView *OCReadOnlyList(NSView *parent, NSRect frame, NSString *label)
             [results addObject:[NSString stringWithFormat:@"Buzz — %@",[reply[@"ok"] boolValue] ?
                 ([buzzAction isEqual:@"restore"]?OCWord(@"removed"):OCWord(@"installed")) : (reply[@"error"]?:OCWord(@"failure"))]];
         }
+        for(NSDictionary *row in readyStems){
+            int status=OCConnectStemReceiver(layout,row[@"id"]);
+            [results addObject:[NSString stringWithFormat:@"%@ — %@",row[@"name"],OCWord(status==0?@"installed":status==73?@"busy":@"failure")]];
+        }
+        NSArray *stems=OCStemReceivers(layout);
         NSArray *apps=OCApplications(layout,mounts);
         NSDictionary *buzz=OCBuzzProbe(layout);
         dispatch_async(dispatch_get_main_queue(),^{
+            self.stemHosts=stems;
             self.resultsList.string=[results componentsJoinedByString:@"\n\n"];
             self.applications=apps;self.buzzStatus=buzz;[self showApplications];[self endWork];
         });

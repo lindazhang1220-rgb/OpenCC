@@ -25,7 +25,7 @@ def encode(value):
     return (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
 
 
-def bind_core(baseline, app, runtime, destination, stem_hosts=None):
+def bind_core(baseline, app, runtime, destination, stem_hosts=None, taskhost=None):
     archive_name = "Core.store.zip"
     manifest_name = "CORE-MANIFEST.json"
     pin_name = "CORE-ARCHIVE.json"
@@ -41,6 +41,9 @@ def bind_core(baseline, app, runtime, destination, stem_hosts=None):
         raise ValueError("stem runtime does not match its worker or ratings evidence")
     check_catalog(rated, read_json(runtime / "benchmark.json"), ("cpu", "cuda"))
     replacements = {"ui/OpenCC.exe": app}
+    if taskhost is not None:
+        for name in ("OpenCC.Plugin.TaskHost.dll", "OpenCC.WorkerClient.dll"):
+            replacements[f"runtime/{name}"] = (taskhost / name).resolve(strict=True)
     roots = {"stem-separation": runtime}
     if stem_hosts is not None:
         roots["stem-hosts"] = stem_hosts
@@ -122,6 +125,7 @@ if __name__ == "__main__":
     parser.add_argument("runtime", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--stem-hosts", type=Path)
+    parser.add_argument("--taskhost", type=Path)
     inputs = parser.parse_args()
     print(json.dumps(bind_core(inputs.baseline, inputs.app, inputs.runtime.resolve(), inputs.destination,
-                               inputs.stem_hosts.resolve(strict=True) if inputs.stem_hosts else None)))
+                               inputs.stem_hosts.resolve(strict=True) if inputs.stem_hosts else None, inputs.taskhost)))

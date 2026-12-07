@@ -63,44 +63,88 @@ function Update-OpenCCRelease($State,[string]$PackageRoot) {
   if((Hash $manifestPath) -cne $pin.manifestSha256){throw 'The release manifest failed verification.'}
   $manifest=Get-Content -Raw -Encoding UTF8 -LiteralPath $manifestPath|ConvertFrom-Json
   $root=$State.installRoot
+  if($State.stockBuzz.status -eq 'committed'){Initialize-OpenCCBuzzReceiverDirectory}
   $ui=Join-Path $root 'ui/OpenCC.exe'
   $rows=@{}
   foreach($row in $State.files){$rows[[IO.Path]::GetFullPath($row.path)]=$row}
   $uiEntry=@($manifest.files|Where-Object path -ceq 'payload/ui/OpenCC.exe')
   if($uiEntry.Count -ne 1){throw 'The release manifest has no unique OpenCC app.'}
   $newSha=$uiEntry[0].sha256
-  $files=@($manifest.files|Where-Object {$_.path -clike 'payload/ui/stem-separation/*' -or $_.path -clike 'payload/ui/stem-hosts/*'})
+  $runtimePaths=@('payload/runtime/OpenCC.Plugin.TaskHost.dll','payload/runtime/OpenCC.WorkerClient.dll')
+  $runtimeFiles=@($manifest.files|Where-Object {$_.path -cin $runtimePaths})
+  if($runtimeFiles.Count -ne $runtimePaths.Count){throw 'The release is missing subtitle processing components.'}
+  $workerPath='payload/worker/opencc-se-worker.exe'
+  $workerEntry=@($manifest.files|Where-Object path -ceq $workerPath)
+  if($workerEntry.Count -ne 1){throw 'The release is missing the speech processing worker.'}
+  $files=@($manifest.files|Where-Object {$_.path -clike 'payload/ui/stem-separation/*' -or $_.path -clike 'payload/ui/stem-hosts/*'})+ $runtimeFiles + $workerEntry
   $changed=@($files|Where-Object {
     $destination=[IO.Path]::GetFullPath((Join-Path $root $_.path.Substring(8)))
     $rows[$destination].sha256 -cne $_.sha256
   })
-  if(!$State.releaseUpdate -and $rows[$ui].sha256 -ceq $newSha -and !$changed.Count){return}
-  if($State.releaseUpdate -and $State.releaseUpdate -cne $newSha){throw 'Finish the pending OpenCC update first.'}
+  $resourceRoot=[IO.Path]::GetFullPath((Join-Path $root 'resources')).TrimEnd('\')+'\'
+  $resourceChanges=@(foreach($file in $manifest.files){
+    if($file.path -cnotlike 'payload/resources/*'){continue}
+    $target=[IO.Path]::GetFullPath((Join-Path $root $file.path.Substring(8)))
+    if(!$target.StartsWith($resourceRoot,[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid inference resource destination.'}
+    if($rows[$target].sha256 -cne $file.sha256 -or $rows[$target].releaseUpdate){$file}
+  })
+  $appCurrent=$rows[$ui].sha256 -ceq $newSha -and !$changed.Count
+  $resourcesToken='resources-'+$pin.manifestSha256
+  $resourcesOnly=$appCurrent -and (!$State.releaseUpdate -or $State.releaseUpdate -ceq $resourcesToken)
+  if(!$State.releaseUpdate -and $appCurrent -and !$resourceChanges.Count){return}
+  if($State.releaseUpdate -and $State.releaseUpdate -cnotin @($pin.manifestSha256,$newSha,$resourcesToken)){throw 'Finish the pending OpenCC update first.'}
   Confirm-OpenCCHostTransactions $State
   $bound=@(Get-OpenCCInstalledBindings $root)
-  Assert-OpenCCSelectedIdle $bound $root
-  if($State.stockBuzz){Confirm-OpenCCStockBuzzEntry $State;Assert-OpenCCStockBuzzIdle $root}
+  if($resourcesOnly){Assert-OpenCCSelectedIdle @() $root}else{Assert-OpenCCSelectedIdle $bound $root}
+  if(!$resourcesOnly -and $State.stockBuzz){Confirm-OpenCCStockBuzzEntry $State;Assert-OpenCCStockBuzzIdle $root}
   if(!(Test-FSPath -LiteralPath (Join-Path $PackageRoot 'Core/PAYLOAD.json'))){& (Join-Path $PackageRoot 'Extract-Core.ps1')|Out-Null}
-  $State|Add-Member -NotePropertyName releaseUpdate -NotePropertyValue $newSha -Force
+  $State|Add-Member -NotePropertyName releaseUpdate -NotePropertyValue $(if($resourcesOnly){$resourcesToken}else{$pin.manifestSha256}) -Force
   Save-OpenCCHostTransactions $State
+  # Install immutable payloads before making the new catalog visible to the worker.
+  foreach($file in @($resourceChanges | Sort-Object { if($_.path -ceq 'payload/resources/distribution.json'){2}elseif($_.path -ceq 'payload/resources/CONTENTS.json'){1}else{0} })){
+    $relative=$file.path.Substring(8)
+    $target=[IO.Path]::GetFullPath((Join-Path $root $relative))
+    Sync-OpenCCReleaseFile $State $rows (Package-Source $PackageRoot $relative) $target $file.sha256
+  }
+  if($resourcesOnly){
+    $State.PSObject.Properties.Remove('releaseUpdate')
+    Save-OpenCCHostTransactions $State
+    return
+  }
   if(!$files.Count){throw 'Stem Separation files are missing from the release.'}
   Set-InstallerProgress 'install-payload' 'Updating OpenCC' $files.Count
   foreach($file in $files){
     $relative=$file.path.Substring(8)
     $target=[IO.Path]::GetFullPath((Join-Path $root $relative))
-    if(!$target.StartsWith((Join-Path $root 'ui\stem-'),[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid release destination.'}
+    if($file.path -cne $workerPath -and $file.path -cnotin $runtimePaths -and !$target.StartsWith((Join-Path $root 'ui\stem-'),[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid release destination.'}
     Sync-OpenCCReleaseFile $State $rows (Package-Source $PackageRoot $relative) $target $file.sha256
     Complete-InstallerProgressItem
   }
   $source=Package-Source $PackageRoot 'ui/OpenCC.exe'
   Sync-OpenCCReleaseFile $State $rows $source $ui $newSha
+  $runtimeConfigs=@((Join-Path $root 'ui/validation-config.json'),(Join-Path $root 'runtime/validation-config.backup.json'))
   foreach($hostEntry in $State.hosts){
     $dir=Split-Path $hostEntry.path -Parent
     if($hostEntry.kind -eq 'AutoSubs'){
+      $runtimeConfigs+=Join-Path $dir 'opencc/validation-config.json'
       $target=Join-Path $dir 'opencc/OpenCC.exe'
       if(!$rows[$target]){throw 'AutoSubs ownership could not be verified.'}
       Sync-OpenCCReleaseFile $State $rows $source $target $newSha
     }
+  }
+  foreach($target in ($runtimeConfigs|Select-Object -Unique)){
+    if(!$rows[$target]){throw "Missing ownership for the OpenCC runtime configuration: $target"}
+    $config=Get-Content -Raw -Encoding UTF8 -LiteralPath $target|ConvertFrom-Json
+    foreach($file in $runtimeFiles){
+      $name=[IO.Path]::GetFileName($file.path)
+      $entry=@($config.taskHostFiles|Where-Object name -ceq $name)
+      if($entry.Count -ne 1){throw "Missing runtime checksum for $name"}
+      $entry[0].sha256=$file.sha256
+    }
+    $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($config|ConvertTo-Json -Depth 8 -Compress))
+    $temp=Join-Path $PackageRoot ([Guid]::NewGuid().ToString('N')+'.json')
+    try{Write-NewBytes $temp $bytes;Sync-OpenCCReleaseFile $State $rows $temp $target (Hash-Bytes $bytes)}
+    finally{[IO.File]::Delete($temp)}
   }
   $configs=@((Join-Path $root 'adapters/OpenCC.SE.Adapter.json'))
   foreach($entry in @($State.hosts|Where-Object kind -eq 'SubtitleEdit')){

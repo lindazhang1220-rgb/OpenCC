@@ -2,6 +2,7 @@
 . "$PSScriptRoot/AegisubIntegration.ps1"
 . "$PSScriptRoot/VlcIntegration.ps1"
 . "$PSScriptRoot/PotPlayerIntegration.ps1"
+. "$PSScriptRoot/StemHostIntegration.ps1"
 
 $script:OpenCCSetupStrings=$null
 if($env:OPENCC_SETUP_LANGUAGE -and (Test-Path -LiteralPath "$PSScriptRoot/setup-locales.json")){
@@ -265,6 +266,13 @@ function Write-OpenCCDiscovery([string]$Path,[string]$InstallRoot){
   if($buzz.Count){
     $status=if($record.stockBuzz.status -eq 'committed' -or $buzzOwned){Get-OpenCCSetupText 'installed' 'Installed'}else{Get-OpenCCSetupText 'ready' 'Ready to install'}
     $lines+=('Label'+$visible+'=Buzz '+$buzz[0].version+' - '+$status)
+    $visible++
+  }
+  $setupAssets=Join-Path $PSScriptRoot 'StemDiscovery'
+  if(!(Test-Path -LiteralPath $setupAssets -PathType Container)){$setupAssets=$null}
+  foreach($hostRow in @(Get-OpenCCStemHosts $InstallRoot $setupAssets)){
+    $status=if($hostRow.status -eq 'connected'){Get-OpenCCSetupText 'installed' 'Installed'}else{Get-OpenCCSetupText 'ready' 'Ready to install'}
+    $lines+=('Label'+$visible+'='+$hostRow.name+' '+$hostRow.version+' - '+$status)
     $visible++
   }
   $lines+=('Count='+$visible)
