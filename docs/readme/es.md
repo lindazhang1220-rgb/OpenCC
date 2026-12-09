@@ -6,18 +6,7 @@ OpenCC es una aplicación de escritorio que genera subtítulos con códigos de t
 
 **Descubre OpenCC 1.3.0 en 61 segundos**
 
-<table>
-<tr><th>Español</th><th>English</th></tr>
-<tr><td width="230">
-
 https://github.com/user-attachments/assets/87a9feca-78fb-418f-bf90-55632fd22947
-
-</td><td width="230">
-
-https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
-
-</td></tr>
-</table>
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 

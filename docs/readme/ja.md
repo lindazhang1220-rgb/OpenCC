@@ -6,18 +6,7 @@ OpenCC はタイムコード付き字幕を作成するデスクトップアプ�
 
 **61秒で見る OpenCC 1.3.0 の紹介**
 
-<table>
-<tr><th>日本語</th><th>English</th></tr>
-<tr><td width="230">
-
 https://github.com/user-attachments/assets/fad7eedb-1cd7-4b57-890e-532a8c0fa87b
-
-</td><td width="230">
-
-https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
-
-</td></tr>
-</table>
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
