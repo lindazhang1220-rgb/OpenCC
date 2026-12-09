@@ -4,17 +4,17 @@
 
 OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvrez-la directement ou depuis un éditeur ou lecteur compatible. Après le téléchargement des modèles, les fichiers locaux sont traités sur votre appareil.
 
-**Découvrez OpenCC en 59 secondes**
+**Découvrez OpenCC 1.3.0 en 61 secondes**
 
 <table>
-<tr><th>English</th><th>中文</th></tr>
+<tr><th>Français</th><th>English</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+https://github.com/user-attachments/assets/1265555b-c41e-42f2-85b8-55a542483830
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
 
 </td></tr>
 </table>

@@ -4,17 +4,17 @@
 
 OpenCC — настільна програма для створення субтитрів із часовими мітками. Її можна відкрити окремо або з сумісного редактора чи програвача. Після завантаження моделей локальні файли обробляються на пристрої.
 
-**Знайомство з OpenCC за 59 секунд**
+**Знайомство з OpenCC 1.3.0 за 61 секунд**
 
 <table>
-<tr><th>English</th><th>中文</th></tr>
+<tr><th>Українська</th><th>English</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+https://github.com/user-attachments/assets/dabd7bce-5cca-446c-90a3-1e5ed4b03f98
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
 
 </td></tr>
 </table>

@@ -4,17 +4,17 @@
 
 OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打开，也可以从已接入的编辑器或播放器打开同一个应用。下载所需模型后，本地音视频可离线转写。
 
-**观看 59 秒 OpenCC 产品介绍**
+**观看 61 秒 OpenCC 1.3.0 产品介绍**
 
 <table>
-<tr><th>中文</th><th>English</th></tr>
+<tr><th>繁體中文</th><th>English</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+https://github.com/user-attachments/assets/2d41fa8a-7507-4c4e-ba8b-1a1c2f152182
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
 
 </td></tr>
 </table>

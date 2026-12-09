@@ -4,17 +4,17 @@
 
 OpenCC समय-कोड वाले सबटाइटल बनाने वाला डेस्कटॉप ऐप है। इसे सीधे या किसी संगत एडिटर या प्लेयर से खोलें। मॉडल डाउनलोड हो जाने पर स्थानीय फ़ाइलें आपके डिवाइस पर प्रोसेस होती हैं।
 
-**59 सेकंड में OpenCC का परिचय देखें**
+**61 सेकंड में OpenCC 1.3.0 का परिचय देखें**
 
 <table>
-<tr><th>English</th><th>中文</th></tr>
+<tr><th>हिन्दी</th><th>English</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+https://github.com/user-attachments/assets/76b997c9-a131-421a-ba03-bdb3fac5db9b
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
 
 </td></tr>
 </table>

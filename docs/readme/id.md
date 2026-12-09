@@ -4,17 +4,17 @@
 
 OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsung atau dari editor maupun pemutar yang kompatibel. Setelah model diunduh, file lokal diproses di perangkat Anda.
 
-**Kenali OpenCC dalam 59 detik**
+**Kenali OpenCC 1.3.0 dalam 61 detik**
 
 <table>
-<tr><th>English</th><th>中文</th></tr>
+<tr><th>Bahasa Indonesia</th><th>English</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+https://github.com/user-attachments/assets/f4f04552-7639-488d-a07e-b050c91331eb
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
 
 </td></tr>
 </table>

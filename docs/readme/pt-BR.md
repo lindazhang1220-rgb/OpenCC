@@ -4,17 +4,17 @@
 
 O OpenCC é um aplicativo de desktop que gera legendas com marcações de tempo. Abra-o diretamente ou por um editor ou reprodutor compatível. Depois de baixar os modelos, os arquivos locais são processados no seu dispositivo.
 
-**Conheça o OpenCC em 59 segundos**
+**Conheça o OpenCC 1.3.0 em 61 segundos**
 
 <table>
-<tr><th>English</th><th>中文</th></tr>
+<tr><th>Português do Brasil</th><th>English</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+https://github.com/user-attachments/assets/7c94f30e-498e-4d1b-af88-5e09321a812b
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
 
 </td></tr>
 </table>

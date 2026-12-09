@@ -4,17 +4,17 @@
 
 OpenCC はタイムコード付き字幕を作成するデスクトップアプリです。直接起動することも、対応する編集ソフトやプレーヤーから起動することもできます。モデルを取得した後は、ローカルファイルを端末上で処理できます。
 
-**59秒で見る OpenCC の紹介**
+**61秒で見る OpenCC 1.3.0 の紹介**
 
 <table>
-<tr><th>English</th><th>中文</th></tr>
+<tr><th>日本語</th><th>English</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+https://github.com/user-attachments/assets/fad7eedb-1cd7-4b57-890e-532a8c0fa87b
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
 
 </td></tr>
 </table>

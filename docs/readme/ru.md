@@ -4,17 +4,17 @@
 
 OpenCC — настольное приложение для создания субтитров с тайм-кодами. Его можно открыть напрямую или из совместимого редактора либо плеера. После загрузки моделей локальные файлы обрабатываются на устройстве.
 
-**Знакомство с OpenCC за 59 секунд**
+**Знакомство с OpenCC 1.3.0 за 61 секунд**
 
 <table>
-<tr><th>English</th><th>中文</th></tr>
+<tr><th>Русский</th><th>English</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+https://github.com/user-attachments/assets/690c91f1-8ae3-414d-8c70-83eaaf589271
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
 
 </td></tr>
 </table>

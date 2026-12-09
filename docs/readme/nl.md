@@ -4,17 +4,17 @@
 
 OpenCC is een desktopapp voor ondertitels met tijdcodes. Open de app rechtstreeks of vanuit een geschikte editor of speler. Na het downloaden van de modellen worden lokale bestanden op uw apparaat verwerkt.
 
-**Ontdek OpenCC in 59 seconden**
+**Ontdek OpenCC 1.3.0 in 61 seconden**
 
 <table>
-<tr><th>English</th><th>中文</th></tr>
+<tr><th>Nederlands</th><th>English</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+https://github.com/user-attachments/assets/6febb73d-95cd-4fd1-ba2a-4e7e2692de10
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
 
 </td></tr>
 </table>

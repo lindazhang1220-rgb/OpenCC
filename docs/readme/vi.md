@@ -4,17 +4,17 @@
 
 OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn có thể mở trực tiếp hoặc từ trình chỉnh sửa hay trình phát tương thích. Sau khi tải mô hình, các tệp cục bộ được xử lý trên thiết bị.
 
-**Tìm hiểu OpenCC trong 59 giây**
+**Tìm hiểu OpenCC 1.3.0 trong 61 giây**
 
 <table>
-<tr><th>English</th><th>中文</th></tr>
+<tr><th>Tiếng Việt</th><th>English</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
+https://github.com/user-attachments/assets/3e1df62c-977d-4f9e-93ca-48e096ba9218
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
+https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
 
 </td></tr>
 </table>
