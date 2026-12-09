@@ -4,7 +4,7 @@
 
 OpenCC เป็นแอปเดสก์ท็อปสำหรับสร้างคำบรรยายพร้อมรหัสเวลา เปิดได้โดยตรงหรือจากโปรแกรมตัดต่อหรือเครื่องเล่นที่รองรับ เมื่อดาวน์โหลดโมเดลแล้ว แอปจะประมวลผลไฟล์ในเครื่องของคุณ
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html) · [OpenCC 1.3.0 คู่มือผู้ใช้](https://lindazhang1220-rgb.github.io/OpenCC/th/)
 
@@ -95,9 +95,9 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 
 ## ดาวน์โหลด
 
-[OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0)
+[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
 
 ## การติดตั้ง
 
@@ -132,6 +132,8 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 ![OpenCC · ตัวอย่างข้อความพร้อมเวลา](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## ข่าวสาร
+
+**[1.3.1](../RELEASE-v1.3.1.md)** · ถ้า Studio ยังไม่ได้เปิดเพลง ให้เลือก StemDeck · New song ใน OpenCC แล้วคลิก Send to host จากนั้น StemDeck จะบันทึกและเปิดเพลงใหม่พร้อมแทร็กที่ได้รับ หากต้องการเพิ่มแทร็กในเพลงเดิม ให้เลือกเพลงที่เปิดอยู่
 
 **[1.3.0](../RELEASE-v1.3.0.md)** · **แปลเสียงพูดโดยตรง**
 

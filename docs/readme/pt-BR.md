@@ -4,7 +4,7 @@
 
 O OpenCC é um aplicativo de desktop que gera legendas com marcações de tempo. Abra-o diretamente ou por um editor ou reprodutor compatível. Depois de baixar os modelos, os arquivos locais são processados no seu dispositivo.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html) · [OpenCC 1.3.0 Manual do usuário](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/)
 
@@ -95,9 +95,9 @@ Velocidade offline em relação ao tempo real. **35,5×** corresponde a 35,5 seg
 
 ## Downloads
 
-[OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0)
+[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
 
 ## Instalação
 
@@ -132,6 +132,8 @@ Na prévia, selecione Receiving window acima da lista e clique em Send to host. 
 ![OpenCC · Prévia de texto e horários](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Novidades
+
+**[1.3.1](../RELEASE-v1.3.1.md)** · Se o Studio estiver vazio, selecione StemDeck · New song no OpenCC e clique em Send to host. O StemDeck salva e abre uma nova música com as faixas recebidas.
 
 **[1.3.0](../RELEASE-v1.3.0.md)** · **Tradução direta de fala**
 

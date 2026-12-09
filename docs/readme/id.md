@@ -4,7 +4,7 @@
 
 OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsung atau dari editor maupun pemutar yang kompatibel. Setelah model diunduh, file lokal diproses di perangkat Anda.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.3.0 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
 
@@ -95,9 +95,9 @@ Kecepatan pemrosesan offline dalam kelipatan waktu nyata. **35,5×** berarti 35,
 
 ## Unduhan
 
-[OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0)
+[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
 
 ## Pemasangan
 
@@ -132,6 +132,8 @@ Pilih Receiving window di atas daftar, lalu Send to host. Jendela asal dipilih j
 ![OpenCC · Pratinjau teks dan waktu](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Berita
+
+**[1.3.1](../RELEASE-v1.3.1.md)** · Jika Studio kosong, pilih StemDeck · New song di OpenCC dan klik Send to host. StemDeck menyimpan dan membuka lagu baru berisi trek yang diterima.
 
 **[1.3.0](../RELEASE-v1.3.0.md)** · **Terjemahan ucapan langsung**
 

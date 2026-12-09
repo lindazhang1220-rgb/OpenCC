@@ -4,9 +4,9 @@
 
 OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開啟，也可從相容的編輯器或播放器啟動同一個應用程式。下載所需模型後，本機影音可離線轉錄。
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.3.0 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.3.1 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
   <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="觀看 OpenCC 1.3.0 宣傳影片" width="480">
@@ -95,9 +95,9 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 ## 下載與相容性
 
-[OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0)
+[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
 
 ## 安裝
 
@@ -132,6 +132,8 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 ![OpenCC · 預覽文字與時間碼](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## 版本動態
+
+**[1.3.1](../RELEASE-v1.3.1.md)** · StemDeck Studio 裡沒有開啟曲目時，在 OpenCC 的接收宿主中選擇 StemDeck · New song，再按 Send to host。StemDeck 會儲存並開啟包含這些音軌的新曲目。
 
 **[1.3.0](../RELEASE-v1.3.0.md)** · **語音直接翻譯**
 
