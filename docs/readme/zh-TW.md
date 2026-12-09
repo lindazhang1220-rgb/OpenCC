@@ -10,16 +10,61 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 ## OpenCC 有多快？
 
-Windows CPU 是 OpenCC 的核心優勢。在同一台電腦上，三款語音辨識模型的原生推論耗時比各自的參考引擎**減少 53.91%–63.40%**。
+下表為離線處理速度相對於即時播放的倍數。**35.5×** 代表每秒原生推論可處理 35.5 秒音訊。Windows 使用 i7-14700KF 和 RTX 4090，Mac 使用 Apple M5。
 
-| 模型 | 參考引擎 | 音訊長度 | 參考 → OpenCC | 推論加速 | 每秒可處理的音訊 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25.68 s | 1.702 s → **0.722 s** | **2.36×** | 35.5 s |
-| Fluid Speech Pro | Sherpa ONNX | 25.68 s | 1.959 s → **0.903 s** | **2.17×** | 28.4 s |
-| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42.68 s | 48.079 s → **17.599 s** | **2.73×** | 2.4 s |
+### 語音辨識
 
-測試採用 Intel Core i7-14700KF 和 Windows x64。每組使用相同音訊及相當的模型精度，取各引擎暖機後最快的原生推論耗時。模型載入、下載、字幕排版與傳送至主程式另計。
-[測試方法與逐輪計時](../benchmarks.md#windows-cpu-results)
+| | Qwen3-ASR 0.6B | Qwen3-ASR 1.7B | Orukeet | Whisper large-v3 | Whisper large-v3-turbo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **12.6×†** | **9.2×†** | **67.2×†** | **2.3×†** | **8.6×†** |
+| Windows CUDA | 47.8×† | 34.9×† | 77.7×† | 21.3×† | 39.4×† |
+| Mac Metal | 23.2×† | 11.8×† | 78.9×† | 8.1×† | 23.3×† |
+
+| | Canary 1B v2 | Cohere general | Cohere Arabic | SenseVoice-Small | GigaAM v3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **27.4×†** | **20.2×†** | **14.7×†** | **99.2×†** | **90.0×†** |
+| Windows CUDA | 27.8×† | 23.1×† | 33.1×† | — | 82.5×† |
+| Mac Metal | 36.8×† | 46.6×† | 41.9×† | — | 207.4×† |
+
+| | Fun-ASR-Nano | Parakeet TDT 0.6B v3 | Rumble-2-Flash 0.5B | Fluid Speech Pro | Hojo ASR v1.5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **11.4×†** | **56.9×†** | **35.5×** | **28.4×** | **2.4×** |
+| Windows CUDA | — | 82.4×† | 139.2× | 322.0× | 42.6× |
+| Mac Metal | — | 65.8×† | 64.7× | 220.5× | 6.1× |
+
+### 語音直接翻譯
+
+| | Index-Echo S2TT 2B | Index-Echo S2TT 9B |
+| --- | ---: | ---: |
+| **Windows CPU** | **3.0×** | **0.82×** |
+| Windows CUDA | 39.1× | 12.6× |
+| Mac Metal | 6.4× | 2.0× |
+
+### 字幕翻譯
+
+| | Index-Translate 2B | Index-Translate 9B | Hy-MT2 1.8B | Hy-MT2 7B | TranslateGemma 4B | TranslateGemma 12B |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **6.0×†** | **1.9×†** | **6.6×†** | **1.2×†** | — | — |
+| Windows CUDA | 45.6×† | 30.6×† | 46.9×† | 22.9×† | 33.0×† | 21.4×† |
+| Mac Metal | 18.7×† | 7.3×† | 19.7×† | 5.3×† | 9.2×† | 4.3×† |
+
+| | Hy-MT3 1.8B | Hy-MT3 7B | PLaMo 3 Translate 0.8B | PLaMo 3 Translate 2B | Index-NativeLong 9B v1.1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **7.0×** | **1.9×** | **17.7×** | **5.7×** | **1.2×** |
+| Windows CUDA | 65.4× | 29.5× | 145.7× | 74.8× | 24.9× |
+| Mac Metal | 15.1× | 4.2× | 35.1× | 12.7× | 3.2× |
+
+### 音軌分離
+
+| | B400 | B62 | BS-Karaoke + BS-SW |
+| --- | ---: | ---: | ---: |
+| **Windows CPU** | **7.9×** | **2.5×** | **0.94×** |
+| Windows CUDA | — | — | — |
+| Mac Metal | 8.4× | — | — |
+
+† 為 OpenCC 1.0.0 封存的原生呼叫紀錄。— 代表該路線沒有已公開的計時。字幕翻譯按原字幕涵蓋的時間折算。
+
+[輸入、計時方法與引擎比較](../benchmarks.md#offline-throughput)
 
 <table>
   <tbody>

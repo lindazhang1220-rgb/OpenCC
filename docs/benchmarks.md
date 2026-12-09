@@ -1,5 +1,20 @@
 # Native inference benchmarks
 
+## Offline throughput
+
+The README reports **media seconds ÷ elapsed native seconds**. A result of 35.5× means that one second of native inference processed 35.5 seconds of the sample. Each route uses the test input listed in the table below. Input lengths, weights, precision and languages can differ across models and hardware.
+
+| Workload | Timing scope |
+| --- | --- |
+| OpenCC 1.3.0 recognition and direct speech translation | Fastest warmed native call on the listed audio fixture. Input normalization, download and host delivery are outside the timing interval. |
+| Subtitle translation | Source cue span divided by elapsed native model time. The current translation suite uses a 4.865-second cue span. |
+| Archived OpenCC 1.0.0 entries (†) | Fastest retained native timing from an OpenCC run in the public observations. The earlier translation calls include context creation. Warm-up was not established for these archival entries. |
+| Stem separation | One 30-second, 44.1 kHz stereo excerpt. Uses the worker-reported native stage time. For the two-model pipeline, the two stage times are added. Download, media extraction and 48 kHz enhancement are outside this measure. |
+
+[CSV with the input duration, native elapsed time and real-time multiple for all 31 models](../benchmarks/realtime-throughput.csv) · [Archived OpenCC run fields](benchmark-observations.json) · [Windows CPU engine comparisons](#windows-cpu-results)
+
+Windows uses an Intel Core i7-14700KF and NVIDIA GeForce RTX 4090. Mac uses an Apple M5. The stem fixture is identified by SHA-256 `fbc94c8b24763ddfea8eb9d95a39c151bca87dd0451fffce6aa23436fcc93e75`. In the CSV, an empty timing means the route has no published measurement. SenseVoice-Small and Fun-ASR-Nano are listed for CPU, and the TranslateGemma archive covers CUDA and Metal. The newer stem measurements cover all three CPU presets and B400 on Metal.
+
 ## Windows CPU results
 
 These are offline single-model ASR comparisons on an Intel Core i7-14700KF running Windows x64. The paired Rumble and Fluid tests interleaved the engines. The Hojo test timed each engine in its own warmed session on the same system. Each result uses the fastest warmed native call from the relevant comparison. No model loading, download, subtitle formatting, or host delivery is included in these measurements.

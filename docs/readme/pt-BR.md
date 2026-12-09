@@ -10,16 +10,61 @@ O OpenCC é um aplicativo de desktop que gera legendas com marcações de tempo.
 
 ## Aceleração por CPU no Windows
 
-Na CPU do Windows, o OpenCC reduziu em **53,91% a 63,40%** o tempo de inferência nativa de três modelos de reconhecimento de fala em relação aos respectivos motores de referência.
+Velocidade offline em relação ao tempo real. **35,5×** corresponde a 35,5 segundos de áudio por segundo de inferência nativa. No Windows, i7-14700KF e RTX 4090. No Mac, Apple M5.
 
-| Modelo | Motor de referência | Duração do áudio | Referência → OpenCC | Aceleração | Áudio processado por segundo |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
-| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
-| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+### Reconhecimento de fala
 
-Intel Core i7-14700KF, Windows x64. Menor tempo após o aquecimento, com a mesma entrada e precisão de modelo comparável. Carregamento, downloads, formatação de legendas e envio ao aplicativo são contabilizados separadamente.
-[Método e tempos de cada execução](../benchmarks.md#windows-cpu-results)
+| | Qwen3-ASR 0.6B | Qwen3-ASR 1.7B | Orukeet | Whisper large-v3 | Whisper large-v3-turbo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **12,6×†** | **9,2×†** | **67,2×†** | **2,3×†** | **8,6×†** |
+| Windows CUDA | 47,8×† | 34,9×† | 77,7×† | 21,3×† | 39,4×† |
+| Mac Metal | 23,2×† | 11,8×† | 78,9×† | 8,1×† | 23,3×† |
+
+| | Canary 1B v2 | Cohere general | Cohere Arabic | SenseVoice-Small | GigaAM v3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **27,4×†** | **20,2×†** | **14,7×†** | **99,2×†** | **90,0×†** |
+| Windows CUDA | 27,8×† | 23,1×† | 33,1×† | — | 82,5×† |
+| Mac Metal | 36,8×† | 46,6×† | 41,9×† | — | 207,4×† |
+
+| | Fun-ASR-Nano | Parakeet TDT 0.6B v3 | Rumble-2-Flash 0.5B | Fluid Speech Pro | Hojo ASR v1.5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **11,4×†** | **56,9×†** | **35,5×** | **28,4×** | **2,4×** |
+| Windows CUDA | — | 82,4×† | 139,2× | 322,0× | 42,6× |
+| Mac Metal | — | 65,8×† | 64,7× | 220,5× | 6,1× |
+
+### Tradução direta de fala
+
+| | Index-Echo S2TT 2B | Index-Echo S2TT 9B |
+| --- | ---: | ---: |
+| **Windows CPU** | **3,0×** | **0,82×** |
+| Windows CUDA | 39,1× | 12,6× |
+| Mac Metal | 6,4× | 2,0× |
+
+### Tradução de legendas
+
+| | Index-Translate 2B | Index-Translate 9B | Hy-MT2 1.8B | Hy-MT2 7B | TranslateGemma 4B | TranslateGemma 12B |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **6,0×†** | **1,9×†** | **6,6×†** | **1,2×†** | — | — |
+| Windows CUDA | 45,6×† | 30,6×† | 46,9×† | 22,9×† | 33,0×† | 21,4×† |
+| Mac Metal | 18,7×† | 7,3×† | 19,7×† | 5,3×† | 9,2×† | 4,3×† |
+
+| | Hy-MT3 1.8B | Hy-MT3 7B | PLaMo 3 Translate 0.8B | PLaMo 3 Translate 2B | Index-NativeLong 9B v1.1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **7,0×** | **1,9×** | **17,7×** | **5,7×** | **1,2×** |
+| Windows CUDA | 65,4× | 29,5× | 145,7× | 74,8× | 24,9× |
+| Mac Metal | 15,1× | 4,2× | 35,1× | 12,7× | 3,2× |
+
+### Separação de faixas
+
+| | B400 | B62 | BS-Karaoke + BS-SW |
+| --- | ---: | ---: | ---: |
+| **Windows CPU** | **7,9×** | **2,5×** | **0,94×** |
+| Windows CUDA | — | — | — |
+| Mac Metal | 8,4× | — | — |
+
+† indica chamadas nativas arquivadas do OpenCC 1.0.0. — indica que não há medição publicada. A tradução usa o intervalo das legendas de origem.
+
+[Entradas, método e comparações de motores](../benchmarks.md#offline-throughput)
 
 <table>
   <tbody>

@@ -10,16 +10,61 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
 
 ## Windows CPU 가속
 
-Windows CPU에서 OpenCC의 음성 인식 모델 3종은 각 비교 엔진보다 네이티브 추론 시간이 **53.91~63.40% 짧았습니다**.
+오프라인 처리 속도를 실시간 배수로 표시했습니다. **35.5×**는 네이티브 추론 1초당 오디오 35.5초를 처리한다는 뜻입니다. Windows는 i7-14700KF 및 RTX 4090, Mac은 Apple M5로 측정했습니다.
 
-| 모델 | 비교 엔진 | 오디오 길이 | 비교 엔진 → OpenCC | 속도 향상 | 초당 오디오 처리량 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25.68 s | 1.702 s → **0.722 s** | **2.36×** | 35.5 s |
-| Fluid Speech Pro | Sherpa ONNX | 25.68 s | 1.959 s → **0.903 s** | **2.17×** | 28.4 s |
-| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42.68 s | 48.079 s → **17.599 s** | **2.73×** | 2.4 s |
+### 음성 인식
 
-Intel Core i7-14700KF, Windows x64에서 같은 입력과 동등한 모델 정밀도를 사용했습니다. 예열 후 각 엔진의 최단 추론 시간으로 비교했습니다. 모델 로딩, 다운로드, 자막 포맷, 호스트 전송은 별도입니다.
-[측정 방법과 실행별 원본 기록](../benchmarks.md#windows-cpu-results)
+| | Qwen3-ASR 0.6B | Qwen3-ASR 1.7B | Orukeet | Whisper large-v3 | Whisper large-v3-turbo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **12.6×†** | **9.2×†** | **67.2×†** | **2.3×†** | **8.6×†** |
+| Windows CUDA | 47.8×† | 34.9×† | 77.7×† | 21.3×† | 39.4×† |
+| Mac Metal | 23.2×† | 11.8×† | 78.9×† | 8.1×† | 23.3×† |
+
+| | Canary 1B v2 | Cohere general | Cohere Arabic | SenseVoice-Small | GigaAM v3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **27.4×†** | **20.2×†** | **14.7×†** | **99.2×†** | **90.0×†** |
+| Windows CUDA | 27.8×† | 23.1×† | 33.1×† | — | 82.5×† |
+| Mac Metal | 36.8×† | 46.6×† | 41.9×† | — | 207.4×† |
+
+| | Fun-ASR-Nano | Parakeet TDT 0.6B v3 | Rumble-2-Flash 0.5B | Fluid Speech Pro | Hojo ASR v1.5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **11.4×†** | **56.9×†** | **35.5×** | **28.4×** | **2.4×** |
+| Windows CUDA | — | 82.4×† | 139.2× | 322.0× | 42.6× |
+| Mac Metal | — | 65.8×† | 64.7× | 220.5× | 6.1× |
+
+### 음성 직접 번역
+
+| | Index-Echo S2TT 2B | Index-Echo S2TT 9B |
+| --- | ---: | ---: |
+| **Windows CPU** | **3.0×** | **0.82×** |
+| Windows CUDA | 39.1× | 12.6× |
+| Mac Metal | 6.4× | 2.0× |
+
+### 자막 번역
+
+| | Index-Translate 2B | Index-Translate 9B | Hy-MT2 1.8B | Hy-MT2 7B | TranslateGemma 4B | TranslateGemma 12B |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **6.0×†** | **1.9×†** | **6.6×†** | **1.2×†** | — | — |
+| Windows CUDA | 45.6×† | 30.6×† | 46.9×† | 22.9×† | 33.0×† | 21.4×† |
+| Mac Metal | 18.7×† | 7.3×† | 19.7×† | 5.3×† | 9.2×† | 4.3×† |
+
+| | Hy-MT3 1.8B | Hy-MT3 7B | PLaMo 3 Translate 0.8B | PLaMo 3 Translate 2B | Index-NativeLong 9B v1.1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows CPU** | **7.0×** | **1.9×** | **17.7×** | **5.7×** | **1.2×** |
+| Windows CUDA | 65.4× | 29.5× | 145.7× | 74.8× | 24.9× |
+| Mac Metal | 15.1× | 4.2× | 35.1× | 12.7× | 3.2× |
+
+### 음원 분리
+
+| | B400 | B62 | BS-Karaoke + BS-SW |
+| --- | ---: | ---: | ---: |
+| **Windows CPU** | **7.9×** | **2.5×** | **0.94×** |
+| Windows CUDA | — | — | — |
+| Mac Metal | 8.4× | — | — |
+
+†는 OpenCC 1.0.0의 네이티브 호출 기록입니다. —는 공개 측정값이 없음을 뜻합니다. 자막 번역은 원문 자막이 차지하는 시간을 기준으로 합니다.
+
+[입력·측정 방법·엔진 비교](../benchmarks.md#offline-throughput)
 
 <table>
   <tbody>

@@ -1,0 +1,94 @@
+model,task,platform,hardware,media_seconds,elapsed_seconds,realtime_multiple,timing_scope,record
+Qwen3-ASR 0.6B,asr,Windows CPU,Intel Core i7-14700KF,20,1.5908324,12.572034615,archived 1.0.0 native ASR call,qwen-placement-v2.qwen06
+Qwen3-ASR 0.6B,asr,Windows CUDA,NVIDIA GeForce RTX 4090,20,0.418155,47.829154261,archived 1.0.0 native ASR call,incomplete.windows-gpu.qwen06.a733487122733c0d
+Qwen3-ASR 0.6B,asr,Mac Metal,Apple M5,20,0.863640583,23.157781598,archived 1.0.0 native ASR call,incomplete.2694baef76ad571b.m5-qwen06-adaptive-kv
+Qwen3-ASR 1.7B,asr,Windows CPU,Intel Core i7-14700KF,20,2.1639972,9.242156136,archived 1.0.0 native ASR call,qwen17-language-v1.qwen17
+Qwen3-ASR 1.7B,asr,Windows CUDA,NVIDIA GeForce RTX 4090,20,0.5724211,34.939313034,archived 1.0.0 native ASR call,incomplete.windows-gpu.qwen17.729ac75ea63bc6b9
+Qwen3-ASR 1.7B,asr,Mac Metal,Apple M5,20,1.693913125,11.806980951,archived 1.0.0 native ASR call,incomplete.db8426a5110e7cdf
+Orukeet,asr,Windows CPU,Intel Core i7-14700KF,20,0.2975,67.226890756,archived 1.0.0 native ASR call,orukeet-timing-v1.orukeet
+Orukeet,asr,Windows CUDA,NVIDIA GeForce RTX 4090,20,0.2573553,77.713573414,archived 1.0.0 native ASR call,incomplete.windows-gpu.orukeet.4dc35491061e4141.rtx4090-cuda-shared-frontend
+Orukeet,asr,Mac Metal,Apple M5,20,0.253623958,78.856903574,archived 1.0.0 native ASR call,incomplete.4a96e8dd75481970.m5-orukeet-gates
+Whisper large-v3,asr,Windows CPU,Intel Core i7-14700KF,20,8.6456918,2.313290881,archived 1.0.0 native ASR call,incomplete.windows-cpu.large-v3.a461cc4b935d1394
+Whisper large-v3,asr,Windows CUDA,NVIDIA GeForce RTX 4090,20,0.9383389,21.314260764,archived 1.0.0 native ASR call,incomplete.windows-gpu.large-v3.a9e5a231be2e5b4e
+Whisper large-v3,asr,Mac Metal,Apple M5,20,2.480864958,8.061704421,archived 1.0.0 native ASR call,macos-aarch64.whisper_cpp.large-v3.64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2
+Whisper large-v3-turbo,asr,Windows CPU,Intel Core i7-14700KF,20,2.3274262,8.593183320,archived 1.0.0 native ASR call,whisper-app1.large-v3-turbo
+Whisper large-v3-turbo,asr,Windows CUDA,NVIDIA GeForce RTX 4090,20,0.5078140999999999,39.384491293,archived 1.0.0 native ASR call,incomplete.windows-gpu.large-v3-turbo.0d3afafe037c707a
+Whisper large-v3-turbo,asr,Mac Metal,Apple M5,20,0.85731275,23.328709389,archived 1.0.0 native ASR call,macos-aarch64.whisper_cpp.large-v3-turbo.m5-mel-beam
+Canary 1B v2,asr,Windows CPU,Intel Core i7-14700KF,20,0.7310264,27.358793061,archived 1.0.0 native ASR call,asr-remaining-app1.canary
+Canary 1B v2,asr,Windows CUDA,NVIDIA GeForce RTX 4090,20,0.7182276,27.846326151,archived 1.0.0 native ASR call,incomplete.windows-gpu.canary.ed8dd776c4790e22
+Canary 1B v2,asr,Mac Metal,Apple M5,20,0.54360225,36.791606363,archived 1.0.0 native ASR call,incomplete.7aa78959681e349f
+Cohere general,asr,Windows CPU,Intel Core i7-14700KF,20,0.98981,20.205898102,archived 1.0.0 native ASR call,asr-remaining-app1.cohere_general
+Cohere general,asr,Windows CUDA,NVIDIA GeForce RTX 4090,20,0.8649157000000001,23.123640836,archived 1.0.0 native ASR call,incomplete.windows-gpu.cohere.f4bdb0e34926048c
+Cohere general,asr,Mac Metal,Apple M5,20,0.428989084,46.621232908,archived 1.0.0 native ASR call,incomplete.d7b77423f390f40c
+Cohere Arabic,asr,Windows CPU,Intel Core i7-14700KF,11,0.7500848,14.665008543,archived 1.0.0 native ASR call,compare20.v2.cohere-arabic
+Cohere Arabic,asr,Windows CUDA,NVIDIA GeForce RTX 4090,11,0.3323409,33.098544296,archived 1.0.0 native ASR call,incomplete.windows-gpu.cohere-arabic.02bd1179c0c43fe2.rtx4090-cuda-graph
+Cohere Arabic,asr,Mac Metal,Apple M5,11,0.262587,41.890878071,archived 1.0.0 native ASR call,incomplete.b2e1f490b0e29430
+SenseVoice-Small,asr,Windows CPU,Intel Core i7-14700KF,25.68,0.2589971,99.151689343,archived 1.0.0 native ASR call,asr-remaining-app1.sensevoice
+SenseVoice-Small,asr,Windows CUDA,NVIDIA GeForce RTX 4090,,,,no published timing,
+SenseVoice-Small,asr,Mac Metal,Apple M5,,,,no published timing,
+GigaAM v3,asr,Windows CPU,Intel Core i7-14700KF,10.98,0.1219798,90.014904107,archived 1.0.0 native ASR call,compare20.v2.gigaam-v3
+GigaAM v3,asr,Windows CUDA,NVIDIA GeForce RTX 4090,10.98,0.1330491,82.525924640,archived 1.0.0 native ASR call,incomplete.windows-gpu.gigaam-v3.fd972428f1280cd8
+GigaAM v3,asr,Mac Metal,Apple M5,10.98,0.052933125,207.431546881,archived 1.0.0 native ASR call,incomplete.7b08bfa47819ea4b
+Fun-ASR-Nano,asr,Windows CPU,Intel Core i7-14700KF,20,1.7525392,11.412012924,archived 1.0.0 native ASR call,asr-remaining-app1.funasr
+Fun-ASR-Nano,asr,Windows CUDA,NVIDIA GeForce RTX 4090,,,,no published timing,
+Fun-ASR-Nano,asr,Mac Metal,Apple M5,,,,no published timing,
+Parakeet TDT 0.6B v3,asr,Windows CPU,Intel Core i7-14700KF,20,0.3516574,56.873536573,archived 1.0.0 native ASR call,asr-remaining-app1.parakeet
+Parakeet TDT 0.6B v3,asr,Windows CUDA,NVIDIA GeForce RTX 4090,20,0.2426634,82.418691900,archived 1.0.0 native ASR call,windows-x86_64.cuda.parakeet-t372.df9dc3680e5162e6.rtx4090-sparse-mel
+Parakeet TDT 0.6B v3,asr,Mac Metal,Apple M5,20,0.30409200000000003,65.769569735,archived 1.0.0 native ASR call,macos-aarch64.metal.parakeet-t372.aeee01e000529979.m5-gates
+Rumble-2-Flash 0.5B,asr,Windows CPU,Intel Core i7-14700KF,25.68,0.7223833,35.548994557,1.3.0 warmed native call,native-cpu-source-v56-pair.json
+Rumble-2-Flash 0.5B,asr,Windows CUDA,NVIDIA GeForce RTX 4090,11,0.0790297,139.188178621,1.3.0 warmed native call,native-cuda-ar-source-v57-pair.json
+Rumble-2-Flash 0.5B,asr,Mac Metal,Apple M5,25.68,0.397060958,64.675207881,1.3.0 warmed native call,native-metal-source-v56-pair.tsv
+Fluid Speech Pro,asr,Windows CPU,Intel Core i7-14700KF,25.68,0.9030384,28.437328911,1.3.0 warmed native call,native-source-cpu-pair.json
+Fluid Speech Pro,asr,Windows CUDA,NVIDIA GeForce RTX 4090,25.68,0.07976269999999999,321.954999016,1.3.0 warmed native call,release130-cuda-tdt-confidence-clang-ablation.json
+Fluid Speech Pro,asr,Mac Metal,Apple M5,34.8001875,0.15780279100000003,220.529607109,1.3.0 warmed native call,"fluid-swift-metal-qualification.json, 34.80 s fixture"
+Hojo ASR v1.5,asr,Windows CPU,Intel Core i7-14700KF,42.68,17.5993652,2.425087468,1.3.0 warmed native call,release130-native-cpu
+Hojo ASR v1.5,asr,Windows CUDA,NVIDIA GeForce RTX 4090,42.68,1.0022601,42.583756452,1.3.0 warmed native call,release130-native-cuda
+Hojo ASR v1.5,asr,Mac Metal,Apple M5,42.68,6.96505925,6.127729638,1.3.0 warmed native call,release130-native-metal-lowmem
+Index-Echo S2TT 2B,s2tt,Windows CPU,Intel Core i7-14700KF,26.255,8.6470387,3.036299583,1.3.0 warmed native call,release130-native-provider-qualification.json
+Index-Echo S2TT 2B,s2tt,Windows CUDA,NVIDIA GeForce RTX 4090,26.255,0.6714914,39.099532771,1.3.0 warmed native call,release130-native-provider-qualification.json
+Index-Echo S2TT 2B,s2tt,Mac Metal,Apple M5,59.75,9.372924417,6.374744673,1.3.0 warmed native call,release130-native-provider-qualification.json
+Index-Echo S2TT 9B,s2tt,Windows CPU,Intel Core i7-14700KF,26.255,32.0210675,0.819928942,1.3.0 warmed native call,release130-native-provider-qualification.json
+Index-Echo S2TT 9B,s2tt,Windows CUDA,NVIDIA GeForce RTX 4090,26.255,2.081197,12.615336270,1.3.0 warmed native call,release130-native-provider-qualification.json
+Index-Echo S2TT 9B,s2tt,Mac Metal,Apple M5,26.255,13.004605125,2.018900209,1.3.0 warmed native call,release130-native-provider-qualification.json
+Index-Translate 2B,mt,Windows CPU,Intel Core i7-14700KF,4.5,0.7451273,6.039236517,archived 1.0.0 native translation call incl. context creation,mt-app2.photon.index2b
+Index-Translate 2B,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.5,0.0986129,45.632974996,archived 1.0.0 native translation call incl. context creation,incomplete.windows-gpu.index2b.e0cbe898d6d7bb2d
+Index-Translate 2B,mt,Mac Metal,Apple M5,4.5,0.240188833,18.735259020,archived 1.0.0 native translation call incl. context creation,incomplete.775c5e7793450039
+Index-Translate 9B,mt,Windows CPU,Intel Core i7-14700KF,4.5,2.3328724,1.928952479,archived 1.0.0 native translation call incl. context creation,mt-app2.photon.index9b
+Index-Translate 9B,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.5,0.1470726,30.597133661,archived 1.0.0 native translation call incl. context creation,incomplete.windows-gpu.index9b.55453202f77038c1
+Index-Translate 9B,mt,Mac Metal,Apple M5,4.5,0.61708675,7.292329644,archived 1.0.0 native translation call incl. context creation,incomplete.6c48fac7b7b6ce55
+Hy-MT2 1.8B,mt,Windows CPU,Intel Core i7-14700KF,4.5,0.6834842,6.583912254,archived 1.0.0 native translation call incl. context creation,mt-app2.photon.hy1.8b
+Hy-MT2 1.8B,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.5,0.0960473,46.851915671,archived 1.0.0 native translation call incl. context creation,incomplete.windows-gpu.hy1.8b.5978e3397f81b01c
+Hy-MT2 1.8B,mt,Mac Metal,Apple M5,4.5,0.228662792,19.679633755,archived 1.0.0 native translation call incl. context creation,incomplete.3daaa6261a5e52bf
+Hy-MT2 7B,mt,Windows CPU,Intel Core i7-14700KF,4.5,3.7335493,1.205287419,archived 1.0.0 native translation call incl. context creation,mt-app1.compatibility.hy7b
+Hy-MT2 7B,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.5,0.1964303,22.908889311,archived 1.0.0 native translation call incl. context creation,incomplete.windows-gpu.hy7b.c266082cbb353e43
+Hy-MT2 7B,mt,Mac Metal,Apple M5,4.5,0.848677708,5.302366208,archived 1.0.0 native translation call incl. context creation,incomplete.2b91910b09f65d45
+TranslateGemma 4B,mt,Windows CPU,Intel Core i7-14700KF,,,,no published timing,
+TranslateGemma 4B,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.5,0.1361934,33.041248695,archived 1.0.0 native translation call incl. context creation,incomplete.windows-gpu.tg4b.7013f40eb3663903
+TranslateGemma 4B,mt,Mac Metal,Apple M5,4.5,0.491397084,9.157563499,archived 1.0.0 native translation call incl. context creation,incomplete.7173ae175de141e3
+TranslateGemma 12B,mt,Windows CPU,Intel Core i7-14700KF,,,,no published timing,
+TranslateGemma 12B,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.5,0.2102957,21.398440387,archived 1.0.0 native translation call incl. context creation,incomplete.windows-gpu.tg12b.de8315123b0d9024
+TranslateGemma 12B,mt,Mac Metal,Apple M5,4.5,1.047995333,4.293912252,archived 1.0.0 native translation call incl. context creation,incomplete.85a40440e5261ce0
+Hy-MT3 1.8B,mt,Windows CPU,Intel Core i7-14700KF,4.865,0.6962697,6.987234975,1.3.0 warmed native call,timed-mt-rating native speed fixture
+Hy-MT3 1.8B,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.865,0.0744337,65.360179596,1.3.0 warmed native call,timed-mt-rating native speed fixture
+Hy-MT3 1.8B,mt,Mac Metal,Apple M5,4.865,0.323233875,15.051021493,1.3.0 warmed native call,timed-mt-rating native speed fixture
+Hy-MT3 7B,mt,Windows CPU,Intel Core i7-14700KF,4.865,2.548337,1.909088162,1.3.0 warmed native call,timed-mt-rating native speed fixture
+Hy-MT3 7B,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.865,0.1650153,29.482114689,1.3.0 warmed native call,timed-mt-rating native speed fixture
+Hy-MT3 7B,mt,Mac Metal,Apple M5,4.865,1.163621375,4.180913229,1.3.0 warmed native call,timed-mt-rating native speed fixture
+PLaMo 3 Translate 0.8B,mt,Windows CPU,Intel Core i7-14700KF,4.865,0.2752921,17.672138067,1.3.0 warmed native call,timed-mt-rating native speed fixture
+PLaMo 3 Translate 0.8B,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.865,0.0333896,145.704051561,1.3.0 warmed native call,timed-mt-rating native speed fixture
+PLaMo 3 Translate 0.8B,mt,Mac Metal,Apple M5,4.865,0.138507625,35.124420045,1.3.0 warmed native call,timed-mt-rating native speed fixture
+PLaMo 3 Translate 2B,mt,Windows CPU,Intel Core i7-14700KF,4.865,0.848052,5.736676525,1.3.0 warmed native call,timed-mt-rating native speed fixture
+PLaMo 3 Translate 2B,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.865,0.0650667,74.769428909,1.3.0 warmed native call,timed-mt-rating native speed fixture
+PLaMo 3 Translate 2B,mt,Mac Metal,Apple M5,4.865,0.384254709,12.660872817,1.3.0 warmed native call,timed-mt-rating native speed fixture
+Index-NativeLong 9B v1.1,mt,Windows CPU,Intel Core i7-14700KF,4.865,3.9083993,1.244755110,1.3.0 warmed native call,timed-mt-rating native speed fixture
+Index-NativeLong 9B v1.1,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.865,0.195001,24.948590007,1.3.0 warmed native call,timed-mt-rating native speed fixture
+Index-NativeLong 9B v1.1,mt,Mac Metal,Apple M5,4.865,1.512130208,3.217315529,1.3.0 warmed native call,timed-mt-rating native speed fixture
+B400,stem,Windows CPU,Intel Core i7-14700KF,30,3.7977263,7.899463424,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+B400,stem,Windows CUDA,NVIDIA GeForce RTX 4090,,,,no published timing,
+B400,stem,Mac Metal,Apple M5,30,3.56538,8.414250374,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+B62,stem,Windows CPU,Intel Core i7-14700KF,30,12.0422837,2.491221827,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+B62,stem,Windows CUDA,NVIDIA GeForce RTX 4090,,,,no published timing,
+B62,stem,Mac Metal,Apple M5,,,,no published timing,
+BS-Karaoke + BS-SW,stem,Windows CPU,Intel Core i7-14700KF,30,32.031926399999996,0.936565589,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+BS-Karaoke + BS-SW,stem,Windows CUDA,NVIDIA GeForce RTX 4090,,,,no published timing,
+BS-Karaoke + BS-SW,stem,Mac Metal,Apple M5,,,,no published timing,
