@@ -6,7 +6,7 @@ OpenCC — настільна програма для створення суб�
 
 **Знайомство з OpenCC 1.3.0 за 61 секунд**
 
-https://github.com/user-attachments/assets/dabd7bce-5cca-446c-90a3-1e5ed4b03f98
+https://github.com/user-attachments/assets/fe7ffcce-9460-425f-b3ab-e7cd8fdcda50
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 

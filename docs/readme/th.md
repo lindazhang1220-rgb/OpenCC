@@ -6,7 +6,7 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 
 **รู้จัก OpenCC 1.3.0 ใน 61 วินาที**
 
-https://github.com/user-attachments/assets/20850871-5274-4ffc-854f-f35706a63348
+https://github.com/user-attachments/assets/12fc12ee-d0e0-42df-b2ff-54150e699288
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 

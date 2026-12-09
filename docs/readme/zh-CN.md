@@ -6,7 +6,7 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 **观看 61 秒 OpenCC 1.3.0 产品介绍**
 
-https://github.com/user-attachments/assets/b82e3b90-c9d6-4c8f-b351-5d106f4379bc
+https://github.com/user-attachments/assets/e5f86b8e-be0f-4a8f-9b99-c5e69240303c
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 

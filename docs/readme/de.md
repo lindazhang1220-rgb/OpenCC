@@ -6,7 +6,7 @@ OpenCC ist eine Desktop-App für zeitcodierte Untertitel. Sie starten sie direkt
 
 **OpenCC 1.3.0 in 61 Sekunden**
 
-https://github.com/user-attachments/assets/6a355447-ff08-4218-b037-8e2a00d00eb8
+https://github.com/user-attachments/assets/a8ac825c-628d-4888-a6e9-4069218e839d
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 

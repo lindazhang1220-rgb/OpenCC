@@ -6,7 +6,7 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 
 **شاهد مقدمة OpenCC 1.3.0 في 61 ثانية**
 
-https://github.com/user-attachments/assets/e9e3cba7-5a4f-42c2-92d5-9d1c7f7f680a
+https://github.com/user-attachments/assets/aa888c76-e3ae-420f-bd58-b37dcb1005d4
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 

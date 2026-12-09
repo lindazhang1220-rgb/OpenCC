@@ -8,11 +8,11 @@ Translate Chinese speech directly into English, Japanese or Spanish with Index-E
 <tr><th>English</th><th>简体中文</th></tr>
 <tr><td width="230">
 
-https://github.com/user-attachments/assets/d2b990b9-9026-4f9d-8484-45a01640471d
+https://github.com/user-attachments/assets/433f0d31-ead5-4bf4-bead-c09e07d35270
 
 </td><td width="230">
 
-https://github.com/user-attachments/assets/b82e3b90-c9d6-4c8f-b351-5d106f4379bc
+https://github.com/user-attachments/assets/e5f86b8e-be0f-4a8f-9b99-c5e69240303c
 
 </td></tr>
 </table>
@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/b82e3b90-c9d6-4c8f-b351-5d106f4379bc
 <details>
 <summary>Trailers in other languages</summary>
 
-[繁體中文](https://github.com/user-attachments/assets/2d41fa8a-7507-4c4e-ba8b-1a1c2f152182) · [العربية](https://github.com/user-attachments/assets/e9e3cba7-5a4f-42c2-92d5-9d1c7f7f680a) · [Deutsch](https://github.com/user-attachments/assets/6a355447-ff08-4218-b037-8e2a00d00eb8) · [Español](https://github.com/user-attachments/assets/87a9feca-78fb-418f-bf90-55632fd22947) · [Français](https://github.com/user-attachments/assets/1265555b-c41e-42f2-85b8-55a542483830) · [हिन्दी](https://github.com/user-attachments/assets/76b997c9-a131-421a-ba03-bdb3fac5db9b) · [Bahasa Indonesia](https://github.com/user-attachments/assets/f4f04552-7639-488d-a07e-b050c91331eb) · [Italiano](https://github.com/user-attachments/assets/9c46a6e4-6b42-4a58-ac94-2e0887681085) · [日本語](https://github.com/user-attachments/assets/fad7eedb-1cd7-4b57-890e-532a8c0fa87b) · [한국어](https://github.com/user-attachments/assets/8ecc335a-4560-4a23-bef5-89a35acdecd7) · [Nederlands](https://github.com/user-attachments/assets/6febb73d-95cd-4fd1-ba2a-4e7e2692de10) · [Polski](https://github.com/user-attachments/assets/082ef524-6829-42a3-8f37-d836e164f4e5) · [Português do Brasil](https://github.com/user-attachments/assets/7c94f30e-498e-4d1b-af88-5e09321a812b) · [Русский](https://github.com/user-attachments/assets/690c91f1-8ae3-414d-8c70-83eaaf589271) · [Svenska](https://github.com/user-attachments/assets/87677622-baa6-4c58-ae5b-4e1b889b16bd) · [ไทย](https://github.com/user-attachments/assets/20850871-5274-4ffc-854f-f35706a63348) · [Türkçe](https://github.com/user-attachments/assets/b95780d2-894f-4945-90ce-c40825e5fe04) · [Українська](https://github.com/user-attachments/assets/dabd7bce-5cca-446c-90a3-1e5ed4b03f98) · [Tiếng Việt](https://github.com/user-attachments/assets/3e1df62c-977d-4f9e-93ca-48e096ba9218)
+[繁體中文](https://github.com/user-attachments/assets/aaa55636-8ccc-4909-9fc9-58c2c3114ba2) · [العربية](https://github.com/user-attachments/assets/aa888c76-e3ae-420f-bd58-b37dcb1005d4) · [Deutsch](https://github.com/user-attachments/assets/a8ac825c-628d-4888-a6e9-4069218e839d) · [Español](https://github.com/user-attachments/assets/afc64fe5-b6f6-4347-902c-ea874c6eadae) · [Français](https://github.com/user-attachments/assets/e4f49590-2016-4995-bbbb-410ea20e87f6) · [हिन्दी](https://github.com/user-attachments/assets/49ce215a-05a8-46cd-9f2a-cd99bf51e156) · [Bahasa Indonesia](https://github.com/user-attachments/assets/9e05c113-d90b-4668-90d2-cf48c628979f) · [Italiano](https://github.com/user-attachments/assets/0ba7fafa-aab6-4e33-8b81-cdf214c3cdff) · [日本語](https://github.com/user-attachments/assets/d4769759-1bac-4e43-bb03-6523952f73cf) · [한국어](https://github.com/user-attachments/assets/7fc1a433-d64f-4294-9ab9-1190c346bb07) · [Nederlands](https://github.com/user-attachments/assets/9b826c15-4262-402e-a048-3ddce37799a3) · [Polski](https://github.com/user-attachments/assets/76700f24-c986-4188-bf6a-4c0255c949f8) · [Português do Brasil](https://github.com/user-attachments/assets/09bd5f04-5dcc-46ca-bdcd-8776fdfead9d) · [Русский](https://github.com/user-attachments/assets/47d75154-730e-4a56-8e2a-346c287354e7) · [Svenska](https://github.com/user-attachments/assets/cda2aa82-3e66-4d2d-8197-ef6029ee6e14) · [ไทย](https://github.com/user-attachments/assets/12fc12ee-d0e0-42df-b2ff-54150e699288) · [Türkçe](https://github.com/user-attachments/assets/44884671-8bdb-46a0-bc1f-e304dd92b58e) · [Українська](https://github.com/user-attachments/assets/fe7ffcce-9460-425f-b3ab-e7cd8fdcda50) · [Tiếng Việt](https://github.com/user-attachments/assets/7d721958-1e18-471e-bf84-3e7bb7f31aa7)
 
 </details>
 

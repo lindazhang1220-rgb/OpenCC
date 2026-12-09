@@ -6,7 +6,7 @@ OpenCC — настольное приложение для создания с�
 
 **Знакомство с OpenCC 1.3.0 за 61 секунд**
 
-https://github.com/user-attachments/assets/690c91f1-8ae3-414d-8c70-83eaaf589271
+https://github.com/user-attachments/assets/47d75154-730e-4a56-8e2a-346c287354e7
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 

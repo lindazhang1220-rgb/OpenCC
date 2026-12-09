@@ -6,7 +6,7 @@ OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn 
 
 **Tìm hiểu OpenCC 1.3.0 trong 61 giây**
 
-https://github.com/user-attachments/assets/3e1df62c-977d-4f9e-93ca-48e096ba9218
+https://github.com/user-attachments/assets/7d721958-1e18-471e-bf84-3e7bb7f31aa7
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 

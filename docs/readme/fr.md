@@ -6,7 +6,7 @@ OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvre
 
 **Découvrez OpenCC 1.3.0 en 61 secondes**
 
-https://github.com/user-attachments/assets/1265555b-c41e-42f2-85b8-55a542483830
+https://github.com/user-attachments/assets/e4f49590-2016-4995-bbbb-410ea20e87f6
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 

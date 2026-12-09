@@ -6,7 +6,7 @@ OpenCC è un’app desktop che crea sottotitoli con codici temporali. Puoi aprir
 
 **Scopri OpenCC 1.3.0 in 61 secondi**
 
-https://github.com/user-attachments/assets/9c46a6e4-6b42-4a58-ac94-2e0887681085
+https://github.com/user-attachments/assets/0ba7fafa-aab6-4e33-8b81-cdf214c3cdff
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 

@@ -6,7 +6,7 @@ OpenCC to aplikacja komputerowa do tworzenia napisów z kodem czasowym. Uruchom 
 
 **Poznaj OpenCC 1.3.0 w 61 sekund**
 
-https://github.com/user-attachments/assets/082ef524-6829-42a3-8f37-d836e164f4e5
+https://github.com/user-attachments/assets/76700f24-c986-4188-bf6a-4c0255c949f8
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
