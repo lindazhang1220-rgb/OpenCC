@@ -8,6 +8,12 @@ OpenCC ist eine Desktop-App für zeitcodierte Untertitel. Sie starten sie direkt
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html) · [OpenCC 1.3.0 Benutzerhandbuch](https://lindazhang1220-rgb.github.io/OpenCC/de/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Das Video zu OpenCC 1.3.0 ansehen" width="480">
+</a>
+
+[Das Video zu OpenCC 1.3.0 ansehen](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## CPU-Beschleunigung unter Windows
 
 Offline-Geschwindigkeit als Vielfaches der Echtzeit. **35,5×** entspricht 35,5 Sekunden Audio pro Sekunde nativer Inferenz. Windows verwendet i7-14700KF und RTX 4090. Der Mac verwendet Apple M5.
@@ -124,10 +130,6 @@ Wählen Sie eine lokale Datei oder eine unterstützte URL. Prüfen Sie die gespr
 Wählen Sie oberhalb der Untertitel das Ziel unter Receiving window und klicken Sie Send to host. Wenn Sie über eine Anwendung gestartet haben, ist deren Fenster vorausgewählt. Sonst muss das Ziel genau dieselbe Mediendatei einschließlich des Download-Pfads öffnen. Mit Save as a new subtitle file können Sie eine separate SRT-Datei speichern und später öffnen. Kopieren Sie bei einer URL den unter Eingabemedien angezeigten Pfad der heruntergeladenen Datei und öffnen Sie diese Datei in der Host-Anwendung.
 
 ![OpenCC · Vorschau mit Zeitcodes](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Das Video zu OpenCC 1.3.0 ansehen**
-
-[![Das Video zu OpenCC 1.3.0 ansehen](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Neuigkeiten
 

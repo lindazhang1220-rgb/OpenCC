@@ -8,6 +8,12 @@ OpenCC — настільна програма для створення суб�
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html) · [OpenCC 1.3.0 Посібник користувача](https://lindazhang1220-rgb.github.io/OpenCC/uk/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Дивитися відео про OpenCC 1.3.0" width="480">
+</a>
+
+[Дивитися відео про OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Прискорення на CPU у Windows
 
 Швидкість офлайн-обробки відносно реального часу. **35,5×** означає 35,5 секунди аудіо за секунду нативного інференсу. Windows використовує i7-14700KF і RTX 4090, Mac — Apple M5.
@@ -124,10 +130,6 @@ OpenCC — настільна програма для створення суб�
 Виберіть Receiving window над списком і натисніть Send to host. Після запуску з програми вибране вихідне вікно. Інакше відкрийте в одержувачі файл із тим самим шляхом, включно з оригіналом завантаження з URL. Save as a new subtitle file зберігає окремий SRT. Під час роботи з URL скопіюйте шлях до завантаженого файлу з розділу вхідних медіа й відкрийте цей файл у програмі-отримувачі.
 
 ![OpenCC · Перегляд тексту й часу](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Дивитися відео про OpenCC 1.3.0**
-
-[![Дивитися відео про OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Новини
 

@@ -8,6 +8,12 @@ OpenCC is a native inference engine and desktop app for offline speech recogniti
 
 [Download OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Watch the OpenCC 1.3.0 trailer" width="480">
+</a>
+
+[Watch the OpenCC 1.3.0 trailer](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## How Fast Is It?
 
 Offline processing speed, as a multiple of real time. **35.5×** means 35.5 seconds of audio per second of native inference. The Windows results use an Intel Core i7-14700KF and an RTX 4090. The Mac results use an Apple M5.
@@ -141,10 +147,6 @@ Download the [English speech sample](benchmarks/fixtures/fleurs-en-us-sensevoice
 | Keep a subtitle file | Choose **Save as a new subtitle file** | Open the SRT in an editor to see the cue numbers, time ranges and text. The file can be shared separately from the media. |
 
 For a URL, wait for the media download and use the local file shown under **Input media** when a host asks for a source. To change where future downloads are saved, open **Settings** and choose the media download folder.
-
-**Watch the OpenCC 1.3.0 trailer**
-
-[![Watch the OpenCC 1.3.0 trailer](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Features
 

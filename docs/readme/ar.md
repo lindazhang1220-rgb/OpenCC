@@ -8,6 +8,12 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html) · [OpenCC 1.3.0 دليل المستخدم](https://lindazhang1220-rgb.github.io/OpenCC/ar/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="شاهد الفيديو التعريفي بـ OpenCC 1.3.0" width="480">
+</a>
+
+[شاهد الفيديو التعريفي بـ OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## تسريع الاستدلال على معالج Windows
 
 سرعة المعالجة المحلية نسبة إلى الزمن الحقيقي. **35.5×** تعني معالجة 35.5 ثانية من الصوت خلال ثانية واحدة من الاستدلال الأصلي. تستخدم اختبارات Windows معالج i7-14700KF وبطاقة RTX 4090، ويستخدم Mac شريحة Apple M5.
@@ -124,10 +130,6 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 اختر Receiving window أعلى قائمة الترجمة ثم Send to host. تُحدّد نافذة المصدر مسبقاً عند الفتح منها. وإلا افتح في التطبيق المستقبِل الملف نفسه بالمسار نفسه، بما في ذلك ملف الرابط الذي نزّله OpenCC. لحفظ SRT مستقل استخدم Save as a new subtitle file. عند استخدام رابط، انسخ مسار الملف الذي تم تنزيله من قسم الوسائط المدخلة وافتح الملف نفسه في التطبيق المضيف.
 
 ![OpenCC · معاينة النص وتوقيتاته](../screenshots/opencc-1.1.0-result-preview.png)
-
-**شاهد الفيديو التعريفي بـ OpenCC 1.3.0**
-
-[![شاهد الفيديو التعريفي بـ OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## الجديد
 

@@ -8,6 +8,12 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html) · [OpenCC 1.3.0 用户手册](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="观看 OpenCC 1.3.0 宣传视频" width="480">
+</a>
+
+[观看 OpenCC 1.3.0 宣传视频](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## OpenCC 有多快？
 
 下表是离线处理速度，相对于实时播放的倍数。**35.5×** 表示每秒原生推理能处理 35.5 秒音频。Windows 使用 i7-14700KF 和 RTX 4090，Mac 使用 Apple M5。
@@ -124,10 +130,6 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 在字幕列表上方选择 Receiving window，再点击 Send to host。从宿主打开时默认选发起窗口；同时有多个目标时核对应用和窗口标题。直接打开 OpenCC 时，目标应打开完全相同路径的媒体，包括 URL 下载的原件。也可用 Save as a new subtitle file 导出 SRT，再导入或放到视频旁以同名重开。 使用 URL 时，复制「输入媒体」下显示的下载文件路径，在宿主打开同一文件。
 
 ![OpenCC · 预览时码与文字](../screenshots/opencc-1.1.0-result-preview.png)
-
-**观看 OpenCC 1.3.0 宣传视频**
-
-[![观看 OpenCC 1.3.0 宣传视频](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## 版本动态
 

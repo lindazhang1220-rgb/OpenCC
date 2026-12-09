@@ -8,6 +8,12 @@ OpenCC is een desktopapp voor ondertitels met tijdcodes. Open de app rechtstreek
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html) · [OpenCC 1.3.0 Gebruikershandleiding](https://lindazhang1220-rgb.github.io/OpenCC/nl/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Bekijk de introductievideo van OpenCC 1.3.0" width="480">
+</a>
+
+[Bekijk de introductievideo van OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## CPU-versnelling op Windows
 
 Offline verwerkingssnelheid als veelvoud van realtime. **35,5×** betekent 35,5 seconden audio per seconde native inferentie. Windows gebruikt i7-14700KF en RTX 4090. Mac gebruikt Apple M5.
@@ -124,10 +130,6 @@ Kies een bestand of plak een ondersteunde URL. Controleer de gesproken taal, aan
 Kies boven de lijst Receiving window en klik op Send to host. Vanuit een app is het oorspronkelijke venster voorgeselecteerd. Anders moet het doel exact hetzelfde bestandspad openen, ook voor een download via URL. Sla een los SRT-bestand op met Save as a new subtitle file. Kopieer bij gebruik van een URL het pad van het gedownloade bestand onder de invoermedia en open dat bestand in de ontvangende app.
 
 ![OpenCC · Voorbeeld met tijdcodes](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Bekijk de introductievideo van OpenCC 1.3.0**
-
-[![Bekijk de introductievideo van OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Nieuws
 

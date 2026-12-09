@@ -8,6 +8,12 @@ OpenCC はタイムコード付き字幕を作成するデスクトップアプ�
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html) · [OpenCC 1.3.0 ユーザーマニュアル](https://lindazhang1220-rgb.github.io/OpenCC/ja/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="OpenCC 1.3.0 の紹介動画を見る" width="480">
+</a>
+
+[OpenCC 1.3.0 の紹介動画を見る](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Windows CPU での高速化
 
 オフライン処理の実時間倍率です。**35.5×** は、ネイティブ推論1秒で35.5秒の音声を処理できることを示します。Windows は i7-14700KF と RTX 4090、Mac は Apple M5 を使用しました。
@@ -124,10 +130,6 @@ Apple シリコン搭載の macOS 26 で arm64 DMG を開き、OpenCC Setup を�
 プレビューの字幕一覧の上にある Receiving window で選択し、Send to host を押します。ホストから開いたときは元のウィンドウが選ばれます。直接開いたときは URL のダウンロード元ファイルを含め、パスが一致するファイルをホストで開きます。Save as a new subtitle file で SRT を保存できます。 URL を使う場合は、入力メディアに表示されたダウンロード済みファイルのパスをコピーし、そのファイルをホストアプリで開きます。
 
 ![OpenCC · タイムコードのプレビュー](../screenshots/opencc-1.1.0-result-preview.png)
-
-**OpenCC 1.3.0 の紹介動画を見る**
-
-[![OpenCC 1.3.0 の紹介動画を見る](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## 更新情報
 

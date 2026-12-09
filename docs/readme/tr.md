@@ -8,6 +8,12 @@ OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğru
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.3.0 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="OpenCC 1.3.0 tanıtım videosunu izleyin" width="480">
+</a>
+
+[OpenCC 1.3.0 tanıtım videosunu izleyin](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Windows’ta CPU hızlandırması
 
 Çevrimdışı işleme hızı gerçek zamanın katı olarak gösterilir. **35,5×**, her yerel çıkarım saniyesinde 35,5 saniyelik sesin işlendiği anlamına gelir. Windows’ta i7-14700KF ve RTX 4090, Mac’te Apple M5 kullanıldı.
@@ -124,10 +130,6 @@ Yerel dosya seçin ya da desteklenen bağlantıyı yapıştırın. Konuşma dili
 Listenin üstündeki Receiving window ile hedefi seçip Send to host’a tıklayın. Uygulamadan başlatınca kaynak pencere seçilir. Aksi durumda alıcı, bağlantıdan indirilen dosya dahil olmak üzere birebir aynı dosya yolunu açmalıdır. Ayrı bir SRT için Save as a new subtitle file kullanın. URL kullandığınızda girdi medyası bölümündeki indirilmiş dosya yolunu kopyalayın ve aynı dosyayı alıcı uygulamada açın.
 
 ![OpenCC · Metin ve zaman kodu önizlemesi](../screenshots/opencc-1.1.0-result-preview.png)
-
-**OpenCC 1.3.0 tanıtım videosunu izleyin**
-
-[![OpenCC 1.3.0 tanıtım videosunu izleyin](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Yenilikler
 

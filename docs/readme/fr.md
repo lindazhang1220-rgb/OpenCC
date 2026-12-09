@@ -8,6 +8,12 @@ OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvre
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html) · [OpenCC 1.3.0 Manuel d’utilisation](https://lindazhang1220-rgb.github.io/OpenCC/fr/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Voir la vidéo de présentation d’OpenCC 1.3.0" width="480">
+</a>
+
+[Voir la vidéo de présentation d’OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Accélération sur CPU sous Windows
 
 Vitesse hors ligne en multiples du temps réel. **35,5×** correspond à 35,5 secondes d’audio traitées par seconde d’inférence native. Windows utilise un i7-14700KF et une RTX 4090. Le Mac utilise une Apple M5.
@@ -124,10 +130,6 @@ Sélectionnez un fichier audio ou vidéo ou collez une URL prise en charge. Choi
 Dans l’aperçu, choisissez Receiving window au-dessus de la liste puis Send to host. Si vous êtes parti d’une autre application, sa fenêtre est présélectionnée. Sinon, ouvrez exactement le même fichier, y compris l’original téléchargé depuis l’URL. Save as a new subtitle file crée un SRT que vous pouvez rouvrir. Avec une URL, copiez le chemin du fichier téléchargé affiché sous le média d’entrée et ouvrez ce fichier dans l’application hôte.
 
 ![OpenCC · Aperçu du texte et des temps](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Voir la vidéo de présentation d’OpenCC 1.3.0**
-
-[![Voir la vidéo de présentation d’OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Nouveautés
 

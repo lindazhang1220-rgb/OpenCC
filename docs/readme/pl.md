@@ -8,6 +8,12 @@ OpenCC to aplikacja komputerowa do tworzenia napisów z kodem czasowym. Uruchom 
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html) · [OpenCC 1.3.0 Instrukcja użytkownika](https://lindazhang1220-rgb.github.io/OpenCC/pl/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Obejrzyj film przedstawiający OpenCC 1.3.0" width="480">
+</a>
+
+[Obejrzyj film przedstawiający OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Przyspieszenie na CPU w Windows
 
 Szybkość przetwarzania offline jako wielokrotność czasu rzeczywistego. **35,5×** oznacza 35,5 sekundy dźwięku na sekundę natywnego wnioskowania. Windows używa i7-14700KF i RTX 4090, a Mac Apple M5.
@@ -124,10 +130,6 @@ Wybierz plik lokalny lub wklej obsługiwany URL. Sprawdź język nagrania, zalec
 Nad listą wybierz Receiving window i kliknij Send to host. Przy starcie z programu wybrane jest okno źródłowe. W pozostałych przypadkach odbiorca musi otworzyć plik o tej samej ścieżce, również dla pobrania z URL. Użyj Save as a new subtitle file, aby zapisać osobny SRT. Jeśli używasz adresu URL, skopiuj ścieżkę pobranego pliku widoczną w sekcji mediów wejściowych i otwórz ten plik w aplikacji docelowej.
 
 ![OpenCC · Podgląd tekstu i czasu](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Obejrzyj film przedstawiający OpenCC 1.3.0**
-
-[![Obejrzyj film przedstawiający OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Aktualności
 

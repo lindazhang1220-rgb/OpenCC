@@ -8,6 +8,12 @@ OpenCC — настольное приложение для создания с�
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html) · [OpenCC 1.3.0 Руководство пользователя](https://lindazhang1220-rgb.github.io/OpenCC/ru/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Смотреть видео об OpenCC 1.3.0" width="480">
+</a>
+
+[Смотреть видео об OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Ускорение на CPU в Windows
 
 Скорость обработки офлайн в кратности к реальному времени. **35,5×** означает 35,5 секунды аудио за секунду нативного вывода. Windows использует i7-14700KF и RTX 4090, Mac — Apple M5.
@@ -124,10 +130,6 @@ OpenCC — настольное приложение для создания с�
 В предварительном просмотре выберите Receiving window над списком и нажмите Send to host. При запуске из приложения исходное окно выбрано. Иначе откройте в получателе файл с тем же путём, включая скачанный исходник URL. Save as a new subtitle file сохраняет отдельный SRT. При работе с URL скопируйте путь к скачанному файлу из раздела исходного медиа и откройте этот файл в принимающем приложении.
 
 ![OpenCC · Просмотр текста и тайм-кодов](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Смотреть видео об OpenCC 1.3.0**
-
-[![Смотреть видео об OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Новости
 

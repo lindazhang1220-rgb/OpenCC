@@ -8,6 +8,12 @@ OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsu
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.3.0 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Tonton video pengenalan OpenCC 1.3.0" width="480">
+</a>
+
+[Tonton video pengenalan OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Akselerasi CPU di Windows
 
 Kecepatan pemrosesan offline dalam kelipatan waktu nyata. **35,5×** berarti 35,5 detik audio per detik inferensi native. Windows menggunakan i7-14700KF dan RTX 4090. Mac menggunakan Apple M5.
@@ -124,10 +130,6 @@ Pilih berkas lokal atau tempel URL yang didukung. Periksa bahasa ucapan, model r
 Pilih Receiving window di atas daftar, lalu Send to host. Jendela asal dipilih jika OpenCC dibuka dari aplikasi. Jika tidak, buka berkas dengan jalur yang sama di penerima, termasuk berkas unduhan dari URL. Save as a new subtitle file menyimpan SRT terpisah. Saat memakai URL, salin jalur berkas unduhan yang ditampilkan di bagian media masukan dan buka berkas tersebut di aplikasi penerima.
 
 ![OpenCC · Pratinjau teks dan waktu](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Tonton video pengenalan OpenCC 1.3.0**
-
-[![Tonton video pengenalan OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Berita
 

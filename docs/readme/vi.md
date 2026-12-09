@@ -8,6 +8,12 @@ OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn 
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html) · [OpenCC 1.3.0 Hướng dẫn sử dụng](https://lindazhang1220-rgb.github.io/OpenCC/vi/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Xem video giới thiệu OpenCC 1.3.0" width="480">
+</a>
+
+[Xem video giới thiệu OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Tăng tốc bằng CPU trên Windows
 
 Tốc độ xử lý ngoại tuyến tính theo bội số thời gian thực. **35,5×** nghĩa là xử lý 35,5 giây âm thanh trong một giây suy luận gốc. Windows dùng i7-14700KF và RTX 4090. Mac dùng Apple M5.
@@ -124,10 +130,6 @@ Chọn tệp cục bộ hay dán URL được hỗ trợ. Kiểm tra ngôn ngữ
 Chọn Receiving window phía trên danh sách, rồi bấm Send to host. Nếu mở từ ứng dụng, cửa sổ gốc được chọn trước. Nếu mở trực tiếp, ứng dụng đích phải mở đúng đường dẫn tệp, kể cả bản gốc tải từ URL. Dùng Save as a new subtitle file để lưu SRT riêng. Khi dùng URL, hãy sao chép đường dẫn của tệp đã tải trong mục phương tiện đầu vào và mở chính tệp đó trong ứng dụng nhận.
 
 ![OpenCC · Xem trước nội dung và thời gian](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Xem video giới thiệu OpenCC 1.3.0**
-
-[![Xem video giới thiệu OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Tin mới
 

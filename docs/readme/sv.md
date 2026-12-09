@@ -8,6 +8,12 @@ OpenCC är ett skrivbordsprogram som skapar tidskodade undertexter. Öppna progr
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html) · [OpenCC 1.3.0 Användarhandbok](https://lindazhang1220-rgb.github.io/OpenCC/sv/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Se introduktionsvideon för OpenCC 1.3.0" width="480">
+</a>
+
+[Se introduktionsvideon för OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## CPU-acceleration i Windows
 
 Bearbetningshastighet offline som en multipel av realtid. **35,5×** betyder 35,5 sekunder ljud per sekund inbyggd inferens. Windows använder i7-14700KF och RTX 4090, Mac använder Apple M5.
@@ -124,10 +130,6 @@ Välj en lokal fil eller klistra in en URL som stöds. Kontrollera talets språk
 Välj Receiving window ovanför listan och klicka på Send to host. Startar du från ett värdprogram är ursprungsfönstret förvalt. Annars behöver mottagaren öppna exakt samma sökväg, även för en fil hämtad från en URL. Spara en separat SRT med Save as a new subtitle file. När du använder en URL kopierar du sökvägen till den hämtade filen under indatamedier och öppnar den filen i värdprogrammet.
 
 ![OpenCC · Förhandsvisning med tidskoder](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Se introduktionsvideon för OpenCC 1.3.0**
-
-[![Se introduktionsvideon för OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Nyheter
 

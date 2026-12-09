@@ -8,6 +8,12 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html) · [OpenCC 1.3.0 사용 설명서](https://lindazhang1220-rgb.github.io/OpenCC/ko/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="OpenCC 1.3.0 소개 영상 보기" width="480">
+</a>
+
+[OpenCC 1.3.0 소개 영상 보기](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Windows CPU 가속
 
 오프라인 처리 속도를 실시간 배수로 표시했습니다. **35.5×**는 네이티브 추론 1초당 오디오 35.5초를 처리한다는 뜻입니다. Windows는 i7-14700KF 및 RTX 4090, Mac은 Apple M5로 측정했습니다.
@@ -124,10 +130,6 @@ Apple 칩과 macOS 26을 사용하는 Mac에서 arm64 DMG와 OpenCC Setup을 차
 미리보기 목록 위에서 Receiving window를 고르고 Send to host를 누릅니다. 호스트에서 열면 기존 창이 선택됩니다. 직접 열었다면 대상에서 URL 다운로드 원본을 포함해 경로가 같은 파일을 열어야 합니다. Save as a new subtitle file로 별도 SRT를 저장할 수 있습니다. URL을 사용한 경우 입력 미디어에 표시된 다운로드 파일 경로를 복사해 호스트 앱에서 해당 파일을 엽니다.
 
 ![OpenCC · 타임코드 미리보기](../screenshots/opencc-1.1.0-result-preview.png)
-
-**OpenCC 1.3.0 소개 영상 보기**
-
-[![OpenCC 1.3.0 소개 영상 보기](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## 새 소식
 

@@ -8,6 +8,12 @@ O OpenCC é um aplicativo de desktop que gera legendas com marcações de tempo.
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html) · [OpenCC 1.3.0 Manual do usuário](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Assista ao vídeo de apresentação do OpenCC 1.3.0" width="480">
+</a>
+
+[Assista ao vídeo de apresentação do OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Aceleração por CPU no Windows
 
 Velocidade offline em relação ao tempo real. **35,5×** corresponde a 35,5 segundos de áudio por segundo de inferência nativa. No Windows, i7-14700KF e RTX 4090. No Mac, Apple M5.
@@ -124,10 +130,6 @@ Escolha um arquivo ou cole uma URL compatível. Confira o idioma falado, o model
 Na prévia, selecione Receiving window acima da lista e clique em Send to host. A janela de origem vem selecionada. Ao abrir OpenCC diretamente, o destino precisa ter aberto o mesmo arquivo, incluindo o caminho do download da URL. Use Save as a new subtitle file para salvar o SRT e abrir depois. Ao usar uma URL, copie o caminho do arquivo baixado mostrado na seção de mídia de entrada e abra esse arquivo no aplicativo de destino.
 
 ![OpenCC · Prévia de texto e horários](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Assista ao vídeo de apresentação do OpenCC 1.3.0**
-
-[![Assista ao vídeo de apresentação do OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Novidades
 

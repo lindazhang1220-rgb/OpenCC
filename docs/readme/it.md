@@ -8,6 +8,12 @@ OpenCC è un’app desktop che crea sottotitoli con codici temporali. Puoi aprir
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html) · [OpenCC 1.3.0 Manuale utente](https://lindazhang1220-rgb.github.io/OpenCC/it/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Guarda il video di presentazione di OpenCC 1.3.0" width="480">
+</a>
+
+[Guarda il video di presentazione di OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Accelerazione su CPU in Windows
 
 Velocità offline come multiplo del tempo reale. **35,5×** equivale a 35,5 secondi di audio per ogni secondo di inferenza nativa. Windows usa i7-14700KF e RTX 4090. Il Mac usa Apple M5.
@@ -124,10 +130,6 @@ Scegli un file audio o video oppure incolla un URL supportato. Seleziona la ling
 Nell’anteprima scegli Receiving window sopra l’elenco, quindi Send to host. L’app di origine è preselezionata. Se apri direttamente OpenCC, la destinazione deve usare lo stesso percorso del file, anche per un URL scaricato. Save as a new subtitle file salva un SRT che puoi riaprire. Se usi un URL, copia il percorso del file scaricato mostrato nella sezione di input e apri quel file nell’app host.
 
 ![OpenCC · Anteprima con tempi](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Guarda il video di presentazione di OpenCC 1.3.0**
-
-[![Guarda il video di presentazione di OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Novità
 

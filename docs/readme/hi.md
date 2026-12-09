@@ -8,6 +8,12 @@ OpenCC समय-कोड वाले सबटाइटल बनाने �
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.3.0 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="OpenCC 1.3.0 का परिचय वीडियो देखें" width="480">
+</a>
+
+[OpenCC 1.3.0 का परिचय वीडियो देखें](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Windows CPU पर तेज़ इन्फ़रेंस
 
 ऑफ़लाइन प्रोसेसिंग की गति रियल टाइम के गुणक में दी गई है। **35.5×** का मतलब एक सेकंड के नेटिव इन्फ़रेंस में 35.5 सेकंड ऑडियो है। Windows पर i7-14700KF और RTX 4090, Mac पर Apple M5 इस्तेमाल हुए।
@@ -124,10 +130,6 @@ Apple चिप और macOS 26 वाले Mac पर arm64 DMG खोले�
 पूर्वावलोकन सूची के ऊपर Receiving window चुनें और Send to host दबाएँ। होस्ट से खोलने पर वही विंडो पहले से चुनी होती है। अन्यथा लक्ष्य में ठीक उसी पथ की फ़ाइल खोलें, URL से डाउनलोड की गई मूल फ़ाइल सहित। अलग SRT के लिए Save as a new subtitle file चुनें। URL इस्तेमाल करने पर इनपुट मीडिया में दिख रहा डाउनलोड की गई फ़ाइल का पथ कॉपी करें और वही फ़ाइल होस्ट ऐप में खोलें।
 
 ![OpenCC · टाइमकोड पूर्वावलोकन](../screenshots/opencc-1.1.0-result-preview.png)
-
-**OpenCC 1.3.0 का परिचय वीडियो देखें**
-
-[![OpenCC 1.3.0 का परिचय वीडियो देखें](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## नया क्या है
 

@@ -8,6 +8,12 @@ OpenCC es una aplicación de escritorio que genera subtítulos con códigos de t
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html) · [OpenCC 1.3.0 Manual de usuario](https://lindazhang1220-rgb.github.io/OpenCC/es/)
 
+<a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
+  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Ver el video de presentación de OpenCC 1.3.0" width="480">
+</a>
+
+[Ver el video de presentación de OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
 ## Aceleración por CPU en Windows
 
 Velocidad de procesamiento sin conexión como múltiplo del tiempo real. **35,5×** equivale a 35,5 segundos de audio por segundo de inferencia nativa. Windows usa i7-14700KF y RTX 4090. Mac usa Apple M5.
@@ -124,10 +130,6 @@ Selecciona un archivo de audio o vídeo o pega una URL compatible. Elige el idio
 En la vista previa, elige Receiving window encima de la lista y pulsa Send to host. Si abriste OpenCC desde otra aplicación, se preselecciona su ventana. De lo contrario, abre exactamente el mismo archivo, incluida la copia descargada de la URL. Usa Save as a new subtitle file para guardar un SRT aparte y abrirlo después. Si usas una URL, copia la ruta del archivo descargado que aparece en el apartado de entrada y abre ese archivo en la aplicación receptora.
 
 ![OpenCC · Vista previa con marcas de tiempo](../screenshots/opencc-1.1.0-result-preview.png)
-
-**Ver el video de presentación de OpenCC 1.3.0**
-
-[![Ver el video de presentación de OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Novedades
 
