@@ -4,17 +4,22 @@
 
 OpenCC समय-कोड वाले सबटाइटल बनाने वाला डेस्कटॉप ऐप है। इसे सीधे या किसी संगत एडिटर या प्लेयर से खोलें। मॉडल डाउनलोड हो जाने पर स्थानीय फ़ाइलें आपके डिवाइस पर प्रोसेस होती हैं।
 
-**61 सेकंड में OpenCC 1.3.0 का परिचय देखें**
-
-https://github.com/user-attachments/assets/49ce215a-05a8-46cd-9f2a-cd99bf51e156
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.3.0 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
 
 ## Windows CPU पर तेज़ इन्फ़रेंस
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Windows CPU पर OpenCC के तीन वाक् पहचान मॉडलों ने अपने संदर्भ इंजनों की तुलना में **53.91–63.40% कम नेटिव इन्फ़रेंस समय** लिया।
+
+| मॉडल | संदर्भ इंजन | ऑडियो अवधि | संदर्भ → OpenCC | गति में बढ़त | प्रति सेकंड संसाधित ऑडियो |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25.68 s | 1.702 s → **0.722 s** | **2.36×** | 35.5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25.68 s | 1.959 s → **0.903 s** | **2.17×** | 28.4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42.68 s | 48.079 s → **17.599 s** | **2.73×** | 2.4 s |
+
+Intel Core i7-14700KF, Windows x64। समान इनपुट और तुलनीय मॉडल प्रिसीजन पर वार्म-अप के बाद सबसे कम समय की तुलना है। मॉडल लोडिंग, डाउनलोड, उपशीर्षक फ़ॉर्मैटिंग और होस्ट को भेजने का समय अलग है।
+[मापन विधि और हर रन के समय](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/49ce215a-05a8-46cd-9f2a-cd99bf51e156
     </tr>
   </tbody>
 </table>
-
-## नया क्या है
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **बोली का सीधा अनुवाद**
-
-फ़ाइल या समर्थित URL खोलें। लिप्यंतरण और अनुवाद चुनें। स्रोत भाषा चीनी रखें और लिप्यंतरण मॉडल में Index-Echo S2TT 2B या 9B चुनें। लक्ष्य भाषा अंग्रेज़ी, जापानी या स्पेनिश रखें। Echo दोनों काम करता है इसलिए अलग अनुवाद मॉडल का विकल्प छिप जाता है।
-
-द्विभाषी उपशीर्षक चुनकर प्रक्रिया शुरू करें। हर जोड़ी जाँचें और SRT सहेजें या होस्ट ऐप को भेजें। दोनों पंक्तियों का आरंभ और अंत एक ही समय पर होता है।
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **द्विभाषी उपशीर्षक**. लिप्यंतरण और अनुवाद चुनें, फिर परिणाम में द्विभाषी उपशीर्षक चुनें। हर पंक्ति में मूल पाठ और अनुवाद का समय एक ही होता है। परिणाम चुनी हुई विंडो में भेजें या नई SRT फ़ाइल में सहेजें।
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="द्विभाषी उपशीर्षक">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 या Ensemble से स्थानीय फ़ाइल या समर्थित URL के ऑडियो को सात ट्रैक में बाँटें। चुने हुए ट्रैक WAV में सहेजें या StemDeck या Audacity में भेजें। [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#stem-separation)
 
 ## डाउनलोड
 
@@ -91,6 +78,28 @@ Apple चिप और macOS 26 वाले Mac पर arm64 DMG खोले�
 पूर्वावलोकन सूची के ऊपर Receiving window चुनें और Send to host दबाएँ। होस्ट से खोलने पर वही विंडो पहले से चुनी होती है। अन्यथा लक्ष्य में ठीक उसी पथ की फ़ाइल खोलें, URL से डाउनलोड की गई मूल फ़ाइल सहित। अलग SRT के लिए Save as a new subtitle file चुनें। URL इस्तेमाल करने पर इनपुट मीडिया में दिख रहा डाउनलोड की गई फ़ाइल का पथ कॉपी करें और वही फ़ाइल होस्ट ऐप में खोलें।
 
 ![OpenCC · टाइमकोड पूर्वावलोकन](../screenshots/opencc-1.1.0-result-preview.png)
+
+**61 सेकंड में OpenCC 1.3.0 का परिचय देखें**
+
+https://github.com/user-attachments/assets/49ce215a-05a8-46cd-9f2a-cd99bf51e156
+
+## नया क्या है
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **बोली का सीधा अनुवाद**
+
+फ़ाइल या समर्थित URL खोलें। लिप्यंतरण और अनुवाद चुनें। स्रोत भाषा चीनी रखें और लिप्यंतरण मॉडल में Index-Echo S2TT 2B या 9B चुनें। लक्ष्य भाषा अंग्रेज़ी, जापानी या स्पेनिश रखें। Echo दोनों काम करता है इसलिए अलग अनुवाद मॉडल का विकल्प छिप जाता है।
+
+द्विभाषी उपशीर्षक चुनकर प्रक्रिया शुरू करें। हर जोड़ी जाँचें और SRT सहेजें या होस्ट ऐप को भेजें। दोनों पंक्तियों का आरंभ और अंत एक ही समय पर होता है।
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **द्विभाषी उपशीर्षक**. लिप्यंतरण और अनुवाद चुनें, फिर परिणाम में द्विभाषी उपशीर्षक चुनें। हर पंक्ति में मूल पाठ और अनुवाद का समय एक ही होता है। परिणाम चुनी हुई विंडो में भेजें या नई SRT फ़ाइल में सहेजें।
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="द्विभाषी उपशीर्षक">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 या Ensemble से स्थानीय फ़ाइल या समर्थित URL के ऑडियो को सात ट्रैक में बाँटें। चुने हुए ट्रैक WAV में सहेजें या StemDeck या Audacity में भेजें। [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#stem-separation)
 
 ## दूसरे ऐप में उपयोग
 

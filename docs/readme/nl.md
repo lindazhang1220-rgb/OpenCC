@@ -4,17 +4,22 @@
 
 OpenCC is een desktopapp voor ondertitels met tijdcodes. Open de app rechtstreeks of vanuit een geschikte editor of speler. Na het downloaden van de modellen worden lokale bestanden op uw apparaat verwerkt.
 
-**Ontdek OpenCC 1.3.0 in 61 seconden**
-
-https://github.com/user-attachments/assets/9b826c15-4262-402e-a048-3ddce37799a3
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html) · [OpenCC 1.3.0 Gebruikershandleiding](https://lindazhang1220-rgb.github.io/OpenCC/nl/)
 
 ## CPU-versnelling op Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Op een Windows-CPU kostte de native inferentie van drie spraakherkenningsmodellen in OpenCC **53,91–63,40% minder tijd** dan in hun referentie-engines.
+
+| Model | Referentie-engine | Audioduur | Referentie → OpenCC | Versnelling | Audio verwerkt per seconde |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. De snelste opgewarmde inferentie met dezelfde invoer en vergelijkbare modelprecisie wordt vergeleken. Laden, downloads, ondertitels opmaken en doorsturen naar een ander programma tellen afzonderlijk.
+[Meetmethode en tijden per run](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/9b826c15-4262-402e-a048-3ddce37799a3
     </tr>
   </tbody>
 </table>
-
-## Nieuws
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Directe spraakvertaling**
-
-Open een bestand of ondersteunde URL. Kies Transcriberen en vertalen, stel Chinees in als brontaal en kies Index-Echo S2TT 2B of 9B als transcriptiemodel. Kies Engels, Japans of Spaans. Echo doet beide taken en verbergt de aparte keuze voor het vertaalmodel.
-
-Kies tweetalige ondertitels en start de verwerking. Controleer de paren en sla een SRT op of stuur het resultaat naar de host. Beide regels hebben dezelfde begin- en eindtijd.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **Tweetalige ondertitels**. Kies transcriberen en vertalen en selecteer tweetalige ondertitels bij de resultaatinhoud. De brontekst en de vertaling delen per ondertitel dezelfde tijdcodes. Stuur het resultaat naar het gekozen venster of sla een nieuw SRT-bestand op.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Tweetalige ondertitels">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** Splits audio uit lokale bestanden of ondersteunde URL’s in zeven sporen met B400, B62 of Ensemble. Exporteer de gekozen sporen als WAV of stuur ze naar StemDeck of Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html#stem-separation)
 
 ## Downloads
 
@@ -91,6 +78,28 @@ Kies een bestand of plak een ondersteunde URL. Controleer de gesproken taal, aan
 Kies boven de lijst Receiving window en klik op Send to host. Vanuit een app is het oorspronkelijke venster voorgeselecteerd. Anders moet het doel exact hetzelfde bestandspad openen, ook voor een download via URL. Sla een los SRT-bestand op met Save as a new subtitle file. Kopieer bij gebruik van een URL het pad van het gedownloade bestand onder de invoermedia en open dat bestand in de ontvangende app.
 
 ![OpenCC · Voorbeeld met tijdcodes](../screenshots/opencc-1.1.0-result-preview.png)
+
+**Ontdek OpenCC 1.3.0 in 61 seconden**
+
+https://github.com/user-attachments/assets/9b826c15-4262-402e-a048-3ddce37799a3
+
+## Nieuws
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Directe spraakvertaling**
+
+Open een bestand of ondersteunde URL. Kies Transcriberen en vertalen, stel Chinees in als brontaal en kies Index-Echo S2TT 2B of 9B als transcriptiemodel. Kies Engels, Japans of Spaans. Echo doet beide taken en verbergt de aparte keuze voor het vertaalmodel.
+
+Kies tweetalige ondertitels en start de verwerking. Controleer de paren en sla een SRT op of stuur het resultaat naar de host. Beide regels hebben dezelfde begin- en eindtijd.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Tweetalige ondertitels**. Kies transcriberen en vertalen en selecteer tweetalige ondertitels bij de resultaatinhoud. De brontekst en de vertaling delen per ondertitel dezelfde tijdcodes. Stuur het resultaat naar het gekozen venster of sla een nieuw SRT-bestand op.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Tweetalige ondertitels">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Splits audio uit lokale bestanden of ondersteunde URL’s in zeven sporen met B400, B62 of Ensemble. Exporteer de gekozen sporen als WAV of stuur ze naar StemDeck of Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html#stem-separation)
 
 ## OpenCC in andere apps
 

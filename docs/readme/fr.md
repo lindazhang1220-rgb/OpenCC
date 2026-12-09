@@ -4,17 +4,22 @@
 
 OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvrez-la directement ou depuis un éditeur ou lecteur compatible. Après le téléchargement des modèles, les fichiers locaux sont traités sur votre appareil.
 
-**Découvrez OpenCC 1.3.0 en 61 secondes**
-
-https://github.com/user-attachments/assets/e4f49590-2016-4995-bbbb-410ea20e87f6
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html) · [OpenCC 1.3.0 Manuel d’utilisation](https://lindazhang1220-rgb.github.io/OpenCC/fr/)
 
 ## Accélération sur CPU sous Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Sur le CPU sous Windows, OpenCC a réduit de **53,91 à 63,40 %** le temps d’inférence native de trois modèles de reconnaissance vocale face à leurs moteurs de référence.
+
+| Modèle | Moteur de référence | Durée audio | Référence → OpenCC | Accélération | Audio traité par seconde |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. Meilleur temps d’inférence après préchauffage, avec la même entrée et une précision de modèle comparable. Le chargement, le téléchargement, la mise en forme des sous-titres et leur transfert sont comptés séparément.
+[Méthode et temps par essai](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/e4f49590-2016-4995-bbbb-410ea20e87f6
     </tr>
   </tbody>
 </table>
-
-## Nouveautés
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Traduction directe de la parole**
-
-Ouvrez un fichier ou une URL compatible. Choisissez Transcrire et traduire, puis le chinois comme langue source et Index-Echo S2TT 2B ou 9B comme modèle de transcription. Sélectionnez l’anglais, le japonais ou l’espagnol. Echo assure les deux tâches et le sélecteur de modèle de traduction disparaît.
-
-Choisissez les sous-titres bilingues et lancez le traitement. Vérifiez chaque paire, puis enregistrez un fichier SRT ou envoyez le résultat à l’application hôte. Les deux lignes ont les mêmes repères temporels.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **Sous-titres bilingues**. Choisissez la transcription avec traduction, puis les sous-titres bilingues dans le contenu du résultat. Chaque sous-titre affiche le texte original et sa traduction aux mêmes instants. Sélectionnez la fenêtre de destination ou enregistrez un nouveau fichier SRT.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Sous-titres bilingues">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** Séparez un fichier local ou un média en ligne compatible en sept pistes avec B400, B62 ou Ensemble. Exportez les pistes choisies en WAV ou envoyez-les vers StemDeck ou Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html#stem-separation)
 
 ## Téléchargements
 
@@ -91,6 +78,28 @@ Sélectionnez un fichier audio ou vidéo ou collez une URL prise en charge. Choi
 Dans l’aperçu, choisissez Receiving window au-dessus de la liste puis Send to host. Si vous êtes parti d’une autre application, sa fenêtre est présélectionnée. Sinon, ouvrez exactement le même fichier, y compris l’original téléchargé depuis l’URL. Save as a new subtitle file crée un SRT que vous pouvez rouvrir. Avec une URL, copiez le chemin du fichier téléchargé affiché sous le média d’entrée et ouvrez ce fichier dans l’application hôte.
 
 ![OpenCC · Aperçu du texte et des temps](../screenshots/opencc-1.1.0-result-preview.png)
+
+**Découvrez OpenCC 1.3.0 en 61 secondes**
+
+https://github.com/user-attachments/assets/e4f49590-2016-4995-bbbb-410ea20e87f6
+
+## Nouveautés
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Traduction directe de la parole**
+
+Ouvrez un fichier ou une URL compatible. Choisissez Transcrire et traduire, puis le chinois comme langue source et Index-Echo S2TT 2B ou 9B comme modèle de transcription. Sélectionnez l’anglais, le japonais ou l’espagnol. Echo assure les deux tâches et le sélecteur de modèle de traduction disparaît.
+
+Choisissez les sous-titres bilingues et lancez le traitement. Vérifiez chaque paire, puis enregistrez un fichier SRT ou envoyez le résultat à l’application hôte. Les deux lignes ont les mêmes repères temporels.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Sous-titres bilingues**. Choisissez la transcription avec traduction, puis les sous-titres bilingues dans le contenu du résultat. Chaque sous-titre affiche le texte original et sa traduction aux mêmes instants. Sélectionnez la fenêtre de destination ou enregistrez un nouveau fichier SRT.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Sous-titres bilingues">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Séparez un fichier local ou un média en ligne compatible en sept pistes avec B400, B62 ou Ensemble. Exportez les pistes choisies en WAV ou envoyez-les vers StemDeck ou Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html#stem-separation)
 
 ## Utiliser OpenCC dans une application
 

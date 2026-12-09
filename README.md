@@ -4,17 +4,22 @@
 
 [![Windows x64](https://img.shields.io/badge/Windows_x64-CPU_%7C_CUDA-1665A7)](#prebuilt-binaries) [![Apple Silicon](https://img.shields.io/badge/macOS_26-Metal-42454B)](#mac-installation) [![License](https://img.shields.io/badge/license-Apache_2.0-486344)](LICENSE)
 
-OpenCC transcribes speech, translates subtitles and separates music into seven stems on your computer. Open a local recording or a supported media URL, then send timed subtitles to an editor or player, or send audio tracks to StemDeck or Audacity.
-
-**Watch the OpenCC 1.3.0 trailer**
-
-https://github.com/user-attachments/assets/433f0d31-ead5-4bf4-bead-c09e07d35270
+OpenCC is a native inference engine and desktop app for offline speech recognition, subtitle translation, and seven-stem separation. It accelerates transcription on Windows CPUs and supports NVIDIA CUDA on Windows and Metal on Apple silicon. Open a recording or a supported URL, save timed subtitles, or send them directly to a compatible editor or player.
 
 [Download OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 
-## Native inference performance
+## How Fast Is It?
 
-**Hojo ASR v1.5 ran 2.73× as fast on Windows CPU** as a CrispASR adaptation for the same checkpoint. On an Intel Core i7-14700KF, native inference for 42.68 seconds of speech took 17.60 seconds instead of 48.08 seconds. The fastest warm runs cut RTF by **63.40% on CPU**, **79.05% on RTX 4090** and **86.06% on Apple M5**. [Timing, inputs and method](docs/benchmarks.md#hojo-asr-v15)
+On Windows CPU, OpenCC ran three speech recognition models in **53.91–63.40% less native inference time** than their reference engines.
+
+| Model | Reference engine | Audio | Reference → OpenCC | Speedup | Audio processed per second |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25.68 s | 1.702 s → **0.722 s** | **2.36×** | 35.5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25.68 s | 1.959 s → **0.903 s** | **2.17×** | 28.4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42.68 s | 48.079 s → **17.599 s** | **2.73×** | 2.4 s |
+
+Intel Core i7-14700KF, Windows x64. Fastest warmed native inference for each engine on the same input and comparable model precision. Model loading, downloads, subtitle formatting, and host delivery are timed separately.
+[Benchmark method and raw timings](docs/benchmarks.md#windows-cpu-results)
 
 [Windows manual](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac manual](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [All 21 languages](https://lindazhang1220-rgb.github.io/OpenCC/index.html)
 
@@ -31,14 +36,53 @@ https://github.com/user-attachments/assets/433f0d31-ead5-4bf4-bead-c09e07d35270
 >
 > Compare models using two-decimal Accuracy and Speed scores. The Settings gear gives you control over interface language, model location, download source and default subtitle folder.
 
-## Features
+## Prebuilt binaries
 
-- **Offline transcription.** Select a local file, choose the language spoken in it, and transcribe the full recording or a time range. After the required resources are on disk, this workflow runs offline.
-- **URL input.** Paste a supported media URL to download the media and generate timed subtitles. OpenCC shows the downloaded file path so a player can open the same file.
-- **Translation.** Choose a target language and an available translation model. Review the translation and its cue timings before sending or saving it.
-- **Stem separation.** Choose B400, B62, or the BS-Karaoke + BS-SW ensemble for a local file or supported media URL. Export selected parts as separate WAVs, combine the rest into Other, and optionally enhance to 48 kHz. Send tracks to a song in StemDeck or a project in Audacity. [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [macOS guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation)
-- **Audio preparation.** Track 0 mixes the channels of the first audio stream for recognition. For a multilingual video with several audio streams, select the stream carrying the dialogue you want.
-- **Native host integration.** Editors receive timed text you can edit and save. Players load a selectable subtitle track. With several hosts open, choose the destination by application and window title.
+Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
+
+| Platform | Backends | Installer |
+| --- | --- | --- |
+| Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.3.0-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) |
+| macOS 26 on Apple Silicon | Metal | [OpenCC-1.3.0-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) |
+
+[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt) · [OpenCC 1.3.0 release notes](docs/RELEASE-v1.3.0.md) · [1.1.0 notes](RELEASE-v1.1.0.md)
+
+### Windows installation
+
+1. Run the EXE. OpenCC Setup scans for compatible apps already installed.
+2. Save your work and close the apps listed by Setup, then complete installation. Launch **OpenCC** from the desktop shortcut, the Start menu, or a supported host's **OpenCC** command.
+
+### Mac installation
+
+1. Open the DMG in Finder and double-click **OpenCC Setup**. Save your work and close the apps listed by Setup before installing.
+2. If macOS blocks the first launch, verify the download and dismiss the alert. Open **Apple menu → System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the blocked app. Confirm in the macOS dialog. If a password is requested, enter your Mac login password in that system dialog. If no button appears, try opening the app again and return to Settings.
+3. Launch **OpenCC** from the desktop shortcut or Applications. If macOS also blocks the installed app on first launch, repeat the same steps for **OpenCC**. [Apple's Open Anyway instructions](https://support.apple.com/en-us/102445)
+
+After installing a new host, open **Settings → Host integrations → Scan installed hosts**. Save your work, close the new host and click **Install** beside its name. Reopen it to use its **OpenCC** command. **Scan for hosts** beside **Send to host** refreshes open receiving windows. For AutoSubs and Subtitle Edit, open the source media in the receiving window. In Aegisub, review the replacement prompt if the window contains different media.
+
+## Quick start
+
+1. Choose a local audio or video file, or paste a supported media URL such as an accessible public YouTube link. When OpenCC opens with media from a host, check that it is the source you want.
+2. Select the spoken language. For Windows CPU inference, set **Device** to **CPU** and choose a compatible recognition model. Choose **Transcribe only** or select a target language for translation.
+3. Click **Generate**. URLs and first-time resource downloads require internet access. Once the required resources are in place, local files can be processed offline.
+4. Open **Result preview** to check the subtitle text and timecodes. Use **Save as a new subtitle file** to keep an SRT, or use **Send to host** above the subtitle list. Confirm the **Receiving window**. If several windows match, choose the intended app and window title.
+5. To send a URL result to a file-based host, open the exact downloaded media file shown under **Input media**. In Buzz, open its History window. After sending, check the editor's subtitle rows or play through a cue in the player.
+
+![OpenCC result preview with English subtitles, timestamps, Aegisub as the receiving window and the Send to host button](docs/screenshots/opencc-1.1.0-result-preview.png)
+
+### Send to an editor
+
+Generate subtitles and inspect the first cue and its timecode. Above the cue list, choose the editor under **Receiving window**, then click **Send to host**. In Aegisub, inspect the new dialogue rows and save the document as ASS. In Subtitle Edit, save the received cues as SRT. In Buzz, reopen the saved transcript from History.
+
+### Watch the result in a player
+
+Open the same media in VLC, PotPlayer or IINA. Send the result to the player, then play through the time of a generated cue. To keep the subtitles for another session, use **Save as a new subtitle file**. Reopen the media and select the saved file if the player has not picked it up automatically. The player displays the subtitle track over the original video.
+
+### Manage downloads and folders
+
+Use the Settings gear to choose a model folder and a download source. Switching to an empty model folder may trigger downloads on the next job. The default subtitle folder controls where the save dialog starts. Use a short excerpt to check the model and language choices before running a long recording.
+
+If a player is missing from the receiving list after a URL job, open the exact local file shown under **Input media** in the player. Refresh with **Scan for hosts** beside the receiving-window selector. Two downloads of the same video can have different paths.
 
 ## Try it with a recording
 
@@ -51,6 +95,19 @@ Download the [English speech sample](benchmarks/fixtures/fleurs-en-us-sensevoice
 | Keep a subtitle file | Choose **Save as a new subtitle file** | Open the SRT in an editor to see the cue numbers, time ranges and text. The file can be shared separately from the media. |
 
 For a URL, wait for the media download and use the local file shown under **Input media** when a host asks for a source. To change where future downloads are saved, open **Settings** and choose the media download folder.
+
+**Watch the OpenCC 1.3.0 trailer**
+
+https://github.com/user-attachments/assets/433f0d31-ead5-4bf4-bead-c09e07d35270
+
+## Features
+
+- **Offline transcription.** Select a local file, choose the language spoken in it, and transcribe the full recording or a time range. After the required resources are on disk, this workflow runs offline.
+- **URL input.** Paste a supported media URL to download the media and generate timed subtitles. OpenCC shows the downloaded file path so a player can open the same file.
+- **Translation.** Choose a target language and an available translation model. Review the translation and its cue timings before sending or saving it.
+- **Stem separation.** Choose B400, B62, or the BS-Karaoke + BS-SW ensemble for a local file or supported media URL. Export selected parts as separate WAVs, combine the rest into Other, and optionally enhance to 48 kHz. Send tracks to a song in StemDeck or a project in Audacity. [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [macOS guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation)
+- **Audio preparation.** Track 0 mixes the channels of the first audio stream for recognition. For a multilingual video with several audio streams, select the stream carrying the dialogue you want.
+- **Native host integration.** Editors receive timed text you can edit and save. Players load a selectable subtitle track. With several hosts open, choose the destination by application and window title.
 
 ## News
 
@@ -120,54 +177,6 @@ Compare models using the Accuracy and Speed scores. Both use a five-point scale 
 **B400 is our in-house seven-stem BS-RoFormer.** It separates lead vocals, backing vocals, guitar, drums, bass, piano and other instruments in one pass. Its FP32 Windows weights are 206.4 MB. [OpenStems model card](https://huggingface.co/OpenStems/OpenStems-Models) · [Stem benchmark status](docs/benchmarks.md#stem-separation)
 
 OpenCC accepts local media and supported URLs, exports the stems you select as WAVs, and combines the rest into **Other**. You can optionally enhance the output to 48 kHz or send the stems straight to StemDeck or Audacity. The installer ships without weights. After the first download, cached models can split local files offline. [Windows stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [Mac stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation)
-
-## Prebuilt binaries
-
-Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
-
-| Platform | Backends | Installer |
-| --- | --- | --- |
-| Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.3.0-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) |
-| macOS 26 on Apple Silicon | Metal | [OpenCC-1.3.0-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) |
-
-[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt) · [OpenCC 1.3.0 release notes](docs/RELEASE-v1.3.0.md) · [1.1.0 notes](RELEASE-v1.1.0.md)
-
-### Windows installation
-
-1. Run the EXE. OpenCC Setup scans for compatible apps already installed.
-2. Save your work and close the apps listed by Setup, then complete installation. Launch **OpenCC** from the desktop shortcut, the Start menu, or a supported host's **OpenCC** command.
-
-### Mac installation
-
-1. Open the DMG in Finder and double-click **OpenCC Setup**. Save your work and close the apps listed by Setup before installing.
-2. If macOS blocks the first launch, verify the download and dismiss the alert. Open **Apple menu → System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the blocked app. Confirm in the macOS dialog. If a password is requested, enter your Mac login password in that system dialog. If no button appears, try opening the app again and return to Settings.
-3. Launch **OpenCC** from the desktop shortcut or Applications. If macOS also blocks the installed app on first launch, repeat the same steps for **OpenCC**. [Apple's Open Anyway instructions](https://support.apple.com/en-us/102445)
-
-After installing a new host, open **Settings → Host integrations → Scan installed hosts**. Save your work, close the new host and click **Install** beside its name. Reopen it to use its **OpenCC** command. **Scan for hosts** beside **Send to host** refreshes open receiving windows. For AutoSubs and Subtitle Edit, open the source media in the receiving window. In Aegisub, review the replacement prompt if the window contains different media.
-
-## Quick start
-
-1. Choose a local audio or video file, or paste a supported media URL such as an accessible public YouTube link. When OpenCC opens with media from a host, check that it is the source you want.
-2. Select the language spoken in the media. Use the recommended model for your hardware and language, or choose another available model. Pick **Transcribe only** or choose a target language when translation is supported.
-3. Click **Generate**. URLs and first-time resource downloads require internet access. Once the required resources are in place, local files can be processed offline.
-4. Open **Result preview** to check the subtitle text and timecodes. Use **Save as a new subtitle file** to keep an SRT, or use **Send to host** above the subtitle list. Confirm the **Receiving window**. If several windows match, choose the intended app and window title.
-5. To send a URL result to a file-based host, open the exact downloaded media file shown under **Input media**. In Buzz, open its History window. After sending, check the editor's subtitle rows or play through a cue in the player.
-
-![OpenCC result preview with English subtitles, timestamps, Aegisub as the receiving window and the Send to host button](docs/screenshots/opencc-1.1.0-result-preview.png)
-
-### Send to an editor
-
-Generate subtitles and inspect the first cue and its timecode. Above the cue list, choose the editor under **Receiving window**, then click **Send to host**. In Aegisub, inspect the new dialogue rows and save the document as ASS. In Subtitle Edit, save the received cues as SRT. In Buzz, reopen the saved transcript from History.
-
-### Watch the result in a player
-
-Open the same media in VLC, PotPlayer or IINA. Send the result to the player, then play through the time of a generated cue. To keep the subtitles for another session, use **Save as a new subtitle file**. Reopen the media and select the saved file if the player has not picked it up automatically. The player displays the subtitle track over the original video.
-
-### Manage downloads and folders
-
-Use the Settings gear to choose a model folder and a download source. Switching to an empty model folder may trigger downloads on the next job. The default subtitle folder controls where the save dialog starts. Use a short excerpt to check the model and language choices before running a long recording.
-
-If a player is missing from the receiving list after a URL job, open the exact local file shown under **Input media** in the player. Refresh with **Scan for hosts** beside the receiving-window selector. Two downloads of the same video can have different paths.
 
 ## Supported hosts
 

@@ -4,17 +4,22 @@
 
 OpenCC — настольное приложение для создания субтитров с тайм-кодами. Его можно открыть напрямую или из совместимого редактора либо плеера. После загрузки моделей локальные файлы обрабатываются на устройстве.
 
-**Знакомство с OpenCC 1.3.0 за 61 секунд**
-
-https://github.com/user-attachments/assets/47d75154-730e-4a56-8e2a-346c287354e7
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html) · [OpenCC 1.3.0 Руководство пользователя](https://lindazhang1220-rgb.github.io/OpenCC/ru/)
 
 ## Ускорение на CPU в Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+На CPU под Windows OpenCC сократил время нативного вывода трёх моделей распознавания речи на **53,91–63,40%** по сравнению с их эталонными движками.
+
+| Модель | Эталонный движок | Длительность аудио | Эталон → OpenCC | Ускорение | Аудио за секунду |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. Сравниваются лучшие результаты после прогрева на одинаковом аудио при сопоставимой точности модели. Загрузка модели, скачивание, оформление субтитров и передача в приложение учитываются отдельно.
+[Методика и время каждого прогона](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/47d75154-730e-4a56-8e2a-346c287354e7
     </tr>
   </tbody>
 </table>
-
-## Новости
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Прямой перевод речи**
-
-Откройте файл или поддерживаемую ссылку. Выберите распознавание с переводом, укажите китайский язык и модель распознавания Index-Echo S2TT 2B или 9B. Выберите перевод на английский, японский или испанский. Echo выполняет обе задачи, поэтому отдельный выбор модели перевода скрывается.
-
-Выберите двуязычные субтитры и запустите обработку. Проверьте пары и сохраните SRT или передайте результат в приложение. Время начала и конца обеих строк совпадает.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **Двуязычные субтитры**. Выберите распознавание с переводом, затем двуязычные субтитры в настройках результата. Оригинал и перевод каждой реплики имеют общие таймкоды. Отправьте результат в нужное окно или сохраните новый файл SRT.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Двуязычные субтитры">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 и Ensemble разделяют локальные файлы и аудио по поддерживаемым ссылкам на семь дорожек. Выбранные дорожки можно сохранить в WAV или отправить в StemDeck либо Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#stem-separation)
 
 ## Загрузка
 
@@ -91,6 +78,28 @@ https://github.com/user-attachments/assets/47d75154-730e-4a56-8e2a-346c287354e7
 В предварительном просмотре выберите Receiving window над списком и нажмите Send to host. При запуске из приложения исходное окно выбрано. Иначе откройте в получателе файл с тем же путём, включая скачанный исходник URL. Save as a new subtitle file сохраняет отдельный SRT. При работе с URL скопируйте путь к скачанному файлу из раздела исходного медиа и откройте этот файл в принимающем приложении.
 
 ![OpenCC · Просмотр текста и тайм-кодов](../screenshots/opencc-1.1.0-result-preview.png)
+
+**Знакомство с OpenCC 1.3.0 за 61 секунд**
+
+https://github.com/user-attachments/assets/47d75154-730e-4a56-8e2a-346c287354e7
+
+## Новости
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Прямой перевод речи**
+
+Откройте файл или поддерживаемую ссылку. Выберите распознавание с переводом, укажите китайский язык и модель распознавания Index-Echo S2TT 2B или 9B. Выберите перевод на английский, японский или испанский. Echo выполняет обе задачи, поэтому отдельный выбор модели перевода скрывается.
+
+Выберите двуязычные субтитры и запустите обработку. Проверьте пары и сохраните SRT или передайте результат в приложение. Время начала и конца обеих строк совпадает.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Двуязычные субтитры**. Выберите распознавание с переводом, затем двуязычные субтитры в настройках результата. Оригинал и перевод каждой реплики имеют общие таймкоды. Отправьте результат в нужное окно или сохраните новый файл SRT.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Двуязычные субтитры">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 и Ensemble разделяют локальные файлы и аудио по поддерживаемым ссылкам на семь дорожек. Выбранные дорожки можно сохранить в WAV или отправить в StemDeck либо Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#stem-separation)
 
 ## Работа в приложениях
 

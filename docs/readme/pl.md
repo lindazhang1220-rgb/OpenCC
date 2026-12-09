@@ -4,17 +4,22 @@
 
 OpenCC to aplikacja komputerowa do tworzenia napisów z kodem czasowym. Uruchom ją samodzielnie lub z obsługiwanego edytora albo odtwarzacza. Po pobraniu modeli pliki lokalne są przetwarzane na urządzeniu.
 
-**Poznaj OpenCC 1.3.0 w 61 sekund**
-
-https://github.com/user-attachments/assets/76700f24-c986-4188-bf6a-4c0255c949f8
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html) · [OpenCC 1.3.0 Instrukcja użytkownika](https://lindazhang1220-rgb.github.io/OpenCC/pl/)
 
 ## Przyspieszenie na CPU w Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Na CPU pod Windows OpenCC skrócił czas natywnego wnioskowania trzech modeli rozpoznawania mowy o **53,91–63,40%** względem ich silników referencyjnych.
+
+| Model | Silnik referencyjny | Długość nagrania | Odniesienie → OpenCC | Przyspieszenie | Dźwięk przetwarzany w sekundę |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. Porównano najszybsze przebiegi po rozgrzewce, z tym samym nagraniem i porównywalną precyzją modelu. Wczytywanie, pobieranie, formatowanie napisów i przekazywanie do programu rozliczane są osobno.
+[Metoda pomiaru i czasy przebiegów](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/76700f24-c986-4188-bf6a-4c0255c949f8
     </tr>
   </tbody>
 </table>
-
-## Aktualności
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Bezpośrednie tłumaczenie mowy**
-
-Otwórz plik lub obsługiwany adres URL. Wybierz transkrypcję z tłumaczeniem, język chiński jako źródłowy i model transkrypcji Index-Echo S2TT 2B lub 9B. Wybierz angielski, japoński lub hiszpański. Echo wykonuje oba zadania, więc pole modelu tłumaczenia znika.
-
-Wybierz napisy dwujęzyczne i rozpocznij przetwarzanie. Sprawdź pary i zapisz SRT lub wyślij wynik do aplikacji. Obie linie mają ten sam czas początku i końca.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **Napisy dwujęzyczne**. Wybierz transkrypcję z tłumaczeniem, a następnie napisy dwujęzyczne jako zawartość wyniku. Oryginał i tłumaczenie każdego napisu mają te same znaczniki czasu. Wyślij wynik do wybranego okna lub zapisz nowy plik SRT.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Napisy dwujęzyczne">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** Podziel dźwięk z pliku lokalnego lub obsługiwanego adresu URL na siedem ścieżek za pomocą B400, B62 lub Ensemble. Zapisz wybrane ścieżki jako WAV lub wyślij je do StemDeck albo Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#stem-separation)
 
 ## Pobieranie
 
@@ -91,6 +78,28 @@ Wybierz plik lokalny lub wklej obsługiwany URL. Sprawdź język nagrania, zalec
 Nad listą wybierz Receiving window i kliknij Send to host. Przy starcie z programu wybrane jest okno źródłowe. W pozostałych przypadkach odbiorca musi otworzyć plik o tej samej ścieżce, również dla pobrania z URL. Użyj Save as a new subtitle file, aby zapisać osobny SRT. Jeśli używasz adresu URL, skopiuj ścieżkę pobranego pliku widoczną w sekcji mediów wejściowych i otwórz ten plik w aplikacji docelowej.
 
 ![OpenCC · Podgląd tekstu i czasu](../screenshots/opencc-1.1.0-result-preview.png)
+
+**Poznaj OpenCC 1.3.0 w 61 sekund**
+
+https://github.com/user-attachments/assets/76700f24-c986-4188-bf6a-4c0255c949f8
+
+## Aktualności
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Bezpośrednie tłumaczenie mowy**
+
+Otwórz plik lub obsługiwany adres URL. Wybierz transkrypcję z tłumaczeniem, język chiński jako źródłowy i model transkrypcji Index-Echo S2TT 2B lub 9B. Wybierz angielski, japoński lub hiszpański. Echo wykonuje oba zadania, więc pole modelu tłumaczenia znika.
+
+Wybierz napisy dwujęzyczne i rozpocznij przetwarzanie. Sprawdź pary i zapisz SRT lub wyślij wynik do aplikacji. Obie linie mają ten sam czas początku i końca.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Napisy dwujęzyczne**. Wybierz transkrypcję z tłumaczeniem, a następnie napisy dwujęzyczne jako zawartość wyniku. Oryginał i tłumaczenie każdego napisu mają te same znaczniki czasu. Wyślij wynik do wybranego okna lub zapisz nowy plik SRT.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Napisy dwujęzyczne">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Podziel dźwięk z pliku lokalnego lub obsługiwanego adresu URL na siedem ścieżek za pomocą B400, B62 lub Ensemble. Zapisz wybrane ścieżki jako WAV lub wyślij je do StemDeck albo Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#stem-separation)
 
 ## Obsługa w innych aplikacjach
 

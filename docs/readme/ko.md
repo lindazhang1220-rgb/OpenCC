@@ -4,17 +4,22 @@
 
 OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 직접 또는 호환 편집기나 플레이어에서 열 수 있습니다. 모델 다운로드 후 로컬 파일은 기기에서 처리합니다.
 
-**61초로 보는 OpenCC 1.3.0 소개**
-
-https://github.com/user-attachments/assets/7fc1a433-d64f-4294-9ab9-1190c346bb07
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html) · [OpenCC 1.3.0 사용 설명서](https://lindazhang1220-rgb.github.io/OpenCC/ko/)
 
 ## Windows CPU 가속
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Windows CPU에서 OpenCC의 음성 인식 모델 3종은 각 비교 엔진보다 네이티브 추론 시간이 **53.91~63.40% 짧았습니다**.
+
+| 모델 | 비교 엔진 | 오디오 길이 | 비교 엔진 → OpenCC | 속도 향상 | 초당 오디오 처리량 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25.68 s | 1.702 s → **0.722 s** | **2.36×** | 35.5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25.68 s | 1.959 s → **0.903 s** | **2.17×** | 28.4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42.68 s | 48.079 s → **17.599 s** | **2.73×** | 2.4 s |
+
+Intel Core i7-14700KF, Windows x64에서 같은 입력과 동등한 모델 정밀도를 사용했습니다. 예열 후 각 엔진의 최단 추론 시간으로 비교했습니다. 모델 로딩, 다운로드, 자막 포맷, 호스트 전송은 별도입니다.
+[측정 방법과 실행별 원본 기록](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/7fc1a433-d64f-4294-9ab9-1190c346bb07
     </tr>
   </tbody>
 </table>
-
-## 새 소식
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **음성 직접 번역**
-
-파일이나 지원되는 URL을 열고 전사 및 번역을 선택합니다. 원본 언어는 중국어로, 전사 모델은 Index-Echo S2TT 2B 또는 9B로 설정합니다. 영어, 일본어, 스페인어 중 하나를 선택하세요. Echo가 두 작업을 처리하므로 별도 번역 모델은 표시되지 않습니다.
-
-결과에서 이중 언어 자막을 선택하고 실행합니다. 미리보기에서 원문과 번역을 확인한 후 SRT로 저장하거나 호스트로 보냅니다. 두 줄의 시작 및 종료 시간은 같습니다.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **이중 언어 자막**. 전사 및 번역을 선택하고 결과 내용에서 이중 언어 자막을 선택하세요. 각 자막의 원문과 번역문은 같은 시간에 표시됩니다. 받을 창을 선택해 보내거나 새 SRT 파일로 저장하세요.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="이중 언어 자막">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 또는 Ensemble로 로컬 파일이나 지원되는 URL의 음원을 7개 트랙으로 분리할 수 있습니다. 선택한 트랙은 WAV로 저장하거나 StemDeck 또는 Audacity로 보낼 수 있습니다. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html#stem-separation)
 
 ## 다운로드
 
@@ -91,6 +78,28 @@ Apple 칩과 macOS 26을 사용하는 Mac에서 arm64 DMG와 OpenCC Setup을 차
 미리보기 목록 위에서 Receiving window를 고르고 Send to host를 누릅니다. 호스트에서 열면 기존 창이 선택됩니다. 직접 열었다면 대상에서 URL 다운로드 원본을 포함해 경로가 같은 파일을 열어야 합니다. Save as a new subtitle file로 별도 SRT를 저장할 수 있습니다. URL을 사용한 경우 입력 미디어에 표시된 다운로드 파일 경로를 복사해 호스트 앱에서 해당 파일을 엽니다.
 
 ![OpenCC · 타임코드 미리보기](../screenshots/opencc-1.1.0-result-preview.png)
+
+**61초로 보는 OpenCC 1.3.0 소개**
+
+https://github.com/user-attachments/assets/7fc1a433-d64f-4294-9ab9-1190c346bb07
+
+## 새 소식
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **음성 직접 번역**
+
+파일이나 지원되는 URL을 열고 전사 및 번역을 선택합니다. 원본 언어는 중국어로, 전사 모델은 Index-Echo S2TT 2B 또는 9B로 설정합니다. 영어, 일본어, 스페인어 중 하나를 선택하세요. Echo가 두 작업을 처리하므로 별도 번역 모델은 표시되지 않습니다.
+
+결과에서 이중 언어 자막을 선택하고 실행합니다. 미리보기에서 원문과 번역을 확인한 후 SRT로 저장하거나 호스트로 보냅니다. 두 줄의 시작 및 종료 시간은 같습니다.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **이중 언어 자막**. 전사 및 번역을 선택하고 결과 내용에서 이중 언어 자막을 선택하세요. 각 자막의 원문과 번역문은 같은 시간에 표시됩니다. 받을 창을 선택해 보내거나 새 SRT 파일로 저장하세요.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="이중 언어 자막">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 또는 Ensemble로 로컬 파일이나 지원되는 URL의 음원을 7개 트랙으로 분리할 수 있습니다. 선택한 트랙은 WAV로 저장하거나 StemDeck 또는 Audacity로 보낼 수 있습니다. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html#stem-separation)
 
 ## 호스트에서 사용
 

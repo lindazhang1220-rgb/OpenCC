@@ -4,17 +4,22 @@
 
 OpenCC はタイムコード付き字幕を作成するデスクトップアプリです。直接起動することも、対応する編集ソフトやプレーヤーから起動することもできます。モデルを取得した後は、ローカルファイルを端末上で処理できます。
 
-**61秒で見る OpenCC 1.3.0 の紹介**
-
-https://github.com/user-attachments/assets/d4769759-1bac-4e43-bb03-6523952f73cf
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html) · [OpenCC 1.3.0 ユーザーマニュアル](https://lindazhang1220-rgb.github.io/OpenCC/ja/)
 
 ## Windows CPU での高速化
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Windows CPU では、OpenCC の音声認識3モデルのネイティブ推論時間が、それぞれの比較エンジンよりも **53.91～63.40% 短縮**されました。
+
+| モデル | 比較エンジン | 音声の長さ | 比較 → OpenCC | 高速化倍率 | 1秒あたりの音声処理量 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25.68 s | 1.702 s → **0.722 s** | **2.36×** | 35.5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25.68 s | 1.959 s → **0.903 s** | **2.17×** | 28.4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42.68 s | 48.079 s → **17.599 s** | **2.73×** | 2.4 s |
+
+Intel Core i7-14700KF、Windows x64。同じ入力と同等のモデル精度で、ウォームアップ後の最短推論時間を比較しています。モデル読み込み、ダウンロード、字幕整形、ホストへの送信は別計測です。
+[測定方法と各試行の計測値](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/d4769759-1bac-4e43-bb03-6523952f73cf
     </tr>
   </tbody>
 </table>
-
-## 更新情報
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **音声の直接翻訳**
-
-ファイルまたは対応する URL を開き、文字起こしと翻訳を選びます。入力言語を中国語にして、文字起こしモデルに Index-Echo S2TT 2B または 9B、翻訳先に英語、日本語、スペイン語のいずれかを指定します。Echo が両方を処理するため、翻訳モデルの欄は非表示になります。
-
-出力に二言語字幕を選び、処理を開始します。プレビューで原文と訳文を確認し、SRT に保存するかホストへ送信します。各ペアの開始と終了は共通です。
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **二言語字幕**. 文字起こしと翻訳を選び、結果の内容を二言語字幕に設定します。各字幕の原文と訳文は同じタイムコードで表示されます。送信先のウィンドウを選ぶか、新しい SRT ファイルに保存します。
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="二言語字幕">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** B400、B62、Ensemble でローカルファイルや対応 URL の音源を7つのステムに分離できます。選んだステムを WAV で保存するか、StemDeck または Audacity に送れます。 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html#stem-separation)
 
 ## ダウンロード
 
@@ -91,6 +78,28 @@ Apple シリコン搭載の macOS 26 で arm64 DMG を開き、OpenCC Setup を�
 プレビューの字幕一覧の上にある Receiving window で選択し、Send to host を押します。ホストから開いたときは元のウィンドウが選ばれます。直接開いたときは URL のダウンロード元ファイルを含め、パスが一致するファイルをホストで開きます。Save as a new subtitle file で SRT を保存できます。 URL を使う場合は、入力メディアに表示されたダウンロード済みファイルのパスをコピーし、そのファイルをホストアプリで開きます。
 
 ![OpenCC · タイムコードのプレビュー](../screenshots/opencc-1.1.0-result-preview.png)
+
+**61秒で見る OpenCC 1.3.0 の紹介**
+
+https://github.com/user-attachments/assets/d4769759-1bac-4e43-bb03-6523952f73cf
+
+## 更新情報
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **音声の直接翻訳**
+
+ファイルまたは対応する URL を開き、文字起こしと翻訳を選びます。入力言語を中国語にして、文字起こしモデルに Index-Echo S2TT 2B または 9B、翻訳先に英語、日本語、スペイン語のいずれかを指定します。Echo が両方を処理するため、翻訳モデルの欄は非表示になります。
+
+出力に二言語字幕を選び、処理を開始します。プレビューで原文と訳文を確認し、SRT に保存するかホストへ送信します。各ペアの開始と終了は共通です。
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **二言語字幕**. 文字起こしと翻訳を選び、結果の内容を二言語字幕に設定します。各字幕の原文と訳文は同じタイムコードで表示されます。送信先のウィンドウを選ぶか、新しい SRT ファイルに保存します。
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="二言語字幕">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** B400、B62、Ensemble でローカルファイルや対応 URL の音源を7つのステムに分離できます。選んだステムを WAV で保存するか、StemDeck または Audacity に送れます。 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html#stem-separation)
 
 ## ホストでの使い方
 

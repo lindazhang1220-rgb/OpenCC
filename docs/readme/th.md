@@ -4,17 +4,22 @@
 
 OpenCC เป็นแอปเดสก์ท็อปสำหรับสร้างคำบรรยายพร้อมรหัสเวลา เปิดได้โดยตรงหรือจากโปรแกรมตัดต่อหรือเครื่องเล่นที่รองรับ เมื่อดาวน์โหลดโมเดลแล้ว แอปจะประมวลผลไฟล์ในเครื่องของคุณ
 
-**รู้จัก OpenCC 1.3.0 ใน 61 วินาที**
-
-https://github.com/user-attachments/assets/12fc12ee-d0e0-42df-b2ff-54150e699288
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html) · [OpenCC 1.3.0 คู่มือผู้ใช้](https://lindazhang1220-rgb.github.io/OpenCC/th/)
 
 ## การเร่งความเร็วด้วย CPU บน Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+บน Windows CPU นั้น OpenCC ลดเวลาอนุมานแบบเนทีฟของโมเดลรู้จำเสียงพูดสามรุ่นได้ **53.91–63.40%** เมื่อเทียบกับเอนจินอ้างอิงของแต่ละรุ่น
+
+| โมเดล | เอนจินอ้างอิง | ความยาวเสียง | อ้างอิง → OpenCC | เร็วขึ้น | เสียงที่ประมวลผลต่อวินาที |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25.68 s | 1.702 s → **0.722 s** | **2.36×** | 35.5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25.68 s | 1.959 s → **0.903 s** | **2.17×** | 28.4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42.68 s | 48.079 s → **17.599 s** | **2.73×** | 2.4 s |
+
+Intel Core i7-14700KF, Windows x64 ใช้เวลาเร็วที่สุดหลังอุ่นเครื่องด้วยอินพุตเดียวกันและความละเอียดของโมเดลที่เทียบเคียงกัน การโหลดโมเดล ดาวน์โหลด จัดรูปแบบคำบรรยาย และส่งไปยังโปรแกรมอื่นคิดแยกกัน
+[วิธีวัดและเวลาของแต่ละรอบ](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/12fc12ee-d0e0-42df-b2ff-54150e699288
     </tr>
   </tbody>
 </table>
-
-## ข่าวสาร
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **แปลเสียงพูดโดยตรง**
-
-เปิดไฟล์หรือ URL ที่รองรับ เลือกถอดเสียงและแปล ตั้งภาษาต้นทางเป็นภาษาจีน แล้วเลือกรุ่นถอดเสียง Index-Echo S2TT 2B หรือ 9B เลือกภาษาอังกฤษ ญี่ปุ่น หรือสเปนเป็นภาษาปลายทาง Echo ทำทั้งสองขั้นตอนจึงซ่อนช่องเลือกรุ่นแปลแยกต่างหาก
-
-เลือกคำบรรยายสองภาษาแล้วเริ่มประมวลผล ตรวจสอบแต่ละคู่ก่อนบันทึกเป็น SRT หรือส่งไปยังแอปปลายทาง ทั้งสองบรรทัดใช้เวลาเริ่มและสิ้นสุดเดียวกัน
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **คำบรรยายสองภาษา**. เลือกถอดเสียงและแปล แล้วเลือกคำบรรยายสองภาษาในส่วนเนื้อหาผลลัพธ์ ข้อความต้นฉบับและคำแปลของแต่ละช่วงใช้เวลาเริ่มและสิ้นสุดเดียวกัน เลือกหน้าต่างปลายทางแล้วส่งผลลัพธ์ หรือบันทึกเป็นไฟล์ SRT ใหม่
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="คำบรรยายสองภาษา">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** แยกเสียงจากไฟล์ในเครื่องหรือ URL ที่รองรับเป็นเจ็ดแทร็กด้วย B400, B62 หรือ Ensemble บันทึกแทร็กที่เลือกเป็นไฟล์ WAV หรือส่งไปยัง StemDeck หรือ Audacity [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html#stem-separation)
 
 ## ดาวน์โหลด
 
@@ -91,6 +78,28 @@ https://github.com/user-attachments/assets/12fc12ee-d0e0-42df-b2ff-54150e699288
 เลือก Receiving window เหนือรายการแล้วกด Send to host หากเปิดจากโปรแกรมจะเลือกหน้าต่างต้นทางไว้ หากเปิดโดยตรง ให้เปิดไฟล์เส้นทางเดียวกันในปลายทาง รวมถึงไฟล์ต้นฉบับที่ดาวน์โหลดจาก URL ใช้ Save as a new subtitle file เพื่อบันทึก SRT แยก เมื่อใช้ URL ให้คัดลอกพาธของไฟล์ที่ดาวน์โหลดจากส่วนสื่ออินพุต แล้วเปิดไฟล์นั้นในแอปโฮสต์
 
 ![OpenCC · ตัวอย่างข้อความพร้อมเวลา](../screenshots/opencc-1.1.0-result-preview.png)
+
+**รู้จัก OpenCC 1.3.0 ใน 61 วินาที**
+
+https://github.com/user-attachments/assets/12fc12ee-d0e0-42df-b2ff-54150e699288
+
+## ข่าวสาร
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **แปลเสียงพูดโดยตรง**
+
+เปิดไฟล์หรือ URL ที่รองรับ เลือกถอดเสียงและแปล ตั้งภาษาต้นทางเป็นภาษาจีน แล้วเลือกรุ่นถอดเสียง Index-Echo S2TT 2B หรือ 9B เลือกภาษาอังกฤษ ญี่ปุ่น หรือสเปนเป็นภาษาปลายทาง Echo ทำทั้งสองขั้นตอนจึงซ่อนช่องเลือกรุ่นแปลแยกต่างหาก
+
+เลือกคำบรรยายสองภาษาแล้วเริ่มประมวลผล ตรวจสอบแต่ละคู่ก่อนบันทึกเป็น SRT หรือส่งไปยังแอปปลายทาง ทั้งสองบรรทัดใช้เวลาเริ่มและสิ้นสุดเดียวกัน
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **คำบรรยายสองภาษา**. เลือกถอดเสียงและแปล แล้วเลือกคำบรรยายสองภาษาในส่วนเนื้อหาผลลัพธ์ ข้อความต้นฉบับและคำแปลของแต่ละช่วงใช้เวลาเริ่มและสิ้นสุดเดียวกัน เลือกหน้าต่างปลายทางแล้วส่งผลลัพธ์ หรือบันทึกเป็นไฟล์ SRT ใหม่
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="คำบรรยายสองภาษา">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** แยกเสียงจากไฟล์ในเครื่องหรือ URL ที่รองรับเป็นเจ็ดแทร็กด้วย B400, B62 หรือ Ensemble บันทึกแทร็กที่เลือกเป็นไฟล์ WAV หรือส่งไปยัง StemDeck หรือ Audacity [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html#stem-separation)
 
 ## ใช้งานในโปรแกรมอื่น
 

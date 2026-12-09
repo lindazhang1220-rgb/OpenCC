@@ -4,17 +4,22 @@
 
 OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打开，也可以从已接入的编辑器或播放器打开同一个应用。下载所需模型后，本地音视频可离线转写。
 
-**观看 61 秒 OpenCC 1.3.0 产品介绍**
-
-https://github.com/user-attachments/assets/e5f86b8e-be0f-4a8f-9b99-c5e69240303c
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html) · [OpenCC 1.3.0 用户手册](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/)
 
-## Windows CPU 加速
+## OpenCC 有多快？
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Windows CPU 是 OpenCC 的核心优势。在同一台机器上，三款语音识别模型的原生推理耗时比各自对照引擎**减少 53.91%–63.40%**。
+
+| 模型 | 对照引擎 | 音频时长 | 对照 → OpenCC | 推理提速 | 每秒可处理的音频 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25.68 s | 1.702 s → **0.722 s** | **2.36×** | 35.5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25.68 s | 1.959 s → **0.903 s** | **2.17×** | 28.4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42.68 s | 48.079 s → **17.599 s** | **2.73×** | 2.4 s |
+
+测试机器为 Intel Core i7-14700KF，Windows x64。每组使用同一音频和可比模型精度，取各引擎暖机后的最快原生推理耗时。模型加载、下载、字幕排版和宿主回填分别核算。
+[测试方法与逐轮原始计时](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/e5f86b8e-be0f-4a8f-9b99-c5e69240303c
     </tr>
   </tbody>
 </table>
-
-## 版本动态
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **语音直接翻译**
-
-打开本地文件或粘贴支持的网址。选择「识别并翻译」，源语言选中文，在「识别模型」中选择 Index-Echo S2TT 2B 或 9B，目标语言选英语、日语或西班牙语。Echo 同时完成识别和翻译，单独的翻译模型选项会隐藏。
-
-在「结果内容」中选择「双语字幕」。运行后逐条核对预览，再保存为 SRT 或发送到宿主。每条原文与译文共用起止时间。
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **双语字幕**. 选择「识别并翻译」，再在「结果内容」中选择「双语字幕」。每条字幕的原文和译文共用起止时间。选定接收窗口发送结果，也可以另存为 SRT。
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="双语字幕">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** 本地文件和支持的 URL 可分离为七轨。选择 B400、B62 或 Ensemble，将选中的音轨导出为 WAV，或发送到 StemDeck 和 Audacity。 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#stem-separation)
 
 ## 选择下载
 
@@ -91,6 +78,28 @@ https://github.com/user-attachments/assets/e5f86b8e-be0f-4a8f-9b99-c5e69240303c
 在字幕列表上方选择 Receiving window，再点击 Send to host。从宿主打开时默认选发起窗口；同时有多个目标时核对应用和窗口标题。直接打开 OpenCC 时，目标应打开完全相同路径的媒体，包括 URL 下载的原件。也可用 Save as a new subtitle file 导出 SRT，再导入或放到视频旁以同名重开。 使用 URL 时，复制「输入媒体」下显示的下载文件路径，在宿主打开同一文件。
 
 ![OpenCC · 预览时码与文字](../screenshots/opencc-1.1.0-result-preview.png)
+
+**观看 61 秒 OpenCC 1.3.0 产品介绍**
+
+https://github.com/user-attachments/assets/e5f86b8e-be0f-4a8f-9b99-c5e69240303c
+
+## 版本动态
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **语音直接翻译**
+
+打开本地文件或粘贴支持的网址。选择「识别并翻译」，源语言选中文，在「识别模型」中选择 Index-Echo S2TT 2B 或 9B，目标语言选英语、日语或西班牙语。Echo 同时完成识别和翻译，单独的翻译模型选项会隐藏。
+
+在「结果内容」中选择「双语字幕」。运行后逐条核对预览，再保存为 SRT 或发送到宿主。每条原文与译文共用起止时间。
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **双语字幕**. 选择「识别并翻译」，再在「结果内容」中选择「双语字幕」。每条字幕的原文和译文共用起止时间。选定接收窗口发送结果，也可以另存为 SRT。
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="双语字幕">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** 本地文件和支持的 URL 可分离为七轨。选择 B400、B62 或 Ensemble，将选中的音轨导出为 WAV，或发送到 StemDeck 和 Audacity。 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#stem-separation)
 
 ## 使用宿主
 

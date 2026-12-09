@@ -4,17 +4,22 @@
 
 OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn có thể mở trực tiếp hoặc từ trình chỉnh sửa hay trình phát tương thích. Sau khi tải mô hình, các tệp cục bộ được xử lý trên thiết bị.
 
-**Tìm hiểu OpenCC 1.3.0 trong 61 giây**
-
-https://github.com/user-attachments/assets/7d721958-1e18-471e-bf84-3e7bb7f31aa7
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html) · [OpenCC 1.3.0 Hướng dẫn sử dụng](https://lindazhang1220-rgb.github.io/OpenCC/vi/)
 
 ## Tăng tốc bằng CPU trên Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Trên CPU Windows, OpenCC giảm **53,91–63,40%** thời gian suy luận gốc của ba mô hình nhận dạng giọng nói so với các bộ máy tham chiếu tương ứng.
+
+| Mô hình | Bộ máy tham chiếu | Thời lượng âm thanh | Tham chiếu → OpenCC | Mức tăng tốc | Âm thanh xử lý mỗi giây |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. So sánh thời gian nhanh nhất sau khi làm nóng với cùng đầu vào và độ chính xác mô hình tương đương. Thời gian tải mô hình, tải tệp, định dạng phụ đề và gửi sang ứng dụng được tính riêng.
+[Phương pháp và thời gian từng lượt chạy](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/7d721958-1e18-471e-bf84-3e7bb7f31aa7
     </tr>
   </tbody>
 </table>
-
-## Tin mới
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Dịch giọng nói trực tiếp**
-
-Mở tệp hoặc URL được hỗ trợ. Chọn chép lời và dịch, đặt ngôn ngữ nguồn là tiếng Trung và chọn mô hình chép lời Index-Echo S2TT 2B hoặc 9B. Chọn tiếng Anh, Nhật hoặc Tây Ban Nha. Echo làm cả hai việc nên mục chọn mô hình dịch sẽ ẩn đi.
-
-Chọn phụ đề song ngữ rồi bắt đầu. Kiểm tra từng cặp trước khi lưu SRT hoặc gửi đến ứng dụng đích. Hai dòng có cùng thời điểm bắt đầu và kết thúc.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **Phụ đề song ngữ**. Chọn chép lời và dịch, sau đó chọn phụ đề song ngữ trong phần nội dung kết quả. Mỗi câu gốc và bản dịch dùng chung mốc thời gian. Gửi kết quả tới cửa sổ đã chọn hoặc lưu thành tệp SRT mới.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Phụ đề song ngữ">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** Tách âm thanh từ tệp cục bộ hoặc URL được hỗ trợ thành bảy rãnh bằng B400, B62 hoặc Ensemble. Xuất các rãnh đã chọn sang WAV hoặc gửi tới StemDeck hay Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html#stem-separation)
 
 ## Tải xuống
 
@@ -91,6 +78,28 @@ Chọn tệp cục bộ hay dán URL được hỗ trợ. Kiểm tra ngôn ngữ
 Chọn Receiving window phía trên danh sách, rồi bấm Send to host. Nếu mở từ ứng dụng, cửa sổ gốc được chọn trước. Nếu mở trực tiếp, ứng dụng đích phải mở đúng đường dẫn tệp, kể cả bản gốc tải từ URL. Dùng Save as a new subtitle file để lưu SRT riêng. Khi dùng URL, hãy sao chép đường dẫn của tệp đã tải trong mục phương tiện đầu vào và mở chính tệp đó trong ứng dụng nhận.
 
 ![OpenCC · Xem trước nội dung và thời gian](../screenshots/opencc-1.1.0-result-preview.png)
+
+**Tìm hiểu OpenCC 1.3.0 trong 61 giây**
+
+https://github.com/user-attachments/assets/7d721958-1e18-471e-bf84-3e7bb7f31aa7
+
+## Tin mới
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Dịch giọng nói trực tiếp**
+
+Mở tệp hoặc URL được hỗ trợ. Chọn chép lời và dịch, đặt ngôn ngữ nguồn là tiếng Trung và chọn mô hình chép lời Index-Echo S2TT 2B hoặc 9B. Chọn tiếng Anh, Nhật hoặc Tây Ban Nha. Echo làm cả hai việc nên mục chọn mô hình dịch sẽ ẩn đi.
+
+Chọn phụ đề song ngữ rồi bắt đầu. Kiểm tra từng cặp trước khi lưu SRT hoặc gửi đến ứng dụng đích. Hai dòng có cùng thời điểm bắt đầu và kết thúc.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Phụ đề song ngữ**. Chọn chép lời và dịch, sau đó chọn phụ đề song ngữ trong phần nội dung kết quả. Mỗi câu gốc và bản dịch dùng chung mốc thời gian. Gửi kết quả tới cửa sổ đã chọn hoặc lưu thành tệp SRT mới.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Phụ đề song ngữ">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Tách âm thanh từ tệp cục bộ hoặc URL được hỗ trợ thành bảy rãnh bằng B400, B62 hoặc Ensemble. Xuất các rãnh đã chọn sang WAV hoặc gửi tới StemDeck hay Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html#stem-separation)
 
 ## Dùng trong ứng dụng khác
 

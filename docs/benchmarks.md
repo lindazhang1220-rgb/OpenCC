@@ -1,5 +1,24 @@
 # Native inference benchmarks
 
+## Windows CPU results
+
+These are offline single-model ASR comparisons on an Intel Core i7-14700KF running Windows x64. The paired Rumble and Fluid tests interleaved the engines. The Hojo test timed each engine in its own warmed session on the same system. Each result uses the fastest warmed native call from the relevant comparison. No model loading, download, subtitle formatting, or host delivery is included in these measurements.
+RTF is inference time divided by audio duration. Lower is better. Inference speedup is reference time divided by OpenCC time. Throughput in seconds of audio per second is the inverse of RTF.
+
+| Model | Warm runs per engine | Audio (s) | Reference (s) | OpenCC (s) | Reference RTF | OpenCC RTF | RTF reduction | Speedup |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | 5 | 25.68 | 1.701758 | 0.722383 | 0.066268 | 0.028130 | 57.55% | **2.36×** |
+| Fluid Speech Pro | 6 | 25.68 | 1.959199 | 0.903038 | 0.076293 | 0.035165 | 53.91% | **2.17×** |
+| Hojo ASR v1.5 | 3 | 42.68 | 48.079240 | 17.599365 | 1.126505 | 0.412356 | 63.40% | **2.73×** |
+
+[Per-run native timing data (CSV)](../benchmarks/windows-cpu-v1.3.0.csv) · [25.68-second WAV used for Rumble and Fluid](../benchmarks/fixtures/fleurs-en-us-sensevoice.wav)
+
+- **Rumble-2-Flash 0.5B.** Tested CrispASR 0.8.56 and 0.8.57 and used the faster measured Windows CPU reference, 0.8.56. Both engines retained the same Q8_0 weight blocks and tied FP16 embeddings. Transcript text matched in all five pairs. [CrispASR release](https://github.com/CrispStrobe/CrispASR/releases/tag/v0.8.56)
+- **Fluid Speech Pro.** Six warmed pairs against Sherpa ONNX running the official graphs and equivalent weights. The OpenCC variant uses rebuilt, predecoded FP32 external matrices. Text, 84 token IDs, token starts, and durations matched. Three auxiliary token log probabilities differed by at most 0.000001. A separate installed-SDK replay produced matching text in 0.929 s versus 1.900 s, a 51.09% reduction. [Official ONNX assets](https://huggingface.co/FluidVoice-Labs/fluid-speech-pro-onnx)
+- **Hojo ASR v1.5.** The comparator is an adaptation of CrispASR for this checkpoint. Each engine used FP32 acoustic computation and a BF16 decoder on the same decoded PCM, and the measured text matched. The two frontends perform their own native processing. [CrispASR source revision](https://github.com/CrispStrobe/CrispASR/tree/0e1fa578e3ad3f0c0163a021d55682ef2ae7dda4) · [Per-device Hojo results](#hojo-asr-v15)
+
+The shared 25.68-second WAV is 16 kHz PCM16 and has SHA-256 `767d6da1b7a7b48afa8db67eff8dbd59beab919add03fde16055fb72e76cfe74`. The 42.68-second Hojo input has WAV SHA-256 `df211ce87426449723690402c7a93c37914a80960e10349d488cd9cbb9338abd`. Windows OpenCC native timing used Clang C++.
+
 ## Hojo ASR v1.5
 
 OpenCC 1.3.0 uses the same Hojo v1.5 checkpoint and 42.68-second input as the [CrispASR](https://github.com/CrispStrobe/CrispASR) comparison. We adapted the reference for the v1.5 normalization layers. The table compares the fastest recorded warm reference with the fastest of three native SDK calls on each device. Reference and release runs were recorded separately. Their transcripts matched. On the 16 GB M5, acoustic processing ran on CPU and decoding used Metal with the low-memory cache.

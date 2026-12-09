@@ -4,17 +4,22 @@
 
 OpenCC ist eine Desktop-App für zeitcodierte Untertitel. Sie starten sie direkt oder aus einem kompatiblen Editor oder Player. Nach dem Modelldownload verarbeitet OpenCC lokale Dateien auf Ihrem Gerät.
 
-**OpenCC 1.3.0 in 61 Sekunden**
-
-https://github.com/user-attachments/assets/a8ac825c-628d-4888-a6e9-4069218e839d
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html) · [OpenCC 1.3.0 Benutzerhandbuch](https://lindazhang1220-rgb.github.io/OpenCC/de/)
 
 ## CPU-Beschleunigung unter Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Auf der Windows-CPU verkürzt OpenCC die native Inferenzzeit für drei Spracherkennungsmodelle gegenüber ihren Referenz-Engines um **53,91–63,40 %**.
+
+| Modell | Referenz-Engine | Audiodauer | Referenz → OpenCC | Beschleunigung | Audio pro Sekunde |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. Verglichen werden die schnellsten Läufe nach dem Aufwärmen bei gleicher Eingabe und vergleichbarer Modellpräzision. Laden, Downloads, Untertitelformatierung und Übergabe an andere Programme werden getrennt erfasst.
+[Messverfahren und Einzelmessungen](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/a8ac825c-628d-4888-a6e9-4069218e839d
     </tr>
   </tbody>
 </table>
-
-## Neuigkeiten
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Direkte Sprachübersetzung**
-
-Öffnen Sie eine Datei oder eine unterstützte URL. Wählen Sie Transkribieren und übersetzen, Chinesisch als Ausgangssprache und Index-Echo S2TT 2B oder 9B als Transkriptionsmodell. Als Ziel stehen Englisch, Japanisch und Spanisch zur Wahl. Echo übernimmt beide Schritte, daher entfällt die separate Modellauswahl für die Übersetzung.
-
-Wählen Sie zweisprachige Untertitel und starten Sie die Verarbeitung. Prüfen Sie die Vorschau und speichern Sie eine SRT-Datei oder senden Sie das Ergebnis an die Hostanwendung. Beide Zeilen haben dieselben Zeitmarken.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **Zweisprachige Untertitel**. Wählen Sie Transkribieren und übersetzen und als Ergebnis zweisprachige Untertitel. Original und Übersetzung erhalten denselben Zeitcode. Senden Sie die Untertitel an das gewünschte Fenster oder speichern Sie eine neue SRT-Datei.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Zweisprachige Untertitel">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** Lokale Dateien und unterstützte URLs lassen sich mit B400, B62 oder Ensemble in sieben Spuren trennen. Ausgewählte Spuren als WAV exportieren oder an StemDeck und Audacity senden. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html#stem-separation)
 
 ## Downloads
 
@@ -91,6 +78,28 @@ Wählen Sie eine lokale Datei oder eine unterstützte URL. Prüfen Sie die gespr
 Wählen Sie oberhalb der Untertitel das Ziel unter Receiving window und klicken Sie Send to host. Wenn Sie über eine Anwendung gestartet haben, ist deren Fenster vorausgewählt. Sonst muss das Ziel genau dieselbe Mediendatei einschließlich des Download-Pfads öffnen. Mit Save as a new subtitle file können Sie eine separate SRT-Datei speichern und später öffnen. Kopieren Sie bei einer URL den unter Eingabemedien angezeigten Pfad der heruntergeladenen Datei und öffnen Sie diese Datei in der Host-Anwendung.
 
 ![OpenCC · Vorschau mit Zeitcodes](../screenshots/opencc-1.1.0-result-preview.png)
+
+**OpenCC 1.3.0 in 61 Sekunden**
+
+https://github.com/user-attachments/assets/a8ac825c-628d-4888-a6e9-4069218e839d
+
+## Neuigkeiten
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Direkte Sprachübersetzung**
+
+Öffnen Sie eine Datei oder eine unterstützte URL. Wählen Sie Transkribieren und übersetzen, Chinesisch als Ausgangssprache und Index-Echo S2TT 2B oder 9B als Transkriptionsmodell. Als Ziel stehen Englisch, Japanisch und Spanisch zur Wahl. Echo übernimmt beide Schritte, daher entfällt die separate Modellauswahl für die Übersetzung.
+
+Wählen Sie zweisprachige Untertitel und starten Sie die Verarbeitung. Prüfen Sie die Vorschau und speichern Sie eine SRT-Datei oder senden Sie das Ergebnis an die Hostanwendung. Beide Zeilen haben dieselben Zeitmarken.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Zweisprachige Untertitel**. Wählen Sie Transkribieren und übersetzen und als Ergebnis zweisprachige Untertitel. Original und Übersetzung erhalten denselben Zeitcode. Senden Sie die Untertitel an das gewünschte Fenster oder speichern Sie eine neue SRT-Datei.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Zweisprachige Untertitel">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Lokale Dateien und unterstützte URLs lassen sich mit B400, B62 oder Ensemble in sieben Spuren trennen. Ausgewählte Spuren als WAV exportieren oder an StemDeck und Audacity senden. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html#stem-separation)
 
 ## OpenCC in anderen Apps
 

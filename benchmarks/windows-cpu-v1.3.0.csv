@@ -1,0 +1,29 @@
+model,reference_engine,input_seconds,engine,run,elapsed_ns
+Rumble-2-Flash 0.5B,CrispASR 0.8.56,25.68,opencc,1,773799600
+Rumble-2-Flash 0.5B,CrispASR 0.8.56,25.68,opencc,2,723779300
+Rumble-2-Flash 0.5B,CrispASR 0.8.56,25.68,opencc,3,741389600
+Rumble-2-Flash 0.5B,CrispASR 0.8.56,25.68,opencc,4,722383300
+Rumble-2-Flash 0.5B,CrispASR 0.8.56,25.68,opencc,5,783036900
+Rumble-2-Flash 0.5B,CrispASR 0.8.56,25.68,reference,1,1716064000
+Rumble-2-Flash 0.5B,CrispASR 0.8.56,25.68,reference,2,1739110400
+Rumble-2-Flash 0.5B,CrispASR 0.8.56,25.68,reference,3,1761165500
+Rumble-2-Flash 0.5B,CrispASR 0.8.56,25.68,reference,4,1720007200
+Rumble-2-Flash 0.5B,CrispASR 0.8.56,25.68,reference,5,1701758500
+Fluid Speech Pro,Sherpa ONNX,25.68,opencc,1,999633100
+Fluid Speech Pro,Sherpa ONNX,25.68,opencc,2,919221600
+Fluid Speech Pro,Sherpa ONNX,25.68,opencc,3,992941400
+Fluid Speech Pro,Sherpa ONNX,25.68,opencc,4,903038400
+Fluid Speech Pro,Sherpa ONNX,25.68,opencc,5,920842900
+Fluid Speech Pro,Sherpa ONNX,25.68,opencc,6,1004115800
+Fluid Speech Pro,Sherpa ONNX,25.68,reference,1,2239564300
+Fluid Speech Pro,Sherpa ONNX,25.68,reference,2,2369169500
+Fluid Speech Pro,Sherpa ONNX,25.68,reference,3,2175481600
+Fluid Speech Pro,Sherpa ONNX,25.68,reference,4,1973795600
+Fluid Speech Pro,Sherpa ONNX,25.68,reference,5,2032088300
+Fluid Speech Pro,Sherpa ONNX,25.68,reference,6,1959199000
+Hojo ASR v1.5,CrispASR (v1.5 port),42.68,opencc,1,17599365200
+Hojo ASR v1.5,CrispASR (v1.5 port),42.68,opencc,2,17797240700
+Hojo ASR v1.5,CrispASR (v1.5 port),42.68,opencc,3,17660082400
+Hojo ASR v1.5,CrispASR (v1.5 port),42.68,reference,1,48079240500
+Hojo ASR v1.5,CrispASR (v1.5 port),42.68,reference,2,48146671000
+Hojo ASR v1.5,CrispASR (v1.5 port),42.68,reference,3,48211941400

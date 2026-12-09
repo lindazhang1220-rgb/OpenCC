@@ -4,17 +4,22 @@
 
 OpenCC es una aplicación de escritorio que genera subtítulos con códigos de tiempo. Puedes abrirla directamente o desde un editor o reproductor compatible. Con los modelos instalados, procesa archivos locales en tu equipo.
 
-**Descubre OpenCC 1.3.0 en 61 segundos**
-
-https://github.com/user-attachments/assets/afc64fe5-b6f6-4347-902c-ea874c6eadae
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html) · [OpenCC 1.3.0 Manual de usuario](https://lindazhang1220-rgb.github.io/OpenCC/es/)
 
 ## Aceleración por CPU en Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+En Windows con CPU, OpenCC redujo entre **un 53,91 % y un 63,40 %** el tiempo de inferencia nativa de tres modelos de reconocimiento de voz frente a sus motores de referencia.
+
+| Modelo | Motor de referencia | Duración del audio | Referencia → OpenCC | Aceleración | Audio procesado por segundo |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. Se toma el menor tiempo de inferencia tras el calentamiento, con la misma entrada y precisión de modelo comparable. La carga, las descargas, el formato de subtítulos y el envío al editor se miden por separado.
+[Método y tiempos de cada ejecución](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/afc64fe5-b6f6-4347-902c-ea874c6eadae
     </tr>
   </tbody>
 </table>
-
-## Novedades
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Traducción directa de voz**
-
-Abre un archivo o una URL compatible. Elige Transcribir y traducir, selecciona chino como idioma de origen e Index-Echo S2TT 2B o 9B como modelo de transcripción. Elige inglés, japonés o español como destino. Echo realiza ambas tareas y oculta el selector de modelo de traducción.
-
-Selecciona subtítulos bilingües e inicia el proceso. Revisa cada par y guarda un SRT o envíalo a la aplicación de destino. Ambas líneas comparten los mismos tiempos.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **Subtítulos bilingües**. Elige transcribir y traducir y selecciona subtítulos bilingües en el contenido del resultado. El original y la traducción comparten los tiempos de cada subtítulo. Envía el resultado a la ventana elegida o guarda un archivo SRT nuevo.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Subtítulos bilingües">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** Separa archivos locales o medios de URL compatibles en siete pistas con B400, B62 o Ensemble. Exporta las pistas elegidas en WAV o envíalas a StemDeck o Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html#stem-separation)
 
 ## Descargas
 
@@ -91,6 +78,28 @@ Selecciona un archivo de audio o vídeo o pega una URL compatible. Elige el idio
 En la vista previa, elige Receiving window encima de la lista y pulsa Send to host. Si abriste OpenCC desde otra aplicación, se preselecciona su ventana. De lo contrario, abre exactamente el mismo archivo, incluida la copia descargada de la URL. Usa Save as a new subtitle file para guardar un SRT aparte y abrirlo después. Si usas una URL, copia la ruta del archivo descargado que aparece en el apartado de entrada y abre ese archivo en la aplicación receptora.
 
 ![OpenCC · Vista previa con marcas de tiempo](../screenshots/opencc-1.1.0-result-preview.png)
+
+**Descubre OpenCC 1.3.0 en 61 segundos**
+
+https://github.com/user-attachments/assets/afc64fe5-b6f6-4347-902c-ea874c6eadae
+
+## Novedades
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Traducción directa de voz**
+
+Abre un archivo o una URL compatible. Elige Transcribir y traducir, selecciona chino como idioma de origen e Index-Echo S2TT 2B o 9B como modelo de transcripción. Elige inglés, japonés o español como destino. Echo realiza ambas tareas y oculta el selector de modelo de traducción.
+
+Selecciona subtítulos bilingües e inicia el proceso. Revisa cada par y guarda un SRT o envíalo a la aplicación de destino. Ambas líneas comparten los mismos tiempos.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Subtítulos bilingües**. Elige transcribir y traducir y selecciona subtítulos bilingües en el contenido del resultado. El original y la traducción comparten los tiempos de cada subtítulo. Envía el resultado a la ventana elegida o guarda un archivo SRT nuevo.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Subtítulos bilingües">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Separa archivos locales o medios de URL compatibles en siete pistas con B400, B62 o Ensemble. Exporta las pistas elegidas en WAV o envíalas a StemDeck o Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html#stem-separation)
 
 ## Usar OpenCC en otra aplicación
 

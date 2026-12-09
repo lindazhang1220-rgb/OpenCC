@@ -4,17 +4,22 @@
 
 OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğrudan veya uyumlu bir düzenleyici ya da oynatıcıdan açabilirsiniz. Modeller indirildikten sonra yerel dosyalar cihazınızda işlenir.
 
-**OpenCC 1.3.0’yi 61 saniyede tanıyın**
-
-https://github.com/user-attachments/assets/44884671-8bdb-46a0-bc1f-e304dd92b58e
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.3.0 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
 
 ## Windows’ta CPU hızlandırması
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+OpenCC, Windows CPU’da üç konuşma tanıma modelinin yerel çıkarım süresini kendi referans motorlarına göre **%53,91–63,40** azalttı.
+
+| Model | Referans motoru | Ses süresi | Referans → OpenCC | Hızlanma | Saniyede işlenen ses |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. Aynı giriş ve karşılaştırılabilir model hassasiyetiyle ısınma sonrası en hızlı süreler kullanıldı. Model yükleme, indirme, altyazı biçimlendirme ve uygulamaya gönderim ayrı hesaplandı.
+[Ölçüm yöntemi ve çalıştırma süreleri](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/44884671-8bdb-46a0-bc1f-e304dd92b58e
     </tr>
   </tbody>
 </table>
-
-## Yenilikler
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Doğrudan konuşma çevirisi**
-
-Bir dosya veya desteklenen URL açın. Yazıya dök ve çevir seçeneğini, kaynak dil olarak Çinceyi ve yazıya dökme modeli olarak Index-Echo S2TT 2B veya 9B’yi seçin. Hedef dili İngilizce, Japonca veya İspanyolca olarak ayarlayın. Echo iki işi de yaptığı için ayrı çeviri modeli alanı gizlenir.
-
-İki dilli altyazıları seçip işlemi başlatın. Çiftleri kontrol edin ve SRT olarak kaydedin veya uygulamaya gönderin. İki satırın başlangıç ve bitiş zamanları aynıdır.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **İki dilli altyazılar**. Yazıya dökme ve çeviri seçeneğini, ardından sonuç içeriğinde iki dilli altyazıları seçin. Her altyazıda özgün metin ve çeviri aynı zaman aralığını kullanır. Sonucu seçtiğiniz pencereye gönderin veya yeni bir SRT dosyasına kaydedin.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="İki dilli altyazılar">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 veya Ensemble ile yerel dosyalardaki ya da desteklenen bağlantılardaki sesi yedi kanala ayırın. Seçtiğiniz kanalları WAV olarak kaydedin veya StemDeck ya da Audacity’ye gönderin. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html#stem-separation)
 
 ## İndirmeler
 
@@ -91,6 +78,28 @@ Yerel dosya seçin ya da desteklenen bağlantıyı yapıştırın. Konuşma dili
 Listenin üstündeki Receiving window ile hedefi seçip Send to host’a tıklayın. Uygulamadan başlatınca kaynak pencere seçilir. Aksi durumda alıcı, bağlantıdan indirilen dosya dahil olmak üzere birebir aynı dosya yolunu açmalıdır. Ayrı bir SRT için Save as a new subtitle file kullanın. URL kullandığınızda girdi medyası bölümündeki indirilmiş dosya yolunu kopyalayın ve aynı dosyayı alıcı uygulamada açın.
 
 ![OpenCC · Metin ve zaman kodu önizlemesi](../screenshots/opencc-1.1.0-result-preview.png)
+
+**OpenCC 1.3.0’yi 61 saniyede tanıyın**
+
+https://github.com/user-attachments/assets/44884671-8bdb-46a0-bc1f-e304dd92b58e
+
+## Yenilikler
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Doğrudan konuşma çevirisi**
+
+Bir dosya veya desteklenen URL açın. Yazıya dök ve çevir seçeneğini, kaynak dil olarak Çinceyi ve yazıya dökme modeli olarak Index-Echo S2TT 2B veya 9B’yi seçin. Hedef dili İngilizce, Japonca veya İspanyolca olarak ayarlayın. Echo iki işi de yaptığı için ayrı çeviri modeli alanı gizlenir.
+
+İki dilli altyazıları seçip işlemi başlatın. Çiftleri kontrol edin ve SRT olarak kaydedin veya uygulamaya gönderin. İki satırın başlangıç ve bitiş zamanları aynıdır.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **İki dilli altyazılar**. Yazıya dökme ve çeviri seçeneğini, ardından sonuç içeriğinde iki dilli altyazıları seçin. Her altyazıda özgün metin ve çeviri aynı zaman aralığını kullanır. Sonucu seçtiğiniz pencereye gönderin veya yeni bir SRT dosyasına kaydedin.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="İki dilli altyazılar">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** B400, B62 veya Ensemble ile yerel dosyalardaki ya da desteklenen bağlantılardaki sesi yedi kanala ayırın. Seçtiğiniz kanalları WAV olarak kaydedin veya StemDeck ya da Audacity’ye gönderin. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html#stem-separation)
 
 ## Başka uygulamalarda kullanım
 

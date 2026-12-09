@@ -4,17 +4,22 @@
 
 OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsung atau dari editor maupun pemutar yang kompatibel. Setelah model diunduh, file lokal diproses di perangkat Anda.
 
-**Kenali OpenCC 1.3.0 dalam 61 detik**
-
-https://github.com/user-attachments/assets/9e05c113-d90b-4668-90d2-cf48c628979f
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.3.0 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
 
 ## Akselerasi CPU di Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Pada CPU Windows, OpenCC mengurangi waktu inferensi native tiga model pengenalan ucapan sebesar **53,91–63,40%** dibandingkan dengan mesin acuannya.
+
+| Model | Mesin acuan | Durasi audio | Acuan → OpenCC | Percepatan | Audio yang diproses per detik |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. Diambil waktu inferensi tercepat setelah pemanasan dengan masukan yang sama dan presisi model yang sebanding. Pemuatan model, unduhan, pemformatan takarir, dan pengiriman ke aplikasi dihitung terpisah.
+[Metode dan catatan waktu tiap percobaan](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/9e05c113-d90b-4668-90d2-cf48c628979f
     </tr>
   </tbody>
 </table>
-
-## Berita
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Terjemahan ucapan langsung**
-
-Buka berkas atau URL yang didukung. Pilih Transkripsi dan terjemahkan, atur bahasa sumber ke Mandarin dan pilih Index-Echo S2TT 2B atau 9B sebagai model transkripsi. Pilih bahasa Inggris, Jepang, atau Spanyol. Echo mengerjakan kedua tugas sehingga pilihan model terjemahan terpisah disembunyikan.
-
-Pilih takarir dwibahasa dan mulai proses. Periksa setiap pasangan lalu simpan SRT atau kirim ke aplikasi tujuan. Kedua baris memiliki waktu mulai dan akhir yang sama.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **Subtitel dwibahasa**. Pilih transkripsi dan terjemahan, lalu pilih subtitel dwibahasa pada isi hasil. Teks asli dan terjemahan setiap segmen memakai waktu yang sama. Kirim ke jendela tujuan atau simpan sebagai berkas SRT baru.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Subtitel dwibahasa">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** Pisahkan audio dari berkas lokal atau URL yang didukung menjadi tujuh trek dengan B400, B62, atau Ensemble. Ekspor trek pilihan sebagai WAV atau kirim ke StemDeck atau Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#stem-separation)
 
 ## Unduhan
 
@@ -91,6 +78,28 @@ Pilih berkas lokal atau tempel URL yang didukung. Periksa bahasa ucapan, model r
 Pilih Receiving window di atas daftar, lalu Send to host. Jendela asal dipilih jika OpenCC dibuka dari aplikasi. Jika tidak, buka berkas dengan jalur yang sama di penerima, termasuk berkas unduhan dari URL. Save as a new subtitle file menyimpan SRT terpisah. Saat memakai URL, salin jalur berkas unduhan yang ditampilkan di bagian media masukan dan buka berkas tersebut di aplikasi penerima.
 
 ![OpenCC · Pratinjau teks dan waktu](../screenshots/opencc-1.1.0-result-preview.png)
+
+**Kenali OpenCC 1.3.0 dalam 61 detik**
+
+https://github.com/user-attachments/assets/9e05c113-d90b-4668-90d2-cf48c628979f
+
+## Berita
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Terjemahan ucapan langsung**
+
+Buka berkas atau URL yang didukung. Pilih Transkripsi dan terjemahkan, atur bahasa sumber ke Mandarin dan pilih Index-Echo S2TT 2B atau 9B sebagai model transkripsi. Pilih bahasa Inggris, Jepang, atau Spanyol. Echo mengerjakan kedua tugas sehingga pilihan model terjemahan terpisah disembunyikan.
+
+Pilih takarir dwibahasa dan mulai proses. Periksa setiap pasangan lalu simpan SRT atau kirim ke aplikasi tujuan. Kedua baris memiliki waktu mulai dan akhir yang sama.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Subtitel dwibahasa**. Pilih transkripsi dan terjemahan, lalu pilih subtitel dwibahasa pada isi hasil. Teks asli dan terjemahan setiap segmen memakai waktu yang sama. Kirim ke jendela tujuan atau simpan sebagai berkas SRT baru.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Subtitel dwibahasa">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Pisahkan audio dari berkas lokal atau URL yang didukung menjadi tujuh trek dengan B400, B62, atau Ensemble. Ekspor trek pilihan sebagai WAV atau kirim ke StemDeck atau Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#stem-separation)
 
 ## Memakai OpenCC di aplikasi lain
 

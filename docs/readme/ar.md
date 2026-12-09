@@ -4,17 +4,22 @@
 
 OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية مؤقتة. يمكنك تشغيله مباشرة أو من تطبيق تحرير أو تشغيل متوافق. تُعالج الملفات المحلية على جهازك بعد تنزيل النماذج المطلوبة.
 
-**شاهد مقدمة OpenCC 1.3.0 في 61 ثانية**
-
-https://github.com/user-attachments/assets/aa888c76-e3ae-420f-bd58-b37dcb1005d4
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html) · [OpenCC 1.3.0 دليل المستخدم](https://lindazhang1220-rgb.github.io/OpenCC/ar/)
 
 ## تسريع الاستدلال على معالج Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+على معالج Windows، خفّض OpenCC زمن الاستدلال الأصلي لثلاثة نماذج للتعرّف على الكلام بنسبة **53.91–63.40%** مقارنة بمحركاتها المرجعية.
+
+| النموذج | المحرك المرجعي | مدة الصوت | المرجع → OpenCC | التسريع | الصوت المعالَج في الثانية |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25.68 s | 1.702 s → **0.722 s** | **2.36×** | 35.5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25.68 s | 1.959 s → **0.903 s** | **2.17×** | 28.4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42.68 s | 48.079 s → **17.599 s** | **2.73×** | 2.4 s |
+
+أُجري القياس على Intel Core i7-14700KF بنظام Windows x64. استُخدمت المدخلات نفسها ودقة نماذج متقاربة، وقورن أقصر زمن بعد الإحماء. يُحسب التحميل والتنزيل وتنسيق الترجمة وإرسالها إلى التطبيق بصورة منفصلة.
+[طريقة القياس وأزمنة الجولات](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/aa888c76-e3ae-420f-bd58-b37dcb1005d4
     </tr>
   </tbody>
 </table>
-
-## الجديد
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **الترجمة المباشرة للكلام**
-
-افتح ملفًا أو رابطًا مدعومًا واختر النسخ والترجمة. حدّد الصينية لغةً للمصدر واختر Index-Echo S2TT 2B أو 9B نموذجًا للنسخ، ثم حدّد الإنجليزية أو اليابانية أو الإسبانية للترجمة. يتولى Echo المهمتين فيختفي خيار نموذج الترجمة المنفصل.
-
-اختر الترجمة الثنائية اللغة وابدأ المعالجة. راجع كل زوج ثم احفظ ملف SRT أو أرسل النتيجة إلى التطبيق المضيف. يتطابق وقت البداية والنهاية في السطرين.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **ترجمة نصية ثنائية اللغة**. اختر النسخ مع الترجمة، ثم اختر عرض النص باللغتين في محتوى النتيجة. يظهر النص الأصلي وترجمته في الفترة الزمنية نفسها. أرسل النتيجة إلى النافذة المطلوبة أو احفظ ملف SRT جديدًا.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="ترجمة نصية ثنائية اللغة">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** افصل الصوت من ملف محلي أو رابط مدعوم إلى سبعة مسارات باستخدام B400 أو B62 أو Ensemble. صدّر المسارات المختارة بصيغة WAV أو أرسلها إلى StemDeck أو Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html#stem-separation)
 
 ## التنزيلات
 
@@ -91,6 +78,28 @@ https://github.com/user-attachments/assets/aa888c76-e3ae-420f-bd58-b37dcb1005d4
 اختر Receiving window أعلى قائمة الترجمة ثم Send to host. تُحدّد نافذة المصدر مسبقاً عند الفتح منها. وإلا افتح في التطبيق المستقبِل الملف نفسه بالمسار نفسه، بما في ذلك ملف الرابط الذي نزّله OpenCC. لحفظ SRT مستقل استخدم Save as a new subtitle file. عند استخدام رابط، انسخ مسار الملف الذي تم تنزيله من قسم الوسائط المدخلة وافتح الملف نفسه في التطبيق المضيف.
 
 ![OpenCC · معاينة النص وتوقيتاته](../screenshots/opencc-1.1.0-result-preview.png)
+
+**شاهد مقدمة OpenCC 1.3.0 في 61 ثانية**
+
+https://github.com/user-attachments/assets/aa888c76-e3ae-420f-bd58-b37dcb1005d4
+
+## الجديد
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **الترجمة المباشرة للكلام**
+
+افتح ملفًا أو رابطًا مدعومًا واختر النسخ والترجمة. حدّد الصينية لغةً للمصدر واختر Index-Echo S2TT 2B أو 9B نموذجًا للنسخ، ثم حدّد الإنجليزية أو اليابانية أو الإسبانية للترجمة. يتولى Echo المهمتين فيختفي خيار نموذج الترجمة المنفصل.
+
+اختر الترجمة الثنائية اللغة وابدأ المعالجة. راجع كل زوج ثم احفظ ملف SRT أو أرسل النتيجة إلى التطبيق المضيف. يتطابق وقت البداية والنهاية في السطرين.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **ترجمة نصية ثنائية اللغة**. اختر النسخ مع الترجمة، ثم اختر عرض النص باللغتين في محتوى النتيجة. يظهر النص الأصلي وترجمته في الفترة الزمنية نفسها. أرسل النتيجة إلى النافذة المطلوبة أو احفظ ملف SRT جديدًا.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="ترجمة نصية ثنائية اللغة">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** افصل الصوت من ملف محلي أو رابط مدعوم إلى سبعة مسارات باستخدام B400 أو B62 أو Ensemble. صدّر المسارات المختارة بصيغة WAV أو أرسلها إلى StemDeck أو Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html#stem-separation)
 
 ## الاستخدام في تطبيق آخر
 

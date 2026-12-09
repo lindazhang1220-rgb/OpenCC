@@ -4,17 +4,22 @@
 
 O OpenCC é um aplicativo de desktop que gera legendas com marcações de tempo. Abra-o diretamente ou por um editor ou reprodutor compatível. Depois de baixar os modelos, os arquivos locais são processados no seu dispositivo.
 
-**Conheça o OpenCC 1.3.0 em 61 segundos**
-
-https://github.com/user-attachments/assets/09bd5f04-5dcc-46ca-bdcd-8776fdfead9d
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html) · [OpenCC 1.3.0 Manual do usuário](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/)
 
 ## Aceleração por CPU no Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+Na CPU do Windows, o OpenCC reduziu em **53,91% a 63,40%** o tempo de inferência nativa de três modelos de reconhecimento de fala em relação aos respectivos motores de referência.
+
+| Modelo | Motor de referência | Duração do áudio | Referência → OpenCC | Aceleração | Áudio processado por segundo |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. Menor tempo após o aquecimento, com a mesma entrada e precisão de modelo comparável. Carregamento, downloads, formatação de legendas e envio ao aplicativo são contabilizados separadamente.
+[Método e tempos de cada execução](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/09bd5f04-5dcc-46ca-bdcd-8776fdfead9d
     </tr>
   </tbody>
 </table>
-
-## Novidades
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Tradução direta de fala**
-
-Abra um arquivo ou uma URL compatível. Escolha Transcrever e traduzir, defina chinês como idioma de origem e selecione Index-Echo S2TT 2B ou 9B como modelo de transcrição. Escolha inglês, japonês ou espanhol. O Echo faz as duas tarefas e oculta o seletor de modelo de tradução.
-
-Selecione legendas bilíngues e inicie o processamento. Confira os pares e salve um SRT ou envie o resultado ao aplicativo de destino. As duas linhas têm os mesmos tempos.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **Legendas bilíngues**. Escolha transcrever e traduzir e selecione legendas bilíngues no conteúdo do resultado. O texto original e a tradução usam os mesmos tempos em cada legenda. Envie para a janela escolhida ou salve um novo arquivo SRT.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Legendas bilíngues">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** Separe arquivos locais ou mídias de URLs compatíveis em sete faixas com B400, B62 ou Ensemble. Exporte as faixas selecionadas em WAV ou envie para o StemDeck ou o Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html#stem-separation)
 
 ## Downloads
 
@@ -91,6 +78,28 @@ Escolha um arquivo ou cole uma URL compatível. Confira o idioma falado, o model
 Na prévia, selecione Receiving window acima da lista e clique em Send to host. A janela de origem vem selecionada. Ao abrir OpenCC diretamente, o destino precisa ter aberto o mesmo arquivo, incluindo o caminho do download da URL. Use Save as a new subtitle file para salvar o SRT e abrir depois. Ao usar uma URL, copie o caminho do arquivo baixado mostrado na seção de mídia de entrada e abra esse arquivo no aplicativo de destino.
 
 ![OpenCC · Prévia de texto e horários](../screenshots/opencc-1.1.0-result-preview.png)
+
+**Conheça o OpenCC 1.3.0 em 61 segundos**
+
+https://github.com/user-attachments/assets/09bd5f04-5dcc-46ca-bdcd-8776fdfead9d
+
+## Novidades
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Tradução direta de fala**
+
+Abra um arquivo ou uma URL compatível. Escolha Transcrever e traduzir, defina chinês como idioma de origem e selecione Index-Echo S2TT 2B ou 9B como modelo de transcrição. Escolha inglês, japonês ou espanhol. O Echo faz as duas tarefas e oculta o seletor de modelo de tradução.
+
+Selecione legendas bilíngues e inicie o processamento. Confira os pares e salve um SRT ou envie o resultado ao aplicativo de destino. As duas linhas têm os mesmos tempos.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Legendas bilíngues**. Escolha transcrever e traduzir e selecione legendas bilíngues no conteúdo do resultado. O texto original e a tradução usam os mesmos tempos em cada legenda. Envie para a janela escolhida ou salve um novo arquivo SRT.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Legendas bilíngues">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Separe arquivos locais ou mídias de URLs compatíveis em sete faixas com B400, B62 ou Ensemble. Exporte as faixas selecionadas em WAV ou envie para o StemDeck ou o Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html#stem-separation)
 
 ## Usar OpenCC em outro aplicativo
 

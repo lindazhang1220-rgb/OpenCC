@@ -4,17 +4,22 @@
 
 OpenCC är ett skrivbordsprogram som skapar tidskodade undertexter. Öppna programmet direkt eller från en kompatibel redigerare eller spelare. När modellerna har hämtats behandlas lokala filer på din enhet.
 
-**Se OpenCC 1.3.0 på 61 sekunder**
-
-https://github.com/user-attachments/assets/cda2aa82-3e66-4d2d-8197-ef6029ee6e14
-
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html) · [OpenCC 1.3.0 Användarhandbok](https://lindazhang1220-rgb.github.io/OpenCC/sv/)
 
 ## CPU-acceleration i Windows
 
-**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
+På CPU i Windows minskade OpenCC den inbyggda inferenstiden för tre taligenkänningsmodeller med **53,91–63,40 %** jämfört med respektive referensmotor.
+
+| Modell | Referensmotor | Ljudlängd | Referens → OpenCC | Hastighetsökning | Ljud behandlat per sekund |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rumble-2-Flash 0.5B | CrispASR 0.8.56 | 25,68 s | 1,702 s → **0,722 s** | **2,36×** | 35,5 s |
+| Fluid Speech Pro | Sherpa ONNX | 25,68 s | 1,959 s → **0,903 s** | **2,17×** | 28,4 s |
+| Hojo ASR v1.5 | CrispASR · Hojo v1.5 | 42,68 s | 48,079 s → **17,599 s** | **2,73×** | 2,4 s |
+
+Intel Core i7-14700KF, Windows x64. Den snabbaste körningen efter uppvärmning jämförs på samma ljud och med jämförbar modellprecision. Modellinläsning, hämtning, textningens formatering och överföring till andra program räknas separat.
+[Mätmetod och tider per körning](../benchmarks.md#windows-cpu-results)
 
 <table>
   <tbody>
@@ -35,24 +40,6 @@ https://github.com/user-attachments/assets/cda2aa82-3e66-4d2d-8197-ef6029ee6e14
     </tr>
   </tbody>
 </table>
-
-## Nyheter
-
-**[1.3.0](../RELEASE-v1.3.0.md)** · **Direkt talöversättning**
-
-Öppna en fil eller en webbadress som stöds. Välj Transkribera och översätt, ange kinesiska som källspråk och välj Index-Echo S2TT 2B eller 9B som transkriptionsmodell. Välj engelska, japanska eller spanska. Echo utför båda stegen och döljer valet av separat översättningsmodell.
-
-Välj tvåspråkiga undertexter och starta bearbetningen. Granska paren och spara en SRT-fil eller skicka resultatet till värdprogrammet. Båda raderna har samma start- och sluttid.
-
-- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
-- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
-- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
-
-**[1.2.2](../RELEASE-v1.2.2.md)** · **Tvåspråkiga undertexter**. Välj transkribering med översättning och välj sedan tvåspråkiga undertexter som resultatinnehåll. Original och översättning har samma tidskoder för varje replik. Skicka resultatet till valt fönster eller spara en ny SRT-fil.
-
-<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Tvåspråkiga undertexter">
-
-**[1.2.1](../RELEASE-v1.2.1.md)** Dela upp ljud från en lokal fil eller en webbadress som stöds i sju spår med B400, B62 eller Ensemble. Exportera valda spår som WAV eller skicka dem till StemDeck eller Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#stem-separation)
 
 ## Nedladdningar
 
@@ -91,6 +78,28 @@ Välj en lokal fil eller klistra in en URL som stöds. Kontrollera talets språk
 Välj Receiving window ovanför listan och klicka på Send to host. Startar du från ett värdprogram är ursprungsfönstret förvalt. Annars behöver mottagaren öppna exakt samma sökväg, även för en fil hämtad från en URL. Spara en separat SRT med Save as a new subtitle file. När du använder en URL kopierar du sökvägen till den hämtade filen under indatamedier och öppnar den filen i värdprogrammet.
 
 ![OpenCC · Förhandsvisning med tidskoder](../screenshots/opencc-1.1.0-result-preview.png)
+
+**Se OpenCC 1.3.0 på 61 sekunder**
+
+https://github.com/user-attachments/assets/cda2aa82-3e66-4d2d-8197-ef6029ee6e14
+
+## Nyheter
+
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Direkt talöversättning**
+
+Öppna en fil eller en webbadress som stöds. Välj Transkribera och översätt, ange kinesiska som källspråk och välj Index-Echo S2TT 2B eller 9B som transkriptionsmodell. Välj engelska, japanska eller spanska. Echo utför båda stegen och döljer valet av separat översättningsmodell.
+
+Välj tvåspråkiga undertexter och starta bearbetningen. Granska paren och spara en SRT-fil eller skicka resultatet till värdprogrammet. Båda raderna har samma start- och sluttid.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
+**[1.2.2](../RELEASE-v1.2.2.md)** · **Tvåspråkiga undertexter**. Välj transkribering med översättning och välj sedan tvåspråkiga undertexter som resultatinnehåll. Original och översättning har samma tidskoder för varje replik. Skicka resultatet till valt fönster eller spara en ny SRT-fil.
+
+<img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="Tvåspråkiga undertexter">
+
+**[1.2.1](../RELEASE-v1.2.1.md)** Dela upp ljud från en lokal fil eller en webbadress som stöds i sju spår med B400, B62 eller Ensemble. Exportera valda spår som WAV eller skicka dem till StemDeck eller Audacity. [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html#stem-separation) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html#stem-separation)
 
 ## Arbeta i andra program
 
