@@ -125,9 +125,9 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 
 ![OpenCC · معاينة النص وتوقيتاته](../screenshots/opencc-1.1.0-result-preview.png)
 
-**شاهد مقدمة OpenCC 1.3.0 في 61 ثانية**
+**شاهد الفيديو التعريفي بـ OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/aa888c76-e3ae-420f-bd58-b37dcb1005d4
+[![شاهد الفيديو التعريفي بـ OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## الجديد
 

@@ -125,9 +125,9 @@ OpenCC — настольное приложение для создания с�
 
 ![OpenCC · Просмотр текста и тайм-кодов](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Знакомство с OpenCC 1.3.0 за 61 секунд**
+**Смотреть видео об OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/47d75154-730e-4a56-8e2a-346c287354e7
+[![Смотреть видео об OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Новости
 

@@ -125,9 +125,9 @@ Na prévia, selecione Receiving window acima da lista e clique em Send to host. 
 
 ![OpenCC · Prévia de texto e horários](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Conheça o OpenCC 1.3.0 em 61 segundos**
+**Assista ao vídeo de apresentação do OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/09bd5f04-5dcc-46ca-bdcd-8776fdfead9d
+[![Assista ao vídeo de apresentação do OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Novidades
 

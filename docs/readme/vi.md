@@ -125,9 +125,9 @@ Chọn Receiving window phía trên danh sách, rồi bấm Send to host. Nếu 
 
 ![OpenCC · Xem trước nội dung và thời gian](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Tìm hiểu OpenCC 1.3.0 trong 61 giây**
+**Xem video giới thiệu OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/7d721958-1e18-471e-bf84-3e7bb7f31aa7
+[![Xem video giới thiệu OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Tin mới
 

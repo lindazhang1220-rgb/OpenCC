@@ -125,9 +125,9 @@ Nad listą wybierz Receiving window i kliknij Send to host. Przy starcie z progr
 
 ![OpenCC · Podgląd tekstu i czasu](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Poznaj OpenCC 1.3.0 w 61 sekund**
+**Obejrzyj film przedstawiający OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/76700f24-c986-4188-bf6a-4c0255c949f8
+[![Obejrzyj film przedstawiający OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Aktualności
 

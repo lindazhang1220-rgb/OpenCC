@@ -125,9 +125,9 @@ Listenin üstündeki Receiving window ile hedefi seçip Send to host’a tıklay
 
 ![OpenCC · Metin ve zaman kodu önizlemesi](../screenshots/opencc-1.1.0-result-preview.png)
 
-**OpenCC 1.3.0’yi 61 saniyede tanıyın**
+**OpenCC 1.3.0 tanıtım videosunu izleyin**
 
-https://github.com/user-attachments/assets/44884671-8bdb-46a0-bc1f-e304dd92b58e
+[![OpenCC 1.3.0 tanıtım videosunu izleyin](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Yenilikler
 

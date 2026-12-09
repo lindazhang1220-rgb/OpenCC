@@ -125,9 +125,9 @@ Apple シリコン搭載の macOS 26 で arm64 DMG を開き、OpenCC Setup を�
 
 ![OpenCC · タイムコードのプレビュー](../screenshots/opencc-1.1.0-result-preview.png)
 
-**61秒で見る OpenCC 1.3.0 の紹介**
+**OpenCC 1.3.0 の紹介動画を見る**
 
-https://github.com/user-attachments/assets/d4769759-1bac-4e43-bb03-6523952f73cf
+[![OpenCC 1.3.0 の紹介動画を見る](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## 更新情報
 

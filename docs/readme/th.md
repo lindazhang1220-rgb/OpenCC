@@ -125,9 +125,9 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 
 ![OpenCC · ตัวอย่างข้อความพร้อมเวลา](../screenshots/opencc-1.1.0-result-preview.png)
 
-**รู้จัก OpenCC 1.3.0 ใน 61 วินาที**
+**ดูวิดีโอแนะนำ OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/12fc12ee-d0e0-42df-b2ff-54150e699288
+[![ดูวิดีโอแนะนำ OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## ข่าวสาร
 

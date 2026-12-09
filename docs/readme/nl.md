@@ -125,9 +125,9 @@ Kies boven de lijst Receiving window en klik op Send to host. Vanuit een app is 
 
 ![OpenCC · Voorbeeld met tijdcodes](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Ontdek OpenCC 1.3.0 in 61 seconden**
+**Bekijk de introductievideo van OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/9b826c15-4262-402e-a048-3ddce37799a3
+[![Bekijk de introductievideo van OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Nieuws
 

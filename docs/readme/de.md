@@ -125,9 +125,9 @@ Wählen Sie oberhalb der Untertitel das Ziel unter Receiving window und klicken 
 
 ![OpenCC · Vorschau mit Zeitcodes](../screenshots/opencc-1.1.0-result-preview.png)
 
-**OpenCC 1.3.0 in 61 Sekunden**
+**Das Video zu OpenCC 1.3.0 ansehen**
 
-https://github.com/user-attachments/assets/a8ac825c-628d-4888-a6e9-4069218e839d
+[![Das Video zu OpenCC 1.3.0 ansehen](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Neuigkeiten
 

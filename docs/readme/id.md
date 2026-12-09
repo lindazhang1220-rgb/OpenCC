@@ -125,9 +125,9 @@ Pilih Receiving window di atas daftar, lalu Send to host. Jendela asal dipilih j
 
 ![OpenCC · Pratinjau teks dan waktu](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Kenali OpenCC 1.3.0 dalam 61 detik**
+**Tonton video pengenalan OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/9e05c113-d90b-4668-90d2-cf48c628979f
+[![Tonton video pengenalan OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Berita
 

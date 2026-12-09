@@ -144,7 +144,7 @@ For a URL, wait for the media download and use the local file shown under **Inpu
 
 **Watch the OpenCC 1.3.0 trailer**
 
-https://github.com/user-attachments/assets/433f0d31-ead5-4bf4-bead-c09e07d35270
+[![Watch the OpenCC 1.3.0 trailer](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Features
 

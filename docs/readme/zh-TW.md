@@ -125,9 +125,9 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 ![OpenCC · 預覽文字與時間碼](../screenshots/opencc-1.1.0-result-preview.png)
 
-**觀看 61 秒 OpenCC 1.3.0 產品介紹**
+**觀看 OpenCC 1.3.0 宣傳影片**
 
-https://github.com/user-attachments/assets/aaa55636-8ccc-4909-9fc9-58c2c3114ba2
+[![觀看 OpenCC 1.3.0 宣傳影片](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## 版本動態
 

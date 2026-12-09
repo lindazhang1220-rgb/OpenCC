@@ -125,9 +125,9 @@ Välj Receiving window ovanför listan och klicka på Send to host. Startar du f
 
 ![OpenCC · Förhandsvisning med tidskoder](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Se OpenCC 1.3.0 på 61 sekunder**
+**Se introduktionsvideon för OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/cda2aa82-3e66-4d2d-8197-ef6029ee6e14
+[![Se introduktionsvideon för OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Nyheter
 

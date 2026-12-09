@@ -125,9 +125,9 @@ Dans l’aperçu, choisissez Receiving window au-dessus de la liste puis Send to
 
 ![OpenCC · Aperçu du texte et des temps](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Découvrez OpenCC 1.3.0 en 61 secondes**
+**Voir la vidéo de présentation d’OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/e4f49590-2016-4995-bbbb-410ea20e87f6
+[![Voir la vidéo de présentation d’OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Nouveautés
 

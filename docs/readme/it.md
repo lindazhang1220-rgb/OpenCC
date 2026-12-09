@@ -125,9 +125,9 @@ Nell’anteprima scegli Receiving window sopra l’elenco, quindi Send to host. 
 
 ![OpenCC · Anteprima con tempi](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Scopri OpenCC 1.3.0 in 61 secondi**
+**Guarda il video di presentazione di OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/0ba7fafa-aab6-4e33-8b81-cdf214c3cdff
+[![Guarda il video di presentazione di OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Novità
 

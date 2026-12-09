@@ -125,9 +125,9 @@ Apple 칩과 macOS 26을 사용하는 Mac에서 arm64 DMG와 OpenCC Setup을 차
 
 ![OpenCC · 타임코드 미리보기](../screenshots/opencc-1.1.0-result-preview.png)
 
-**61초로 보는 OpenCC 1.3.0 소개**
+**OpenCC 1.3.0 소개 영상 보기**
 
-https://github.com/user-attachments/assets/7fc1a433-d64f-4294-9ab9-1190c346bb07
+[![OpenCC 1.3.0 소개 영상 보기](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## 새 소식
 

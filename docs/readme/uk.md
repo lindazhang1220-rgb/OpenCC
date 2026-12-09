@@ -125,9 +125,9 @@ OpenCC — настільна програма для створення суб�
 
 ![OpenCC · Перегляд тексту й часу](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Знайомство з OpenCC 1.3.0 за 61 секунд**
+**Дивитися відео про OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/fe7ffcce-9460-425f-b3ab-e7cd8fdcda50
+[![Дивитися відео про OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Новини
 

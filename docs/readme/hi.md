@@ -125,9 +125,9 @@ Apple चिप और macOS 26 वाले Mac पर arm64 DMG खोले�
 
 ![OpenCC · टाइमकोड पूर्वावलोकन](../screenshots/opencc-1.1.0-result-preview.png)
 
-**61 सेकंड में OpenCC 1.3.0 का परिचय देखें**
+**OpenCC 1.3.0 का परिचय वीडियो देखें**
 
-https://github.com/user-attachments/assets/49ce215a-05a8-46cd-9f2a-cd99bf51e156
+[![OpenCC 1.3.0 का परिचय वीडियो देखें](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## नया क्या है
 

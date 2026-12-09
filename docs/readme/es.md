@@ -125,9 +125,9 @@ En la vista previa, elige Receiving window encima de la lista y pulsa Send to ho
 
 ![OpenCC · Vista previa con marcas de tiempo](../screenshots/opencc-1.1.0-result-preview.png)
 
-**Descubre OpenCC 1.3.0 en 61 segundos**
+**Ver el video de presentación de OpenCC 1.3.0**
 
-https://github.com/user-attachments/assets/afc64fe5-b6f6-4347-902c-ea874c6eadae
+[![Ver el video de presentación de OpenCC 1.3.0](https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg)](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Novedades
 
