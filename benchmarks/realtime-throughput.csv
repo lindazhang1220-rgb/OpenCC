@@ -83,12 +83,12 @@ PLaMo 3 Translate 2B,mt,Mac Metal,Apple M5,4.865,0.384254709,12.660872817,1.3.0 
 Index-NativeLong 9B v1.1,mt,Windows CPU,Intel Core i7-14700KF,4.865,3.9083993,1.244755110,1.3.0 warmed native call,timed-mt-rating native speed fixture
 Index-NativeLong 9B v1.1,mt,Windows CUDA,NVIDIA GeForce RTX 4090,4.865,0.195001,24.948590007,1.3.0 warmed native call,timed-mt-rating native speed fixture
 Index-NativeLong 9B v1.1,mt,Mac Metal,Apple M5,4.865,1.512130208,3.217315529,1.3.0 warmed native call,timed-mt-rating native speed fixture
-B400,stem,Windows CPU,Intel Core i7-14700KF,30,3.7977263,7.899463424,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
-B400,stem,Windows CUDA,NVIDIA GeForce RTX 4090,,,,no published timing,
-B400,stem,Mac Metal,Apple M5,30,3.56538,8.414250374,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
-B62,stem,Windows CPU,Intel Core i7-14700KF,30,12.0422837,2.491221827,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
-B62,stem,Windows CUDA,NVIDIA GeForce RTX 4090,,,,no published timing,
-B62,stem,Mac Metal,Apple M5,,,,no published timing,
-BS-Karaoke + BS-SW,stem,Windows CPU,Intel Core i7-14700KF,30,32.031926399999996,0.936565589,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
-BS-Karaoke + BS-SW,stem,Windows CUDA,NVIDIA GeForce RTX 4090,,,,no published timing,
-BS-Karaoke + BS-SW,stem,Mac Metal,Apple M5,,,,no published timing,
+B400,stem,Windows CPU,Intel Core i7-14700KF,30,3.8666081,7.758738208,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+B400,stem,Windows CUDA,NVIDIA GeForce RTX 4090,30,1.1973783,25.054738340,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+B400,stem,Mac Metal,Apple M5,30,1.87952,15.961522091,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+B62,stem,Windows CPU,Intel Core i7-14700KF,30,12.2751703,2.443957947,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+B62,stem,Windows CUDA,NVIDIA GeForce RTX 4090,30,1.5302567,19.604553929,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+B62,stem,Mac Metal,Apple M5,30,8.99445,3.335390157,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+BS-Karaoke + BS-SW,stem,Windows CPU,Intel Core i7-14700KF,30,32.6868187,0.917801156,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+BS-Karaoke + BS-SW,stem,Windows CUDA,NVIDIA GeForce RTX 4090,30,2.8816723,10.410621638,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"
+BS-Karaoke + BS-SW,stem,Mac Metal,Apple M5,30,14.095849875999999,2.128286004,native stem stage wall time,"OpenCC 1.3.0 worker, 30 s clip, 44100 Hz stereo"

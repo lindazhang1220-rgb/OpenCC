@@ -14,55 +14,56 @@ OpenCC はタイムコード付き字幕を作成するデスクトップアプ�
 
 ### 音声認識
 
-| | Qwen3-ASR 0.6B | Qwen3-ASR 1.7B | Orukeet | Whisper large-v3 | Whisper large-v3-turbo |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **Windows CPU** | **12.6×†** | **9.2×†** | **67.2×†** | **2.3×†** | **8.6×†** |
-| Windows CUDA | 47.8×† | 34.9×† | 77.7×† | 21.3×† | 39.4×† |
-| Mac Metal | 23.2×† | 11.8×† | 78.9×† | 8.1×† | 23.3×† |
-
-| | Canary 1B v2 | Cohere general | Cohere Arabic | SenseVoice-Small | GigaAM v3 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **Windows CPU** | **27.4×†** | **20.2×†** | **14.7×†** | **99.2×†** | **90.0×†** |
-| Windows CUDA | 27.8×† | 23.1×† | 33.1×† | — | 82.5×† |
-| Mac Metal | 36.8×† | 46.6×† | 41.9×† | — | 207.4×† |
-
-| | Fun-ASR-Nano | Parakeet TDT 0.6B v3 | Rumble-2-Flash 0.5B | Fluid Speech Pro | Hojo ASR v1.5 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **Windows CPU** | **11.4×†** | **56.9×†** | **35.5×** | **28.4×** | **2.4×** |
-| Windows CUDA | — | 82.4×† | 139.2× | 322.0× | 42.6× |
-| Mac Metal | — | 65.8×† | 64.7× | 220.5× | 6.1× |
+| モデル | **Windows CPU** | Windows CUDA | Mac Metal |
+| --- | ---: | ---: | ---: |
+| Qwen3-ASR 0.6B | **12.6×** | 47.8× | 23.2× |
+| Qwen3-ASR 1.7B | **9.2×** | 34.9× | 11.8× |
+| Orukeet | **67.2×** | 77.7× | 78.9× |
+| Whisper large-v3 | **2.3×** | 21.3× | 8.1× |
+| Whisper large-v3-turbo | **8.6×** | 39.4× | 23.3× |
+| Canary 1B v2 | **27.4×** | 27.8× | 36.8× |
+| Cohere general | **20.2×** | 23.1× | 46.6× |
+| Cohere Arabic | **14.7×** | 33.1× | 41.9× |
+| SenseVoice-Small | **99.2×** | — | — |
+| GigaAM v3 | **90.0×** | 82.5× | 207.4× |
+| Fun-ASR-Nano | **11.4×** | — | — |
+| Parakeet TDT 0.6B v3 | **56.9×** | 82.4× | 65.8× |
+| Rumble-2-Flash 0.5B | **35.5×** | 139.2× | 64.7× |
+| Fluid Speech Pro | **28.4×** | 322.0× | 220.5× |
+| Hojo ASR v1.5 | **2.4×** | 42.6× | 6.1× |
 
 ### 音声の直接翻訳
 
-| | Index-Echo S2TT 2B | Index-Echo S2TT 9B |
-| --- | ---: | ---: |
-| **Windows CPU** | **3.0×** | **0.82×** |
-| Windows CUDA | 39.1× | 12.6× |
-| Mac Metal | 6.4× | 2.0× |
+| モデル | **Windows CPU** | Windows CUDA | Mac Metal |
+| --- | ---: | ---: | ---: |
+| Index-Echo S2TT 2B | **3.0×** | 39.1× | 6.4× |
+| Index-Echo S2TT 9B | **0.82×** | 12.6× | 2.0× |
 
 ### 字幕翻訳
 
-| | Index-Translate 2B | Index-Translate 9B | Hy-MT2 1.8B | Hy-MT2 7B | TranslateGemma 4B | TranslateGemma 12B |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Windows CPU** | **6.0×†** | **1.9×†** | **6.6×†** | **1.2×†** | — | — |
-| Windows CUDA | 45.6×† | 30.6×† | 46.9×† | 22.9×† | 33.0×† | 21.4×† |
-| Mac Metal | 18.7×† | 7.3×† | 19.7×† | 5.3×† | 9.2×† | 4.3×† |
-
-| | Hy-MT3 1.8B | Hy-MT3 7B | PLaMo 3 Translate 0.8B | PLaMo 3 Translate 2B | Index-NativeLong 9B v1.1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **Windows CPU** | **7.0×** | **1.9×** | **17.7×** | **5.7×** | **1.2×** |
-| Windows CUDA | 65.4× | 29.5× | 145.7× | 74.8× | 24.9× |
-| Mac Metal | 15.1× | 4.2× | 35.1× | 12.7× | 3.2× |
+| モデル | **Windows CPU** | Windows CUDA | Mac Metal |
+| --- | ---: | ---: | ---: |
+| Index-Translate 2B | **6.0×** | 45.6× | 18.7× |
+| Index-Translate 9B | **1.9×** | 30.6× | 7.3× |
+| Hy-MT2 1.8B | **6.6×** | 46.9× | 19.7× |
+| Hy-MT2 7B | **1.2×** | 22.9× | 5.3× |
+| TranslateGemma 4B | — | 33.0× | 9.2× |
+| TranslateGemma 12B | — | 21.4× | 4.3× |
+| Hy-MT3 1.8B | **7.0×** | 65.4× | 15.1× |
+| Hy-MT3 7B | **1.9×** | 29.5× | 4.2× |
+| PLaMo 3 Translate 0.8B | **17.7×** | 145.7× | 35.1× |
+| PLaMo 3 Translate 2B | **5.7×** | 74.8× | 12.7× |
+| Index-NativeLong 9B v1.1 | **1.2×** | 24.9× | 3.2× |
 
 ### 音源分離
 
-| | B400 | B62 | BS-Karaoke + BS-SW |
+| モデル | **Windows CPU** | Windows CUDA | Mac Metal |
 | --- | ---: | ---: | ---: |
-| **Windows CPU** | **7.9×** | **2.5×** | **0.94×** |
-| Windows CUDA | — | — | — |
-| Mac Metal | 8.4× | — | — |
+| B400 | **7.8×** | 25.1× | 16.0× |
+| B62 | **2.4×** | 19.6× | 3.3× |
+| BS-Karaoke + BS-SW | **0.92×** | 10.4× | 2.1× |
 
-† は OpenCC 1.0.0 のネイティブ呼び出し記録です。— は公開計測値がない構成です。字幕翻訳では字幕区間の長さを基準にします。
+— は公開計測値がない構成です。字幕翻訳では字幕区間の長さを基準にします。
 
 [入力・計測方法・エンジン比較](../benchmarks.md#offline-throughput)
 

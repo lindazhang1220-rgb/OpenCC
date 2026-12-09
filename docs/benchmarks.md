@@ -8,12 +8,22 @@ The README reports **media seconds ÷ elapsed native seconds**. A result of 35.5
 | --- | --- |
 | OpenCC 1.3.0 recognition and direct speech translation | Fastest warmed native call on the listed audio fixture. Input normalization, download and host delivery are outside the timing interval. |
 | Subtitle translation | Source cue span divided by elapsed native model time. The current translation suite uses a 4.865-second cue span. |
-| Archived OpenCC 1.0.0 entries (†) | Fastest retained native timing from an OpenCC run in the public observations. The earlier translation calls include context creation. Warm-up was not established for these archival entries. |
+| Earlier native calls | Fastest retained native timing from the public observations. Earlier translation calls include context creation. Warm-up was not established for these measurements. |
 | Stem separation | One 30-second, 44.1 kHz stereo excerpt. Uses the worker-reported native stage time. For the two-model pipeline, the two stage times are added. Download, media extraction and 48 kHz enhancement are outside this measure. |
 
-[CSV with the input duration, native elapsed time and real-time multiple for all 31 models](../benchmarks/realtime-throughput.csv) · [Archived OpenCC run fields](benchmark-observations.json) · [Windows CPU engine comparisons](#windows-cpu-results)
+[CSV with the input duration, native elapsed time and real-time multiple for all 31 models](../benchmarks/realtime-throughput.csv) · [Raw timing records](benchmark-observations.json) · [Windows CPU engine comparisons](#windows-cpu-results)
 
-Windows uses an Intel Core i7-14700KF and NVIDIA GeForce RTX 4090. Mac uses an Apple M5. The stem fixture is identified by SHA-256 `fbc94c8b24763ddfea8eb9d95a39c151bca87dd0451fffce6aa23436fcc93e75`. In the CSV, an empty timing means the route has no published measurement. SenseVoice-Small and Fun-ASR-Nano are listed for CPU, and the TranslateGemma archive covers CUDA and Metal. The newer stem measurements cover all three CPU presets and B400 on Metal.
+Windows uses an Intel Core i7-14700KF and NVIDIA GeForce RTX 4090. Mac uses an Apple M5. The stem fixture is identified by SHA-256 `fbc94c8b24763ddfea8eb9d95a39c151bca87dd0451fffce6aa23436fcc93e75`. In the CSV, an empty timing means the route has no published measurement. SenseVoice-Small and Fun-ASR-Nano are listed for CPU, and the TranslateGemma archive covers CUDA and Metal. All three stem presets were measured on Windows CPU, Windows CUDA, and Mac Metal.
+
+### Stem separation timing
+
+The values below are the native elapsed times for the same 30-second stereo excerpt. Each run produced seven WAV stems. The ensemble time is the sum of its two native stages.
+
+| Model | Windows CPU (s) | Windows CUDA (s) | Mac Metal (s) |
+| --- | ---: | ---: | ---: |
+| B400 | 3.867 | 1.197 | 1.880 |
+| B62 | 12.275 | 1.530 | 8.994 |
+| BS-Karaoke + BS-SW | 32.687 | 2.882 | 14.096 |
 
 ## Windows CPU results
 
@@ -88,7 +98,7 @@ Use the manifest to select the original recording for ar_eg or ru_ru. [FLEURS so
 
 ## Stem separation
 
-Historical B400, B62 and Ensemble ratings are being revalidated from the original recordings and documented native worker builds. Size describes the specific weight artifact. Speed refers to the warm inference run for a specific backend.
+See [stem separation timing](#stem-separation-timing) for the current native measurements of B400, B62 and the two-model ensemble.
 
 ### Replay a process observation
 
