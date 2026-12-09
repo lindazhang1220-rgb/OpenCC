@@ -190,7 +190,7 @@
  #include <vlc_interface.h>
  #include <vlc_events.h>
  #include <vlc_dialog.h>
-@@ -61,6 +67,15 @@
+@@ -61,6 +67,15 @@ static const char caps[][20] = {
      "meta-listener",
  #define EXT_PLAYING_LISTENER  (1 << 4)   ///< Hook: status_changed
      "playing-listener",
@@ -206,21 +206,24 @@
  };
  
  static int ScanExtensions( extensions_manager_t *p_this );
-@@ -91,6 +106,134 @@
+@@ -91,6 +106,141 @@ static void inputItemMetaChanged( const vlc_event_t *p_event,
                                    void *data );
  
  
 +#ifdef _WIN32
-+/* Launch only the app registered by setup, with a request from this user's VLC. */
++/* Launch the app registered by setup, optionally with this user's VLC request. */
 +static int LaunchOpenCCRequest( lua_State *L )
 +{
-+    const char *id = luaL_checkstring( L, 1 );
++    const char *id = lua_isnoneornil( L, 1 ) ? NULL : luaL_checkstring( L, 1 );
 +    bool started = false;
-+    char *data = config_GetDataDir(), *user = config_GetUserDir( VLC_DATA_DIR );
++    char *data = config_GetDataDir();
++    char *user = id ? config_GetUserDir( VLC_DATA_DIR ) : NULL;
 +    char *settings = NULL, *exe = NULL, *command = NULL;
 +    size_t capacity = 0;
-+    if( strlen( id ) != 32 || strspn( id, "0123456789abcdef" ) != 32 ||
-+        !data || !user || asprintf( &settings, "%s\\lua\\extensions\\opencc-launcher.txt", data ) < 0 )
++    if( !data ||
++        ( id && ( !user || strchr( user, '"' ) || strlen( id ) != 32 ||
++                  strspn( id, "0123456789abcdef" ) != 32 ) ) ||
++        asprintf( &settings, "%s\\lua\\extensions\\opencc-launcher.txt", data ) < 0 )
 +        goto done;
 +    FILE *file = vlc_fopen( settings, "rb" );
 +    if( !file )
@@ -232,15 +235,19 @@
 +    exe[strcspn( exe, "\r\n" )] = '\0';
 +    const char *name = strrchr( exe, '\\' );
 +    if( !name || strcasecmp( name + 1, "OpenCC.exe" ) ||
-+        strlen( exe ) < 3 || exe[1] != ':' || exe[2] != '\\' ||
-+        strchr( exe, '"' ) || strchr( user, '"' ) ||
-+        asprintf( &command, "\"%s\" --file-host-request \"%s\\opencc\\%s\\request.json\"", exe, user, id ) < 0 )
++        strlen( exe ) < 3 || exe[1] != ':' || exe[2] != '\\' || strchr( exe, '"' ) )
++        goto done;
++    int command_length = id
++        ? asprintf( &command, "\"%s\" --file-host-request \"%s\\opencc\\%s\\request.json\"", exe, user, id )
++        : asprintf( &command, "\"%s\"", exe );
++    if( command_length < 0 )
 +        goto done;
 +    wchar_t *application = ToWide( exe ), *arguments = ToWide( command );
 +    STARTUPINFOW info = { .cb = sizeof(info) };
 +    PROCESS_INFORMATION child;
 +    if( application && arguments &&
-+        CreateProcessW( application, arguments, NULL, NULL, FALSE, 0, NULL, NULL, &info, &child ) )
++        CreateProcessW( application, arguments, NULL, NULL, FALSE, CREATE_NO_WINDOW,
++                        NULL, NULL, &info, &child ) )
 +    {
 +        CloseHandle( child.hThread );
 +        CloseHandle( child.hProcess );
@@ -341,7 +348,7 @@
  /**
   * Module entry-point
   **/
-@@ -119,6 +262,7 @@
+@@ -119,6 +269,7 @@ int Open_Extension( vlc_object_t *p_this )
      var_Create( p_this, "dialog-event", VLC_VAR_ADDRESS );
      var_AddCallback( p_this, "dialog-event",
                       vlclua_extension_dialog_callback, NULL );
@@ -349,11 +356,10 @@
  
      return VLC_SUCCESS;
  }
-@@ -129,6 +273,15 @@
- void Close_Extension( vlc_object_t *p_this )
+@@ -130,6 +281,15 @@ void Close_Extension( vlc_object_t *p_this )
  {
      extensions_manager_t *p_mgr = ( extensions_manager_t* ) p_this;
-+
+
 +    if( p_mgr->p_sys )
 +    {
 +        vlc_timer_destroy( p_mgr->p_sys->timer );
@@ -362,10 +368,11 @@
 +        free( p_mgr->p_sys );
 +        p_mgr->p_sys = NULL;
 +    }
- 
++
      var_DelCallback( p_this, "dialog-event",
                       vlclua_extension_dialog_callback, NULL );
-@@ -1038,6 +1191,14 @@
+     var_Destroy( p_mgr, "dialog-event" );
+@@ -1038,6 +1198,14 @@ int lua_ExtensionTriggerMenu( extensions_manager_t *p_mgr,
  static int TriggerExtension( extensions_manager_t *p_mgr,
                               extension_t *p_ext )
  {

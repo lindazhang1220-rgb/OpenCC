@@ -1,5 +1,7 @@
 # Replay translation benchmarks
 
+These instructions document the historical measurements. The current benchmark requires Python-free input preparation, inference and result checks. [Current benchmark status](../../docs/benchmarks.md)
+
 The source arm uses [llama.cpp at commit df18bee](https://github.com/ggml-org/llama.cpp/commit/df18bee11e96557b07aa7b12db0976f3c7ac9165). Use the exact weight and dependency fingerprints for the recorded route. The [measurements](../../docs/benchmark-observations.json) record the cue, backend, context size, batch size and model fingerprints. Use the OpenCC TaskHost request in the same record for the OpenCC arm.
 
 ## Windows CPU and CUDA

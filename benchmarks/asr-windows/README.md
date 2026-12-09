@@ -1,5 +1,7 @@
 # Replay speech windows
 
+These instructions document the historical measurements. The current benchmark requires Python-free input preparation, inference and result checks. [Current benchmark status](../../docs/benchmarks.md)
+
 Seven ASR comparisons split one recording into multiple inference calls. Reproduce their input with the full benchmark WAV and Python 3.9 or later. The script checks the full WAV and every output file against the hashes from the measured runs. It creates a new directory and prints the recorded upstream command with placeholders for your local executable and weights.
 
 ```sh

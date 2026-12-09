@@ -1,4 +1,4 @@
-"""Stage the OpenCC 1.2.2 Apple Silicon setup bundle with the existing Mac sealer."""
+"""Stage the OpenCC 1.3.0 Apple Silicon setup bundle with the existing Mac sealer."""
 
 from stem_release_catalog import check_catalog
 from installer_payload import check_no_weights
@@ -12,7 +12,8 @@ import shutil
 import tempfile
 
 
-def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_hosts=None, installer_source=None, taskhost=None, speech_worker=None):
+def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_hosts=None,
+                installer_source=None, taskhost=None, speech_worker=None, resource_metadata=None):
     if stem_hosts is not None:
         required = (
             "OpenCC Audacity Receiver.pkg",
@@ -52,15 +53,15 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
         desktop_resources = desktop / "Contents/Resources"
         if speech_worker is not None:
             from stage_speech_worker import stage_speech_worker
-            stage_speech_worker(seal, resources, desktop_resources, speech_worker)
+            stage_speech_worker(seal, resources, desktop_resources, speech_worker, resource_metadata)
         worker = desktop_resources / seal.WORKER
         seal.run(app, "--verify-worker-identity", worker, timeout=15)
         template = resources / seal.TEMPLATE
         for bundle in (installer, desktop, template):
             path = bundle / "Contents/Info.plist"
             info = plistlib.loads(path.read_bytes())
-            info["CFBundleVersion"] = "1.2.2"
-            info["CFBundleShortVersionString"] = "1.2.2"
+            info["CFBundleVersion"] = "1.3.0"
+            info["CFBundleShortVersionString"] = "1.3.0"
             seal.replace(path, plistlib.dumps(info))
         shared = resources / "Shared/OpenCC"
         seal.replace(shared, app.read_bytes())
@@ -140,9 +141,12 @@ if __name__ == "__main__":
     parser.add_argument("--installer-source", type=Path)
     parser.add_argument("--speech-worker", type=Path)
     parser.add_argument("--taskhost", type=Path)
+    parser.add_argument("--resource-metadata", type=Path)
     options = parser.parse_args()
     if bool(options.stem_hosts) != bool(options.installer_source):
         parser.error("--stem-hosts and --installer-source must be provided together")
+    if options.resource_metadata and not options.speech_worker:
+        parser.error("--resource-metadata requires --speech-worker")
     spec = importlib.util.spec_from_file_location("mac_release_sealer", options.sealer)
     sealer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(sealer)
@@ -151,4 +155,5 @@ if __name__ == "__main__":
                                   options.destination.resolve(),
                                   options.stem_hosts.resolve(strict=True) if options.stem_hosts else None,
                                  options.installer_source.resolve(strict=True) if options.installer_source else None,
-                                 options.taskhost, options.speech_worker)))
+                                 options.taskhost, options.speech_worker,
+                                 options.resource_metadata.resolve(strict=True) if options.resource_metadata else None)))

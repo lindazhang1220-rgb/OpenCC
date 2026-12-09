@@ -4,7 +4,7 @@ from copy import copy
 from zipfile import ZipFile
 
 
-def stage_speech_worker(seal, resources, desktop_resources, worker_path):
+def stage_speech_worker(seal, resources, desktop_resources, worker_path, resource_metadata=None):
     engine = resources / "Engine"
     descriptor = engine / seal.DESCRIPTOR
     archive = engine / seal.PACKAGE
@@ -23,19 +23,30 @@ def stage_speech_worker(seal, resources, desktop_resources, worker_path):
     entries = {row["path"]:row for row in details["files"]}
     replacement = archive.with_suffix(".new.zip")
     with ZipFile(archive) as src, ZipFile(replacement, "x") as dest:
-        catalog = json.loads(src.read("distribution.json"))
+        updates = {}
+        if resource_metadata is not None:
+            for path in resource_metadata.rglob("*.json"):
+                name = path.relative_to(resource_metadata).as_posix()
+                if path.is_symlink() or not (
+                    name in {"distribution.json", "distribution-sources.json"}
+                    or name.startswith(("objects-", "payloads/"))
+                ):
+                    raise ValueError(f"Unexpected release metadata path {name}")
+                updates[name] = path.read_bytes()
+        catalog = json.loads(updates.get("distribution.json", src.read("distribution.json")))
         profiles = [e["profile"] for e in catalog["entries"] if (e.get("profile") or {}).get("model_id") == "orukeet"
                     and e["profile"].get("accepted") and e["profile"].get("native_subtitle_intervals")]
         if not profiles:
             raise ValueError("Missing accepted Orukeet subtitle profiles")
         for profile in profiles:
             profile["subtitle_aligner"] = "qwen3-forced-aligner-0.6b"
-        updates = {"distribution.json":seal.encode(catalog, True)}
+        updates["distribution.json"] = seal.encode(catalog, True)
         contents = json.loads(src.read("CONTENTS.json"))
-        for entry in contents["files"]:
-            if entry["path"] in updates:
-                entry.update(seal.pin(updates[entry["path"]]))
-                updates["CONTENTS.json"] = seal.encode(contents, True)
+        content_files = {entry["path"]: entry for entry in contents["files"]}
+        for name, data in updates.items():
+            content_files.setdefault(name, {"path": name}).update(seal.pin(data))
+        contents["files"] = list(content_files.values())
+        updates["CONTENTS.json"] = seal.encode(contents, True)
         if set(src.namelist()) != set(entries):
             raise ValueError("Resource descriptor inventory differs")
         for item in src.infolist():
@@ -46,8 +57,12 @@ def stage_speech_worker(seal, resources, desktop_resources, worker_path):
             data = updates.get(name, data)
             dest.writestr(copy(item), data)
             entries[name].update(seal.pin(data))
+        for name in sorted(updates.keys() - entries.keys()):
+            dest.writestr(name, updates[name])
+            entries[name] = {"path": name, **seal.pin(updates[name])}
     replacement.replace(archive)
     details["sha256"] = seal.digest(archive)
+    details["files"] = list(entries.values())
     seal.replace(descriptor, seal.encode(details, True))
     seal.replace(old_worker, worker_path.read_bytes())
     for row in bound["files"]:

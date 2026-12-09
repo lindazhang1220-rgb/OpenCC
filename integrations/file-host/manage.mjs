@@ -8,6 +8,8 @@ const integrations = fileURLToPath(new URL('../', import.meta.url));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const iinaPlugin = 'org.openstems.opencc.iina';
 const previousVlcAdapters = new Set([
+  'a50308b883724e1c2e718b47fc947d2a27379077ffafc448ebfc999b4cfbd85a',
+  'bd7263aa300a7d0d33d5b7f73f1312e03955c33505fee903b51c901a718ea058',
   'd6b7ff0a14245107975a0035c482c2329ef333643b49f7e255c5faa6bc13f362',
   'e757b07ad320080d94311d8f5e0ed613a899ad9b7e2a35cd2c405d4f12e6e784',
   'c7054d22c0f64125b02f01b42cdee089e6f3160bcf3b980924026f043f8fdf2b',

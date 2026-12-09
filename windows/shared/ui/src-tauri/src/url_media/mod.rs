@@ -825,7 +825,7 @@ fn validate_mp4(bytes: &[u8]) -> Result<Value> {
                 && stream["width"].as_u64().is_some_and(|n| n > 0)
                 && stream["height"].as_u64().is_some_and(|n| n > 0)
         })
-        .ok_or("url_video_stream_missing")?;
+        .map(|stream| json!({"width":stream["width"], "height":stream["height"], "codec":stream["codec_name"]}));
     let audio: Vec<_> = streams
         .iter()
         .filter(usable)
@@ -839,16 +839,30 @@ fn validate_mp4(bytes: &[u8]) -> Result<Value> {
     if audio.is_empty() {
         return Err("url_audio_stream_missing");
     }
-    Ok(
-        json!({"durationSeconds":duration, "audioTracks":audio, "video":
-        {"width":video["width"], "height":video["height"], "codec":video["codec_name"]}}),
-    )
+    Ok(json!({"durationSeconds":duration, "audioTracks":audio, "video":video}))
 }
 
 #[cfg(test)]
 mod media_progress_tests {
     use super::*;
     use std::cell::RefCell;
+
+    #[test]
+    fn downloaded_audio_can_be_transcribed_without_a_video_stream() {
+        let mut probe = json!({"format":{"format_name":"mov,mp4,m4a","tags":{"major_brand":"isom"},"duration":"25.68"},
+            "streams":[{"index":0,"codec_type":"audio","codec_name":"aac"}]});
+        let media = validate_mp4(&serde_json::to_vec(&probe).unwrap()).unwrap();
+        assert!(media["video"].is_null());
+        assert_eq!(media["audioTracks"][0]["streamIndex"], 0);
+
+        let streams = probe["streams"].as_array_mut().unwrap();
+        streams.push(json!({"codec_type":"video","codec_name":"h264","width":640,"height":360}));
+        let media = validate_mp4(&serde_json::to_vec(&probe).unwrap()).unwrap();
+        assert_eq!(media["video"]["height"], 360);
+
+        probe["streams"].as_array_mut().unwrap().remove(0);
+        assert_eq!(validate_mp4(&serde_json::to_vec(&probe).unwrap()).unwrap_err(), "url_audio_stream_missing");
+    }
 
     #[test]
     fn reports_per_stream_bytes_and_mux_timeline() {

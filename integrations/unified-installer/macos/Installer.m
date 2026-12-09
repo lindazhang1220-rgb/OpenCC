@@ -63,12 +63,17 @@ static NSArray<NSDictionary *> *OCStemReceivers(NSDictionary *layout) {
     NSString *audacity=@"/Applications/Audacity.app/Contents/MacOS/Audacity";
     NSString *module=@"/Library/Application Support/audacity/modules/mod-opencc-stems.so";
     NSString *pkg=[support stringByAppendingPathComponent:@"OpenCC Audacity Receiver.pkg"];
-    if([NSFileManager.defaultManager fileExistsAtPath:pkg] &&
-       OCReceiverFileMatches(audacity,@"1a36678fddc87243b96670291c9482796643595f32a5ce9a794a0123834c4df2")){
+    NSString *audacityVersion=nil;
+    if(OCReceiverFileMatches(audacity,@"69e5b8bb6b9c4e0d1bf2ae67d024627eba726fb2b841b24b1b4bc6e2406169c4")){
+        audacityVersion=@"3.7.9";
+    }else if(OCReceiverFileMatches(audacity,@"1a36678fddc87243b96670291c9482796643595f32a5ce9a794a0123834c4df2")){
+        audacityVersion=@"3.7.7";
+    }
+    if(audacityVersion && [NSFileManager.defaultManager fileExistsAtPath:pkg]){
         BOOL connected=OCReceiverFileMatches(module,@"6e33729c270c3c229f5564f671af2b1dc8dd694382151cc7dbe4c743fdb0e1c2");
         if(connected || OCReceiverFileMatches(module,@"00bef859c37278a3943935aaaa11d474075d257a8e1bc5ec8f597074151eca97") || OCReceiverFileMatches(module,@"07aa7fd14c85390e07bc430fbca360fdefaf4ffc4ef6dccc11e073e0b4a9af9a") || ![NSFileManager.defaultManager fileExistsAtPath:module]){
             BOOL running=[NSRunningApplication runningApplicationsWithBundleIdentifier:@"org.audacityteam.audacity"].count>0;
-            [rows addObject:@{@"id":@"Audacity",@"name":@"Audacity",@"version":@"3.7.7",
+            [rows addObject:@{@"id":@"Audacity",@"name":@"Audacity",@"version":audacityVersion,
                 @"status":connected?@"connected":@"ready",@"running":@(running),@"package":pkg}];
         }
     }

@@ -171,12 +171,13 @@ public sealed class GenerationSession(IWorkerExecutor worker, string? diagnostic
         lock (_gate) { _generation=task;_source.Invalidate(); }
         try
         {
-            // Complete source alignment before translating individual subtitle cues.
-            var sourceTask = task with {Request = task.Request with {Translation = null}};
+            var speechTranslation = task.Request.Translation?.ModelId == task.Request.Options.ModelId;
+            // Text translation uses the aligned source from the first pass.
+            var sourceTask = speechTranslation ? task : task with {Request = task.Request with {Translation = null}};
             QuietIntervals? silence=null;
             var outcome=await RunObservedAsync(requestId,sourceTask,observe,token,snapshot=>
             {
-                silence = QuietIntervals.TryRead(task.Request.Input.NormalizedWavPath, token);
+                if (!speechTranslation) silence = QuietIntervals.TryRead(task.Request.Input.NormalizedWavPath, token);
                 if (silence != null) snapshot = snapshot with { Checkpoint = silence.Apply(snapshot.Checkpoint) };
                 lock(_gate) if(_activeId==requestId) _source.Capture(snapshot);
             }).ConfigureAwait(false);
@@ -184,7 +185,7 @@ public sealed class GenerationSession(IWorkerExecutor worker, string? diagnostic
             JsonElement? transcript=null;
             if(outcome.Status=="succeeded" && outcome.Result is JsonElement raw)
             {
-                if (task.Request.Translation is { } translation && raw.GetProperty("formattedSegments").GetArrayLength() > 0)
+                if (!speechTranslation && task.Request.Translation is { } translation && raw.GetProperty("formattedSegments").GetArrayLength() > 0)
                 {
                     if (sourceSnapshot is null) throw new InvalidDataException("Missing aligned source subtitles");
                     return await TranslateSourceAsync(requestId, task, sourceSnapshot, translation.ModelId,

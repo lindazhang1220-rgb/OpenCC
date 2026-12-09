@@ -4,7 +4,7 @@ use std::{fs,io::{BufRead,BufReader,Read,Write},os::windows::{process::CommandEx
     process::{Child,ChildStdin,Command,Stdio},sync::Mutex,thread};
 use tauri::{AppHandle,Emitter};
 const MAX_FRAME:usize=16*1024*1024;
-const WORKER_HASH:&str="d4d0814b79872182a0140ac6bff8a470c68372453477c64624a2b7003286f47c";
+const WORKER_HASH:&str="b66264f8b9cbfea6cd453c3fd020f17f26334bbe18907fd27b72f00b5d0b23a0";
 struct Process {child:Child,input:ChildStdin,last:Option<(Value,Value,Value)>}
 struct MediaGuard{_files:Vec<fs::File>,source:String,source_sha:String,audio:Option<(String,String)>}
 struct ToolProcess{child:Child,input:Option<ChildStdin>,lease_id:String,session:String,operation:String,ready:bool}
@@ -530,8 +530,23 @@ fn validate_selection(catalog:&Value,options:&Value,translation:&Value)->Result<
     if let Some(sources)=asr.get("subtitle_sources").and_then(Value::as_array){
         if (language=="auto"&&sources.is_empty())||(language!="auto"&&!sources.iter().any(|x|x==language)){return Err("该模型不支持所选语言的字幕时间轴".into());}
     }
-    if !translation.is_null(){let mt=find("mt",selection_string(translation,"modelId")?)?;let target=selection_string(translation,"targetLanguage")?;
-        if target==language||!mt_support(mt,"targets",target)||language!="auto"&&!mt_support(mt,"sources",language)||mt["target_language_scopes"][target]["resolved"]==false{return Err("翻译模型不支持该语言组合".into());}}
+    if asr["family"] == "index_echo" {
+        let target = selection_string(translation, "targetLanguage")?;
+        if selection_string(translation, "modelId")? != model
+            || asr["native_translation_task"] != "asr"
+            || !mt_support(asr, "targets", target)
+            || target == language {
+            return Err("翻译模型不支持该语言组合".into());
+        }
+    } else if !translation.is_null() {
+        let mt = find("mt", selection_string(translation, "modelId")?)?;
+        let target = selection_string(translation, "targetLanguage")?;
+        if target == language || !mt_support(mt, "targets", target)
+            || language != "auto" && !mt_support(mt, "sources", language)
+            || mt["target_language_scopes"][target]["resolved"] == false {
+            return Err("翻译模型不支持该语言组合".into());
+        }
+    }
     Ok(())
 }
 pub fn record_source_guard(stage:String,record:Value)->Result<(),String>{

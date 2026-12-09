@@ -19,34 +19,13 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html) · [OpenCC 1.2.2 คู่มือผู้ใช้](https://lindazhang1220-rgb.github.io/OpenCC/th/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html) · [OpenCC 1.3.0 คู่มือผู้ใช้](https://lindazhang1220-rgb.github.io/OpenCC/th/)
 
 ## การเร่งความเร็วด้วย CPU บน Windows
 
-เมื่อทดสอบบน Intel Core i7-14700KF เครื่องเดียวกัน ค่า RTF ของการอนุมานแบบเนทีฟลดลง 47.20–70.83% ในการตั้งค่าการรู้จำเสียงพูดที่ปรับแต่งแล้ว 10 แบบเมื่อเทียบกับเอนจินเดิม ส่วนการแปลด้วย CPU มีค่า RTF ลดลง 22.89% สำหรับ HY-MT2 1.8B และ 21.87% สำหรับ Index-Translate 2B
-
-| โมเดล | แบ็กเอนด์ | เอนจินเดิม | RTF เดิม | RTF ของ OpenCC | การปรับปรุง RTF |
-| --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
-| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
-| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
-| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
-| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
-
-เมื่อใช้อินพุตเดียวกัน ค่า RTF ที่ต่ำกว่าหมายถึงการอนุมานที่เร็วกว่า เวลาที่ใช้โหลดโมเดลวัดแยกกัน [ผลการทดสอบและวิธีวัดทั้งหมด](../benchmarks.md)
+**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
 
 <table>
   <tbody>
@@ -70,6 +49,16 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## ข่าวสาร
 
+**[1.3.0](../RELEASE-v1.3.0.md)** · **แปลเสียงพูดโดยตรง**
+
+เปิดไฟล์หรือ URL ที่รองรับ เลือกถอดเสียงและแปล ตั้งภาษาต้นทางเป็นภาษาจีน แล้วเลือกรุ่นถอดเสียง Index-Echo S2TT 2B หรือ 9B เลือกภาษาอังกฤษ ญี่ปุ่น หรือสเปนเป็นภาษาปลายทาง Echo ทำทั้งสองขั้นตอนจึงซ่อนช่องเลือกรุ่นแปลแยกต่างหาก
+
+เลือกคำบรรยายสองภาษาแล้วเริ่มประมวลผล ตรวจสอบแต่ละคู่ก่อนบันทึกเป็น SRT หรือส่งไปยังแอปปลายทาง ทั้งสองบรรทัดใช้เวลาเริ่มและสิ้นสุดเดียวกัน
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
 **[1.2.2](../RELEASE-v1.2.2.md)** · **คำบรรยายสองภาษา**. เลือกถอดเสียงและแปล แล้วเลือกคำบรรยายสองภาษาในส่วนเนื้อหาผลลัพธ์ ข้อความต้นฉบับและคำแปลของแต่ละช่วงใช้เวลาเริ่มและสิ้นสุดเดียวกัน เลือกหน้าต่างปลายทางแล้วส่งผลลัพธ์ หรือบันทึกเป็นไฟล์ SRT ใหม่
 
 <img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="คำบรรยายสองภาษา">
@@ -78,9 +67,9 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## ดาวน์โหลด
 
-[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
+[OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 ## การติดตั้ง
 
@@ -150,7 +139,7 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## การตั้งค่า OpenCC
 
-เลือกไอคอนเฟืองด้านขวาบน หัวข้อการตั้งค่าจะแสดง OpenCC 1.2.2
+เลือกไอคอนเฟืองด้านขวาบน หัวข้อการตั้งค่าจะแสดง OpenCC 1.3.0
 
 - เลือกภาษาของหน้าจอหรือใช้ภาษาของโปรแกรมโฮสต์หรือระบบ รูปลักษณ์จะตามการตั้งค่าระบบ
 - เลือกอัตโนมัติ, Hugging Face หรือ ModelScope แต่ละโฟลเดอร์โมเดลจะจำแหล่งดาวน์โหลดของตนเอง โฟลเดอร์ใหม่เริ่มที่อัตโนมัติ
@@ -165,14 +154,15 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## โมเดลและประสิทธิภาพ
 
-- **การรู้จำเสียงพูด** · Qwen3-ASR 0.6B, Qwen3-ASR 1.7B, Orukeet, Whisper large-v3, Whisper large-v3-turbo, Canary 1B v2, Cohere general, Cohere Arabic, SenseVoice-Small, GigaAM v3, Fun-ASR-Nano, Parakeet TDT 0.6B v3
-- **การแปลคำบรรยาย** · Index-Translate 2B, Index-Translate 9B, HY-MT2 1.8B, HY-MT2 7B, TranslateGemma 4B, TranslateGemma 12B
+- **การรู้จำเสียงพูด** · Qwen3-ASR 0.6B, Qwen3-ASR 1.7B, Orukeet, Whisper large-v3, Whisper large-v3-turbo, Canary 1B v2, Cohere general, Cohere Arabic, SenseVoice-Small, GigaAM v3, Fun-ASR-Nano, Parakeet TDT 0.6B v3, Rumble-2-Flash 0.5B, Fluid Speech Pro, Hojo ASR v1.5
+- **การแปลคำบรรยาย** · Index-Translate 2B, Index-Translate 9B, HY-MT2 1.8B, HY-MT2 7B, TranslateGemma 4B, TranslateGemma 12B, Hy-MT3 1.8B, Hy-MT3 7B, PLaMo 3 Translate 0.8B, PLaMo 3 Translate 2B, Index-NativeLong 9B v1.1
+- **S2TT** · Index-Echo S2TT 2B, Index-Echo S2TT 9B
 
 Windows x64 รองรับ CPU และ NVIDIA CUDA ส่วน Apple Silicon ใช้ Metal ตารางแสดงตัวเลือกของแต่ละโมเดล เอนจินอนุมานต้นทาง ข้อมูลนำเข้า เวลา และคำสั่งสำหรับทำการทดสอบซ้ำ [โมเดลและผลการวัด](../benchmarks.md)
 
 ระบบอาจดาวน์โหลดค่าน้ำหนักโมเดลเมื่อใช้งานครั้งแรก
 
-| โมเดลและประสิทธิภาพ · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| โมเดลและประสิทธิภาพ · 1.3.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
 | --- | :---: | :---: | :---: |
 | Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
 | Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
@@ -186,28 +176,32 @@ Windows x64 รองรับ CPU และ NVIDIA CUDA ส่วน Apple Sili
 | GigaAM v3 | ✓ | ✓ | ✓ |
 | Fun-ASR-Nano | ✓ | — | — |
 | Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Rumble-2-Flash 0.5B | ✓ | ✓ | ✓ |
+| Fluid Speech Pro | ✓ | ✓ | ✓ |
+| Hojo ASR v1.5 | ✓ | ✓ | ✓ |
 | Index-Translate 2B | ✓ | ✓ | ✓ |
 | Index-Translate 9B | ✓ | ✓ | ✓ |
 | HY-MT2 1.8B | ✓ | ✓ | ✓ |
 | HY-MT2 7B | ✓ | ✓ | ✓ |
 | TranslateGemma 4B | — | ✓ | ✓ |
 | TranslateGemma 12B | — | ✓ | ✓ |
+| Hy-MT3 1.8B | ✓ | ✓ | ✓ |
+| Hy-MT3 7B | ✓ | ✓ | ✓ |
+| PLaMo 3 Translate 0.8B | ✓ | ✓ | ✓ |
+| PLaMo 3 Translate 2B | ✓ | ✓ | ✓ |
+| Index-NativeLong 9B v1.1 | ✓ | ✓ | ✓ |
+| Index-Echo S2TT 2B | ✓ | ✓ | ✓ |
+| Index-Echo S2TT 9B | ✓ | ✓ | ✓ |
 
 | Windows | macOS |
 | --- | --- |
-| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+| ![Windows](../user-manual/assets/windows-echo-130.png) | ![macOS](../user-manual/assets/macos-echo-130.png) |
 
-หากต้องการตรวจสอบตัวเลขที่เผยแพร่โดยไม่ต้องดาวน์โหลดโมเดล ให้รันคำสั่งต่อไปนี้จากโฟลเดอร์หลักของโครงการ
-
-~~~sh
-python benchmarks/verify_metrics.py
-python benchmarks/mt-source/replay_windows.py --check-fixtures
-python benchmarks/mt-source/replay_metal.py --check-fixtures
-~~~
+[ผลการทดสอบและวิธีวัดทั้งหมด](../benchmarks.md)
 
 ### BS-RoFormer ที่เราฝึกเองสำหรับแยกเสียงเจ็ดแทร็ก
 
-เราฝึก B400 ให้แยกเสียงร้องหลัก เสียงประสาน กีตาร์ กลอง เบส เปียโน และเครื่องดนตรีอื่นในครั้งเดียว เป็นโมเดลเจ็ดแทร็กที่เล็กและเร็วที่สุดของ OpenCC โดยน้ำหนัก FP32 สำหรับ Windows มีขนาด 206.4 MB ผลทดสอบแยกเสียงได้เร็วกว่าเวลาจริง 5.0 เท่าบน CPU ของ Windows, 7.3 เท่าบน CUDA และ 17.3 เท่าบน Apple M5 Metal [ผลทดสอบการแยกเสียง](../../README.md#in-house-bs-roformer--seven-stem-separation)
+เราฝึก B400 ให้แยกเสียงร้องหลัก เสียงประสาน กีตาร์ กลอง เบส เปียโน และเครื่องดนตรีอื่นในครั้งเดียว กำลังตรวจสอบผลการวัดของรุ่นก่อนหน้าด้วยเครื่องมือเนทีฟที่ไม่ใช้ Python [ผลทดสอบการแยกเสียง](../benchmarks.md#stem-separation)
 
 ## คอมไพล์ส่วนติดต่อผู้ใช้
 

@@ -21,42 +21,11 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Download OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
+[Download OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 
 ## Native inference performance
 
-**OpenCC’s Windows CPU breakthrough brings Qwen3-ASR 1.7B to 3.43× the inference speed of audio.cpp on the same Intel Core i7-14700KF.** OpenCC was the fastest engine in all 12 matched speech-recognition comparisons in our reference benchmark. Seven models cut native inference time by more than 60%, using the CPU alone.
-
-| Model | Compared with | Original RTF | OpenCC RTF | Speedup | Less inference time |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | audio.cpp | 0.373154 | 0.108864 | **3.43×** | 70.83% |
-| GigaAM v3 | transcribe.cpp | 0.035065 | 0.011162 | **3.14×** | 68.17% |
-| Orukeet | NeMo-Speech.cpp | 0.044012 | 0.015038 | **2.93×** | 65.83% |
-| Qwen3-ASR 0.6B | audio.cpp | 0.232670 | 0.080140 | **2.90×** | 65.56% |
-| Whisper large-v3-turbo | whisper.cpp | 0.329879 | 0.118263 | **2.79×** | 64.15% |
-| Fun-ASR-Nano | audio.cpp | 0.244341 | 0.089762 | **2.72×** | 63.26% |
-| Parakeet TDT 0.6B v3 | audio.cpp | 0.047193 | 0.017946 | **2.63×** | 61.97% |
-
-On the recorded English sample, eight-thread Qwen3-ASR 1.7B used **0.109 seconds of inference per second of audio**, down from 0.373 with audio.cpp. For CPU translation, Index-Translate 9B ran **1.79× as fast as llama.cpp** on the measured subtitle input, using **44.10% less inference time**.
-
-<details>
-<summary>Five more CPU speech models and all four CPU translation comparisons</summary>
-
-| Model | Compared with | Original RTF | OpenCC RTF | Speedup | Less inference time |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Cohere general | transcribe.cpp | 0.119428 | 0.049544 | **2.41×** | 58.52% |
-| Canary 1B v2 | transcribe.cpp | 0.071845 | 0.036601 | **1.96×** | 49.06% |
-| SenseVoice-Small | audio.cpp | 0.020381 | 0.010436 | **1.95×** | 48.80% |
-| Cohere Arabic | transcribe.cpp | 0.130701 | 0.069014 | **1.89×** | 47.20% |
-| Whisper large-v3 | whisper.cpp | 0.490913 | 0.433908 | **1.13×** | 11.61% |
-| Index-Translate 9B | llama.cpp | 0.928841 | 0.519266 | **1.79×** | 44.10% |
-| HY-MT2 7B | llama.cpp | 1.223741 | 0.833086 | **1.47×** | 31.92% |
-| HY-MT2 1.8B | llama.cpp | 0.201076 | 0.155043 | **1.30×** | 22.89% |
-| Index-Translate 2B | llama.cpp | 0.224440 | 0.175348 | **1.28×** | 21.87% |
-
-</details>
-
-RTF measures how much native inference time a model needs per second of input. The tables use the OpenCC 1.0.0 reference measurements. Model loading has its own measurements. Time from opening media to seeing subtitles also includes preparation and delivery to the host. [CPU benchmark and method](docs/benchmarks.md#windows-cpu) · [Model loading](docs/benchmarks.md#model-loading-and-inference) · [CUDA](docs/benchmarks.md#windows-nvidia-cuda) · [Metal](docs/benchmarks.md#apple-silicon-metal)
+**Hojo ASR v1.5 ran 2.73× as fast on Windows CPU** as a CrispASR adaptation for the same checkpoint. On an Intel Core i7-14700KF, native inference for 42.68 seconds of speech took 17.60 seconds instead of 48.08 seconds. The fastest warm runs cut RTF by **63.40% on CPU**, **79.05% on RTX 4090** and **86.06% on Apple M5**. [Timing, inputs and method](docs/benchmarks.md#hojo-asr-v15)
 
 [Windows manual](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac manual](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [All 21 languages](https://lindazhang1220-rgb.github.io/OpenCC/index.html)
 
@@ -65,9 +34,9 @@ RTF measures how much native inference time a model needs per second of input. T
 <p><strong>Stem separation</strong> &nbsp; <a href="https://github.com/stemdeckapp/stemdeck"><img src="docs/host-icons/stemdeck.png" alt="" width="24"> StemDeck</a> &nbsp; <a href="https://github.com/audacity/audacity"><img src="docs/host-icons/audacity.png" alt="" width="24"> Audacity</a></p>
 
 > [!TIP]
-> **OpenCC 1.2.2 highlights**
+> **OpenCC 1.3.0 highlights**
 >
-> Generate a bilingual SRT with both languages timed together. Rerun the same recording or switch sources in the same window. OpenCC initially selects a compatible GPU when available.
+> Choose from ten new models for speech recognition, subtitle translation and direct speech translation. Index-Echo S2TT pairs Chinese speech with English, Japanese or Spanish subtitles in a single pass.
 >
 > Choose the receiving window above the result preview. Seven subtitle editors and players receive timed text. StemDeck and Audacity receive separated audio tracks.
 >
@@ -96,6 +65,12 @@ For a URL, wait for the media download and use the local file shown under **Inpu
 
 ## News
 
+**[1.3.0](docs/RELEASE-v1.3.0.md)** · **Direct speech translation**
+
+Open a file or paste a supported URL. Choose Transcribe and translate, set the source to Chinese and pick Index-Echo S2TT 2B or 9B under Transcription model. Choose English, Japanese or Spanish. Echo handles both steps, so the separate translation model disappears.
+
+Under Result content, select Bilingual subtitles. Run the task, check each pair in the preview and save an SRT or send it to a host. Both lines share one time range.
+
 **[1.2.2](docs/RELEASE-v1.2.2.md)** · **Bilingual subtitles**. Select Transcribe and translate, then choose Bilingual subtitles under Result content. Each cue shows the original and translation at the same time. Choose the receiving window and send the result, or save a new SRT.
 
 <img src="docs/user-manual/assets/windows-bilingual-122.png" width="620" alt="Bilingual subtitles">
@@ -104,7 +79,7 @@ For a URL, wait for the media download and use the local file shown under **Inpu
 
 **1.1.0** adds Aegisub, VLC, PotPlayer and IINA alongside AutoSubs, Subtitle Edit and Buzz. Settings can discover a compatible application installed after OpenCC. In Result preview, a separate scan refreshes open receiving windows. For AutoSubs and Subtitle Edit, open the source media in the receiving window. In Aegisub, review the replacement prompt if the window contains different media.
 
-**1.0.0** established the same-machine Windows CPU, Windows CUDA and Apple Silicon Metal benchmarks summarized above. [Release notes](RELEASE-v1.0.0.md)
+**1.0.0** introduced the original Windows CPU, CUDA and Apple Silicon benchmarks. [Release notes](RELEASE-v1.0.0.md)
 
 ## Supported models
 
@@ -124,12 +99,24 @@ Choose your device and source language before comparing models. The desktop list
 | GigaAM v3 | ASR | Yes | Yes | Yes |
 | Fun-ASR-Nano | ASR | Yes | Unavailable | Unavailable |
 | Parakeet TDT 0.6B v3 | ASR | Yes | Yes | Yes |
+| Rumble-2-Flash 0.5B | ASR | Yes | Yes | Yes |
+| Fluid Speech Pro | ASR | Yes | Yes | Yes |
+| Hojo-ASR v1.5 | ASR | Yes | Yes | Yes |
 | Index-Translate 2B | Translation | Yes | Yes | Yes |
 | Index-Translate 9B | Translation | Yes | Yes | Yes |
 | HY-MT2 1.8B | Translation | Yes | Yes | Yes |
 | HY-MT2 7B | Translation | Yes | Yes | Yes |
 | TranslateGemma 4B | Translation | Disabled in 1.0.0 | Yes | Yes |
 | TranslateGemma 12B | Translation | Disabled in 1.0.0 | Yes | Yes |
+| Hy-MT3 1.8B | Translation | Yes | Yes | Yes |
+| Hy-MT3 7B | Translation | Yes | Yes | Yes |
+| PLaMo 3 Translate 0.8B | Translation | Yes | Yes | Yes |
+| PLaMo 3 Translate 2B | Translation | Yes | Yes | Yes |
+| Index-NativeLong 9B v1.1 | Translation | Yes | Yes | Yes |
+| Index-Echo S2TT 2B | Speech translation with bilingual subtitles | Yes | Yes | Yes |
+| Index-Echo S2TT 9B | Speech translation with bilingual subtitles | Yes | Yes | Yes |
+
+Built with PLaMo. [PLaMo Community License](https://plamo.preferredai.jp/info/plamo-community-license-en). Fluid Speech Pro by FluidVoice is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Model weight notices](MODEL-WEIGHTS.md#opencc-130-model-notices).
 
 ### Reading model scores
 
@@ -137,30 +124,24 @@ Compare models using the Accuracy and Speed scores. Both use a five-point scale 
 
 | Windows x64 | Apple Silicon Mac |
 | --- | --- |
-| <img src="docs/screenshots/opencc-1.1.0-model-scores-windows.png" alt="Windows OpenCC model selection with numeric Accuracy and Speed scores" width="440"> | <img src="docs/screenshots/opencc-1.1.0-model-scores-macos.png" alt="Mac OpenCC model selection with numeric Accuracy and Speed scores" width="440"> |
+| <img src="docs/user-manual/assets/windows-echo-130.png" alt="Windows OpenCC model selection with numeric Accuracy and Speed scores" width="440"> | <img src="docs/user-manual/assets/macos-echo-130.png" alt="Mac OpenCC model selection with numeric Accuracy and Speed scores" width="440"> |
 
 ### In-house BS-RoFormer · Seven-stem separation
 
-**B400 is our smallest and fastest seven-stem BS-RoFormer.** We trained it in-house to separate lead vocals, backing vocals, guitar, drums, bass, piano, and other instruments in a single pass. Its FP32 Windows weights are **206.4 MB**, about a quarter of B62’s. In the same-device benchmark, B400 was the fastest of the three separation options on Windows CPU, Windows CUDA, and Apple M5 Metal. [OpenStems model card](https://huggingface.co/OpenStems/OpenStems-Models) · [Windows measurements](benchmarks/stem-separation/windows-cpu-cuda.json) · [Apple Silicon measurements](benchmarks/stem-separation/macos-metal.json)
+**B400 is our in-house seven-stem BS-RoFormer.** It separates lead vocals, backing vocals, guitar, drums, bass, piano and other instruments in one pass. Its FP32 Windows weights are 206.4 MB. [OpenStems model card](https://huggingface.co/OpenStems/OpenStems-Models) · [Stem benchmark status](docs/benchmarks.md#stem-separation)
 
-| B400 native separation | Real-time factor | Throughput |
-| --- | ---: | ---: |
-| Intel Core i9-13900HX CPU | 0.20048 | 5.0× real time |
-| NVIDIA RTX 4080 Laptop GPU | 0.13709 | 7.3× real time |
-| Apple M5 Metal | 0.05785 | 17.3× real time |
-
-These measurements cover native separation. OpenCC accepts local media and supported URLs, exports the stems you select as WAVs, and combines the rest into **Other**. You can optionally enhance the output to 48 kHz or send the stems straight to StemDeck or Audacity. The installer ships without weights. After the first download, cached models can split local files offline. [Windows stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [Mac stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation)
+OpenCC accepts local media and supported URLs, exports the stems you select as WAVs, and combines the rest into **Other**. You can optionally enhance the output to 48 kHz or send the stems straight to StemDeck or Audacity. The installer ships without weights. After the first download, cached models can split local files offline. [Windows stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#stem-separation) · [Mac stem separation guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#stem-separation)
 
 ## Prebuilt binaries
 
-Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
+Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
 
 | Platform | Backends | Installer |
 | --- | --- | --- |
-| Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.2.2-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) |
-| macOS 26 on Apple Silicon | Metal | [OpenCC-1.2.2-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) |
+| Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.3.0-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) |
+| macOS 26 on Apple Silicon | Metal | [OpenCC-1.3.0-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) |
 
-[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt) · [OpenCC 1.2.2 release notes](docs/RELEASE-v1.2.2.md) · [1.1.0 notes](RELEASE-v1.1.0.md)
+[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt) · [OpenCC 1.3.0 release notes](docs/RELEASE-v1.3.0.md) · [1.1.0 notes](RELEASE-v1.1.0.md)
 
 ### Windows installation
 
@@ -201,7 +182,7 @@ If a player is missing from the receiving list after a URL job, open the exact l
 
 ## Supported hosts
 
-OpenCC 1.2.2 integrates with the desktop apps below. Setup checks compatibility with the installed build.
+OpenCC 1.3.0 integrates with the desktop apps below. Setup checks compatibility with the installed build.
 
 | Host | Windows x64 | macOS 26 | Where to open OpenCC and what to check |
 | --- | --- | --- | --- |
@@ -271,17 +252,9 @@ node build/current.mjs --component macos-ui --execute
 
 These commands build the UI component. The repository provides selected [compiled engine SDK libraries](engines/). The [build guide](BUILD.md) lists the compiler versions and the verified platform inputs used for installer assembly.
 
-### Reproduce the published comparisons
+### Rebuild a benchmark input
 
-The reference Windows CPU and CUDA runs used an Intel Core i7-14700KF PC with an RTX 4090. The Metal measurements used an Apple M5 MacBook Air. The benchmark files identify the engine, model, input and timing boundary for each comparison. The commands below validate the published calculations and translation fixtures without downloading weights.
-
-~~~sh
-python benchmarks/verify_metrics.py
-python benchmarks/mt-source/replay_windows.py --check-fixtures
-python benchmarks/mt-source/replay_metal.py --check-fixtures
-~~~
-
-For a measured run, use the [native ASR replay recipes](benchmarks/asr-windows/README.md) or [translation replay instructions](benchmarks/mt-source/README.md). Compare runs with the same model, hardware and input. A native inference speedup applies to the measured call; loading, media preparation and host delivery have their own elapsed times.
+Rebuild and verify the original speech fixtures with the [FLEURS instructions](docs/benchmarks.md#public-fleurs-recordings).
 
 ## Repository guide
 

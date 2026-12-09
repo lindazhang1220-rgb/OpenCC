@@ -19,34 +19,13 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.2.2 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.3.0 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
 
 ## Windows CPU पर तेज़ इन्फ़रेंस
 
-उसी Intel Core i7-14700KF पर, मूल इंजनों की तुलना में दस अनुकूलित वाक् पहचान कॉन्फ़िगरेशन का नेटिव इन्फ़रेंस RTF 47.20% से 70.83% कम हुआ। CPU अनुवाद का RTF HY-MT2 1.8B के लिए 22.89% और Index-Translate 2B के लिए 21.87% कम हुआ।
-
-| मॉडल | बैकएंड | मूल इंजन | मूल RTF | OpenCC RTF | RTF में सुधार |
-| --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
-| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
-| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
-| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
-| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
-
-समान इनपुट पर कम RTF का मतलब तेज़ इन्फ़रेंस है। मॉडल लोड होने का समय अलग से मापा जाता है। [सभी बेंचमार्क और मापने का तरीका](../benchmarks.md)
+**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
 
 <table>
   <tbody>
@@ -70,6 +49,16 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## नया क्या है
 
+**[1.3.0](../RELEASE-v1.3.0.md)** · **बोली का सीधा अनुवाद**
+
+फ़ाइल या समर्थित URL खोलें। लिप्यंतरण और अनुवाद चुनें। स्रोत भाषा चीनी रखें और लिप्यंतरण मॉडल में Index-Echo S2TT 2B या 9B चुनें। लक्ष्य भाषा अंग्रेज़ी, जापानी या स्पेनिश रखें। Echo दोनों काम करता है इसलिए अलग अनुवाद मॉडल का विकल्प छिप जाता है।
+
+द्विभाषी उपशीर्षक चुनकर प्रक्रिया शुरू करें। हर जोड़ी जाँचें और SRT सहेजें या होस्ट ऐप को भेजें। दोनों पंक्तियों का आरंभ और अंत एक ही समय पर होता है।
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
 **[1.2.2](../RELEASE-v1.2.2.md)** · **द्विभाषी उपशीर्षक**. लिप्यंतरण और अनुवाद चुनें, फिर परिणाम में द्विभाषी उपशीर्षक चुनें। हर पंक्ति में मूल पाठ और अनुवाद का समय एक ही होता है। परिणाम चुनी हुई विंडो में भेजें या नई SRT फ़ाइल में सहेजें।
 
 <img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="द्विभाषी उपशीर्षक">
@@ -78,9 +67,9 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 
 ## डाउनलोड
 
-[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
+[OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 ## इंस्टॉल करें
 
@@ -150,7 +139,7 @@ OpenCC मेनू से खोलें और भेजने के बा�
 
 ## OpenCC की सेटिंग्स
 
-ऊपर दाईं ओर गियर चुनें। सेटिंग्स के शीर्षक में OpenCC 1.2.2 दिखता है।
+ऊपर दाईं ओर गियर चुनें। सेटिंग्स के शीर्षक में OpenCC 1.3.0 दिखता है।
 
 - इंटरफ़ेस की भाषा चुनें या होस्ट ऐप या सिस्टम की भाषा अपनाएँ। रंग-रूप सिस्टम के अनुसार रहता है।
 - स्वतः, Hugging Face या ModelScope चुनें। हर मॉडल फ़ोल्डर अपना स्रोत याद रखता है। नए फ़ोल्डर में स्वतः लागू होता है।
@@ -165,14 +154,15 @@ OpenCC मेनू से खोलें और भेजने के बा�
 
 ## मॉडल और प्रदर्शन
 
-- **वाक् पहचान** · Qwen3-ASR 0.6B, Qwen3-ASR 1.7B, Orukeet, Whisper large-v3, Whisper large-v3-turbo, Canary 1B v2, Cohere general, Cohere Arabic, SenseVoice-Small, GigaAM v3, Fun-ASR-Nano, Parakeet TDT 0.6B v3
-- **उपशीर्षक अनुवाद** · Index-Translate 2B, Index-Translate 9B, HY-MT2 1.8B, HY-MT2 7B, TranslateGemma 4B, TranslateGemma 12B
+- **वाक् पहचान** · Qwen3-ASR 0.6B, Qwen3-ASR 1.7B, Orukeet, Whisper large-v3, Whisper large-v3-turbo, Canary 1B v2, Cohere general, Cohere Arabic, SenseVoice-Small, GigaAM v3, Fun-ASR-Nano, Parakeet TDT 0.6B v3, Rumble-2-Flash 0.5B, Fluid Speech Pro, Hojo ASR v1.5
+- **उपशीर्षक अनुवाद** · Index-Translate 2B, Index-Translate 9B, HY-MT2 1.8B, HY-MT2 7B, TranslateGemma 4B, TranslateGemma 12B, Hy-MT3 1.8B, Hy-MT3 7B, PLaMo 3 Translate 0.8B, PLaMo 3 Translate 2B, Index-NativeLong 9B v1.1
+- **S2TT** · Index-Echo S2TT 2B, Index-Echo S2TT 9B
 
 Windows x64 पर CPU और NVIDIA CUDA उपलब्ध हैं। Apple Silicon पर Metal का उपयोग होता है। तालिकाओं में हर मॉडल के उपलब्ध विकल्प, मूल इन्फ़रेंस इंजन, इनपुट, समय और माप दोहराने के कमांड दिए हैं। [मॉडल और बेंचमार्क](../benchmarks.md)
 
 पहली बार इस्तेमाल करने पर मॉडल वेट डाउनलोड हो सकते हैं।
 
-| मॉडल और प्रदर्शन · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| मॉडल और प्रदर्शन · 1.3.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
 | --- | :---: | :---: | :---: |
 | Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
 | Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
@@ -186,28 +176,32 @@ Windows x64 पर CPU और NVIDIA CUDA उपलब्ध हैं। Apple 
 | GigaAM v3 | ✓ | ✓ | ✓ |
 | Fun-ASR-Nano | ✓ | — | — |
 | Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Rumble-2-Flash 0.5B | ✓ | ✓ | ✓ |
+| Fluid Speech Pro | ✓ | ✓ | ✓ |
+| Hojo ASR v1.5 | ✓ | ✓ | ✓ |
 | Index-Translate 2B | ✓ | ✓ | ✓ |
 | Index-Translate 9B | ✓ | ✓ | ✓ |
 | HY-MT2 1.8B | ✓ | ✓ | ✓ |
 | HY-MT2 7B | ✓ | ✓ | ✓ |
 | TranslateGemma 4B | — | ✓ | ✓ |
 | TranslateGemma 12B | — | ✓ | ✓ |
+| Hy-MT3 1.8B | ✓ | ✓ | ✓ |
+| Hy-MT3 7B | ✓ | ✓ | ✓ |
+| PLaMo 3 Translate 0.8B | ✓ | ✓ | ✓ |
+| PLaMo 3 Translate 2B | ✓ | ✓ | ✓ |
+| Index-NativeLong 9B v1.1 | ✓ | ✓ | ✓ |
+| Index-Echo S2TT 2B | ✓ | ✓ | ✓ |
+| Index-Echo S2TT 9B | ✓ | ✓ | ✓ |
 
 | Windows | macOS |
 | --- | --- |
-| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+| ![Windows](../user-manual/assets/windows-echo-130.png) | ![macOS](../user-manual/assets/macos-echo-130.png) |
 
-मॉडल डाउनलोड किए बिना प्रकाशित आँकड़ों की जाँच के लिए रिपॉज़िटरी की मूल डायरेक्टरी से ये कमांड चलाएँ।
-
-~~~sh
-python benchmarks/verify_metrics.py
-python benchmarks/mt-source/replay_windows.py --check-fixtures
-python benchmarks/mt-source/replay_metal.py --check-fixtures
-~~~
+[सभी बेंचमार्क और मापने का तरीका](../benchmarks.md)
 
 ### सात ट्रैक अलग करने के लिए हमारा प्रशिक्षित BS-RoFormer
 
-हमने B400 को एक बार में मुख्य गायन, सहायक गायन, गिटार, ड्रम, बास, पियानो और अन्य वाद्य अलग करने के लिए प्रशिक्षित किया। यह OpenCC का सबसे छोटा और तेज़ सात-ट्रैक मॉडल है। Windows के लिए FP32 वेट 206.4 MB के हैं। मापी गई गति रियल टाइम से Windows CPU पर 5.0×, CUDA पर 7.3× और Apple M5 Metal पर 17.3× है। [सेपरेशन बेंचमार्क](../../README.md#in-house-bs-roformer--seven-stem-separation)
+हमने B400 को एक बार में मुख्य गायन, सहायक गायन, गिटार, ड्रम, बास, पियानो और अन्य वाद्य अलग करने के लिए प्रशिक्षित किया। पिछले संस्करणों के मापों की दोबारा जाँच Python के बिना नेटिव औज़ारों से की जा रही है। [सेपरेशन बेंचमार्क](../benchmarks.md#stem-separation)
 
 ## इंटरफ़ेस बिल्ड करें
 

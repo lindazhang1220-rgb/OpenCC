@@ -1,5 +1,7 @@
 $script:OpenCCVlcExe='63d0d02df6e466d642b824dc66be6b5a134bf98b26747ffac8ec0d879dc180d7'
 $script:OpenCCVlcCompatibleUi=@(
+  '3d6eb6287e5270dd2d94586e9684a4c9aa4b0a37641b8bfe565d53de2d2f474d',
+  '411c51f2fe352a3b69a5542da863210bd18000e7b67a441952845841dcd78c1c',
   '69700a96da9d64c09a0365014322005b40be8acffbd92bbdad0d1ce6071c1b36',
   '28fe542e079e888ebf5f632f51fe5785ac2ba7be7da17b6135f758b514e34dee',
   'edeeaf3a6f25e335bb17fa1e3265a3fb415f72780dbd63c80043f5036baad05d',
@@ -22,8 +24,10 @@ $script:OpenCCVlcCompatibleUi=@(
   '58a587114447ff8b25f09fd6a2cd800b4167f3ecbd41c65259ce59ad636c63b1',
   'b2ce6a641fd0b7f0cf51f1ea26994fef9eedb5db9eca142fd07b5496e4f33687'
 )
-$script:OpenCCVlcAdapter='a50308b883724e1c2e718b47fc947d2a27379077ffafc448ebfc999b4cfbd85a'
+$script:OpenCCVlcAdapter='952cbd0cf4068248a0b914616b1b52431165f01cd56ce7566e453f53f15fbe6b'
 $script:PreviousOpenCCVlcAdapters=@(
+  '25048b67eff9c5f975d789198c14f721e204f6ecad81621d1c0d759279c27b0c',
+  'a50308b883724e1c2e718b47fc947d2a27379077ffafc448ebfc999b4cfbd85a',
   'bd7263aa300a7d0d33d5b7f73f1312e03955c33505fee903b51c901a718ea058',
   'd6b7ff0a14245107975a0035c482c2329ef333643b49f7e255c5faa6bc13f362',
   '8171774862ab4ac1cd959295074804962f5284ed709bc2061bc6a907a8554af1',
@@ -33,7 +37,7 @@ $script:PreviousOpenCCVlcAdapters=@(
 )
 $script:OpenCCVlcModules=@(
   @{file='plugins/gui/libqt_plugin.dll';original='3291b10563ce246549b3a2607466becb6697f3e81486df421aaed441003f2f81';patched='d4bd25fa632253cc87b59439a9bb732257370e5b79137e531cde8d36f5181701'}
-  @{file='plugins/lua/liblua_plugin.dll';original='f6a2a08dcbf7ce812a8222a77001b9cd927ede037efaa363d0687389dde3e546';previous='cb7b6b3cf3f171b5a59a3e7d7e471a23911ea039438256981911a704d49bf194';patched='833ba8d371b5f86f5f60dceb2b84a0fe08965c08b8a255d7ff8fe0bc895eb0a1'}
+  @{file='plugins/lua/liblua_plugin.dll';original='f6a2a08dcbf7ce812a8222a77001b9cd927ede037efaa363d0687389dde3e546';previous=@('833ba8d371b5f86f5f60dceb2b84a0fe08965c08b8a255d7ff8fe0bc895eb0a1','cb7b6b3cf3f171b5a59a3e7d7e471a23911ea039438256981911a704d49bf194');patched='09c2eba177d3e4210c1a0081aed83d80a6b637f032233991f34fc935f4fe7a35'}
 )
 
 function Test-OpenCCVlcFile([string]$Path,[string]$Expected) {
@@ -52,23 +56,28 @@ function Get-OpenCCVlcIdentity([string]$Path,$Record) {
   if($Record -and ($Record.kind -cne 'VLC' -or $Record.path -ine $Path -or $Record.hash -cne $script:OpenCCVlcExe -or
       $Record.version -cne '3.0.24' -or $Record.settings -cnotmatch '^[0-9a-f]{64}$' -or
       $Record.status -cnotin @('applying','installed','removing'))){throw 'VLC recovery record is invalid.'}
-  $complete=$null -ne $Record -and $Record.status -eq 'installed'
+  $integrated=$null -ne $Record -and $Record.status -eq 'installed'
+  $moduleUpdate=$false
   foreach($module in $script:OpenCCVlcModules){
     $file=Join-Path $dir $module.file
     Assert-DirectoryChain (Split-Path $file -Parent)
     if(!(Test-FSPath -LiteralPath $file -PathType Leaf)){return}
     $actual=Hash $file
-    if($actual -cne $module.original -and (!$Record -or $actual -cnotin @($module.patched,$module.previous))){return}
+    $previous=@($module.previous)
+    if($actual -cne $module.original -and (!$Record -or $actual -cnotin (@($module.patched)+$previous))){return}
     if((Get-FSItem -LiteralPath $file -Force).Attributes -band [IO.FileAttributes]::ReparsePoint){return}
-    $complete=$complete -and $actual -ceq $module.patched -and (Test-OpenCCVlcFile ($file+'.opencc-original') $module.original)
+    $moduleUpdate=$moduleUpdate -or $actual -cin $previous
+    $integrated=$integrated -and $actual -cne $module.original -and (Test-OpenCCVlcFile ($file+'.opencc-original') $module.original)
   }
   $ext=Join-Path $dir 'lua/extensions'
   Assert-DirectoryChain $ext
   $adapter=Join-Path $ext 'opencc.lua'
-  $complete=$complete -and (Test-OpenCCVlcFile (Join-Path $ext 'opencc-launcher.txt') $Record.settings)
-  $updateAvailable=$complete -and [bool]($script:PreviousOpenCCVlcAdapters |
+  $integrated=$integrated -and (Test-OpenCCVlcFile (Join-Path $ext 'opencc-launcher.txt') $Record.settings)
+  $adapterCurrent=$integrated -and (Test-OpenCCVlcFile $adapter $script:OpenCCVlcAdapter)
+  $adapterUpdate=$integrated -and [bool]($script:PreviousOpenCCVlcAdapters |
     Where-Object {Test-OpenCCVlcFile $adapter $_} | Select-Object -First 1)
-  $complete=$complete -and (Test-OpenCCVlcFile $adapter $script:OpenCCVlcAdapter)
+  $updateAvailable=$adapterUpdate -or ($adapterCurrent -and $moduleUpdate)
+  $complete=$adapterCurrent -and !$moduleUpdate
   return [pscustomobject]@{kind='VLC';path=$Path;version='3.0.24';hash=$script:OpenCCVlcExe;complete=$complete;updateAvailable=$updateAvailable}
 }
 
@@ -152,7 +161,7 @@ function Set-OpenCCVlcIntegration($State,$Selection,[string]$PackageRoot,[switch
     $stage=$file+'.opencc-stage'
     Assert-OpenCCVlcStopped $path
     if($Remove){
-      if((Hash $file) -cin @($module.patched,$module.previous)){
+      if((Hash $file) -cin (@($module.patched)+@($module.previous))){
         Assert-OpenCCOwnedHostFile $backup $module.original
         Replace-FSFile $backup $file $null
       }
@@ -160,7 +169,7 @@ function Set-OpenCCVlcIntegration($State,$Selection,[string]$PackageRoot,[switch
     }else{
       if(!(Test-FSPath -LiteralPath $backup)){Copy-New $file $backup}
       Assert-OpenCCOwnedHostFile $backup $module.original
-      if((Hash $file) -cin @($module.original,$module.previous)){
+      if((Hash $file) -cin (@($module.original)+@($module.previous))){
         if(!(Test-FSPath -LiteralPath $stage)){Copy-New (Join-Path $support ([IO.Path]::GetFileName($file))) $stage}
         Assert-OpenCCOwnedHostFile $stage $module.patched
         Replace-FSFile $stage $file $null

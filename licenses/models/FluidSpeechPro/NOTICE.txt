@@ -1,0 +1,1 @@
+Fluid Speech Pro by FluidVoice. Source: https://huggingface.co/FluidVoice-Labs/fluid-speech-pro. Copyright and attribution are retained under CC BY 4.0. Built on NVIDIA Parakeet TDT 0.6B v3 and Moondream Parakeet Ultra, both CC BY 4.0. OpenCC packages the ONNX and MLX variants and supplies runtime-specific graph, configuration and serialization changes.

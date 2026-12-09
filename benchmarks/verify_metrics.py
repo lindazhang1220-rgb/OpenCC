@@ -79,7 +79,7 @@ def table_rows(filename, backends, columns):
 
 
 def check_release_tables(expected, backends, label):
-    for filename in ("docs/benchmarks.md", "RELEASE-v1.0.0.md"):
+    for filename in ("benchmarks/reference-1.0.0.md", "RELEASE-v1.0.0.md"):
         actual = {}
         for cells in table_rows(filename, backends, 8):
             route = cells[2].strip("`")
@@ -109,9 +109,9 @@ def check_selected_windows(routes, metrics):
     check_release_tables(expected, WINDOWS_BACKENDS.values(), "Windows")
     summary = {(cells[0], cells[1]): cells[:2] + cells[3:] for cells in expected.values()
                if cells[1] == "CPU" and windows[cells[2].strip("`")]["task"] == "asr"}
-    # The current README displays speedup alongside RTF and covers translation too.
+    # The archived README displays speedup alongside RTF and covers translation too.
     engines = {cells[3] for cells in expected.values() if cells[1] == "CPU"}
-    readme_rows = list(table_rows("README.md", engines, 6))
+    readme_rows = list(table_rows("benchmarks/reference-1.0.0.md", engines, 6))
     actual = {cells[0]: cells for cells in readme_rows}
     highlights = {}
     for route, cells in expected.items():
@@ -123,7 +123,7 @@ def check_selected_windows(routes, metrics):
     if len(actual) != len(readme_rows) or actual != highlights:
         mismatches = [model for model in actual.keys() | highlights.keys()
                       if actual.get(model) != highlights.get(model)]
-        raise ValueError(f"README.md: missing, duplicate or incorrect CPU highlights: {mismatches}")
+        raise ValueError(f"Archived README: missing, duplicate or incorrect CPU highlights: {mismatches}")
     for filename in ("RELEASE-v1.0.0.md",):
         rows = list(table_rows(filename, {"CPU"}, 7))
         if not rows or len({tuple(cells[:2]) for cells in rows}) != len(rows):

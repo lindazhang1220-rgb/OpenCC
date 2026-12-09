@@ -18,8 +18,9 @@ try {
   $exe=Join-Path $Root 'Audacity.exe'
   $module=Join-Path $Root 'modules/mod-opencc-stems.dll'
   $link=[IO.FileAttributes]::ReparsePoint
+  $approvedHosts=@($AudacitySha256,'300a173a11ebed0d5786e5d5ed984bd812e6e9b944c58c9ae97233e52dbed33f')
   if(((Get-Item -LiteralPath $exe -Force).Attributes -band $link) -or
-      (Get-ReceiverFileSha256 $exe) -ne $AudacitySha256){exit 14}
+      (Get-ReceiverFileSha256 $exe) -notin $approvedHosts){exit 14}
   $present=Test-Path -LiteralPath $module
   if($present){
     $current=Get-ReceiverFileSha256 $module

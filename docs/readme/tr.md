@@ -19,34 +19,13 @@ https://github.com/user-attachments/assets/3777d42c-aaf1-407e-813f-2d8488d1bfea
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.2.2 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.3.0 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
 
 ## Windows’ta CPU hızlandırması
 
-Aynı Intel Core i7-14700KF üzerinde OpenCC, on optimize edilmiş konuşma tanıma yapılandırmasında yerel çıkarım RTF’sini özgün motorlara göre %47,20–70,83 düşürdü. CPU ile çeviride RTF, HY-MT2 1.8B için %22,89, Index-Translate 2B için %21,87 düştü.
-
-| Model | Arka uç | Özgün motor | Özgün RTF | OpenCC RTF | RTF iyileşmesi |
-| --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
-| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
-| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
-| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
-| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
-
-Aynı girdi için düşük RTF, çıkarımın daha hızlı olduğunu gösterir. Model yükleme süresi ayrı ölçülür. [Tüm performans sonuçları ve ölçüm yöntemi](../benchmarks.md)
+**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
 
 <table>
   <tbody>
@@ -70,6 +49,16 @@ Aynı girdi için düşük RTF, çıkarımın daha hızlı olduğunu gösterir. 
 
 ## Yenilikler
 
+**[1.3.0](../RELEASE-v1.3.0.md)** · **Doğrudan konuşma çevirisi**
+
+Bir dosya veya desteklenen URL açın. Yazıya dök ve çevir seçeneğini, kaynak dil olarak Çinceyi ve yazıya dökme modeli olarak Index-Echo S2TT 2B veya 9B’yi seçin. Hedef dili İngilizce, Japonca veya İspanyolca olarak ayarlayın. Echo iki işi de yaptığı için ayrı çeviri modeli alanı gizlenir.
+
+İki dilli altyazıları seçip işlemi başlatın. Çiftleri kontrol edin ve SRT olarak kaydedin veya uygulamaya gönderin. İki satırın başlangıç ve bitiş zamanları aynıdır.
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
 **[1.2.2](../RELEASE-v1.2.2.md)** · **İki dilli altyazılar**. Yazıya dökme ve çeviri seçeneğini, ardından sonuç içeriğinde iki dilli altyazıları seçin. Her altyazıda özgün metin ve çeviri aynı zaman aralığını kullanır. Sonucu seçtiğiniz pencereye gönderin veya yeni bir SRT dosyasına kaydedin.
 
 <img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="İki dilli altyazılar">
@@ -78,9 +67,9 @@ Aynı girdi için düşük RTF, çıkarımın daha hızlı olduğunu gösterir. 
 
 ## İndirmeler
 
-[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
+[OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 ## Kurulum
 
@@ -150,7 +139,7 @@ OpenCC menüsünü kullanın ve gönderildikten sonra altyazıyı oynatırken ko
 
 ## OpenCC ayarları
 
-Sağ üstteki dişli simgesini seçin. Ayarlar başlığında OpenCC 1.2.2 görünür.
+Sağ üstteki dişli simgesini seçin. Ayarlar başlığında OpenCC 1.3.0 görünür.
 
 - Arayüz dilini seçin veya ana uygulamanın ya da sistemin dilini kullanın. Görünüm sistemi izler.
 - Otomatik, Hugging Face veya ModelScope’u seçin. Her model klasörü kendi kaynağını hatırlar. Yeni klasörler Otomatik ile başlar.
@@ -165,14 +154,15 @@ Hedef yoksa bağlantıyı ve dosya yolunu kontrol edin. Buzz’a göndermek içi
 
 ## Modeller ve performans
 
-- **Konuşma tanıma** · Qwen3-ASR 0.6B, Qwen3-ASR 1.7B, Orukeet, Whisper large-v3, Whisper large-v3-turbo, Canary 1B v2, Cohere general, Cohere Arabic, SenseVoice-Small, GigaAM v3, Fun-ASR-Nano, Parakeet TDT 0.6B v3
-- **Altyazı çevirisi** · Index-Translate 2B, Index-Translate 9B, HY-MT2 1.8B, HY-MT2 7B, TranslateGemma 4B, TranslateGemma 12B
+- **Konuşma tanıma** · Qwen3-ASR 0.6B, Qwen3-ASR 1.7B, Orukeet, Whisper large-v3, Whisper large-v3-turbo, Canary 1B v2, Cohere general, Cohere Arabic, SenseVoice-Small, GigaAM v3, Fun-ASR-Nano, Parakeet TDT 0.6B v3, Rumble-2-Flash 0.5B, Fluid Speech Pro, Hojo ASR v1.5
+- **Altyazı çevirisi** · Index-Translate 2B, Index-Translate 9B, HY-MT2 1.8B, HY-MT2 7B, TranslateGemma 4B, TranslateGemma 12B, Hy-MT3 1.8B, Hy-MT3 7B, PLaMo 3 Translate 0.8B, PLaMo 3 Translate 2B, Index-NativeLong 9B v1.1
+- **S2TT** · Index-Echo S2TT 2B, Index-Echo S2TT 9B
 
 Windows x64, CPU ve NVIDIA CUDA’yı destekler. Apple Silicon, Metal kullanır. Tablolar model seçeneklerini, özgün çıkarım motorlarını, girdileri, süreleri ve yeniden üretim komutlarını gösterir. [Modeller ve ölçümler](../benchmarks.md)
 
 Model ağırlıkları ilk kullanımda indirilebilir.
 
-| Modeller ve performans · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| Modeller ve performans · 1.3.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
 | --- | :---: | :---: | :---: |
 | Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
 | Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
@@ -186,28 +176,32 @@ Model ağırlıkları ilk kullanımda indirilebilir.
 | GigaAM v3 | ✓ | ✓ | ✓ |
 | Fun-ASR-Nano | ✓ | — | — |
 | Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Rumble-2-Flash 0.5B | ✓ | ✓ | ✓ |
+| Fluid Speech Pro | ✓ | ✓ | ✓ |
+| Hojo ASR v1.5 | ✓ | ✓ | ✓ |
 | Index-Translate 2B | ✓ | ✓ | ✓ |
 | Index-Translate 9B | ✓ | ✓ | ✓ |
 | HY-MT2 1.8B | ✓ | ✓ | ✓ |
 | HY-MT2 7B | ✓ | ✓ | ✓ |
 | TranslateGemma 4B | — | ✓ | ✓ |
 | TranslateGemma 12B | — | ✓ | ✓ |
+| Hy-MT3 1.8B | ✓ | ✓ | ✓ |
+| Hy-MT3 7B | ✓ | ✓ | ✓ |
+| PLaMo 3 Translate 0.8B | ✓ | ✓ | ✓ |
+| PLaMo 3 Translate 2B | ✓ | ✓ | ✓ |
+| Index-NativeLong 9B v1.1 | ✓ | ✓ | ✓ |
+| Index-Echo S2TT 2B | ✓ | ✓ | ✓ |
+| Index-Echo S2TT 9B | ✓ | ✓ | ✓ |
 
 | Windows | macOS |
 | --- | --- |
-| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+| ![Windows](../user-manual/assets/windows-echo-130.png) | ![macOS](../user-manual/assets/macos-echo-130.png) |
 
-Modelleri indirmeden yayımlanan ölçümleri doğrulamak için depo kökünde şu komutları çalıştırın.
-
-~~~sh
-python benchmarks/verify_metrics.py
-python benchmarks/mt-source/replay_windows.py --check-fixtures
-python benchmarks/mt-source/replay_metal.py --check-fixtures
-~~~
+[Tüm performans sonuçları ve ölçüm yöntemi](../benchmarks.md)
 
 ### Yedi kanalı ayırmak için kendi eğittiğimiz BS-RoFormer
 
-B400’ü ana vokal, geri vokal, gitar, davul, bas, piyano ve diğer enstrümanları tek geçişte ayırması için eğittik. OpenCC’nin en küçük ve en hızlı yedi kanallı modelidir. Windows için FP32 ağırlıkları 206,4 MB boyutundadır. Ölçülen hız Windows CPU’da gerçek zamanın 5,0 katı, CUDA’da 7,3 katı, Apple M5 Metal’de 17,3 katıdır. [Ayırma performansı ölçümleri](../../README.md#in-house-bs-roformer--seven-stem-separation)
+B400’ü ana vokal, geri vokal, gitar, davul, bas, piyano ve diğer enstrümanları tek geçişte ayırması için eğittik. Önceki sürümlerin ölçümleri Python kullanılmadan yerel araçlarla yeniden doğrulanıyor. [Ayırma performansı ölçümleri](../benchmarks.md#stem-separation)
 
 ## Arayüzü derleme
 

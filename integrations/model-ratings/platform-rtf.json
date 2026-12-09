@@ -1,5 +1,45 @@
 {
   "macos-aarch64/metal": {
+    "hymt3-1.8b": {
+      "route": "timed-subtitle/native-metal/hymt3-1.8b",
+      "rtf": 0.06644067317574512
+    },
+    "hymt3-7b": {
+      "route": "timed-subtitle/native-metal/hymt3-7b",
+      "rtf": 0.2391821942446043
+    },
+    "index-nativelong-9b": {
+      "route": "timed-subtitle/native-metal/index-nativelong-9b",
+      "rtf": 0.31081813114080165
+    },
+    "plamo-3-translate-0.8b": {
+      "route": "timed-subtitle/native-metal/plamo-3-translate-0.8b",
+      "rtf": 0.028470220966084273
+    },
+    "plamo-3-translate-2b": {
+      "route": "timed-subtitle/native-metal/plamo-3-translate-2b",
+      "rtf": 0.07898349619732785
+    },
+    "rumble-2-flash": {
+      "route": "rumble/native-source-replay/native-metal-source-v56-pair",
+      "rtf": 0.01546187531152648
+    },
+    "fluid-speech-pro": {
+      "route": "fluid/native-swift-competitor/short",
+      "rtf": 0.0062905109658543375
+    },
+    "hojo-asr-v1.5": {
+      "route": "hojo/release130-native-metal-lowmem",
+      "rtf": 0.16319257849109653
+    },
+    "index-echo-s2tt-2b": {
+      "route": "index-echo/release130-native-provider/2b-metal-fleurs-59.75s",
+      "rtf": 0.1568690278995816
+    },
+    "index-echo-s2tt-9b": {
+      "route": "index-echo/release130-native-provider/9b-metal-26.255s",
+      "rtf": 0.4953191820605599
+    },
     "large-v3": {
       "route": "macos-aarch64.whisper_cpp.large-v3.64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
       "rtf": 0.12480864375
@@ -66,6 +106,46 @@
     }
   },
   "windows-x86_64/cpu": {
+    "hymt3-1.8b": {
+      "route": "timed-subtitle/native-cpu/hymt3-1.8b",
+      "rtf": 0.14311812949640287
+    },
+    "hymt3-7b": {
+      "route": "timed-subtitle/native-cpu/hymt3-7b",
+      "rtf": 0.5238102774922919
+    },
+    "index-nativelong-9b": {
+      "route": "timed-subtitle/native-cpu/index-nativelong-9b",
+      "rtf": 0.8033708735868448
+    },
+    "plamo-3-translate-0.8b": {
+      "route": "timed-subtitle/native-cpu/plamo-3-translate-0.8b",
+      "rtf": 0.05658624871531346
+    },
+    "plamo-3-translate-2b": {
+      "route": "timed-subtitle/native-cpu/plamo-3-translate-2b",
+      "rtf": 0.1743169578622816
+    },
+    "rumble-2-flash": {
+      "route": "rumble/native-source-replay/native-cpu-source-v56-pair",
+      "rtf": 0.028130190809968845
+    },
+    "fluid-speech-pro": {
+      "route": "fluid/native-source-replay/native-source-cpu-pair",
+      "rtf": 0.035165046728971965
+    },
+    "hojo-asr-v1.5": {
+      "route": "hojo/release130-native-cpu",
+      "rtf": 0.41235626054358016
+    },
+    "index-echo-s2tt-2b": {
+      "route": "index-echo/release130-native-provider/2b-cpu-26.255s",
+      "rtf": 0.32934826509236337
+    },
+    "index-echo-s2tt-9b": {
+      "route": "index-echo/release130-native-provider/9b-cpu-26.255s",
+      "rtf": 1.2196178823081318
+    },
     "qwen17": {
       "route": "qwen17-language-v1.qwen17",
       "rtf": 0.108864355
@@ -132,6 +212,46 @@
     }
   },
   "windows-x86_64/cuda": {
+    "hymt3-1.8b": {
+      "route": "timed-subtitle/native-cuda/hymt3-1.8b",
+      "rtf": 0.015299835560123331
+    },
+    "hymt3-7b": {
+      "route": "timed-subtitle/native-cuda/hymt3-7b",
+      "rtf": 0.03391886947584789
+    },
+    "index-nativelong-9b": {
+      "route": "timed-subtitle/native-cuda/index-nativelong-9b",
+      "rtf": 0.04008242548818088
+    },
+    "plamo-3-translate-0.8b": {
+      "route": "timed-subtitle/native-cuda/plamo-3-translate-0.8b",
+      "rtf": 0.00686322713257965
+    },
+    "plamo-3-translate-2b": {
+      "route": "timed-subtitle/native-cuda/plamo-3-translate-2b",
+      "rtf": 0.013374450154162386
+    },
+    "rumble-2-flash": {
+      "route": "rumble/native-source-replay/native-cuda-ar-source-v57-pair",
+      "rtf": 0.007184518181818181
+    },
+    "fluid-speech-pro": {
+      "route": "fluid/fluid-native-cuda-source-fleurs",
+      "rtf": 0.003273652647975078
+    },
+    "hojo-asr-v1.5": {
+      "route": "hojo/release130-native-cuda",
+      "rtf": 0.02348313261480787
+    },
+    "index-echo-s2tt-2b": {
+      "route": "index-echo/release130-native-provider/2b-cuda-26.255s",
+      "rtf": 0.025575753189868596
+    },
+    "index-echo-s2tt-9b": {
+      "route": "index-echo/release130-native-provider/9b-cuda-26.255s",
+      "rtf": 0.07926859645781756
+    },
     "orukeet": {
       "route": "incomplete.windows-gpu.orukeet.4dc35491061e4141.rtx4090-cuda-shared-frontend",
       "rtf": 0.0128712

@@ -106,7 +106,7 @@ export function SettingsPanel({ t = value=>value, runtime, settings, setSettings
       </select></label>
       {matchingSourceAndTarget
         ? <p id="translation-language-guidance" className="note" role="status">{t(sameTranslationLanguageMessage)}</p>
-        : selectModel(t('翻译模型'), 'translationChoice', plan.mt)}
+        : !plan.speechTranslation && selectModel(t('翻译模型'), 'translationChoice', plan.mt)}
     </>}
     {mode === 'generate' && <>
     <label>{t("\u5B57\u5E55\u5BC6\u5EA6")}<select value={settings.textDensity} onChange={(e) => update('textDensity', e.target.value)} disabled={busy}>{[['less', t("\u8F83\u5C11")], ['standard', t("\u6807\u51C6")], ['more', t("\u8F83\u591A")], ['single', t("\u5355\u8BCD")], ['custom', t("\u81EA\u5B9A\u4E49")]].map(([v, n]) => <option key={v} value={v}>{t(n)}</option>)}</select></label>

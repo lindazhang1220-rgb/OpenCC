@@ -56,6 +56,11 @@ export function buildPlan(runtime,settings,hostSnapshot){
   runtime=modelCatalogueForRequest(runtime,settings.language,settings.customPrompt);
   if(!runtime?.configured||!Array.isArray(runtime.profiles))return {error:'正在读取模型目录'};
   const gpu=settings.enableGpu,language=settings.language,target=settings.targetLanguage;
+  const echoProfiles=runtime.profiles.filter(profile=>profile.family==='index_echo');
+  if(echoProfiles.length){
+    runtime={...runtime,profiles:runtime.profiles.filter(profile=>profile.family!=='index_echo'
+      || (settings.translate && profile.sources?.includes(language) && profile.targets?.includes(target)))};
+  }
   const common={runtime,gpu,language,output:'subtitles',sort:'recommended'};
   const asr=policy({...common,kind:'asr',choice:settings.asrChoice,customPrompt:settings.customPrompt});
   const id=asr.resolution.modelId,row=asr.models.find(x=>x.id===id);
@@ -64,8 +69,9 @@ export function buildPlan(runtime,settings,hostSnapshot){
   if(settings.translate&&language==='auto'&&profile.source_language_required_for_translation===true)
     return {asr,error:'请选择实际的源语言后再翻译',
       sourceLanguageReason:`${row.label} 的当前识别路线不报告源语言标签。`};
+  const speechTranslation = settings.translate && profile.family === 'index_echo';
   let diar=null;
-  if(settings.enableDiarize){
+  if(settings.enableDiarize&&!speechTranslation){
     if(!hostSnapshot?.capabilities?.diarization)return {asr,error:'当前宿主尚不能回填说话人信息，请关闭说话人分离'};
     diar=policy({...common,kind:'auxiliary',task:'diar',asrId:id,choices:settings.auxiliaryChoices,maxSpeakers:settings.maxSpeakers});
     if(!diar.valid)return {asr,diar,error:'请选择当前设备可用的说话人模型'};
@@ -73,8 +79,9 @@ export function buildPlan(runtime,settings,hostSnapshot){
   if(!Number.isInteger(profile.device))return {asr,error:'识别设备信息不可用'};
   const lr=row.languageRequest??{lang:language};
   const options={modelId:id,sourceLanguage:language,backend:profile.backend,device:profile.device,
-    enableVad:!!settings.enableVad,enableDiarize:!!settings.enableDiarize,enableForcedAlignment:!!settings.enableForcedAlignment};
-  if(settings.enableDiarize){options.maxSpeakers=settings.maxSpeakers;options.diarizeBackend=settings.diarizeBackend;
+    enableVad:!speechTranslation&&!!settings.enableVad,enableDiarize:!speechTranslation&&!!settings.enableDiarize,
+    enableForcedAlignment:!speechTranslation&&!!settings.enableForcedAlignment};
+  if(settings.enableDiarize&&!speechTranslation){options.maxSpeakers=settings.maxSpeakers;options.diarizeBackend=settings.diarizeBackend;
     if(settings.auxiliaryChoices?.diar?.origin!=='automatic')options.diarModel=settings.auxiliaryChoices.diar.modelId;}
   if(lr.lang!==language)options.decoderLanguage=lr.lang;
   if(lr.sourceLanguageHint)options.sourceLanguageHint=lr.sourceLanguageHint;
@@ -90,13 +97,17 @@ export function buildPlan(runtime,settings,hostSnapshot){
   let mt=null,translation=null;
   if(settings.translate){
     if(sameTranslationLanguage(settings))return {asr,error:sameTranslationLanguageMessage};
-    mt=policy({...common,kind:'mt',target,asrId:id,choice:settings.translationChoice});
-    const mtId=mt.resolution.modelId,mtProfiles=matches(runtime,'mt',mtId,gpu),mp=mtProfiles.length===1?mtProfiles[0]:null;
-    if(!mt.resolution.eligible||!mt.plan.valid||mt.plan.method!=='offline'||!mp)return {asr,mt,error:'请选择当前语言组合可用的翻译模型'};
-    if(mp.backend!==profile.backend||mp.device!==profile.device)return {asr,mt,error:'识别和翻译设备不匹配'};
-    translation={modelId:mt.plan.requestModelId,targetLanguage:target};
+    if(speechTranslation){
+      translation={modelId:id,targetLanguage:target};
+    } else {
+      mt=policy({...common,kind:'mt',target,asrId:id,choice:settings.translationChoice});
+      const mtId=mt.resolution.modelId,mtProfiles=matches(runtime,'mt',mtId,gpu),mp=mtProfiles.length===1?mtProfiles[0]:null;
+      if(!mt.resolution.eligible||!mt.plan.valid||mt.plan.method!=='offline'||!mp)return {asr,mt,error:'请选择当前语言组合可用的翻译模型'};
+      if(mp.backend!==profile.backend||mp.device!==profile.device)return {asr,mt,error:'识别和翻译设备不匹配'};
+      translation={modelId:mt.plan.requestModelId,targetLanguage:target};
+    }
   }
-  return {asr,mt,diar,subtitleDependencies:subtitleDependencyControls(profile,settings,runtime),
+  return {asr,mt,diar,speechTranslation,subtitleDependencies:subtitleDependencyControls(profile,settings,runtime),
     selection:{options,translation,formatting},error:null};
 }
 export function buildTextPlan(runtime,settings){

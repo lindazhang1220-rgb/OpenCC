@@ -10,7 +10,7 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 64
 ShowInstDetails nevershow
-BrandingText "OpenCC 1.2.2"
+BrandingText "OpenCC 1.3.0"
 !define MUI_ICON "${__FILEDIR__}\..\..\..\windows\shared\ui\src-tauri\icons\icon.ico"
 !define MUI_ABORTWARNING
 !define MUI_LANGDLL_ALLLANGUAGES
@@ -28,11 +28,11 @@ Page custom ChoicesCreate ChoicesLeave
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShowApplicationResults
 !insertmacro MUI_PAGE_FINISH
 !include "${__FILEDIR__}\InstallerLanguages.nsh"
-VIProductVersion "1.2.2.0"
+VIProductVersion "1.3.0.0"
 VIAddVersionKey /LANG=1033 "ProductName" "OpenCC"
-VIAddVersionKey /LANG=1033 "ProductVersion" "1.2.2"
+VIAddVersionKey /LANG=1033 "ProductVersion" "1.3.0"
 VIAddVersionKey /LANG=1033 "FileDescription" "OpenCC Installer"
-VIAddVersionKey /LANG=1033 "FileVersion" "1.2.2"
+VIAddVersionKey /LANG=1033 "FileVersion" "1.3.0"
 
 Var Action
 Var InstallRoot
@@ -88,7 +88,6 @@ Function .onInit
   ${If} $HostToInstall != ""
     SetSilent silent
   ${EndIf}
-  !insertmacro MUI_LANGDLL_DISPLAY
   InitPluginsDir
   SetOutPath "$PLUGINSDIR\Discovery"
   File "${PACKAGE}\Common.ps1"
@@ -116,8 +115,33 @@ Function .onInit
   ${If} $0 != ""
     StrCpy $InstallRoot $0
   ${EndIf}
-  IfSilent +2
+  IfSilent setup_language
   Call ReadBusyPrograms
+  ${GetParameters} $0
+  ${GetOptions} $0 "/OPENCC_SETUP_SID=" $2
+  ReadINIStr $1 "$PLUGINSDIR\busy.ini" "Setup" "AccountSid"
+  ${If} $2 != ""
+  ${AndIf} $2 != $1
+    MessageBox MB_OK|MB_ICONSTOP "Use the same Windows account to authorize changes to Subtitle Edit."
+    SetErrorLevel 1
+    Abort
+  ${EndIf}
+  ReadINIStr $0 "$PLUGINSDIR\busy.ini" "Setup" "SubtitleEditNeedsElevation"
+  ${If} $0 == "1"
+    ; Restart the normal installer before changing any files in Program Files.
+    ${If} $2 == ""
+    ${AndIf} $1 != ""
+      ClearErrors
+      ExecShell "runas" "$EXEPATH" "/OPENCC_SETUP_SID=$1" SW_SHOWNORMAL
+      IfErrors +2
+      Quit
+    ${EndIf}
+    MessageBox MB_OK|MB_ICONSTOP "Allow Windows administrator access to update the Subtitle Edit integration in Program Files."
+    SetErrorLevel 1
+    Abort
+  ${EndIf}
+  setup_language:
+  !insertmacro MUI_LANGDLL_DISPLAY
 FunctionEnd
 Function ReadBusyPrograms
   Delete "$PLUGINSDIR\busy.ini"

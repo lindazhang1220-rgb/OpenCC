@@ -1,4 +1,5 @@
 import { platformSpeed } from '../../../../integrations/model-ratings/platform-speed.mjs';
+import { publisherQualityReference } from '../../../../integrations/model-ratings/publisher-quality.mjs';
 import { machineProfileVisible, modelCatalogueForRequest } from "./catalog-profile-readiness.mjs";
 import { previousMacReferenceIdentity } from "./mac-reference-bindings.mjs";
 var __defProp = Object.defineProperty;
@@ -1558,6 +1559,16 @@ var translation_default = {
 var source = translation_default;
 var read = (key) => key.split(".").reduce((value, part) => value && typeof value === "object" ? value[part] : void 0, source);
 var names = {
+  "rumble-2-flash": "Rumble-2-Flash 0.5B",
+  "fluid-speech-pro": "Fluid Speech Pro",
+  "hojo-asr-v1.5": "Hojo-ASR v1.5",
+  "hymt3-1.8b": "Hy-MT3 1.8B",
+  "hymt3-7b": "Hy-MT3 7B",
+  "plamo-3-translate-0.8b": "PLaMo 3 Translate 0.8B",
+  "plamo-3-translate-2b": "PLaMo 3 Translate 2B",
+  "index-nativelong-9b": "Index-NativeLong 9B",
+  "index-echo-s2tt-2b": "Index-Echo S2TT 2B",
+  "index-echo-s2tt-9b": "Index-Echo S2TT 9B",
   index9b: "Index Translate 9B",
   index2b: "Index Translate 2B",
   hy7b: "Hy-MT2 7B",
@@ -161229,7 +161240,7 @@ function modelEstimateContexts(profile) {
   return contexts.length ? contexts : void 0;
 }
 function referenceQualityScope(profile) {
-  const completion = referenceCompletion(profile, "quality");
+  const completion = referenceCompletion(profile, "quality") ?? publisherQualityReference(profile);
   const display = boundDisplay(profile) ?? (completion ? { accuracy: null, speed: null } : void 0);
   if (!profile || !display) return void 0;
   const scopes = table.rows.filter((scope2) => scope2.model_id === profile.model_id && scope2.task === profile.task);

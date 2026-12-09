@@ -19,34 +19,13 @@ https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
 </td></tr>
 </table>
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.2.2 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.3.0 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
 
 ## Windows CPU 加速
 
-**OpenCC 在 Windows CPU 上取得離線辨識效能突破。同一台 i7-14700KF 上，Qwen3-ASR 1.7B 的原生推論速度達到 audio.cpp 的 3.43 倍。** 在基準報告的 12 項語音辨識同機比較中，OpenCC 全部領先。僅用 CPU 就有 7 款模型的推論耗時減少超過 60%。字幕翻譯中，Index-Translate 9B 比 llama.cpp 少用 44.10% 的推論時間。
-
-| 模型 | 後端 | 原始引擎 | 原始 RTF | OpenCC RTF | RTF 改善 |
-| --- | --- | --- | ---: | ---: | ---: |
-| Qwen3-ASR 1.7B | CPU | audio.cpp | 0.373154 | 0.108864 | 70.83% · 3.43× |
-| GigaAM v3 | CPU | transcribe.cpp | 0.035065 | 0.011162 | 68.17% · 3.14× |
-| Orukeet | CPU | NeMo-Speech.cpp | 0.044012 | 0.015038 | 65.83% · 2.93× |
-| Qwen3-ASR 0.6B | CPU | audio.cpp | 0.232670 | 0.080140 | 65.56% · 2.90× |
-| Whisper large-v3-turbo | CPU | whisper.cpp | 0.329879 | 0.118263 | 64.15% · 2.79× |
-| Fun-ASR-Nano | CPU | audio.cpp | 0.244341 | 0.089762 | 63.26% · 2.72× |
-| Parakeet TDT 0.6B v3 | CPU | audio.cpp | 0.047193 | 0.017946 | 61.97% · 2.63× |
-| Cohere general | CPU | transcribe.cpp | 0.119428 | 0.049544 | 58.52% · 2.41× |
-| Canary 1B v2 | CPU | transcribe.cpp | 0.071845 | 0.036601 | 49.06% · 1.96× |
-| SenseVoice-Small | CPU | audio.cpp | 0.020381 | 0.010436 | 48.80% · 1.95× |
-| Cohere Arabic | CPU | transcribe.cpp | 0.130701 | 0.069014 | 47.20% · 1.89× |
-| Whisper large-v3 | CPU | whisper.cpp | 0.490913 | 0.433908 | 11.61% · 1.13× |
-| Index-Translate 9B | CPU | llama.cpp | 0.928841 | 0.519266 | 44.10% · 1.79× |
-| HY-MT2 7B | CPU | llama.cpp | 1.223741 | 0.833086 | 31.92% · 1.47× |
-| HY-MT2 1.8B | CPU | llama.cpp | 0.201076 | 0.155043 | 22.89% · 1.30× |
-| Index-Translate 2B | CPU | llama.cpp | 0.224440 | 0.175348 | 21.87% · 1.28× |
-
-相同輸入下，RTF 越低，推論越快。模型載入另外計時。 [完整基準測試與測量方法](../benchmarks.md)
+**Hojo ASR v1.5 · Intel Core i7-14700KF · CPU** · CrispASR (v1.5) 48.08 s → OpenCC 17.60 s · **2.73×** · [RTF −63.40%](../benchmarks.md#hojo-asr-v15)
 
 <table>
   <tbody>
@@ -70,6 +49,16 @@ https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
 
 ## 版本動態
 
+**[1.3.0](../RELEASE-v1.3.0.md)** · **語音直接翻譯**
+
+開啟本機檔案或貼上支援的網址。選擇「辨識並翻譯」，將來源語言設為中文，在辨識模型中選擇 Index-Echo S2TT 2B 或 9B，目標語言選英文、日文或西班牙文。Echo 同時完成辨識與翻譯，獨立的翻譯模型選項會隱藏。
+
+將結果內容設為雙語字幕。執行後逐條檢查預覽，再存成 SRT 或傳送至主程式。每組原文與譯文共用起訖時間。
+
+- ASR · Rumble-2-Flash 0.5B · Fluid Speech Pro · Hojo ASR v1.5
+- MT · Hy-MT3 1.8B / 7B · PLaMo 3 Translate 0.8B / 2B · Index-NativeLong 9B v1.1
+- [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#echo) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#echo) · [Built with PLaMo · CC BY 4.0](../../MODEL-WEIGHTS.md#opencc-130-model-notices)
+
 **[1.2.2](../RELEASE-v1.2.2.md)** · **雙語字幕**. 選擇辨識並翻譯，再於結果內容選擇雙語字幕。每條字幕的原文與譯文共用起訖時間。選取接收視窗後傳送，或另存為 SRT。
 
 <img src="../user-manual/assets/windows-bilingual-122.png" width="620" alt="雙語字幕">
@@ -78,9 +67,9 @@ https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
 
 ## 下載與相容性
 
-[OpenCC 1.2.2](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.2.2)
+[OpenCC 1.3.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/OpenCC-1.2.2-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.2.2/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/OpenCC-1.3.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.0/SHA256SUMS.txt)
 
 ## 安裝
 
@@ -150,7 +139,7 @@ https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
 
 ## OpenCC 設定
 
-點選右上角齒輪。設定標題下方會顯示 OpenCC 1.2.2。
+點選右上角齒輪。設定標題下方會顯示 OpenCC 1.3.0。
 
 - 選擇介面語言，或跟隨宿主應用程式或系統。外觀跟隨系統。
 - 下載來源可選自動、Hugging Face 或 ModelScope。各模型資料夾分別記錄下載來源，新資料夾預設為自動。
@@ -165,14 +154,14 @@ https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
 
 ## 模型與效能
 
-- **語音辨識** · Qwen3-ASR 0.6B 與 1.7B、Orukeet、Whisper large-v3 與 large-v3-turbo、Canary 1B v2、Cohere general、Cohere Arabic、SenseVoice-Small、GigaAM v3、Fun-ASR-Nano、Parakeet TDT 0.6B v3
+- **語音辨識** · Qwen3-ASR 0.6B 與 1.7B、Orukeet、Whisper large-v3 與 large-v3-turbo、Canary 1B v2、Cohere general、Cohere Arabic、SenseVoice-Small、GigaAM v3、Fun-ASR-Nano、Parakeet TDT 0.6B v3, Rumble-2-Flash 0.5B, Fluid Speech Pro, Hojo ASR v1.5
 - **字幕翻譯** · Index-Translate 2B 與 9B、HY-MT2 1.8B 與 7B、TranslateGemma 4B 與 12B
 
 原生推論基準依模型和平台列出對照引擎、雙方 RTF 與改善幅度。模型載入另行記錄。 [模型及效能基準](../benchmarks.md)
 
 首次使用時可依需求下載模型權重。
 
-| 模型與效能 · 1.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| 模型與效能 · 1.3.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
 | --- | :---: | :---: | :---: |
 | Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
 | Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |
@@ -186,28 +175,32 @@ https://github.com/user-attachments/assets/ca399a42-5f10-43e0-b9c2-009b23400ba3
 | GigaAM v3 | ✓ | ✓ | ✓ |
 | Fun-ASR-Nano | ✓ | — | — |
 | Parakeet TDT 0.6B v3 | ✓ | ✓ | ✓ |
+| Rumble-2-Flash 0.5B | ✓ | ✓ | ✓ |
+| Fluid Speech Pro | ✓ | ✓ | ✓ |
+| Hojo ASR v1.5 | ✓ | ✓ | ✓ |
 | Index-Translate 2B | ✓ | ✓ | ✓ |
 | Index-Translate 9B | ✓ | ✓ | ✓ |
 | HY-MT2 1.8B | ✓ | ✓ | ✓ |
 | HY-MT2 7B | ✓ | ✓ | ✓ |
 | TranslateGemma 4B | — | ✓ | ✓ |
 | TranslateGemma 12B | — | ✓ | ✓ |
+| Hy-MT3 1.8B | ✓ | ✓ | ✓ |
+| Hy-MT3 7B | ✓ | ✓ | ✓ |
+| PLaMo 3 Translate 0.8B | ✓ | ✓ | ✓ |
+| PLaMo 3 Translate 2B | ✓ | ✓ | ✓ |
+| Index-NativeLong 9B v1.1 | ✓ | ✓ | ✓ |
+| Index-Echo S2TT 2B | ✓ | ✓ | ✓ |
+| Index-Echo S2TT 9B | ✓ | ✓ | ✓ |
 
 | Windows | macOS |
 | --- | --- |
-| ![Windows](../screenshots/opencc-1.1.0-model-scores-windows.png) | ![macOS](../screenshots/opencc-1.1.0-model-scores-macos.png) |
+| ![Windows](../user-manual/assets/windows-echo-130.png) | ![macOS](../user-manual/assets/macos-echo-130.png) |
 
-在儲存庫根目錄執行以下指令，即可利用既有測量紀錄驗算公布的數字，無須下載模型。
-
-~~~sh
-python benchmarks/verify_metrics.py
-python benchmarks/mt-source/replay_windows.py --check-fixtures
-python benchmarks/mt-source/replay_metal.py --check-fixtures
-~~~
+[完整基準測試與測量方法](../benchmarks.md)
 
 ### 自研 BS-RoFormer 七軌分離
 
-OpenCC 的 B400 是我們自行訓練的七軌 BS-RoFormer，可一次分出主唱、和聲、吉他、鼓、貝斯、鋼琴及其他樂器。B400 是 OpenCC 目前提供的最小、最快的七軌模型，Windows FP32 權重僅 206.4 MB。同機實測原生分離速度為 Windows CPU 5.0 倍、CUDA 7.3 倍、Apple M5 Metal 17.3 倍即時速度。 [查看分離效能實測](../../README.md#in-house-bs-roformer--seven-stem-separation)
+OpenCC 的 B400 是我們自行訓練的七軌 BS-RoFormer，可一次分出主唱、和聲、吉他、鼓、貝斯、鋼琴及其他樂器。 舊版本的效能資料正以不使用 Python 的原生工具重新驗證。 [查看分離效能實測](../benchmarks.md#stem-separation)
 
 ## 建置介面
 

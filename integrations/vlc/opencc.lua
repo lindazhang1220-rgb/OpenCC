@@ -53,16 +53,10 @@ end
 
 local function launch(exe, req)
     if windows then
-        if req and opencc_launch_request then
-            local id = req:match("\\([0-9a-f]+)\\request%.json$")
-            return id and opencc_launch_request(id)
-        end
-        if exe:find('[%%!^&|<>"\r\n]') or (req and req:find('[%%!^&|<>"\r\n]')) then
-            return false
-        end
-        local args = req and (' --file-host-request "' .. req .. '"') or ""
-        local status = os.execute('start "" "' .. exe .. '"' .. args)
-        return status == 0 or status == true
+        if not opencc_launch_request then return false end
+        if not req then return opencc_launch_request() end
+        local id = req:match("\\([0-9a-f]+)\\request%.json$")
+        return id and opencc_launch_request(id)
     end
     local function quote(value) return "'" .. value:gsub("'", "'\\''") .. "'" end
     local args = req and (" --file-host-request " .. quote(req)) or ""
@@ -185,12 +179,14 @@ end
 local function poll_desktop(media, now)
     if not desktop_receiver() then return end
     local directory = desktop.directory
-    local idle = not media and not opening and not vlc.object.input()
+    local idle = windows and not media and not opening and not vlc.object.input()
     if advertised_at ~= now then
         local origin = delivery_job and ',"origin":' .. quote_json(delivery_job.id) or ''
         write_text(directory .. "receiver.json", '{"session":' .. quote_json(desktop.id)
             .. ',"media":' .. (media and quote_json(media) or "null")
-            .. ',"opensMedia":' .. tostring(idle) .. ',"revision":"' .. revision .. '"' .. origin .. '}')
+            .. ',"opensMedia":' .. tostring(idle)
+            .. ',"canReplaceMedia":' .. tostring(media ~= nil and not opening and not waiting)
+            .. ',"revision":"' .. revision .. '"' .. origin .. '}')
         advertised_at = now
     end
     local input = vlc.object.input()
@@ -199,7 +195,7 @@ local function poll_desktop(media, now)
         if input and media and comparable_path(media) == comparable_path(job.media) and (now + 1) * 1000 < job.expires then
             opening = nil
             track_subtitle(input, job.id, job.subtitle, job.expires)
-        elseif media or (now + 1) * 1000 >= job.expires then
+        elseif (media and vlc.playlist.current() ~= job.previous_item) or (now + 1) * 1000 >= job.expires then
             opening = nil
             acknowledge(job.id, false)
         end
@@ -228,28 +224,35 @@ local function poll_desktop(media, now)
             local valid = type(request) == "table"
             local new_path = valid and type(request.media) == "string" and request.media or ""
             if windows and new_path:sub(1, 4) == "\\\\?\\" then new_path = new_path:sub(5) end
-            local open_media = valid and request.openMedia == true and idle
-                and (new_path:sub(1, 1) == "/" or (windows and new_path:match("^[A-Za-z]:[\\/]")))
-            local same_media = valid and media and request.media == media and input
+            local local_path = new_path:sub(1, 1) == "/" or (windows and new_path:match("^[A-Za-z]:[\\/]"))
+            local open_media = valid and request.openMedia == true and not request.replaceMedia and idle and local_path
+            local replace_media = valid and request.replaceMedia == true and not request.openMedia and local_path and input and media
+                and request.expectedMedia == media and comparable_path(new_path) ~= comparable_path(media)
+            local same_media = valid and not request.openMedia and not request.replaceMedia
+                and media and request.media == media and input
+            local change_media = open_media or replace_media
             if not valid or request.id ~= id or request.session ~= desktop.id
-                or request.revision ~= tostring(revision) or not (open_media or same_media)
+                or request.revision ~= tostring(revision) or not (change_media or same_media)
                 or type(request.expires) ~= "number" or request.expires <= (now + 1) * 1000
-                or request.expires > (now + (open_media and 21 or 7)) * 1000
+                or request.expires > (now + (change_media and 21 or 7)) * 1000
                 or type(request.srt) ~= "string" or request.srt == "" then
                 acknowledge(id, false)
                 return
             end
             local subtitle = directory .. "result-" .. id .. ".srt"
             if not write_text(subtitle, request.srt) then acknowledge(id, false); return end
-            if open_media then
+            if change_media then
                 local source = vlc.io.open(new_path, "rb")
-                if not source or vlc.object.input() then
+                local previous_item = replace_media and vlc.playlist.current() or nil
+                if not source or (open_media and vlc.object.input())
+                    or (replace_media and (type(previous_item) ~= "number" or previous_item < 0 or current_media() ~= media)) then
                     if source then source:close() end
                     acknowledge(id, false)
                     return
                 end
                 source:close()
-                opening = {id = id, media = new_path, subtitle = subtitle, expires = request.expires}
+                opening = {id = id, media = new_path, subtitle = subtitle, expires = request.expires,
+                    previous_item = previous_item}
                 local ok, count = pcall(vlc.playlist.add, {{path = vlc.strings.make_uri(new_path)}})
                 if not ok or count == 0 then opening = nil; acknowledge(id, false) end
             else
@@ -267,7 +270,7 @@ function opencc_poll(_, changed, has_input)
     local now = os.time()
     local job = delivery_job
     if has_input == 0 then
-        if not job then poll_desktop(nil, now) end
+        if not job and (windows or opening) then poll_desktop(nil, now) end
         if job and not job.loaded and vlc.playlist.current() == job.item then
             write_text(job.directory .. "receiver.live", job.id)
             local marker = vlc.io.open(job.directory .. "deliver.txt", "rb")
@@ -285,7 +288,7 @@ function opencc_poll(_, changed, has_input)
     if not desktop_media and checked_at ~= now then
         checked_at, desktop_media = now, current_media()
     end
-    if desktop_media then poll_desktop(desktop_media, now) end
+    if desktop_media or opening then poll_desktop(desktop_media, now) end
     if not job then return end
     if desktop_media ~= job.media or vlc.playlist.current() ~= job.item then return end
     write_text(job.directory .. "receiver.live", job.id)

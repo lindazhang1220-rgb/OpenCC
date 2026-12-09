@@ -14,7 +14,16 @@ previous=07aa7fd14c85390e07bc430fbca360fdefaf4ffc4ef6dccc11e073e0b4a9af9a
 version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")
 id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Contents/Info.plist")
 [ "$id" = org.audacityteam.audacity ] || exit 1
-case "$version" in 3.7.7|3.7.7.0) ;; *) exit 1 ;; esac
+case "$version" in
+  3.7.7|3.7.7.0) ;;
+  3.7.9|3.7.9.0)
+    executable="$app/Contents/MacOS/Audacity"
+    [ -f "$executable" ] && [ ! -L "$executable" ] || exit 1
+    identity=$(/usr/bin/shasum -a 256 "$executable" | /usr/bin/awk '{print $1}')
+    [ "$identity" = 69e5b8bb6b9c4e0d1bf2ae67d024627eba726fb2b841b24b1b4bc6e2406169c4 ] || exit 1
+    ;;
+  *) exit 1 ;;
+esac
 if /usr/bin/pgrep -ix Audacity >/dev/null; then
   echo "Close Audacity before installing the OpenCC receiver." >&2
   exit 1

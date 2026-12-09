@@ -67,6 +67,18 @@ struct Receiver {
     can_replace_media: bool,
 }
 
+impl Receiver {
+    fn can_replace_for(&self, host: Host) -> bool {
+        self.can_replace_media && self.media.is_some() && matches!(host, Host::Aegisub | Host::Vlc)
+    }
+
+    fn replacement_source(&self, host: Host, media: &Path) -> Option<&Path> {
+        self.media.as_deref().filter(|previous| {
+            self.can_replace_for(host) && fs::canonicalize(previous).ok().as_deref() != Some(media)
+        })
+    }
+}
+
 fn valid_id(id: &str) -> bool {
     id.len() == 32 && id.bytes().all(|byte| byte.is_ascii_hexdigit())
 }
@@ -112,7 +124,7 @@ fn active(host: Host, directory: &Path, id: &str, media: &Path) -> Option<Receiv
         }
     } else if receiver.opens_media {
         if receiver.media.is_some() || !media.is_file() { return None; }
-    } else if !(host == Host::Aegisub && receiver.can_replace_media)
+    } else if !receiver.can_replace_for(host)
         && fs::canonicalize(receiver.media.as_ref()?).ok()? != media {
         return None;
     }
@@ -150,8 +162,7 @@ fn list(host: Host, media: &Path, origin: Option<&str>) -> Vec<Value> {
             .or_else(|| receiver.media.as_deref()?.file_name()?.to_str())
             .unwrap_or(host.name());
         let window = if host == Host::Vlc { session } else { &session[..8] };
-        let replaces_media = receiver.media.as_ref().filter(|previous| host == Host::Aegisub
-            && receiver.can_replace_media && fs::canonicalize(previous).ok().as_deref() != Some(media));
+        let replaces_media = receiver.replacement_source(host, media);
         Some(json!({"id": id, "host": host.name(), "title": title, "window": window,
             "opensMedia": receiver.opens_media, "replacesMedia": replaces_media}))
     }).collect()
@@ -246,8 +257,7 @@ fn deliver(target: &str, path: &str, srt: &str, result: Option<&TimedResult<'_>>
 
     let request_id = uuid::Uuid::new_v4().simple().to_string();
     let previous = receiver.media.as_deref();
-    let replace = host == Host::Aegisub && receiver.can_replace_media && previous.is_some()
-        && previous.and_then(|file| fs::canonicalize(file).ok()).as_deref() != Some(canonical.as_path());
+    let replace = receiver.replacement_source(host, &canonical).is_some();
     let confirmed = result.and_then(|r| r.confirmed_media).map(Path::new);
     if (replace && confirmed != previous) || (!replace && confirmed.is_some()) {
         return Err("The receiving window changed. Select it again to confirm the replacement.".into());

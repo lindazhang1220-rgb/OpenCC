@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory)][string]$Root,[Parameter(Mandatory)][string]$Action,[Parameter(Mandatory)][string]$Output)
+param([Parameter(Mandatory)][string]$Root,[Parameter(Mandatory)][string]$Action,[Parameter(Mandatory)][string]$Output)
 $ErrorActionPreference='Stop'
 . "$PSScriptRoot/Initialize-WindowsPowerShell.ps1"
 . "$PSScriptRoot/Common.ps1"
@@ -9,21 +9,33 @@ $state=Get-OpenCCInstallationJournal $root
 $apps=Get-OpenCCApplications $root
 $held=[Collections.Generic.List[string]]::new()
 $paths=@{}
+$setupIdentity=[Security.Principal.WindowsIdentity]::GetCurrent()
+$isAdministrator=([Security.Principal.WindowsPrincipal]$setupIdentity).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+$programFolders=@($env:ProgramW6432,$env:ProgramFiles,${env:ProgramFiles(x86)} |
+  Where-Object {$_} | Select-Object -Unique | ForEach-Object {$_.TrimEnd('\')+'\'})
+$subtitleEditNeedsElevation=$false
 # Include connected hosts only when setup changes their shared application or task host.
-$touchConnected=$Action -ne 'install' -or ($state -and $state.status -ne 'installed')
+$touchConnected=$Action -ne 'install' -or ($state -and ($state.status -ne 'installed' -or ($state.releaseUpdate -and $state.releaseUpdate -notlike 'resources-*')))
 if($state -and !$touchConnected){
   $owned=@{}
   foreach($file in $state.files){$owned[$file.path]=$file.sha256}
   $manifest=Get-Content -Encoding UTF8 -Raw -LiteralPath "$PSScriptRoot/CORE-MANIFEST.json"|ConvertFrom-Json
   foreach($file in $manifest.files){
-    if($file.path -in @('payload/ui/OpenCC.exe','payload/runtime/OpenCC.WorkerClient.dll','payload/runtime/OpenCC.Plugin.TaskHost.dll') -or
+    if($file.path -in @('payload/ui/OpenCC.exe','payload/worker/opencc-se-worker.exe','payload/runtime/OpenCC.WorkerClient.dll','payload/runtime/OpenCC.Plugin.TaskHost.dll') -or
        $file.path -like 'payload/ui/stem-hosts/*' -or $file.path -like 'payload/ui/stem-separation/*'){
       if($owned[(Join-Path $root $file.path.Substring(8))] -ne $file.sha256){$touchConnected=$true;break}
     }
   }
 }
 foreach($app in $apps.applications){
-  if($app.supported -and ($touchConnected -or !$app.owned -or $app.updateAvailable)){$paths[$app.path]=$app.kind -replace 'SubtitleEdit','Subtitle Edit'}
+  if($app.supported -and ($touchConnected -or !$app.owned -or $app.updateAvailable)){
+    $paths[$app.path]=$app.kind -replace 'SubtitleEdit','Subtitle Edit'
+    if(!$isAdministrator -and $app.kind -eq 'SubtitleEdit'){
+      foreach($folder in $programFolders){
+        if($app.path.StartsWith($folder,[StringComparison]::OrdinalIgnoreCase)){$subtitleEditNeedsElevation=$true;break}
+      }
+    }
+  }
 }
 foreach($buzz in @(Get-OpenCCBuzzInstallations|Where-Object compatible)){
   if($touchConnected -or !($state.stockBuzz.status -eq 'committed' -or $state.buzzConnection)){$paths[$buzz.path]='Buzz'}
@@ -40,4 +52,9 @@ if($Action -eq 'install'){
   if(!(Test-Path -LiteralPath $assets)){$assets=$null}
   foreach($row in @(Get-OpenCCStemHosts $root $assets)){if($row.running -and $row.status -eq 'ready'){$held.Add($row.name)}}
 }
-[IO.File]::WriteAllLines($Output,@('[Setup]',('Running='+(($held|Sort-Object -Unique) -join ', '))),[Text.Encoding]::Unicode)
+[IO.File]::WriteAllLines($Output,@(
+  '[Setup]'
+  'Running='+(($held|Sort-Object -Unique) -join ', ')
+  'AccountSid='+$setupIdentity.User.Value
+  'SubtitleEditNeedsElevation='+[int]$subtitleEditNeedsElevation
+),[Text.Encoding]::Unicode)

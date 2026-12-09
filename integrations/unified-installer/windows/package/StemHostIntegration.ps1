@@ -18,15 +18,21 @@ function Test-OpenCCStemHostCore($State,[string]$Root) {
 function Get-OpenCCStemHosts([string]$Root,[string]$SetupAssets) {
   $assets=if($SetupAssets){$SetupAssets}else{Join-Path $Root 'ui/stem-hosts'}
   $audacity=Join-Path $env:ProgramW6432 'Audacity/Audacity.exe'
-  $audacityPin='e8cea9ca2430c7d510d61dd417bfd2edd9a989704562391289f557b1d6574462'
+  $audacityVersions=@{
+    'e8cea9ca2430c7d510d61dd417bfd2edd9a989704562391289f557b1d6574462'='3.7.7'
+    '300a173a11ebed0d5786e5d5ed984bd812e6e9b944c58c9ae97233e52dbed33f'='3.7.9'
+  }
   $modulePin='0ec05c5e7eb2b58fd9c78d4fd99d774ac01b6dcaa0dcfa4c10b56cc2fde91b23'
   $previousModulePin='20a4fdac7c07762d94089ba97934774859c9d8223aebdb1e28492fa2f5fc3994'
-  if(($SetupAssets -or (Test-Path -LiteralPath (Join-Path $assets 'OpenCCAudacityReceiver.exe') -PathType Leaf)) -and
-     (Test-Path -LiteralPath $audacity -PathType Leaf) -and (Hash $audacity) -ceq $audacityPin) {
+  $audacityVersion=if((Test-Path -LiteralPath $audacity -PathType Leaf) -and
+     ($SetupAssets -or (Test-Path -LiteralPath (Join-Path $assets 'OpenCCAudacityReceiver.exe') -PathType Leaf))) {
+    $audacityVersions[(Hash $audacity)]
+  }
+  if($audacityVersion) {
     $module=Join-Path (Split-Path $audacity) 'modules/mod-opencc-stems.dll'
     $installed=(Test-Path -LiteralPath $module -PathType Leaf) -and (Hash $module) -ceq $modulePin
     if($installed -or !(Test-Path -LiteralPath $module) -or (Hash $module) -ceq $previousModulePin) {
-      @{id='Audacity';name='Audacity';version='3.7.7';status=$(if($installed){'connected'}else{'ready'});
+      @{id='Audacity';name='Audacity';version=$audacityVersion;status=$(if($installed){'connected'}else{'ready'});
         running=[bool](Get-Process -Name Audacity -ErrorAction SilentlyContinue)}
     }
   }

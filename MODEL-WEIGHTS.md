@@ -1,6 +1,14 @@
 # Model and weight terms
 
-The installers in this release draft are Windows `6b76143b0ba1` and Apple Silicon `94233865911d` (SHA-256 prefixes). Their delivery-ready catalogues contain 100 platform records for 48 distinct first-use payloads. All 100 records name on-demand assets. None of those exact weight payloads appears in Windows Core or the Mac engine resource archive.
+## OpenCC 1.3.0 model notices
+
+- **PLaMo 3 Translate 0.8B and 2B.** Built with PLaMo. OpenCC uses Q4_K_M weights from Preferred Networks (PFN). The 2B CPU and Metal paths can use the official 0.8B Q4_0 as a draft model. PFN allows personal and noncommercial use without registration. Commercial use under the community license requires [prior registration](https://forms.gle/mTL8tBLrMYXKNZD56) and revenue or sales of no more than JPY 1 billion for the user and each affiliate in the most recent fiscal year. Contact PFN for a separate agreement if you do not qualify. [0.8B model](https://huggingface.co/pfnet/plamo-3-translate-0.8b-GGUF#license) · [2B model](https://huggingface.co/pfnet/plamo-3-translate-2b-GGUF#license) · [License text](licenses/models/PLaMo/PLaMo-Community-License-en.txt) · [Notice](licenses/models/PLaMo/NOTICE.txt)
+
+- **Fluid Speech Pro.** Fluid Speech Pro by FluidVoice is licensed under CC BY 4.0. OpenCC uses the official ONNX and MLX weights and supplies runtime-specific graph, configuration and serialization changes. [Official model card](https://huggingface.co/FluidVoice-Labs/fluid-speech-pro#license) · [License text](licenses/models/FluidSpeechPro/CC-BY-4.0.txt) · [Notice](licenses/models/FluidSpeechPro/NOTICE.txt)
+
+## OpenCC 1.0.0 inventory
+
+The installers in the archived 1.0.0 inventory are Windows `6b76143b0ba1` and Apple Silicon `94233865911d` (SHA-256 prefixes). Their delivery-ready catalogues contain 100 platform records for 48 distinct first-use payloads. All 100 records name on-demand assets. None of those exact weight payloads appears in Windows Core or the Mac engine resource archive.
 
 [MODEL-WEIGHT-INVENTORY.tsv](MODEL-WEIGHT-INVENTORY.tsv) binds 100 platform records to the full installer, catalog and payload SHA-256 values. Each record identifies its routes, bytes, delivery mode and catalog notice references. A notice target is listed when its file record resolves in the corresponding platform catalog. The HTTP column counts declared download objects whose size and digest match the payload. The release asset OpenCC-1.0.0-MODEL-RECIPIENT-TERMS.zip contains the same inventory, the applicable notices and a notice-reference table. The inventory lists 63 Windows and 37 Apple Silicon records. Actual mirror responses and terms for the exact conversions require separate verification.
 
