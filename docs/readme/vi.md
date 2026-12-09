@@ -9,10 +9,10 @@ OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html) · [OpenCC 1.3.0 Hướng dẫn sử dụng](https://lindazhang1220-rgb.github.io/OpenCC/vi/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Xem video giới thiệu OpenCC 1.3.0" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Xem video giới thiệu OpenCC" width="480">
 </a>
 
-[Xem video giới thiệu OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[Xem video giới thiệu OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Tăng tốc bằng CPU trên Windows
 

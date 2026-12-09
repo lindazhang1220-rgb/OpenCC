@@ -9,10 +9,10 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 1.3.1 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="觀看 OpenCC 1.3.0 宣傳影片" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="觀看 OpenCC 宣傳影片" width="480">
 </a>
 
-[觀看 OpenCC 1.3.0 宣傳影片](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[觀看 OpenCC 宣傳影片](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## OpenCC 有多快？
 

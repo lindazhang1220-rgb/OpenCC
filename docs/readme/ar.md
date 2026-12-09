@@ -9,10 +9,10 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html) · [OpenCC 1.3.0 دليل المستخدم](https://lindazhang1220-rgb.github.io/OpenCC/ar/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="شاهد الفيديو التعريفي بـ OpenCC 1.3.0" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="شاهد الفيديو التعريفي بـ OpenCC" width="480">
 </a>
 
-[شاهد الفيديو التعريفي بـ OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[شاهد الفيديو التعريفي بـ OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## تسريع الاستدلال على معالج Windows
 

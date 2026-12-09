@@ -9,10 +9,10 @@ O OpenCC é um aplicativo de desktop que gera legendas com marcações de tempo.
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html) · [OpenCC 1.3.0 Manual do usuário](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Assista ao vídeo de apresentação do OpenCC 1.3.0" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Assista ao vídeo de apresentação do OpenCC" width="480">
 </a>
 
-[Assista ao vídeo de apresentação do OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[Assista ao vídeo de apresentação do OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Aceleração por CPU no Windows
 

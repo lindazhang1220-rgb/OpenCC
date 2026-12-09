@@ -9,10 +9,10 @@ OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvre
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html) · [OpenCC 1.3.0 Manuel d’utilisation](https://lindazhang1220-rgb.github.io/OpenCC/fr/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Voir la vidéo de présentation d’OpenCC 1.3.0" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Voir la vidéo de présentation d’OpenCC" width="480">
 </a>
 
-[Voir la vidéo de présentation d’OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[Voir la vidéo de présentation d’OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Accélération sur CPU sous Windows
 

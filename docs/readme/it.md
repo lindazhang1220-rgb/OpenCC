@@ -9,10 +9,10 @@ OpenCC è un’app desktop che crea sottotitoli con codici temporali. Puoi aprir
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html) · [OpenCC 1.3.0 Manuale utente](https://lindazhang1220-rgb.github.io/OpenCC/it/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Guarda il video di presentazione di OpenCC 1.3.0" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Guarda il video di presentazione di OpenCC" width="480">
 </a>
 
-[Guarda il video di presentazione di OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[Guarda il video di presentazione di OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Accelerazione su CPU in Windows
 

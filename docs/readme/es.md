@@ -9,10 +9,10 @@ OpenCC es una aplicación de escritorio que genera subtítulos con códigos de t
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html) · [OpenCC 1.3.0 Manual de usuario](https://lindazhang1220-rgb.github.io/OpenCC/es/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Ver el video de presentación de OpenCC 1.3.0" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Ver el video de presentación de OpenCC" width="480">
 </a>
 
-[Ver el video de presentación de OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[Ver el video de presentación de OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Aceleración por CPU en Windows
 

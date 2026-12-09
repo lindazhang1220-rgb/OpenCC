@@ -9,10 +9,10 @@ OpenCC is een desktopapp voor ondertitels met tijdcodes. Open de app rechtstreek
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html) · [OpenCC 1.3.0 Gebruikershandleiding](https://lindazhang1220-rgb.github.io/OpenCC/nl/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Bekijk de introductievideo van OpenCC 1.3.0" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Bekijk de introductievideo van OpenCC" width="480">
 </a>
 
-[Bekijk de introductievideo van OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[Bekijk de introductievideo van OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## CPU-versnelling op Windows
 

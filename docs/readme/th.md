@@ -9,10 +9,10 @@ OpenCC เป็นแอปเดสก์ท็อปสำหรับสร�
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/th/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/th/macos.html) · [OpenCC 1.3.0 คู่มือผู้ใช้](https://lindazhang1220-rgb.github.io/OpenCC/th/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="ดูวิดีโอแนะนำ OpenCC 1.3.0" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="ดูวิดีโอแนะนำ OpenCC" width="480">
 </a>
 
-[ดูวิดีโอแนะนำ OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[ดูวิดีโอแนะนำ OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## การเร่งความเร็วด้วย CPU บน Windows
 

@@ -9,10 +9,10 @@ OpenCC ist eine Desktop-App für zeitcodierte Untertitel. Sie starten sie direkt
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html) · [OpenCC 1.3.0 Benutzerhandbuch](https://lindazhang1220-rgb.github.io/OpenCC/de/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Das Video zu OpenCC 1.3.0 ansehen" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Das Video zu OpenCC ansehen" width="480">
 </a>
 
-[Das Video zu OpenCC 1.3.0 ansehen](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[Das Video zu OpenCC ansehen](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## CPU-Beschleunigung unter Windows
 

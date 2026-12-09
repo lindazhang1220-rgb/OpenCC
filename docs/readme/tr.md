@@ -9,10 +9,10 @@ OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğru
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.3.0 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="OpenCC 1.3.0 tanıtım videosunu izleyin" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="OpenCC tanıtım videosunu izleyin" width="480">
 </a>
 
-[OpenCC 1.3.0 tanıtım videosunu izleyin](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[OpenCC tanıtım videosunu izleyin](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Windows’ta CPU hızlandırması
 

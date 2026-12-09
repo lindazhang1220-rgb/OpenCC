@@ -9,10 +9,10 @@ OpenCC är ett skrivbordsprogram som skapar tidskodade undertexter. Öppna progr
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html) · [OpenCC 1.3.0 Användarhandbok](https://lindazhang1220-rgb.github.io/OpenCC/sv/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Se introduktionsvideon för OpenCC 1.3.0" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Se introduktionsvideon för OpenCC" width="480">
 </a>
 
-[Se introduktionsvideon för OpenCC 1.3.0](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[Se introduktionsvideon för OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## CPU-acceleration i Windows
 

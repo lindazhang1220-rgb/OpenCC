@@ -9,10 +9,10 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html) · [OpenCC 1.3.0 사용 설명서](https://lindazhang1220-rgb.github.io/OpenCC/ko/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="OpenCC 1.3.0 소개 영상 보기" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="OpenCC 소개 영상 보기" width="480">
 </a>
 
-[OpenCC 1.3.0 소개 영상 보기](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[OpenCC 소개 영상 보기](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## Windows CPU 가속
 

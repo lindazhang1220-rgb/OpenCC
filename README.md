@@ -9,10 +9,10 @@ OpenCC is a native inference engine and desktop app for offline speech recogniti
 [Download OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/sSDfMYaG7uk/maxresdefault.jpg" alt="Watch the OpenCC 1.3.0 trailer" width="480">
+  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Watch the OpenCC trailer" width="480">
 </a>
 
-[Watch the OpenCC 1.3.0 trailer](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+[Watch the OpenCC trailer](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
 ## How Fast Is It?
 
