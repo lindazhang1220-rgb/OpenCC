@@ -1,4 +1,4 @@
-"""Stage the OpenCC 1.3.0 Apple Silicon setup bundle with the existing Mac sealer."""
+"""Stage the OpenCC 1.3.1 Apple Silicon setup bundle with the existing Mac sealer."""
 
 from stem_release_catalog import check_catalog
 from installer_payload import check_no_weights
@@ -60,8 +60,8 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
         for bundle in (installer, desktop, template):
             path = bundle / "Contents/Info.plist"
             info = plistlib.loads(path.read_bytes())
-            info["CFBundleVersion"] = "1.3.0"
-            info["CFBundleShortVersionString"] = "1.3.0"
+            info["CFBundleVersion"] = "1.3.1"
+            info["CFBundleShortVersionString"] = "1.3.1"
             seal.replace(path, plistlib.dumps(info))
         shared = resources / "Shared/OpenCC"
         seal.replace(shared, app.read_bytes())
@@ -96,7 +96,9 @@ def stage_setup(seal, baseline, expected_sha, app, runtime, destination, stem_ho
         shutil.copytree(runtime, staged_stems)
         if stem_hosts is not None:
             receivers = resources / "Integrations/stem-hosts"
-            shutil.copytree(stem_hosts, receivers)
+            if receivers.is_symlink() or not receivers.resolve().is_relative_to(installer.resolve()):
+                raise ValueError("Invalid staged stem receiver directory")
+            shutil.copytree(stem_hosts, receivers, dirs_exist_ok=True)
             if seal.inventory(receivers) != seal.inventory(stem_hosts):
                 raise ValueError("the staged StemDeck and Audacity resources do not match")
             layout_path = resources / "installer-layout.json"

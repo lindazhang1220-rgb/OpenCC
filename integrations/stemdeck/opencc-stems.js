@@ -1,4 +1,4 @@
-import { getCurrentTrackInfo } from "./catalog.js";
+import { addTrackToLibrary, getCurrentTrackInfo, openTrackInStudio } from "./catalog.js";
 import { requestTakesReload } from "./capture/takeLanes.js";
 
 const client = globalThis.crypto?.randomUUID?.().replaceAll("-", "");
@@ -38,7 +38,7 @@ if (client && ["127.0.0.1", "localhost", "[::1]"].includes(window.location.hostn
     try {
       const response = await fetch("/api/opencc/studio/" + client + "/" + song, { method: "POST" });
       if (!response.ok) return;
-      const { applied, opencc } = await response.json();
+      const { applied, created, opencc } = await response.json();
       if (studio && opencc && !launch.isConnected) studio.after(launch, launchStatus);
       if (!opencc && launch.isConnected) {
         launch.remove();
@@ -46,6 +46,10 @@ if (client && ["127.0.0.1", "localhost", "[::1]"].includes(window.location.hostn
       }
       if (song === lastSong && applied && applied !== lastImport && getCurrentTrackInfo()?.id === song) {
         requestTakesReload(song);
+      }
+      if (created && song === "closed" && !getCurrentTrackInfo()) {
+        addTrackToLibrary({ ...created, status: "done" });
+        await openTrackInStudio(created.id);
       }
       lastSong = song === "closed" ? null : song;
       lastImport = applied;

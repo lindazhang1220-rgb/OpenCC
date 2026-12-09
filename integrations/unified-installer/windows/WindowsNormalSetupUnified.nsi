@@ -10,7 +10,7 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 64
 ShowInstDetails nevershow
-BrandingText "OpenCC 1.3.0"
+BrandingText "OpenCC 1.3.1"
 !define MUI_ICON "${__FILEDIR__}\..\..\..\windows\shared\ui\src-tauri\icons\icon.ico"
 !define MUI_ABORTWARNING
 !define MUI_LANGDLL_ALLLANGUAGES
@@ -28,11 +28,11 @@ Page custom ChoicesCreate ChoicesLeave
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShowApplicationResults
 !insertmacro MUI_PAGE_FINISH
 !include "${__FILEDIR__}\InstallerLanguages.nsh"
-VIProductVersion "1.3.0.0"
+VIProductVersion "1.3.1.0"
 VIAddVersionKey /LANG=1033 "ProductName" "OpenCC"
-VIAddVersionKey /LANG=1033 "ProductVersion" "1.3.0"
+VIAddVersionKey /LANG=1033 "ProductVersion" "1.3.1"
 VIAddVersionKey /LANG=1033 "FileDescription" "OpenCC Installer"
-VIAddVersionKey /LANG=1033 "FileVersion" "1.3.0"
+VIAddVersionKey /LANG=1033 "FileVersion" "1.3.1"
 
 Var Action
 Var InstallRoot

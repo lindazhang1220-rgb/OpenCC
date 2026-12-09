@@ -62,9 +62,10 @@ def prepare(source):
 async def opencc_studio_observed(client_id: str, job_id: str, request: Request) -> dict:
     if os.environ.get("STEMDECK_DESKTOP") != "1" or not _is_loopback(request.client.host if request.client else None):
         raise HTTPException(status_code=404)
-    from app.core.opencc_stems import observe, opencc_command
+    from app.core.opencc_stems import created_song, observe, opencc_command
 
-    return {"applied": observe(client_id, job_id), "opencc": opencc_command() is not None}
+    applied = observe(client_id, job_id)
+    return {"applied": applied, "created": created_song(client_id), "opencc": opencc_command() is not None}
 
 
 @app.post("/api/opencc/launch", include_in_schema=False, status_code=204)
