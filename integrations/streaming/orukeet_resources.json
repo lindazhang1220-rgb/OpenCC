@@ -1,0 +1,12 @@
+{
+  "repository": "audio-cpp/audio.cpp-gguf",
+  "revision": "d10b30545a7488e023baf7e34833c26a431734d7",
+  "modelscopeRevision": "7e72bff2f0db958b6d3b29e2f32c0a8832844c3e",
+  "weights": {
+    "fileName": "orukeet-q8_0.gguf",
+    "repositoryPath": "Orukeet-GGUF/orukeet-q8_0.gguf",
+    "bytes": 915908144,
+    "sha256": "420d78f2cb9c570127bfcef36c0e2b8f95e07f81c3722fece598d8c88fbd11ce"
+  },
+  "sidecars": []
+}

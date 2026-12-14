@@ -2,8 +2,16 @@ use sha2::{Digest,Sha256};
 use std::{fs::File,io::{Read,Seek,SeekFrom},path::Path};
 
 pub fn file_sha256(path:&Path)->Result<String,String>{
+    file_sha256_until(path, || false)
+}
+pub(crate) fn file_sha256_until(path:&Path,cancelled:impl Fn()->bool)->Result<String,String>{
     let mut file=File::open(path).map_err(|e|e.to_string())?;let mut hash=Sha256::new();let mut buffer=[0u8;65536];
-    loop{let n=file.read(&mut buffer).map_err(|e|e.to_string())?;if n==0{break;}hash.update(&buffer[..n]);}
+    loop{
+        if cancelled(){return Err("Cancelled".into());}
+        let n=file.read(&mut buffer).map_err(|e|e.to_string())?;
+        if n==0{break;}
+        hash.update(&buffer[..n]);
+    }
     Ok(format!("{:x}",hash.finalize()))
 }
 fn le16(b:&[u8])->u16{u16::from_le_bytes([b[0],b[1]])}

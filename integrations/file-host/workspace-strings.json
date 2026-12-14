@@ -1,0 +1,326 @@
+{
+  "en": {
+    "home": "Home",
+    "finish": "Finish the current task before returning home.",
+    "offline": "Offline subtitles, translation and stem separation",
+    "live": "Live captions, dictation and meeting transcription",
+    "close": "Close {0} before opening {1}.",
+    "opened": "{0} is already open.",
+    "retry": "Unable to open the workspace. Try again."
+  },
+  "zh-Hans": {
+    "home": "返回首页",
+    "finish": "请先结束当前任务或关闭结果预览。",
+    "offline": "离线字幕、翻译与音轨分离",
+    "live": "实时字幕、光标听写与会议转录",
+    "close": "请先关闭 {0}，再打开 {1}。",
+    "opened": "{0} 已打开。",
+    "retry": "无法打开工作区。请重试。"
+  },
+  "zh-Hant": {
+    "home": "返回首頁",
+    "finish": "請先結束目前的工作或關閉結果預覽。",
+    "offline": "離線字幕、翻譯與音軌分離",
+    "live": "即時字幕、游標聽寫與會議轉錄",
+    "close": "請先關閉 {0}，再開啟 {1}。",
+    "opened": "{0} 已開啟。",
+    "retry": "無法開啟工作區。請重試。"
+  },
+  "ar": {
+    "home": "الرئيسية",
+    "finish": "أنهِ المهمة الحالية أولًا.",
+    "offline": "إنشاء الترجمات دون اتصال والترجمة وفصل المسارات الصوتية",
+    "live": "ترجمة نصية مباشرة وإملاء وتفريغ الاجتماعات",
+    "close": "أغلق {0} قبل فتح {1}.",
+    "opened": "{0} مفتوح بالفعل.",
+    "retry": "تعذر فتح مساحة العمل. حاول مرة أخرى."
+  },
+  "az-AZ": {
+    "home": "Ana səhifə",
+    "finish": "Əvvəlcə cari işi bitirin.",
+    "offline": "Oflayn subtitrlər, tərcümə və səs yollarının ayrılması",
+    "live": "Canlı subtitrlər, diktə və görüşlərin transkripsiyası",
+    "close": "{1} açılmazdan əvvəl {0} tətbiqini bağlayın.",
+    "opened": "{0} artıq açıqdır.",
+    "retry": "İş sahəsini açmaq mümkün olmadı. Yenidən cəhd edin."
+  },
+  "bg-BG": {
+    "home": "Начало",
+    "finish": "Първо завършете текущата задача.",
+    "offline": "Офлайн субтитри, превод и разделяне на аудиописти",
+    "live": "Субтитри на живо, диктовка и транскрипция на срещи",
+    "close": "Затворете {0}, преди да отворите {1}.",
+    "opened": "{0} вече е отворен.",
+    "retry": "Работното пространство не може да се отвори. Опитайте отново."
+  },
+  "ca-ES": {
+    "home": "Inici",
+    "finish": "Acaba primer la tasca actual.",
+    "offline": "Subtítols fora de línia, traducció i separació de pistes",
+    "live": "Subtítols en directe, dictat i transcripció de reunions",
+    "close": "Tanqueu {0} abans d’obrir {1}.",
+    "opened": "{0} ja és obert.",
+    "retry": "No s’ha pogut obrir l’espai de treball. Torneu-ho a provar."
+  },
+  "ckb-IQ": {
+    "home": "سەرەکی",
+    "finish": "سەرەتا ئەرکی ئێستا تەواو بکە.",
+    "offline": "ژێرنووسی ئۆفلاین، وەرگێڕان و جیاکردنەوەی دەنگەکان",
+    "live": "ژێرنووسی ڕاستەوخۆ، ئیملا و نووسینەوەی کۆبوونەوەکان",
+    "close": "پێش کردنەوەی {1}، {0} دابخە.",
+    "opened": "{0} پێشتر کراوەتەوە.",
+    "retry": "نەتوانرا شوێنی کار بکرێتەوە. دووبارە هەوڵ بدەوە."
+  },
+  "hr-HR": {
+    "home": "Početna",
+    "finish": "Najprije dovršite trenutačni zadatak.",
+    "offline": "Izvanmrežni titlovi, prijevod i razdvajanje zvučnih zapisa",
+    "live": "Titlovi uživo, diktiranje i prijepis sastanaka",
+    "close": "Zatvorite {0} prije otvaranja aplikacije {1}.",
+    "opened": "{0} je već otvoren.",
+    "retry": "Nije moguće otvoriti radni prostor. Pokušajte ponovno."
+  },
+  "cs-CZ": {
+    "home": "Domů",
+    "finish": "Nejprve dokončete aktuální úlohu.",
+    "offline": "Offline titulky, překlad a oddělení zvukových stop",
+    "live": "Živé titulky, diktování a přepis schůzek",
+    "close": "Před otevřením {1} zavřete {0}.",
+    "opened": "{0} už je otevřený.",
+    "retry": "Pracovní prostor nelze otevřít. Zkuste to znovu."
+  },
+  "da-DK": {
+    "home": "Forside",
+    "finish": "Afslut den aktuelle opgave først.",
+    "offline": "Offlineundertekster, oversættelse og opdeling af lydspor",
+    "live": "Livetekster, diktering og transskription af møder",
+    "close": "Luk {0}, før du åbner {1}.",
+    "opened": "{0} er allerede åben.",
+    "retry": "Arbejdsområdet kunne ikke åbnes. Prøv igen."
+  },
+  "nl-NL": {
+    "home": "Startpagina",
+    "finish": "Rond eerst de huidige taak af.",
+    "offline": "Offline ondertiteling, vertaling en audiosporen splitsen",
+    "live": "Live ondertiteling, dicteren en vergadertranscriptie",
+    "close": "Sluit {0} voordat je {1} opent.",
+    "opened": "{0} is al geopend.",
+    "retry": "De werkruimte kan niet worden geopend. Probeer het opnieuw."
+  },
+  "fi-FI": {
+    "home": "Etusivu",
+    "finish": "Viimeistele ensin nykyinen tehtävä.",
+    "offline": "Offline-tekstitys, käännös ja ääniraitojen erottelu",
+    "live": "Reaaliaikainen tekstitys, sanelu ja kokousten litterointi",
+    "close": "Sulje {0} ennen kuin avaat kohteen {1}.",
+    "opened": "{0} on jo auki.",
+    "retry": "Työtilaa ei voitu avata. Yritä uudelleen."
+  },
+  "fr-FR": {
+    "home": "Accueil",
+    "finish": "Terminez d’abord la tâche en cours.",
+    "offline": "Sous-titrage hors ligne, traduction et séparation des pistes audio",
+    "live": "Sous-titres en direct, dictée et transcription de réunions",
+    "close": "Fermez {0} avant d’ouvrir {1}.",
+    "opened": "{0} est déjà ouvert.",
+    "retry": "Impossible d’ouvrir l’espace de travail. Réessayez."
+  },
+  "de-DE": {
+    "home": "Startseite",
+    "finish": "Beende zuerst die aktuelle Aufgabe.",
+    "offline": "Offline-Untertitel, Übersetzung und Tonspurtrennung",
+    "live": "Live-Untertitel, Diktat und Besprechungstranskription",
+    "close": "Schließen Sie {0}, bevor Sie {1} öffnen.",
+    "opened": "{0} ist bereits geöffnet.",
+    "retry": "Der Arbeitsbereich lässt sich nicht öffnen. Versuchen Sie es erneut."
+  },
+  "el-GR": {
+    "home": "Αρχική",
+    "finish": "Ολοκληρώστε πρώτα την τρέχουσα εργασία.",
+    "offline": "Υπότιτλοι εκτός σύνδεσης, μετάφραση και διαχωρισμός ήχου",
+    "live": "Ζωντανοί υπότιτλοι, υπαγόρευση και απομαγνητοφώνηση συσκέψεων",
+    "close": "Κλείστε το {0} πριν ανοίξετε το {1}.",
+    "opened": "Το {0} είναι ήδη ανοιχτό.",
+    "retry": "Δεν ήταν δυνατό το άνοιγμα του χώρου εργασίας. Δοκιμάστε ξανά."
+  },
+  "he-IL": {
+    "home": "דף הבית",
+    "finish": "יש לסיים תחילה את המשימה הנוכחית.",
+    "offline": "כתוביות במצב לא מקוון, תרגום והפרדת ערוצי שמע",
+    "live": "כתוביות בזמן אמת, הכתבה ותמלול פגישות",
+    "close": "יש לסגור את {0} לפני פתיחת {1}.",
+    "opened": "{0} כבר פתוח.",
+    "retry": "לא ניתן לפתוח את סביבת העבודה. יש לנסות שוב."
+  },
+  "hu-HU": {
+    "home": "Kezdőlap",
+    "finish": "Előbb fejezze be az aktuális feladatot.",
+    "offline": "Offline feliratozás, fordítás és hangsávok szétválasztása",
+    "live": "Élő feliratok, diktálás és értekezletek átírása",
+    "close": "Az {1} megnyitása előtt zárja be az {0} ablakát.",
+    "opened": "Az {0} már meg van nyitva.",
+    "retry": "A munkaterület nem nyitható meg. Próbálja újra."
+  },
+  "id-ID": {
+    "home": "Beranda",
+    "finish": "Selesaikan tugas saat ini terlebih dahulu.",
+    "offline": "Subtitel offline, terjemahan, dan pemisahan trek audio",
+    "live": "Teks langsung, dikte, dan transkripsi rapat",
+    "close": "Tutup {0} sebelum membuka {1}.",
+    "opened": "{0} sudah terbuka.",
+    "retry": "Ruang kerja tidak dapat dibuka. Coba lagi."
+  },
+  "it-IT": {
+    "home": "Home",
+    "finish": "Termina prima l’attività in corso.",
+    "offline": "Sottotitoli offline, traduzione e separazione delle tracce audio",
+    "live": "Sottotitoli in tempo reale, dettatura e trascrizione delle riunioni",
+    "close": "Chiudi {0} prima di aprire {1}.",
+    "opened": "{0} è già aperto.",
+    "retry": "Impossibile aprire l’area di lavoro. Riprova."
+  },
+  "ja-JP": {
+    "home": "ホームに戻る",
+    "finish": "先に現在の作業を終了してください。",
+    "offline": "オフライン字幕作成・翻訳・音源分離",
+    "live": "リアルタイム字幕、音声入力、会議の文字起こし",
+    "close": "{0} を閉じてから {1} を開いてください。",
+    "opened": "{0} はすでに開いています。",
+    "retry": "ワークスペースを開けません。もう一度お試しください。"
+  },
+  "ko-KR": {
+    "home": "홈으로",
+    "finish": "진행 중인 작업을 먼저 완료하세요.",
+    "offline": "오프라인 자막 생성, 번역 및 음원 분리",
+    "live": "실시간 자막, 받아쓰기 및 회의 전사",
+    "close": "{0} 창을 먼저 닫은 후 {1} 창을 여세요.",
+    "opened": "{0} 창이 이미 열려 있습니다.",
+    "retry": "작업 공간을 열 수 없습니다. 다시 시도하세요."
+  },
+  "mk-MK": {
+    "home": "Почетна",
+    "finish": "Прво завршете ја тековната задача.",
+    "offline": "Офлајн титлови, превод и раздвојување на аудиозаписи",
+    "live": "Титлови во живо, диктирање и транскрипција на состаноци",
+    "close": "Затворете го {0} пред да го отворите {1}.",
+    "opened": "{0} е веќе отворен.",
+    "retry": "Работниот простор не може да се отвори. Обидете се повторно."
+  },
+  "nb-NO": {
+    "home": "Hjem",
+    "finish": "Avslutt den gjeldende oppgaven først.",
+    "offline": "Frakoblet teksting, oversettelse og deling av lydspor",
+    "live": "Direkteteksting, diktering og møtetranskripsjon",
+    "close": "Lukk {0} før du åpner {1}.",
+    "opened": "{0} er allerede åpen.",
+    "retry": "Kan ikke åpne arbeidsområdet. Prøv igjen."
+  },
+  "fa-IR": {
+    "home": "صفحهٔ اصلی",
+    "finish": "ابتدا کار فعلی را تمام کنید.",
+    "offline": "زیرنویس آفلاین، ترجمه و جداسازی ترک‌های صوتی",
+    "live": "زیرنویس زنده، تایپ صوتی و رونویسی جلسه‌ها",
+    "close": "پیش از باز کردن {1}، ابتدا {0} را ببندید.",
+    "opened": "{0} از قبل باز است.",
+    "retry": "فضای کار باز نشد. دوباره تلاش کنید."
+  },
+  "pl-PL": {
+    "home": "Strona główna",
+    "finish": "Najpierw zakończ bieżące zadanie.",
+    "offline": "Napisy offline, tłumaczenie i rozdzielanie ścieżek audio",
+    "live": "Napisy na żywo, dyktowanie i transkrypcja spotkań",
+    "close": "Zamknij {0} przed otwarciem {1}.",
+    "opened": "{0} jest już otwarty.",
+    "retry": "Nie można otworzyć obszaru roboczego. Spróbuj ponownie."
+  },
+  "pt-BR": {
+    "home": "Início",
+    "finish": "Conclua a tarefa atual primeiro.",
+    "offline": "Legendas offline, tradução e separação de faixas de áudio",
+    "live": "Legendas ao vivo, ditado e transcrição de reuniões",
+    "close": "Feche o {0} antes de abrir o {1}.",
+    "opened": "O {0} já está aberto.",
+    "retry": "Não foi possível abrir o espaço de trabalho. Tente novamente."
+  },
+  "pt-PT": {
+    "home": "Início",
+    "finish": "Termine primeiro a tarefa atual.",
+    "offline": "Legendas offline, tradução e separação de faixas de áudio",
+    "live": "Legendas em direto, ditado e transcrição de reuniões",
+    "close": "Feche o {0} antes de abrir o {1}.",
+    "opened": "O {0} já está aberto.",
+    "retry": "Não foi possível abrir o espaço de trabalho. Tente novamente."
+  },
+  "ro-RO": {
+    "home": "Acasă",
+    "finish": "Finalizați mai întâi activitatea curentă.",
+    "offline": "Subtitrări offline, traducere și separarea pistelor audio",
+    "live": "Subtitrări în timp real, dictare și transcrierea ședințelor",
+    "close": "Închideți {0} înainte de a deschide {1}.",
+    "opened": "{0} este deja deschis.",
+    "retry": "Spațiul de lucru nu a putut fi deschis. Încercați din nou."
+  },
+  "ru-RU": {
+    "home": "На главную",
+    "finish": "Сначала завершите текущую задачу.",
+    "offline": "Субтитры офлайн, перевод и разделение аудиодорожек",
+    "live": "Субтитры в реальном времени, диктовка и расшифровка встреч",
+    "close": "Закройте {0}, прежде чем открывать {1}.",
+    "opened": "{0} уже открыт.",
+    "retry": "Не удалось открыть рабочую область. Попробуйте ещё раз."
+  },
+  "es-ES": {
+    "home": "Inicio",
+    "finish": "Termina primero la tarea actual.",
+    "offline": "Subtítulos sin conexión, traducción y separación de pistas de audio",
+    "live": "Subtítulos en directo, dictado y transcripción de reuniones",
+    "close": "Cierra {0} antes de abrir {1}.",
+    "opened": "{0} ya está abierto.",
+    "retry": "No se pudo abrir el espacio de trabajo. Vuelve a intentarlo."
+  },
+  "sv-SE": {
+    "home": "Startsida",
+    "finish": "Avsluta den pågående uppgiften först.",
+    "offline": "Offlineundertexter, översättning och separering av ljudspår",
+    "live": "Livetextning, diktering och mötestranskribering",
+    "close": "Stäng {0} innan du öppnar {1}.",
+    "opened": "{0} är redan öppet.",
+    "retry": "Det gick inte att öppna arbetsytan. Försök igen."
+  },
+  "th-TH": {
+    "home": "หน้าหลัก",
+    "finish": "โปรดจบงานปัจจุบันก่อน",
+    "offline": "สร้างคำบรรยายแบบออฟไลน์ แปลภาษา และแยกแทร็กเสียง",
+    "live": "คำบรรยายสด การพิมพ์ด้วยเสียง และการถอดเสียงประชุม",
+    "close": "โปรดปิด {0} ก่อนเปิด {1}",
+    "opened": "เปิด {0} อยู่แล้ว",
+    "retry": "ไม่สามารถเปิดพื้นที่ทำงานได้ โปรดลองอีกครั้ง"
+  },
+  "tr-TR": {
+    "home": "Ana sayfa",
+    "finish": "Önce geçerli görevi tamamlayın.",
+    "offline": "Çevrimdışı altyazı, çeviri ve ses parçalarını ayırma",
+    "live": "Canlı altyazılar, dikte ve toplantı dökümü",
+    "close": "{1} uygulamasını açmadan önce {0} uygulamasını kapatın.",
+    "opened": "{0} zaten açık.",
+    "retry": "Çalışma alanı açılamadı. Tekrar deneyin."
+  },
+  "uk-UA": {
+    "home": "На головну",
+    "finish": "Спочатку завершіть поточне завдання.",
+    "offline": "Субтитри офлайн, переклад і розділення аудіодоріжок",
+    "live": "Субтитри в реальному часі, диктування й транскрипція зустрічей",
+    "close": "Закрийте {0}, перш ніж відкривати {1}.",
+    "opened": "{0} уже відкрито.",
+    "retry": "Не вдалося відкрити робочу область. Спробуйте ще раз."
+  },
+  "vi-VN": {
+    "home": "Trang chủ",
+    "finish": "Hãy hoàn tất tác vụ hiện tại trước.",
+    "offline": "Phụ đề ngoại tuyến, dịch và tách bản âm thanh",
+    "live": "Phụ đề trực tiếp, nhập liệu bằng giọng nói và chép lời cuộc họp",
+    "close": "Hãy đóng {0} trước khi mở {1}.",
+    "opened": "{0} đang mở.",
+    "retry": "Không thể mở không gian làm việc. Vui lòng thử lại."
+  }
+}

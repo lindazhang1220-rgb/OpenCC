@@ -1,5 +1,46 @@
 {
   "en": {
+    "无法确定源语言。请手动选择源语言后重试。": "Couldn’t identify the language. Select the source language and try again.",
+    "音源已更改，请重新开启。": "Audio source changed. Start again.",
+    "模型对比": "Model comparison",
+    "模型准备失败。": "Could not prepare the model.",
+    "已选择": "Selected",
+    "官方字错率": "Official CER",
+    "官方词错率": "Official WER",
+    "官方错误率": "Official error rate",
+    "首条字幕": "First caption",
+    "25 种语言合计": "25 languages combined",
+    "英语音频": "English audio",
+    "普通话音频": "Mandarin audio",
+    "固定平台数据 · 不含界面延迟": "Fixed platform · Display latency excluded",
+    "识别质量采用发布方原版模型数据，不代表本机量化模型的实测结果。": "Accuracy is published for the original model. Results with quantized weights may differ.",
+    "统一设备测量。延迟取中位数，不含界面显示时间。": "Measured on a fixed device. Median delays exclude display time.",
+    "首字延迟从语音片段开始计，定稿延迟从片段结束计。": "First text is timed from the start of a speech segment. Finalization is timed from its end.",
+    "计算速度为音频时长与累计计算时间之比。": "Processing speed is audio duration divided by cumulative processing time.",
+    "字错率按字符统计，词错率按单词统计。两者不可直接比较。": "Character and word error rates use different units and are not directly comparable.",
+    "段末已定稿": "Final by segment end",
+    "更多识别与字幕选项": "Recognition and subtitle options",
+    "音轨与时间范围": "Audio track and time range",
+    "音源": "Audio source",
+    "文件与链接": "Files and links",
+    "播放器": "Players",
+    "音频输入": "Audio inputs",
+    "更改": "Change",
+    "收起": "Collapse",
+    "正在定稿…": "Finalizing…",
+    "首字延迟": "First text",
+    "定稿延迟": "Finalization",
+    "计算速度": "Processing speed",
+    "字错率": "Character error rate",
+    "词错率": "Word error rate",
+    "错误率": "Error rate",
+    "字错率 {0}%": "Character error rate {0}%",
+    "词错率 {0}%": "Word error rate {0}%",
+    "实时性": "Real-time performance",
+    "实时": "Real time",
+    "存在积压": "Backlog",
+    "指标说明": "Metric definitions",
+    "{0} 秒": "{0} s",
     "双语字幕": "Bilingual subtitles",
     "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "In Audacity, open Preferences → Modules, enable mod-opencc-stems, then restart Audacity.",
     "覆盖媒体和字幕？": "Replace media and subtitles?",
@@ -40,7 +81,7 @@
     "源语言与目标语言相同。请选择不同的语言。": "Source and target languages are the same. Choose a different language.",
     "字幕已加入所选 Aegisub 文档。请保存文档以保留字幕。": "Subtitles added to the selected Aegisub document. Save the document to keep them.",
     "字幕已保存并交给播放器。": "Subtitles saved and loaded in the player.",
-    "字幕已保存，请在 VLC 菜单再选一次 OpenCC subtitles。": "Subtitles saved. In VLC, choose OpenCC subtitles again to load them.",
+    "字幕已保存，请在 VLC 的 OpenCC 菜单再选择一次 OpenCC。": "Subtitles saved. In VLC, choose OpenCC again from the OpenCC menu to load them.",
     "独立模式": "Standalone",
     "发送到宿主": "Send to host",
     "扫描宿主": "Scan for hosts",
@@ -368,6 +409,52 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "en-US": {
+    "无法确定源语言。请手动选择源语言后重试。": "Couldn’t identify the language. Select the source language and try again.",
+    "音源已更改，请重新开启。": "Audio source changed. Start again.",
+    "模型对比": "Model comparison",
+    "模型准备失败。": "Could not prepare the model.",
+    "已选择": "Selected",
+    "官方字错率": "Official CER",
+    "官方词错率": "Official WER",
+    "官方错误率": "Official error rate",
+    "首条字幕": "First caption",
+    "25 种语言合计": "25 languages combined",
+    "英语音频": "English audio",
+    "普通话音频": "Mandarin audio",
+    "固定平台数据 · 不含界面延迟": "Fixed platform · Display latency excluded",
+    "识别质量采用发布方原版模型数据，不代表本机量化模型的实测结果。": "Accuracy is published for the original model. Results with quantized weights may differ.",
+    "统一设备测量。延迟取中位数，不含界面显示时间。": "Measured on a fixed device. Median delays exclude display time.",
+    "首字延迟从语音片段开始计，定稿延迟从片段结束计。": "First text is timed from the start of a speech segment. Finalization is timed from its end.",
+    "计算速度为音频时长与累计计算时间之比。": "Processing speed is audio duration divided by cumulative processing time.",
+    "字错率按字符统计，词错率按单词统计。两者不可直接比较。": "Character and word error rates use different units and are not directly comparable.",
+    "段末已定稿": "Final by segment end",
+    "更多识别与字幕选项": "Recognition and subtitle options",
+    "音轨与时间范围": "Audio track and time range",
+    "音源": "Audio source",
+    "文件与链接": "Files and links",
+    "播放器": "Players",
+    "音频输入": "Audio inputs",
+    "更改": "Change",
+    "收起": "Collapse",
+    "正在定稿…": "Finalizing…",
+    "首字延迟": "First text",
+    "定稿延迟": "Finalization",
+    "计算速度": "Processing speed",
+    "字错率": "Character error rate",
+    "词错率": "Word error rate",
+    "错误率": "Error rate",
+    "字错率 {0}%": "Character error rate {0}%",
+    "词错率 {0}%": "Word error rate {0}%",
+    "实时性": "Real-time performance",
+    "实时": "Real time",
+    "存在积压": "Backlog",
+    "指标说明": "Metric definitions",
+    "{0} 秒": "{0} s",
+    "接收窗口": "Destination",
+    "选择宿主窗口": "Select a host window",
+    "发送到宿主": "Send to host",
+    "扫描宿主": "Scan for hosts",
+    "当前没有可以接收此结果的宿主窗口。": "No compatible host window is available.",
     "双语字幕": "Bilingual subtitles",
     "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "In Audacity, open Preferences → Modules, enable mod-opencc-stems, then restart Audacity.",
     "覆盖媒体和字幕？": "Replace media and subtitles?",
@@ -724,6 +811,52 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "zh": {
+    "无法确定源语言。请手动选择源语言后重试。": "无法确定源语言。请手动选择源语言后重试。",
+    "音源已更改，请重新开启。": "音源已更改，请重新开启。",
+    "模型对比": "模型对比",
+    "模型准备失败。": "模型准备失败。",
+    "已选择": "已选择",
+    "官方字错率": "官方字错率",
+    "官方词错率": "官方词错率",
+    "官方错误率": "官方错误率",
+    "首条字幕": "首条字幕",
+    "25 种语言合计": "25 种语言合计",
+    "英语音频": "英语音频",
+    "普通话音频": "普通话音频",
+    "固定平台数据 · 不含界面延迟": "固定平台数据 · 不含界面延迟",
+    "识别质量采用发布方原版模型数据，不代表本机量化模型的实测结果。": "识别质量采用发布方原版模型数据，不代表本机量化模型的实测结果。",
+    "统一设备测量。延迟取中位数，不含界面显示时间。": "统一设备测量。延迟取中位数，不含界面显示时间。",
+    "首字延迟从语音片段开始计，定稿延迟从片段结束计。": "首字延迟从语音片段开始计，定稿延迟从片段结束计。",
+    "计算速度为音频时长与累计计算时间之比。": "计算速度为音频时长与累计计算时间之比。",
+    "字错率按字符统计，词错率按单词统计。两者不可直接比较。": "字错率按字符统计，词错率按单词统计。两者不可直接比较。",
+    "段末已定稿": "段末已定稿",
+    "更多识别与字幕选项": "更多识别与字幕选项",
+    "音轨与时间范围": "音轨与时间范围",
+    "音源": "音源",
+    "文件与链接": "文件与链接",
+    "播放器": "播放器",
+    "音频输入": "音频输入",
+    "更改": "更改",
+    "收起": "收起",
+    "正在定稿…": "正在定稿…",
+    "首字延迟": "首字延迟",
+    "定稿延迟": "定稿延迟",
+    "计算速度": "计算速度",
+    "字错率": "字错率",
+    "词错率": "词错率",
+    "错误率": "错误率",
+    "字错率 {0}%": "字错率 {0}%",
+    "词错率 {0}%": "词错率 {0}%",
+    "实时性": "实时性",
+    "实时": "实时",
+    "存在积压": "存在积压",
+    "指标说明": "指标说明",
+    "{0} 秒": "{0} 秒",
+    "接收窗口": "接收窗口",
+    "选择宿主窗口": "选择宿主窗口",
+    "发送到宿主": "发送到宿主",
+    "扫描宿主": "扫描宿主",
+    "当前没有可以接收此结果的宿主窗口。": "当前没有可以接收此结果的宿主窗口。",
     "双语字幕": "双语字幕",
     "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。",
     "覆盖媒体和字幕？": "覆盖媒体和字幕？",
@@ -1072,6 +1205,52 @@
     "url_download_folder_unavailable": "无法写入音视频下载文件夹。请在设置中选择可写入的文件夹。"
   },
   "zh-Hans": {
+    "无法确定源语言。请手动选择源语言后重试。": "无法确定源语言。请手动选择源语言后重试。",
+    "音源已更改，请重新开启。": "音源已更改，请重新开启。",
+    "模型对比": "模型对比",
+    "模型准备失败。": "模型准备失败。",
+    "已选择": "已选择",
+    "官方字错率": "官方字错率",
+    "官方词错率": "官方词错率",
+    "官方错误率": "官方错误率",
+    "首条字幕": "首条字幕",
+    "25 种语言合计": "25 种语言合计",
+    "英语音频": "英语音频",
+    "普通话音频": "普通话音频",
+    "固定平台数据 · 不含界面延迟": "固定平台数据 · 不含界面延迟",
+    "识别质量采用发布方原版模型数据，不代表本机量化模型的实测结果。": "识别质量采用发布方原版模型数据，不代表本机量化模型的实测结果。",
+    "统一设备测量。延迟取中位数，不含界面显示时间。": "统一设备测量。延迟取中位数，不含界面显示时间。",
+    "首字延迟从语音片段开始计，定稿延迟从片段结束计。": "首字延迟从语音片段开始计，定稿延迟从片段结束计。",
+    "计算速度为音频时长与累计计算时间之比。": "计算速度为音频时长与累计计算时间之比。",
+    "字错率按字符统计，词错率按单词统计。两者不可直接比较。": "字错率按字符统计，词错率按单词统计。两者不可直接比较。",
+    "段末已定稿": "段末已定稿",
+    "更多识别与字幕选项": "更多识别与字幕选项",
+    "音轨与时间范围": "音轨与时间范围",
+    "音源": "音源",
+    "文件与链接": "文件与链接",
+    "播放器": "播放器",
+    "音频输入": "音频输入",
+    "更改": "更改",
+    "收起": "收起",
+    "正在定稿…": "正在定稿…",
+    "首字延迟": "首字延迟",
+    "定稿延迟": "定稿延迟",
+    "计算速度": "计算速度",
+    "字错率": "字错率",
+    "词错率": "词错率",
+    "错误率": "错误率",
+    "字错率 {0}%": "字错率 {0}%",
+    "词错率 {0}%": "词错率 {0}%",
+    "实时性": "实时性",
+    "实时": "实时",
+    "存在积压": "存在积压",
+    "指标说明": "指标说明",
+    "{0} 秒": "{0} 秒",
+    "接收窗口": "接收窗口",
+    "选择宿主窗口": "选择宿主窗口",
+    "发送到宿主": "发送到宿主",
+    "扫描宿主": "扫描宿主",
+    "当前没有可以接收此结果的宿主窗口。": "当前没有可以接收此结果的宿主窗口。",
     "双语字幕": "双语字幕",
     "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。",
     "覆盖媒体和字幕？": "覆盖媒体和字幕？",
@@ -1428,6 +1607,7 @@
     "url_download_folder_unavailable": "无法写入音视频下载文件夹。请在设置中选择可写入的文件夹。"
   },
   "ar": {
+    "无法确定源语言。请手动选择源语言后重试。": "تعذّر تحديد اللغة. اختر لغة المصدر ثم أعد المحاولة.",
     "双语字幕": "ترجمة ثنائية اللغة",
     "覆盖媒体和字幕？": "استبدال الوسائط والترجمة؟",
     "宿主当前媒体": "الوسائط الحالية",
@@ -1764,6 +1944,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "az-AZ": {
+    "无法确定源语言。请手动选择源语言后重试。": "Dili müəyyən etmək olmadı. Mənbə dilini seçib yenidən cəhd edin.",
     "双语字幕": "İkidilli subtitrlər",
     "覆盖媒体和字幕？": "Media və subtitrlər əvəz edilsin?",
     "宿主当前媒体": "Cari media",
@@ -2100,6 +2281,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "bg-BG": {
+    "无法确定源语言。请手动选择源语言后重试。": "Езикът не бе разпознат. Изберете изходния език и опитайте отново.",
     "双语字幕": "Двуезични субтитри",
     "覆盖媒体和字幕？": "Замяна на медията и субтитрите?",
     "宿主当前媒体": "Текуща медия",
@@ -2436,6 +2618,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ca-ES": {
+    "无法确定源语言。请手动选择源语言后重试。": "No s’ha pogut identificar la llengua. Tria la llengua d’origen i torna-ho a provar.",
     "双语字幕": "Subtítols bilingües",
     "覆盖媒体和字幕？": "Voleu substituir el fitxer i els subtítols?",
     "宿主当前媒体": "Fitxer actual",
@@ -2772,6 +2955,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ckb-IQ": {
+    "无法确定源语言。请手动选择源语言后重试。": "زمانەکە دیاری نەکرا. زمانی سەرچاوە هەڵبژێرە و دووبارە هەوڵ بدەرەوە.",
     "双语字幕": "ژێرنووسی دووزمانە",
     "覆盖媒体和字幕？": "میدیا و ژێرنووس بگۆڕدرێن؟",
     "宿主当前媒体": "میدیای ئێستا",
@@ -3108,6 +3292,52 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "zh-Hant": {
+    "无法确定源语言。请手动选择源语言后重试。": "無法判斷來源語言。請手動選擇來源語言後再試一次。",
+    "音源已更改，请重新开启。": "音源已變更，請重新開啟。",
+    "模型对比": "模型比較",
+    "模型准备失败。": "模型準備失敗。",
+    "已选择": "已選擇",
+    "官方字错率": "官方字錯率",
+    "官方词错率": "官方詞錯率",
+    "官方错误率": "官方錯誤率",
+    "首条字幕": "首條字幕",
+    "25 种语言合计": "25 種語言合計",
+    "英语音频": "英語音訊",
+    "普通话音频": "普通話音訊",
+    "固定平台数据 · 不含界面延迟": "固定平台數據 · 不含介面延遲",
+    "识别质量采用发布方原版模型数据，不代表本机量化模型的实测结果。": "辨識品質採用發布方原版模型數據，不代表本機量化模型的實測結果。",
+    "统一设备测量。延迟取中位数，不含界面显示时间。": "統一裝置測量。延遲取中位數，不含介面顯示時間。",
+    "首字延迟从语音片段开始计，定稿延迟从片段结束计。": "首字延遲自語音片段開始計，定稿延遲自片段結束計。",
+    "计算速度为音频时长与累计计算时间之比。": "運算速度為音訊時長與累計運算時間之比。",
+    "字错率按字符统计，词错率按单词统计。两者不可直接比较。": "字錯率按字元統計，詞錯率按單字統計。兩者不可直接比較。",
+    "段末已定稿": "段末已定稿",
+    "更多识别与字幕选项": "更多辨識與字幕選項",
+    "音轨与时间范围": "音軌與時間範圍",
+    "音源": "音源",
+    "文件与链接": "檔案與連結",
+    "播放器": "播放器",
+    "音频输入": "音訊輸入",
+    "更改": "變更",
+    "收起": "收合",
+    "正在定稿…": "正在定稿…",
+    "首字延迟": "首字延遲",
+    "定稿延迟": "定稿延遲",
+    "计算速度": "運算速度",
+    "字错率": "字錯率",
+    "词错率": "詞錯率",
+    "错误率": "錯誤率",
+    "字错率 {0}%": "字錯率 {0}%",
+    "词错率 {0}%": "詞錯率 {0}%",
+    "实时性": "即時性",
+    "实时": "即時",
+    "存在积压": "有積壓",
+    "指标说明": "指標說明",
+    "{0} 秒": "{0} 秒",
+    "接收窗口": "接收視窗",
+    "选择宿主窗口": "選擇宿主視窗",
+    "发送到宿主": "傳送至宿主",
+    "扫描宿主": "掃描宿主",
+    "当前没有可以接收此结果的宿主窗口。": "目前沒有可接收結果的宿主視窗。",
     "双语字幕": "雙語字幕",
     "在 Audacity 的偏好设置中打开模块，启用 mod-opencc-stems 后重启 Audacity。": "在 Audacity 的偏好設定中開啟模組，啟用 mod-opencc-stems 後重新啟動 Audacity。",
     "覆盖媒体和字幕？": "覆寫媒體和字幕？",
@@ -3454,6 +3684,7 @@
     "url_download_folder_unavailable": "无法写入音视频下载文件夹。请在设置中选择可写入的文件夹。"
   },
   "hr-HR": {
+    "无法确定源语言。请手动选择源语言后重试。": "Jezik nije prepoznat. Odaberite izvorni jezik i pokušajte ponovno.",
     "双语字幕": "Dvojezični titlovi",
     "覆盖媒体和字幕？": "Zamijeniti medij i titlove?",
     "宿主当前媒体": "Trenutačni medij",
@@ -3790,6 +4021,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "cs-CZ": {
+    "无法确定源语言。请手动选择源语言后重试。": "Jazyk se nepodařilo určit. Vyberte zdrojový jazyk a zkuste to znovu.",
     "双语字幕": "Dvojjazyčné titulky",
     "覆盖媒体和字幕？": "Nahradit média a titulky?",
     "宿主当前媒体": "Aktuální médium",
@@ -4126,6 +4358,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "da-DK": {
+    "无法确定源语言。请手动选择源语言后重试。": "Sproget kunne ikke genkendes. Vælg kildesproget, og prøv igen.",
     "双语字幕": "Tosprogede undertekster",
     "覆盖媒体和字幕？": "Erstat medie og undertekster?",
     "宿主当前媒体": "Aktuelt medie",
@@ -4462,6 +4695,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "nl-NL": {
+    "无法确定源语言。请手动选择源语言后重试。": "De taal is niet herkend. Kies de brontaal en probeer het opnieuw.",
     "双语字幕": "Tweetalige ondertitels",
     "覆盖媒体和字幕？": "Media en ondertitels vervangen?",
     "宿主当前媒体": "Huidige media",
@@ -4798,6 +5032,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "fi-FI": {
+    "无法确定源语言。请手动选择源语言后重试。": "Kieltä ei tunnistettu. Valitse lähdekieli ja yritä uudelleen.",
     "双语字幕": "Kaksikieliset tekstitykset",
     "覆盖媒体和字幕？": "Korvataanko media ja tekstitykset?",
     "宿主当前媒体": "Nykyinen media",
@@ -5134,6 +5369,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "fr-FR": {
+    "无法确定源语言。请手动选择源语言后重试。": "Langue non reconnue. Sélectionnez la langue source et réessayez.",
     "双语字幕": "Sous-titres bilingues",
     "覆盖媒体和字幕？": "Remplacer le média et les sous-titres ?",
     "宿主当前媒体": "Média actuel",
@@ -5470,6 +5706,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "de-DE": {
+    "无法确定源语言。请手动选择源语言后重试。": "Sprache nicht erkannt. Wählen Sie die Ausgangssprache und versuchen Sie es erneut.",
     "双语字幕": "Zweisprachige Untertitel",
     "覆盖媒体和字幕？": "Medien und Untertitel ersetzen?",
     "宿主当前媒体": "Aktuelle Mediendatei",
@@ -5806,6 +6043,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "el-GR": {
+    "无法确定源语言。请手动选择源语言后重试。": "Δεν αναγνωρίστηκε η γλώσσα. Επιλέξτε τη γλώσσα πηγής και δοκιμάστε ξανά.",
     "双语字幕": "Δίγλωσσοι υπότιτλοι",
     "覆盖媒体和字幕？": "Αντικατάσταση μέσου και υποτίτλων;",
     "宿主当前媒体": "Τρέχον μέσο",
@@ -6142,6 +6380,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "he-IL": {
+    "无法确定源语言。请手动选择源语言后重试。": "לא ניתן לזהות את השפה. יש לבחור את שפת המקור ולנסות שוב.",
     "双语字幕": "כתוביות דו־לשוניות",
     "覆盖媒体和字幕？": "להחליף את המדיה והכתוביות?",
     "宿主当前媒体": "המדיה הנוכחית",
@@ -6478,6 +6717,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "hu-HU": {
+    "无法确定源语言。请手动选择源语言后重试。": "A nyelv nem ismerhető fel. Válassza ki a forrásnyelvet, majd próbálja újra.",
     "双语字幕": "Kétnyelvű feliratok",
     "覆盖媒体和字幕？": "Lecseréli a médiát és a feliratokat?",
     "宿主当前媒体": "Jelenlegi média",
@@ -6814,6 +7054,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "id-ID": {
+    "无法确定源语言。请手动选择源语言后重试。": "Bahasa tidak terdeteksi. Pilih bahasa sumber dan coba lagi.",
     "双语字幕": "Subtitel dwibahasa",
     "覆盖媒体和字幕？": "Ganti media dan subtitel?",
     "宿主当前媒体": "Media saat ini",
@@ -7150,6 +7391,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "it-IT": {
+    "无法确定源语言。请手动选择源语言后重试。": "Lingua non riconosciuta. Seleziona la lingua di origine e riprova.",
     "双语字幕": "Sottotitoli bilingui",
     "覆盖媒体和字幕？": "Sostituire il file e i sottotitoli?",
     "宿主当前媒体": "File attuale",
@@ -7486,6 +7728,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ja-JP": {
+    "无法确定源语言。请手动选择源语言后重试。": "言語を判別できませんでした。元の言語を選択して、もう一度お試しください。",
     "双语字幕": "二言語字幕",
     "覆盖媒体和字幕？": "メディアと字幕を置き換えますか？",
     "宿主当前媒体": "現在のメディア",
@@ -7822,6 +8065,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ko-KR": {
+    "无法确定源语言。请手动选择源语言后重试。": "언어를 감지할 수 없습니다. 원본 언어를 선택하고 다시 시도하세요.",
     "双语字幕": "이중 언어 자막",
     "覆盖媒体和字幕？": "미디어와 자막을 교체할까요?",
     "宿主当前媒体": "현재 미디어",
@@ -8158,6 +8402,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "mk-MK": {
+    "无法确定源语言。请手动选择源语言后重试。": "Јазикот не е препознаен. Изберете го изворниот јазик и обидете се повторно.",
     "双语字幕": "Двојазични титлови",
     "覆盖媒体和字幕？": "Да се заменат медиумот и титловите?",
     "宿主当前媒体": "Тековен медиум",
@@ -8494,6 +8739,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "nb-NO": {
+    "无法确定源语言。请手动选择源语言后重试。": "Kunne ikke gjenkjenne språket. Velg kildespråk og prøv igjen.",
     "双语字幕": "Tospråklige undertekster",
     "覆盖媒体和字幕？": "Erstatte medier og undertekster?",
     "宿主当前媒体": "Gjeldende mediefil",
@@ -8830,6 +9076,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "fa-IR": {
+    "无法确定源语言。请手动选择源语言后重试。": "زبان شناسایی نشد. زبان مبدأ را انتخاب کنید و دوباره تلاش کنید.",
     "双语字幕": "زیرنویس دوزبانه",
     "覆盖媒体和字幕？": "رسانه و زیرنویس‌ها جایگزین شوند؟",
     "宿主当前媒体": "رسانهٔ کنونی",
@@ -9166,6 +9413,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "pl-PL": {
+    "无法确定源语言。请手动选择源语言后重试。": "Nie rozpoznano języka. Wybierz język źródłowy i spróbuj ponownie.",
     "双语字幕": "Napisy dwujęzyczne",
     "覆盖媒体和字幕？": "Zastąpić multimedia i napisy?",
     "宿主当前媒体": "Bieżący plik",
@@ -9502,6 +9750,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "pt-BR": {
+    "无法确定源语言。请手动选择源语言后重试。": "Não foi possível identificar o idioma. Selecione o idioma de origem e tente novamente.",
     "双语字幕": "Legendas bilíngues",
     "覆盖媒体和字幕？": "Substituir o arquivo e as legendas?",
     "宿主当前媒体": "Arquivo atual",
@@ -9838,6 +10087,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "pt-PT": {
+    "无法确定源语言。请手动选择源语言后重试。": "Não foi possível identificar o idioma. Selecione o idioma de origem e tente de novo.",
     "双语字幕": "Legendas bilíngues",
     "覆盖媒体和字幕？": "Substituir o ficheiro e as legendas?",
     "宿主当前媒体": "Ficheiro atual",
@@ -10174,6 +10424,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ro-RO": {
+    "无法确定源语言。请手动选择源语言后重试。": "Limba nu a putut fi identificată. Alegeți limba sursă și încercați din nou.",
     "双语字幕": "Subtitrări bilingve",
     "覆盖媒体和字幕？": "Înlocuiți fișierul media și subtitrările?",
     "宿主当前媒体": "Fișierul actual",
@@ -10510,6 +10761,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ru-RU": {
+    "无法确定源语言。请手动选择源语言后重试。": "Не удалось определить язык. Выберите исходный язык и повторите попытку.",
     "双语字幕": "Двуязычные субтитры",
     "覆盖媒体和字幕？": "Заменить медиафайл и субтитры?",
     "宿主当前媒体": "Текущий медиафайл",
@@ -10846,6 +11098,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "es-ES": {
+    "无法确定源语言。请手动选择源语言后重试。": "No se pudo identificar el idioma. Selecciona el idioma de origen e inténtalo de nuevo.",
     "双语字幕": "Subtítulos bilingües",
     "覆盖媒体和字幕？": "¿Reemplazar el archivo y los subtítulos?",
     "宿主当前媒体": "Archivo actual",
@@ -11182,6 +11435,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "sv-SE": {
+    "无法确定源语言。请手动选择源语言后重试。": "Språket kunde inte identifieras. Välj källspråk och försök igen.",
     "双语字幕": "Tvåspråkiga undertexter",
     "覆盖媒体和字幕？": "Ersätta mediefilen och undertexterna?",
     "宿主当前媒体": "Aktuell mediefil",
@@ -11518,6 +11772,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "th-TH": {
+    "无法确定源语言。请手动选择源语言后重试。": "ไม่สามารถระบุภาษาได้ โปรดเลือกภาษาต้นฉบับแล้วลองอีกครั้ง",
     "双语字幕": "คำบรรยายสองภาษา",
     "覆盖媒体和字幕？": "แทนที่สื่อและคำบรรยายหรือไม่",
     "宿主当前媒体": "สื่อปัจจุบัน",
@@ -11854,6 +12109,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "tr-TR": {
+    "无法确定源语言。请手动选择源语言后重试。": "Dil belirlenemedi. Kaynak dili seçip tekrar deneyin.",
     "双语字幕": "İki dilli altyazılar",
     "覆盖媒体和字幕？": "Medya ve altyazılar değiştirilsin mi?",
     "宿主当前媒体": "Geçerli medya",
@@ -12190,6 +12446,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "uk-UA": {
+    "无法确定源语言。请手动选择源语言后重试。": "Не вдалося визначити мову. Виберіть мову оригіналу й повторіть спробу.",
     "双语字幕": "Двомовні субтитри",
     "覆盖媒体和字幕？": "Замінити медіафайл і субтитри?",
     "宿主当前媒体": "Поточний медіафайл",
@@ -12526,6 +12783,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "vi-VN": {
+    "无法确定源语言。请手动选择源语言后重试。": "Không xác định được ngôn ngữ. Hãy chọn ngôn ngữ nguồn rồi thử lại.",
     "双语字幕": "Phụ đề song ngữ",
     "覆盖媒体和字幕？": "Thay thế nội dung đa phương tiện và phụ đề?",
     "宿主当前媒体": "Tệp hiện tại",
@@ -12862,6 +13120,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "de": {
+    "无法确定源语言。请手动选择源语言后重试。": "Sprache nicht erkannt. Wählen Sie die Ausgangssprache und versuchen Sie es erneut.",
     "双语字幕": "Zweisprachige Untertitel",
     "覆盖媒体和字幕？": "Medien und Untertitel ersetzen?",
     "宿主当前媒体": "Aktuelle Mediendatei",
@@ -13198,6 +13457,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "es": {
+    "无法确定源语言。请手动选择源语言后重试。": "No se pudo identificar el idioma. Selecciona el idioma de origen e inténtalo de nuevo.",
     "双语字幕": "Subtítulos bilingües",
     "覆盖媒体和字幕？": "¿Reemplazar el archivo y los subtítulos?",
     "宿主当前媒体": "Archivo actual",
@@ -13534,6 +13794,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "fr": {
+    "无法确定源语言。请手动选择源语言后重试。": "Langue non reconnue. Sélectionnez la langue source et réessayez.",
     "双语字幕": "Sous-titres bilingues",
     "覆盖媒体和字幕？": "Remplacer le média et les sous-titres ?",
     "宿主当前媒体": "Média actuel",
@@ -13870,6 +14131,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ja": {
+    "无法确定源语言。请手动选择源语言后重试。": "言語を判別できませんでした。元の言語を選択して、もう一度お試しください。",
     "双语字幕": "二言語字幕",
     "覆盖媒体和字幕？": "メディアと字幕を置き換えますか？",
     "宿主当前媒体": "現在のメディア",
@@ -14206,6 +14468,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ko": {
+    "无法确定源语言。请手动选择源语言后重试。": "언어를 감지할 수 없습니다. 원본 언어를 선택하고 다시 시도하세요.",
     "双语字幕": "이중 언어 자막",
     "覆盖媒体和字幕？": "미디어와 자막을 교체할까요?",
     "宿主当前媒体": "현재 미디어",
@@ -14542,6 +14805,7 @@
     "url_download_folder_unavailable": "Couldn’t write to the media download folder. Choose a writable folder in Settings."
   },
   "ru": {
+    "无法确定源语言。请手动选择源语言后重试。": "Не удалось определить язык. Выберите исходный язык и повторите попытку.",
     "双语字幕": "Двуязычные субтитры",
     "覆盖媒体和字幕？": "Заменить медиафайл и субтитры?",
     "宿主当前媒体": "Текущий медиафайл",

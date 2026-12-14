@@ -1,0 +1,146 @@
+{
+  "en": {
+    "microphone": "OpenCC Live uses the selected microphone to type what you say or record and transcribe meetings.",
+    "audio": "OpenCC Live uses sound from the app or output device you select for live captions and meeting recordings."
+  },
+  "zh-Hans": {
+    "microphone": "OpenCC Live 使用你选择的麦克风进行光标听写或会议录音转录。",
+    "audio": "OpenCC Live 使用所选应用或输出设备的声音显示实时字幕，或按你的选择录制会议。"
+  },
+  "zh-Hant": {
+    "microphone": "OpenCC Live 使用你選擇的麥克風進行游標聽寫或會議錄音轉錄。",
+    "audio": "OpenCC Live 使用所選 App 或輸出裝置的聲音顯示即時字幕，或依你的選擇錄製會議。"
+  },
+  "ar": {
+    "microphone": "يستخدم OpenCC Live الميكروفون المحدد للإملاء أو تسجيل الاجتماعات ونسخها.",
+    "audio": "يستخدم OpenCC Live صوت التطبيق أو جهاز الإخراج المحدد لعرض الترجمة المباشرة وتسجيل الاجتماعات."
+  },
+  "az-AZ": {
+    "microphone": "OpenCC Live seçdiyiniz mikrofonla diktəni mətnə çevirir və ya görüşləri yazıb köçürür.",
+    "audio": "OpenCC Live canlı subtitrlər və görüş yazıları üçün seçilmiş tətbiqin və ya çıxış cihazının səsindən istifadə edir."
+  },
+  "bg-BG": {
+    "microphone": "OpenCC Live използва избрания микрофон за диктовка или запис и транскрипция на срещи.",
+    "audio": "OpenCC Live използва звука от избраното приложение или изходно устройство за субтитри на живо и запис на срещи."
+  },
+  "ca-ES": {
+    "microphone": "OpenCC Live utilitza el micròfon triat per dictar o per gravar i transcriure reunions.",
+    "audio": "OpenCC Live utilitza l’àudio de l’aplicació o la sortida triada per als subtítols en directe i la gravació de reunions."
+  },
+  "ckb-IQ": {
+    "microphone": "OpenCC Live مایکرۆفۆنی هەڵبژێردراو بۆ گۆڕینی قسە بۆ دەق یان تۆمارکردن و نووسینەوەی کۆبوونەوە بەکاردەهێنێت.",
+    "audio": "OpenCC Live دەنگی بەرنامە یان ئامێری دەرچوونی هەڵبژێردراو بۆ ژێرنووسی ڕاستەوخۆ و تۆمارکردنی کۆبوونەوە بەکاردەهێنێت."
+  },
+  "hr-HR": {
+    "microphone": "OpenCC Live koristi odabrani mikrofon za diktiranje ili snimanje i prijepis sastanaka.",
+    "audio": "OpenCC Live koristi zvuk odabrane aplikacije ili izlaznog uređaja za titlove uživo i snimanje sastanaka."
+  },
+  "cs-CZ": {
+    "microphone": "OpenCC Live používá vybraný mikrofon k diktování nebo záznamu a přepisu schůzek.",
+    "audio": "OpenCC Live používá zvuk z vybrané aplikace nebo výstupního zařízení pro živé titulky a nahrávání schůzek."
+  },
+  "da-DK": {
+    "microphone": "OpenCC Live bruger den valgte mikrofon til diktering eller til at optage og transskribere møder.",
+    "audio": "OpenCC Live bruger lyden fra den valgte app eller udgangsenhed til liveundertekster og mødeoptagelser."
+  },
+  "nl-NL": {
+    "microphone": "OpenCC Live gebruikt de gekozen microfoon voor dicteren of het opnemen en uitschrijven van vergaderingen.",
+    "audio": "OpenCC Live gebruikt het geluid van de gekozen app of het uitvoerapparaat voor live ondertiteling en vergaderopnamen."
+  },
+  "fi-FI": {
+    "microphone": "OpenCC Live käyttää valittua mikrofonia saneluun tai kokousten tallennukseen ja litterointiin.",
+    "audio": "OpenCC Live käyttää valitun apin tai äänilähdön ääntä suoraan tekstitykseen ja kokousten tallennukseen."
+  },
+  "fr-FR": {
+    "microphone": "OpenCC Live utilise le micro choisi pour la dictée ou pour enregistrer et transcrire vos réunions.",
+    "audio": "OpenCC Live utilise le son de l’app ou de la sortie audio choisie pour les sous-titres en direct et l’enregistrement des réunions."
+  },
+  "de-DE": {
+    "microphone": "OpenCC Live verwendet das gewählte Mikrofon zum Diktieren oder zum Aufzeichnen und Transkribieren von Besprechungen.",
+    "audio": "OpenCC Live verwendet den Ton der gewählten App oder des Ausgabegeräts für Live-Untertitel und Besprechungsaufnahmen."
+  },
+  "el-GR": {
+    "microphone": "Το OpenCC Live χρησιμοποιεί το επιλεγμένο μικρόφωνο για υπαγόρευση ή εγγραφή και μεταγραφή συσκέψεων.",
+    "audio": "Το OpenCC Live χρησιμοποιεί τον ήχο της επιλεγμένης εφαρμογής ή συσκευής εξόδου για ζωντανούς υπότιτλους και εγγραφή συσκέψεων."
+  },
+  "he-IL": {
+    "microphone": "‏OpenCC Live משתמש במיקרופון שנבחר להכתבה או להקלטה ולתמלול פגישות.",
+    "audio": "‏OpenCC Live משתמש בצליל מהיישום או מהתקן הפלט שנבחר לצורך כתוביות בזמן אמת והקלטת פגישות."
+  },
+  "hu-HU": {
+    "microphone": "Az OpenCC Live a kiválasztott mikrofont diktáláshoz, illetve megbeszélések rögzítéséhez és átírásához használja.",
+    "audio": "Az OpenCC Live a kiválasztott app vagy kimeneti eszköz hangját használja élő feliratozáshoz és a megbeszélések rögzítéséhez."
+  },
+  "id-ID": {
+    "microphone": "OpenCC Live menggunakan mikrofon pilihan Anda untuk mendikte atau merekam dan mentranskripsikan rapat.",
+    "audio": "OpenCC Live menggunakan suara dari aplikasi atau perangkat keluaran yang dipilih untuk takarir langsung dan rekaman rapat."
+  },
+  "it-IT": {
+    "microphone": "OpenCC Live usa il microfono scelto per la dettatura o per registrare e trascrivere le riunioni.",
+    "audio": "OpenCC Live usa l’audio dell’app o del dispositivo di uscita scelto per i sottotitoli in diretta e le registrazioni delle riunioni."
+  },
+  "ja-JP": {
+    "microphone": "OpenCC Live は選択したマイクを音声入力や会議の録音と文字起こしに使用します。",
+    "audio": "OpenCC Live は選択したアプリまたは出力デバイスの音声をリアルタイム字幕や会議の録音に使用します。"
+  },
+  "ko-KR": {
+    "microphone": "OpenCC Live는 선택한 마이크를 받아쓰기 또는 회의 녹음과 전사에 사용합니다.",
+    "audio": "OpenCC Live는 선택한 앱 또는 출력 기기의 소리를 실시간 자막과 회의 녹음에 사용합니다."
+  },
+  "mk-MK": {
+    "microphone": "OpenCC Live го користи избраниот микрофон за диктирање или снимање и препишување состаноци.",
+    "audio": "OpenCC Live го користи звукот од избраната апликација или излезен уред за титлови во живо и снимање состаноци."
+  },
+  "nb-NO": {
+    "microphone": "OpenCC Live bruker den valgte mikrofonen til diktering eller til å ta opp og transkribere møter.",
+    "audio": "OpenCC Live bruker lyd fra valgt app eller utgangsenhet til direkteteksting og møteopptak."
+  },
+  "fa-IR": {
+    "microphone": "‏OpenCC Live از میکروفون انتخابی برای دیکته یا ضبط و پیاده‌سازی گفتار جلسه استفاده می‌کند.",
+    "audio": "‏OpenCC Live از صدای برنامه یا دستگاه خروجی انتخابی برای زیرنویس زنده و ضبط جلسه استفاده می‌کند."
+  },
+  "pl-PL": {
+    "microphone": "OpenCC Live używa wybranego mikrofonu do dyktowania lub nagrywania i transkrypcji spotkań.",
+    "audio": "OpenCC Live używa dźwięku wybranej aplikacji lub urządzenia wyjściowego do napisów na żywo i nagrywania spotkań."
+  },
+  "pt-BR": {
+    "microphone": "O OpenCC Live usa o microfone selecionado para ditar ou gravar e transcrever reuniões.",
+    "audio": "O OpenCC Live usa o áudio do app ou dispositivo de saída selecionado para exibir legendas ao vivo e gravar reuniões."
+  },
+  "pt-PT": {
+    "microphone": "O OpenCC Live utiliza o microfone selecionado para ditar ou gravar e transcrever reuniões.",
+    "audio": "O OpenCC Live utiliza o som da aplicação ou da saída selecionada para apresentar legendas em direto e gravar reuniões."
+  },
+  "ro-RO": {
+    "microphone": "OpenCC Live utilizează microfonul selectat pentru dictare sau pentru înregistrarea și transcrierea întâlnirilor.",
+    "audio": "OpenCC Live utilizează sunetul din aplicația sau dispozitivul de ieșire selectat pentru subtitrări live și înregistrarea întâlnirilor."
+  },
+  "ru-RU": {
+    "microphone": "OpenCC Live использует выбранный микрофон для диктовки или записи и расшифровки встреч.",
+    "audio": "OpenCC Live использует звук выбранного приложения или устройства вывода для субтитров в реальном времени и записи встреч."
+  },
+  "es-ES": {
+    "microphone": "OpenCC Live usa el micrófono seleccionado para dictar o para grabar y transcribir reuniones.",
+    "audio": "OpenCC Live usa el audio de la app o del dispositivo de salida seleccionado para mostrar subtítulos en directo y grabar reuniones."
+  },
+  "sv-SE": {
+    "microphone": "OpenCC Live använder den valda mikrofonen för diktering eller för att spela in och transkribera möten.",
+    "audio": "OpenCC Live använder ljudet från den valda appen eller utgångsenheten för direkttextning och mötesinspelningar."
+  },
+  "th-TH": {
+    "microphone": "OpenCC Live ใช้ไมโครโฟนที่เลือกเพื่อพิมพ์ด้วยเสียงหรือบันทึกและถอดเสียงการประชุม",
+    "audio": "OpenCC Live ใช้เสียงจากแอปหรืออุปกรณ์ส่งออกที่เลือกเพื่อแสดงคำบรรยายสดและบันทึกการประชุม"
+  },
+  "tr-TR": {
+    "microphone": "OpenCC Live seçilen mikrofonu dikte veya toplantıları kaydedip yazıya dökmek için kullanır.",
+    "audio": "OpenCC Live canlı altyazı ve toplantı kaydı için seçilen uygulamanın veya çıkış aygıtının sesini kullanır."
+  },
+  "uk-UA": {
+    "microphone": "OpenCC Live використовує вибраний мікрофон для диктування або запису й розшифрування зустрічей.",
+    "audio": "OpenCC Live використовує звук вибраної програми або пристрою виведення для субтитрів наживо й запису зустрічей."
+  },
+  "vi-VN": {
+    "microphone": "OpenCC Live dùng micrô đã chọn để nhập văn bản bằng giọng nói hoặc ghi âm và chép lời cuộc họp.",
+    "audio": "OpenCC Live dùng âm thanh từ ứng dụng hoặc thiết bị đầu ra đã chọn để hiển thị phụ đề trực tiếp và ghi âm cuộc họp."
+  }
+}

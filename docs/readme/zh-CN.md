@@ -6,15 +6,20 @@
 
 OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打开，也可以从已接入的编辑器或播放器打开同一个应用。下载所需模型后，本地音视频可离线转写。
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
-[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html) · [OpenCC 1.3.1 用户手册](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/)
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html) · [OpenCC 2.0.0 用户手册](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
   <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="观看 OpenCC 宣传视频" width="480">
 </a>
 
 [观看 OpenCC 宣传视频](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
+<!-- OpenCC Live 2.0.0 -->
+处理文件选 OpenCC。实时字幕、光标听写和会议转录选 OpenCC Live。结束当前任务后，点击「返回首页」即可切换。
+
+[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#live)
 
 ## OpenCC 有多快？
 
@@ -97,9 +102,9 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 ## 选择下载
 
-[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
+[OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 ## 安装
 
@@ -134,6 +139,8 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 ![OpenCC · 预览时码与文字](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## 版本动态
+
+**[2.0.0](../RELEASE-v2.0.0.md)** · 处理文件选 OpenCC。实时字幕、光标听写和会议转录选 OpenCC Live。结束当前任务后，点击「返回首页」即可切换。
 
 **[1.3.1](../RELEASE-v1.3.1.md)** · StemDeck Studio 里没有打开曲目时，在 OpenCC 的接收宿主中选 StemDeck · New song，再点 Send to host。StemDeck 会保存并打开包含这些音轨的新曲目。
 

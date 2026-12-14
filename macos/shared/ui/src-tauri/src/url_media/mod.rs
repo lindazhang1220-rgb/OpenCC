@@ -250,7 +250,7 @@ fn valid_id(value: &str) -> bool {
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
-fn validate_url(value: &str) -> Result<url::Url> {
+pub(crate) fn validate_url(value: &str) -> Result<url::Url> {
     if value.len() > 4096 || value.trim() != value || value.chars().any(char::is_control) {
         return Err("invalid_video_url");
     }

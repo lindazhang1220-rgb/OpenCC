@@ -19,6 +19,8 @@
     "models": "Model folder",
     "busy": "Save your work and close the applications before continuing.",
     "success": "Installation complete.",
+    "repaired": "Repair complete.",
+    "repairFailed": "Repair incomplete.",
     "failure": "Installation incomplete. Review the results below.",
     "nohosts": "No compatible applications found. You can use OpenCC on its own.",
     "results": "Application results",
@@ -36,6 +38,7 @@
     "finishing": "Finishing…",
     "close": "Close",
     "tryAgain": "Retry",
+    "menuConflict": "OpenCC cannot update the Start menu. Check for conflicting shortcuts and folder permissions, then retry.",
     "parentFolder": "Choose an installation location with an existing parent folder."
   },
   {
@@ -58,6 +61,8 @@
     "models": "模型目录",
     "busy": "请先保存工作并关闭要接入的宿主，再继续安装。",
     "success": "安装完成。",
+    "repaired": "修复完成。",
+    "repairFailed": "修复未完成。",
     "failure": "安装未完成。请查看下方结果。",
     "nohosts": "未发现兼容宿主。仍可单独使用 OpenCC。",
     "results": "宿主接入结果",
@@ -75,6 +80,7 @@
     "finishing": "正在完成安装…",
     "close": "关闭",
     "tryAgain": "重试",
+    "menuConflict": "无法更新开始菜单。请检查 OpenCC 文件夹中的同名快捷方式和文件夹权限，然后重试。",
     "parentFolder": "请选择已有父目录下的安装位置。"
   },
   {
@@ -97,6 +103,8 @@
     "models": "模型資料夾",
     "busy": "請先儲存工作並關閉要整合的應用程式，再繼續安裝。",
     "success": "安裝完成。",
+    "repaired": "修復完成。",
+    "repairFailed": "修復未完成。",
     "failure": "安裝未完成。請查看下方結果。",
     "nohosts": "找不到相容的應用程式。仍可單獨使用 OpenCC。",
     "results": "整合結果",
@@ -114,6 +122,7 @@
     "finishing": "正在完成安裝…",
     "close": "關閉",
     "tryAgain": "重試",
+    "menuConflict": "無法更新開始功能表。請檢查 OpenCC 資料夾中的同名捷徑和資料夾權限，然後重試。",
     "parentFolder": "請選擇位於現有上層資料夾內的安裝位置。"
   },
   {
@@ -136,6 +145,8 @@
     "models": "مجلد النماذج",
     "busy": "احفظ عملك وأغلق التطبيقات قبل المتابعة.",
     "success": "اكتمل التثبيت.",
+    "repaired": "اكتمل الإصلاح.",
+    "repairFailed": "لم يكتمل الإصلاح.",
     "failure": "لم يكتمل التثبيت. راجع النتائج أدناه.",
     "nohosts": "لم يتم العثور على تطبيقات متوافقة. يمكنك استخدام OpenCC بشكل مستقل.",
     "results": "نتائج التطبيقات",
@@ -153,6 +164,7 @@
     "finishing": "جارٍ الإنهاء…",
     "close": "إغلاق",
     "tryAgain": "إعادة المحاولة",
+    "menuConflict": "تعذّر تحديث قائمة ابدأ. تحقّق من الاختصارات المتعارضة وأذونات مجلد OpenCC، ثم أعد المحاولة.",
     "parentFolder": "اختر موقع تثبيت داخل مجلد موجود."
   },
   {
@@ -175,6 +187,8 @@
     "models": "Modellordner",
     "busy": "Speichern Sie Ihre Arbeit und schließen Sie die Anwendungen, bevor Sie fortfahren.",
     "success": "Installation abgeschlossen.",
+    "repaired": "Reparatur abgeschlossen.",
+    "repairFailed": "Reparatur nicht abgeschlossen.",
     "failure": "Installation unvollständig. Prüfen Sie die Ergebnisse unten.",
     "nohosts": "Keine kompatiblen Anwendungen gefunden. Sie können OpenCC eigenständig verwenden.",
     "results": "Ergebnisse je Anwendung",
@@ -192,6 +206,7 @@
     "finishing": "Vorgang wird abgeschlossen…",
     "close": "Schließen",
     "tryAgain": "Erneut versuchen",
+    "menuConflict": "Das Startmenü konnte nicht aktualisiert werden. Prüfen Sie gleichnamige Verknüpfungen und die Berechtigungen des Ordners OpenCC. Versuchen Sie es erneut.",
     "parentFolder": "Wählen Sie einen Installationsort in einem vorhandenen übergeordneten Ordner."
   },
   {
@@ -214,6 +229,8 @@
     "models": "Carpeta de modelos",
     "busy": "Guarde su trabajo y cierre las aplicaciones antes de continuar.",
     "success": "Instalación completada.",
+    "repaired": "Reparación completada.",
+    "repairFailed": "Reparación incompleta.",
     "failure": "Instalación incompleta. Revise los resultados a continuación.",
     "nohosts": "No se encontraron aplicaciones compatibles. Puede usar OpenCC por separado.",
     "results": "Resultados por aplicación",
@@ -231,6 +248,7 @@
     "finishing": "Finalizando…",
     "close": "Cerrar",
     "tryAgain": "Reintentar",
+    "menuConflict": "No se puede actualizar el menú Inicio. Revisa los accesos directos con el mismo nombre y los permisos de la carpeta OpenCC. Luego vuelve a intentarlo.",
     "parentFolder": "Elija una ubicación de instalación dentro de una carpeta existente."
   },
   {
@@ -253,6 +271,8 @@
     "models": "Dossier des modèles",
     "busy": "Enregistrez votre travail et fermez les applications avant de continuer.",
     "success": "Installation terminée.",
+    "repaired": "Réparation terminée.",
+    "repairFailed": "Réparation inachevée.",
     "failure": "Installation incomplète. Consultez les résultats ci-dessous.",
     "nohosts": "Aucune application compatible trouvée. Vous pouvez utiliser OpenCC seul.",
     "results": "Résultats par application",
@@ -270,6 +290,7 @@
     "finishing": "Finalisation…",
     "close": "Fermer",
     "tryAgain": "Réessayer",
+    "menuConflict": "Impossible de mettre à jour le menu Démarrer. Vérifiez les raccourcis de même nom et les autorisations du dossier OpenCC, puis réessayez.",
     "parentFolder": "Choisissez un emplacement d’installation dans un dossier parent existant."
   },
   {
@@ -292,6 +313,8 @@
     "models": "मॉडल फ़ोल्डर",
     "busy": "आगे बढ़ने से पहले अपना काम सहेजें और ऐप बंद करें।",
     "success": "इंस्टॉलेशन पूरा हुआ।",
+    "repaired": "मरम्मत पूरी हुई।",
+    "repairFailed": "मरम्मत पूरी नहीं हुई।",
     "failure": "इंस्टॉलेशन अधूरा है। नीचे परिणाम देखें।",
     "nohosts": "कोई संगत ऐप नहीं मिला। आप OpenCC को अलग से इस्तेमाल कर सकते हैं।",
     "results": "ऐप के परिणाम",
@@ -309,6 +332,7 @@
     "finishing": "प्रक्रिया पूरी हो रही है…",
     "close": "बंद करें",
     "tryAgain": "फिर कोशिश करें",
+    "menuConflict": "स्टार्ट मेन्यू अपडेट नहीं हो सका। OpenCC फ़ोल्डर में एक ही नाम के शॉर्टकट और फ़ोल्डर की अनुमतियाँ जाँचें, फिर दोबारा कोशिश करें।",
     "parentFolder": "इंस्टॉल करने के लिए किसी मौजूदा फ़ोल्डर के अंदर का स्थान चुनें।"
   },
   {
@@ -331,6 +355,8 @@
     "models": "Folder model",
     "busy": "Simpan pekerjaan Anda dan tutup aplikasi sebelum melanjutkan.",
     "success": "Instalasi selesai.",
+    "repaired": "Perbaikan selesai.",
+    "repairFailed": "Perbaikan belum selesai.",
     "failure": "Instalasi belum selesai. Periksa hasil di bawah.",
     "nohosts": "Tidak ditemukan aplikasi yang kompatibel. OpenCC dapat digunakan secara mandiri.",
     "results": "Hasil per aplikasi",
@@ -348,6 +374,7 @@
     "finishing": "Menyelesaikan…",
     "close": "Tutup",
     "tryAgain": "Coba lagi",
+    "menuConflict": "Menu Mulai tidak dapat diperbarui. Periksa pintasan bernama sama dan izin folder OpenCC, lalu coba lagi.",
     "parentFolder": "Pilih lokasi instalasi di dalam folder yang sudah ada."
   },
   {
@@ -370,6 +397,8 @@
     "models": "Cartella dei modelli",
     "busy": "Salva il lavoro e chiudi le applicazioni prima di continuare.",
     "success": "Installazione completata.",
+    "repaired": "Ripristino completato.",
+    "repairFailed": "Ripristino non completato.",
     "failure": "Installazione incompleta. Controlla i risultati qui sotto.",
     "nohosts": "Nessuna applicazione compatibile trovata. Puoi usare OpenCC da solo.",
     "results": "Risultati per applicazione",
@@ -387,6 +416,7 @@
     "finishing": "Completamento…",
     "close": "Chiudi",
     "tryAgain": "Riprova",
+    "menuConflict": "Impossibile aggiornare il menu Start. Verifica i collegamenti con lo stesso nome e le autorizzazioni della cartella OpenCC, quindi riprova.",
     "parentFolder": "Scegli una posizione di installazione all’interno di una cartella esistente."
   },
   {
@@ -409,6 +439,8 @@
     "models": "モデルフォルダー",
     "busy": "続行する前に作業を保存し、対象のアプリを終了してください。",
     "success": "インストールが完了しました。",
+    "repaired": "修復が完了しました。",
+    "repairFailed": "修復が完了しませんでした。",
     "failure": "インストールが完了していません。以下の結果を確認してください。",
     "nohosts": "対応アプリが見つかりません。OpenCC は単独でも使用できます。",
     "results": "アプリ別の結果",
@@ -426,6 +458,7 @@
     "finishing": "完了処理中…",
     "close": "閉じる",
     "tryAgain": "再試行",
+    "menuConflict": "スタートメニューを更新できません。OpenCC フォルダー内の同名のショートカットとアクセス許可を確認してから、再試行してください。",
     "parentFolder": "既存の親フォルダーの中にインストール先を指定してください。"
   },
   {
@@ -448,6 +481,8 @@
     "models": "모델 폴더",
     "busy": "계속하기 전에 작업을 저장하고 앱을 닫으세요.",
     "success": "설치가 완료되었습니다.",
+    "repaired": "복구가 완료되었습니다.",
+    "repairFailed": "복구가 완료되지 않았습니다.",
     "failure": "설치가 완료되지 않았습니다. 아래 결과를 확인하세요.",
     "nohosts": "호환되는 앱을 찾지 못했습니다. OpenCC를 단독으로 사용할 수 있습니다.",
     "results": "앱별 결과",
@@ -465,6 +500,7 @@
     "finishing": "마무리 중…",
     "close": "닫기",
     "tryAgain": "다시 시도",
+    "menuConflict": "시작 메뉴를 업데이트할 수 없습니다. OpenCC 폴더에서 이름이 같은 바로 가기와 폴더 권한을 확인한 후 다시 시도하세요.",
     "parentFolder": "기존 상위 폴더 안의 설치 위치를 선택하세요."
   },
   {
@@ -487,6 +523,8 @@
     "models": "Modelmap",
     "busy": "Sla uw werk op en sluit de toepassingen voordat u doorgaat.",
     "success": "Installatie voltooid.",
+    "repaired": "Herstel voltooid.",
+    "repairFailed": "Herstel niet voltooid.",
     "failure": "Installatie onvolledig. Bekijk de resultaten hieronder.",
     "nohosts": "Geen compatibele toepassingen gevonden. U kunt OpenCC zelfstandig gebruiken.",
     "results": "Resultaten per toepassing",
@@ -504,6 +542,7 @@
     "finishing": "Afronden…",
     "close": "Sluiten",
     "tryAgain": "Opnieuw proberen",
+    "menuConflict": "Het startmenu kan niet worden bijgewerkt. Controleer op dubbele snelkoppelingen en controleer de machtigingen van de map OpenCC. Probeer het opnieuw.",
     "parentFolder": "Kies een installatielocatie binnen een bestaande bovenliggende map."
   },
   {
@@ -526,6 +565,8 @@
     "models": "Folder modeli",
     "busy": "Przed kontynuowaniem zapisz pracę i zamknij aplikacje.",
     "success": "Instalacja zakończona.",
+    "repaired": "Naprawa zakończona.",
+    "repairFailed": "Nie ukończono naprawy.",
     "failure": "Instalacja nie została ukończona. Sprawdź poniższe wyniki.",
     "nohosts": "Nie znaleziono zgodnych aplikacji. Możesz używać OpenCC samodzielnie.",
     "results": "Wyniki dla aplikacji",
@@ -543,6 +584,7 @@
     "finishing": "Kończenie…",
     "close": "Zamknij",
     "tryAgain": "Spróbuj ponownie",
+    "menuConflict": "Nie można zaktualizować menu Start. Sprawdź skróty o identycznych nazwach i uprawnienia folderu OpenCC, a następnie spróbuj ponownie.",
     "parentFolder": "Wybierz lokalizację instalacji w istniejącym folderze nadrzędnym."
   },
   {
@@ -565,6 +607,8 @@
     "models": "Pasta de modelos",
     "busy": "Salve seu trabalho e feche os aplicativos antes de continuar.",
     "success": "Instalação concluída.",
+    "repaired": "Reparo concluído.",
+    "repairFailed": "Reparo incompleto.",
     "failure": "Instalação incompleta. Confira os resultados abaixo.",
     "nohosts": "Nenhum aplicativo compatível encontrado. Você pode usar o OpenCC separadamente.",
     "results": "Resultados por aplicativo",
@@ -582,6 +626,7 @@
     "finishing": "Finalizando…",
     "close": "Fechar",
     "tryAgain": "Tentar novamente",
+    "menuConflict": "Não foi possível atualizar o menu Iniciar. Verifique os atalhos com o mesmo nome e as permissões da pasta OpenCC e tente novamente.",
     "parentFolder": "Escolha um local de instalação dentro de uma pasta existente."
   },
   {
@@ -604,6 +649,8 @@
     "models": "Папка моделей",
     "busy": "Сохраните работу и закройте приложения, прежде чем продолжить.",
     "success": "Установка завершена.",
+    "repaired": "Исправление завершено.",
+    "repairFailed": "Исправление не завершено.",
     "failure": "Установка не завершена. Проверьте результаты ниже.",
     "nohosts": "Совместимые приложения не найдены. OpenCC можно использовать отдельно.",
     "results": "Результаты по приложениям",
@@ -621,6 +668,7 @@
     "finishing": "Завершение…",
     "close": "Закрыть",
     "tryAgain": "Повторить",
+    "menuConflict": "Не удалось обновить меню «Пуск». Проверьте одноимённые ярлыки и права доступа к папке OpenCC, затем повторите попытку.",
     "parentFolder": "Выберите место установки в существующей родительской папке."
   },
   {
@@ -643,6 +691,8 @@
     "models": "Modellmapp",
     "busy": "Spara ditt arbete och stäng programmen innan du fortsätter.",
     "success": "Installationen är klar.",
+    "repaired": "Reparationen är klar.",
+    "repairFailed": "Reparationen slutfördes inte.",
     "failure": "Installationen är ofullständig. Se resultaten nedan.",
     "nohosts": "Inga kompatibla program hittades. Du kan använda OpenCC fristående.",
     "results": "Resultat per program",
@@ -660,6 +710,7 @@
     "finishing": "Slutför…",
     "close": "Stäng",
     "tryAgain": "Försök igen",
+    "menuConflict": "Startmenyn kunde inte uppdateras. Kontrollera genvägar med samma namn och behörigheterna för mappen OpenCC och försök igen.",
     "parentFolder": "Välj en installationsplats i en befintlig överordnad mapp."
   },
   {
@@ -682,6 +733,8 @@
     "models": "โฟลเดอร์โมเดล",
     "busy": "บันทึกงานและปิดแอปก่อนดำเนินการต่อ",
     "success": "ติดตั้งเสร็จแล้ว",
+    "repaired": "ซ่อมแซมเสร็จแล้ว",
+    "repairFailed": "การซ่อมแซมไม่เสร็จสมบูรณ์",
     "failure": "ติดตั้งไม่สมบูรณ์ โปรดดูผลลัพธ์ด้านล่าง",
     "nohosts": "ไม่พบแอปที่เข้ากันได้ คุณสามารถใช้ OpenCC แยกต่างหากได้",
     "results": "ผลลัพธ์ของแต่ละแอป",
@@ -699,6 +752,7 @@
     "finishing": "กำลังดำเนินการให้เสร็จ…",
     "close": "ปิด",
     "tryAgain": "ลองอีกครั้ง",
+    "menuConflict": "อัปเดตเมนูเริ่มไม่ได้ โปรดตรวจสอบทางลัดที่มีชื่อซ้ำและสิทธิ์ของโฟลเดอร์ OpenCC แล้วลองอีกครั้ง",
     "parentFolder": "เลือกตำแหน่งติดตั้งภายในโฟลเดอร์หลักที่มีอยู่แล้ว"
   },
   {
@@ -721,6 +775,8 @@
     "models": "Model klasörü",
     "busy": "Devam etmeden önce çalışmanızı kaydedip uygulamaları kapatın.",
     "success": "Yükleme tamamlandı.",
+    "repaired": "Onarım tamamlandı.",
+    "repairFailed": "Onarım tamamlanamadı.",
     "failure": "Yükleme tamamlanamadı. Aşağıdaki sonuçları inceleyin.",
     "nohosts": "Uyumlu uygulama bulunamadı. OpenCC’yi bağımsız kullanabilirsiniz.",
     "results": "Uygulama sonuçları",
@@ -738,6 +794,7 @@
     "finishing": "Tamamlanıyor…",
     "close": "Kapat",
     "tryAgain": "Yeniden dene",
+    "menuConflict": "Başlat menüsü güncellenemedi. OpenCC klasöründeki aynı adlı kısayolları ve klasör izinlerini kontrol edip yeniden deneyin.",
     "parentFolder": "Mevcut bir üst klasör içinde bir yükleme konumu seçin."
   },
   {
@@ -760,6 +817,8 @@
     "models": "Папка моделей",
     "busy": "Збережіть роботу та закрийте програми, перш ніж продовжити.",
     "success": "Встановлення завершено.",
+    "repaired": "Виправлення завершено.",
+    "repairFailed": "Виправлення не завершено.",
     "failure": "Встановлення не завершено. Перегляньте результати нижче.",
     "nohosts": "Сумісні програми не знайдено. OpenCC можна використовувати окремо.",
     "results": "Результати для програм",
@@ -777,6 +836,7 @@
     "finishing": "Завершення…",
     "close": "Закрити",
     "tryAgain": "Спробувати ще раз",
+    "menuConflict": "Не вдалося оновити меню «Пуск». Перевірте однойменні ярлики й дозволи папки OpenCC та повторіть спробу.",
     "parentFolder": "Виберіть місце встановлення в наявній батьківській папці."
   },
   {
@@ -799,6 +859,8 @@
     "models": "Thư mục mô hình",
     "busy": "Lưu công việc và đóng các ứng dụng trước khi tiếp tục.",
     "success": "Đã cài đặt xong.",
+    "repaired": "Đã sửa chữa xong.",
+    "repairFailed": "Sửa chữa chưa hoàn tất.",
     "failure": "Cài đặt chưa hoàn tất. Hãy xem kết quả bên dưới.",
     "nohosts": "Không tìm thấy ứng dụng tương thích. Bạn có thể dùng OpenCC độc lập.",
     "results": "Kết quả theo ứng dụng",
@@ -816,6 +878,7 @@
     "finishing": "Đang hoàn tất…",
     "close": "Đóng",
     "tryAgain": "Thử lại",
+    "menuConflict": "Không thể cập nhật menu Bắt đầu. Kiểm tra các lối tắt trùng tên và quyền truy cập thư mục OpenCC rồi thử lại.",
     "parentFolder": "Chọn vị trí cài đặt bên trong một thư mục hiện có."
   }
 ]

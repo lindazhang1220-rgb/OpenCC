@@ -1,0 +1,329 @@
+{
+  "sources": {
+    "qwen-stream": "https://arxiv.org/html/2601.21337v2#S4.T8",
+    "qwen-offline": "https://arxiv.org/html/2601.21337v2#A1",
+    "nemotron35-fleurs-320ms-langid": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/blob/ea30d66debe3740a08b573244286791d423d6b3e/README.md#performance",
+    "orukeet": "https://huggingface.co/oruk/orukeet/blob/769e30364ded9e85d4ac9cdc836d4678dc5d845c/README.md#evaluation",
+    "orukeet-fleurs": "https://huggingface.co/oruk/orukeet/blob/769e30364ded9e85d4ac9cdc836d4678dc5d845c/docs/current-checkpoint-benchmarks.md",
+    "rumble": "https://huggingface.co/Reson8/Rumble-2-Flash/blob/95bd5f9133a2398e5e48a98c089fe48e122bde97/README.md",
+    "rumble-open-languages": "https://www.reson8.dev/rumble-2-flash-open"
+  },
+  "performanceSources": {
+    "cpu": {
+      "machine": ".4",
+      "hardware": "i7-14700KF"
+    },
+    "cuda": {
+      "machine": ".4",
+      "hardware": "RTX 4090"
+    },
+    "metal": {
+      "machine": ".21",
+      "hardware": "Apple M5"
+    }
+  },
+  "configurations": [
+    {
+      "id": "qwen3-asr-0.6b",
+      "name": "Qwen3-ASR 0.6B",
+      "precision": "INT8",
+      "languages": {
+        "ar": {"quality": {"metric": "WER", "value": 25.51, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "cs": {"quality": {"metric": "WER", "value": 47.67, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "da": {"quality": {"metric": "WER", "value": 36.36, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "de": {"quality": {"metric": "WER", "value": 6.48, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "el": {"quality": {"metric": "WER", "value": 49.67, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "es": {"quality": {"metric": "WER", "value": 4.94, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "fa": {"quality": {"metric": "WER", "value": 53.76, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "fi": {"quality": {"metric": "WER", "value": 46.59, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "fr": {"quality": {"metric": "WER", "value": 7.72, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "hi": {"quality": {"metric": "WER", "value": 19.12, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "hu": {"quality": {"metric": "WER", "value": 59.47, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "id": {"quality": {"metric": "WER", "value": 7.92, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "it": {"quality": {"metric": "WER", "value": 4.99, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "ja": {"quality": {"metric": "ERROR", "value": 8.33, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "ko": {"quality": {"metric": "CER", "value": 3.72, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "mk": {"quality": {"metric": "WER", "value": 37.26, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "ms": {"quality": {"metric": "WER", "value": 17.66, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "nl": {"quality": {"metric": "WER", "value": 14.02, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "pl": {"quality": {"metric": "WER", "value": 24.71, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "pt": {"quality": {"metric": "WER", "value": 6.21, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "ro": {"quality": {"metric": "WER", "value": 44.26, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "ru": {"quality": {"metric": "WER", "value": 9.91, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "sv": {"quality": {"metric": "WER", "value": 35.87, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "th": {"quality": {"metric": "ERROR", "value": 8.34, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "tr": {"quality": {"metric": "WER", "value": 16.18, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "vi": {"quality": {"metric": "WER", "value": 8.52, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "yue": {"quality": {"metric": "CER", "value": 5.79, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "en": {"quality": {"metric": "WER", "value": 2.54, "group": "qwen-stream-librispeech-clean", "corpus": "LibriSpeech test-clean", "mode": "streaming", "chunkSeconds": 2, "source": "qwen-stream"}},
+        "zh-CN": {"quality": {"metric": "CER", "value": 3.4, "group": "qwen-stream-fleurs-zh", "corpus": "FLEURS", "mode": "streaming", "chunkSeconds": 2, "source": "qwen-stream"}},
+        "tl": {"quality": {"metric": "WER", "value": 36.1, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline", "publishedLocale": "fil"}}
+      },
+      "engineFixture": {
+        "language": "en",
+        "kind": "controller",
+        "corpus": "LibriSpeech",
+        "seconds": 121,
+        "chunkMs": 1200,
+        "segments": 13,
+        "referenceSha256": "edd85571a21d6a4a91655005552e21545d629bd19751cc06a5447004f36a9420",
+        "weightsSha256": "f7ac2710f542cc90b08383d940d61e35e1284e2ba43c8897122a48a1ffde970f"
+      },
+      "engineReadings": {
+        "cpu": {"firstP50": 1.580374, "commitP50": 1.072444, "computeSeconds": 60.595, "firstCount": 13, "commitCount": 13, "sha256": "c373697c6d715d295b2637d6b10fb709399610bb1e531b0b0e77083f873807f6"},
+        "cuda": {"firstP50": 1.132245, "commitP50": 0.642245, "computeSeconds": 13.271, "firstCount": 13, "commitCount": 13, "sha256": "04a7c0985dadb8454ca3adc1d5a6b293ea21bc1c889779827a6a72d675fd5e4d"},
+        "metal": {"firstP50": 1.172725, "commitP50": 0.687768, "computeSeconds": 26.444, "firstCount": 13, "commitCount": 13, "sha256": "2804799f97c4e34cc21220e46e2c5911f0b336540ae10de3b5e83df30760885f"}
+      },
+      "qualityDefaults": {
+        "sourceLabel": "Qwen",
+        "precision": "BF16",
+        "source": "qwen-offline"
+      }
+    },
+    {
+      "id": "qwen3-asr-1.7b",
+      "name": "Qwen3-ASR 1.7B",
+      "precision": "INT8",
+      "languages": {
+        "ar": {"quality": {"metric": "WER", "value": 16.98, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "cs": {"quality": {"metric": "WER", "value": 22.42, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "da": {"quality": {"metric": "WER", "value": 21.0, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "de": {"quality": {"metric": "WER", "value": 3.92, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "el": {"quality": {"metric": "WER", "value": 28.08, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "es": {"quality": {"metric": "WER", "value": 3.36, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "fa": {"quality": {"metric": "WER", "value": 29.9, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "fi": {"quality": {"metric": "WER", "value": 25.23, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "fr": {"quality": {"metric": "WER", "value": 4.75, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "hi": {"quality": {"metric": "WER", "value": 17.15, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "hu": {"quality": {"metric": "WER", "value": 34.22, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "id": {"quality": {"metric": "WER", "value": 5.16, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "it": {"quality": {"metric": "WER", "value": 2.41, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "ja": {"quality": {"metric": "ERROR", "value": 5.2, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "ko": {"quality": {"metric": "CER", "value": 2.57, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "mk": {"quality": {"metric": "WER", "value": 19.05, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "ms": {"quality": {"metric": "WER", "value": 10.39, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "nl": {"quality": {"metric": "WER", "value": 7.04, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "pl": {"quality": {"metric": "WER", "value": 12.54, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "pt": {"quality": {"metric": "WER", "value": 3.92, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "ro": {"quality": {"metric": "WER", "value": 20.7, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "ru": {"quality": {"metric": "WER", "value": 5.99, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "sv": {"quality": {"metric": "WER", "value": 19.36, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "th": {"quality": {"metric": "ERROR", "value": 6.32, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "tr": {"quality": {"metric": "WER", "value": 9.47, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "vi": {"quality": {"metric": "WER", "value": 5.55, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "yue": {"quality": {"metric": "CER", "value": 3.98, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline"}},
+        "en": {"quality": {"metric": "WER", "value": 1.95, "group": "qwen-stream-librispeech-clean", "corpus": "LibriSpeech test-clean", "mode": "streaming", "chunkSeconds": 2, "source": "qwen-stream"}},
+        "zh-CN": {"quality": {"metric": "CER", "value": 2.84, "group": "qwen-stream-fleurs-zh", "corpus": "FLEURS", "mode": "streaming", "chunkSeconds": 2, "source": "qwen-stream"}},
+        "tl": {"quality": {"metric": "WER", "value": 24.29, "group": "qwen-fleurs-offline", "corpus": "FLEURS", "mode": "offline", "publishedLocale": "fil"}}
+      },
+      "engineFixture": {
+        "language": "en",
+        "kind": "controller",
+        "corpus": "LibriSpeech",
+        "seconds": 121,
+        "chunkMs": 1200,
+        "segments": 13,
+        "referenceSha256": "edd85571a21d6a4a91655005552e21545d629bd19751cc06a5447004f36a9420",
+        "weightsSha256": "b188378e33d1ffc97101bae981f60a4f3a36ade14e444516d4fb7b801f7ac5a1"
+      },
+      "engineReadings": {
+        "cpu": {"firstP50": 1.890669, "commitP50": 1.490695, "computeSeconds": 94.335, "firstCount": 13, "commitCount": 13, "sha256": "183d61a0ad470ef4cd5ec4e1e9779e003c111f25717a390f0024ee6c0b12c86e"},
+        "cuda": {"firstP50": 1.164178, "commitP50": 0.627113, "computeSeconds": 14.202, "firstCount": 13, "commitCount": 13, "sha256": "d6afb1c4ede6507fa65fff1209696e2d1fc096ede33a4b54f49ff9c72b60ffbd"},
+        "metal": {"firstP50": 1.295382, "commitP50": 0.806448, "computeSeconds": 38.267, "firstCount": 13, "commitCount": 13, "sha256": "d6a49a2b4d29c34214c52283b6091281de8f477e018043f3c0b26ea6eaa07a64"}
+      },
+      "qualityDefaults": {
+        "sourceLabel": "Qwen",
+        "precision": "BF16",
+        "source": "qwen-offline"
+      }
+    },
+    {
+      "id": "nemotron-3.5-asr-streaming-0.6b",
+      "name": "Nemotron 3.5 Streaming 0.6B",
+      "qualityDefaults": {
+        "sourceLabel": "NVIDIA",
+        "group": "nemotron35-fleurs-320ms-langid",
+        "corpus": "FLEURS",
+        "normalization": "NVIDIA FLEURS normalization",
+        "mode": "streaming",
+        "chunkSeconds": 0.32,
+        "languageMode": "explicit",
+        "revision": "ea30d66debe3740a08b573244286791d423d6b3e",
+        "weightsSha256": "9eebdd6590289cb3030f310858f3df93256600a800a3e8200c5993d5f967e174",
+        "source": "nemotron35-fleurs-320ms-langid"
+      },
+      "languages": {
+        "es-US": {"quality": {"metric": "WER", "value": 4.39, "locale": "es-US", "scope": "aggregate", "locales": ["es-US", "es-ES"]}},
+        "it-IT": {"quality": {"metric": "WER", "value": 4.83, "locale": "it-IT"}},
+        "pt-BR": {"quality": {"metric": "WER", "value": 5.81, "locale": "pt-BR", "scope": "aggregate", "locales": ["pt-BR", "pt-PT"]}},
+        "hi-IN": {"quality": {"metric": "WER", "value": 7.41, "locale": "hi-IN"}},
+        "ko-KR": {"quality": {"metric": "CER", "value": 7.27, "locale": "ko-KR"}},
+        "en-US": {"quality": {"metric": "WER", "value": 8.27, "locale": "en-US", "scope": "aggregate", "locales": ["en-US", "en-GB"]}},
+        "de-DE": {"quality": {"metric": "WER", "value": 8.83, "locale": "de-DE"}},
+        "fr-FR": {"quality": {"metric": "WER", "value": 9.79, "locale": "fr-FR", "scope": "aggregate", "locales": ["fr-FR", "fr-CA"]}},
+        "ru-RU": {"quality": {"metric": "WER", "value": 9.87, "locale": "ru-RU"}},
+        "tr-TR": {"quality": {"metric": "WER", "value": 12.05, "locale": "tr-TR"}},
+        "vi-VN": {"quality": {"metric": "WER", "value": 12.29, "locale": "vi-VN"}},
+        "nl-NL": {"quality": {"metric": "WER", "value": 12.17, "locale": "nl-NL"}},
+        "ja-JP": {"quality": {"metric": "CER", "value": 12.22, "locale": "ja-JP"}},
+        "ar-AR": {"quality": {"metric": "WER", "value": 12.55, "locale": "ar-AR"}},
+        "uk-UA": {"quality": {"metric": "WER", "value": 14.55, "locale": "uk-UA"}},
+        "pl-PL": {"quality": {"metric": "WER", "value": 17.48, "locale": "pl-PL"}},
+        "nb-NO": {"quality": {"metric": "WER", "value": 18.9, "locale": "nb-NO"}},
+        "fi-FI": {"quality": {"metric": "WER", "value": 20.05, "locale": "fi-FI"}},
+        "zh-CN": {"quality": {"metric": "CER", "value": 20.03, "locale": "zh-CN"}},
+        "cs-CZ": {"quality": {"metric": "WER", "value": 22.41, "locale": "cs-CZ"}},
+        "bg-BG": {"quality": {"metric": "WER", "value": 22.8, "locale": "bg-BG"}},
+        "sk-SK": {"quality": {"metric": "WER", "value": 23.73, "locale": "sk-SK"}},
+        "sv-SE": {"quality": {"metric": "WER", "value": 23.63, "locale": "sv-SE"}},
+        "hr-HR": {"quality": {"metric": "WER", "value": 25.79, "locale": "hr-HR"}},
+        "ro-RO": {"quality": {"metric": "WER", "value": 29.04, "locale": "ro-RO"}},
+        "et-EE": {"quality": {"metric": "WER", "value": 28.59, "locale": "et-EE"}},
+        "da-DK": {"quality": {"metric": "WER", "value": 30, "locale": "da-DK"}},
+        "hu-HU": {"quality": {"metric": "WER", "value": 30.92, "locale": "hu-HU"}}
+      },
+      "engineFixture": {
+        "language": "en",
+        "kind": "sdk",
+        "corpus": "LibriSpeech",
+        "seconds": 180,
+        "chunkMs": null,
+        "segments": 20,
+        "referenceSha256": "a9b9bbb6be7ea3de94c0ae8981df46d33fd2c8ac3b04650dfa81d9a85560c3f7",
+        "weightsSha256": "9eebdd6590289cb3030f310858f3df93256600a800a3e8200c5993d5f967e174"
+      },
+      "engineReadings": {
+        "cpu": {"firstP50": 0.9990404, "commitP50": 0.0, "computeSeconds": 31.9084416, "firstCount": 20, "commitCount": 20, "sha256": "b64d6f2a523c24d969d87bdb243e080bc6630b4317485936284959b3676a6330"},
+        "cuda": {"firstP50": 1.0171558, "commitP50": 0.0, "computeSeconds": 44.4381228, "firstCount": 20, "commitCount": 20, "sha256": "a7123069bdd190f5c612da093b5608b63ad998439db391748d865169f92fb78b"},
+        "metal": {"firstP50": 1.0354791, "commitP50": 0.0, "computeSeconds": 43.5272122, "firstCount": 20, "commitCount": 20, "sha256": "d04319b1b2b4b12abe9be1a3da8303a42ad9ebbec60755e1c78d29029e0f35d9"}
+      }
+    },
+    {
+      "id": "rumble-2-flash",
+      "name": "Rumble-2-Flash 0.5B",
+      "precision": "INT8",
+      "overallQuality": {
+        "scope": "aggregate",
+        "aggregateLabel": "9 种语言综合",
+        "measuredLanguages": ["zh-CN", "de", "fr", "it", "es", "pt", "hi", "nl", "en"],
+        "metric": "ERROR",
+        "value": 6.96,
+        "sourceLabel": "Reson8",
+        "source": "rumble-open-languages",
+        "sourceSha256": "69194a063f4b325d198b3aaf439b3f0d0dcd9f27f2b6eee850545c6e590bc7dc",
+        "corpus": "Open ASR Leaderboard",
+        "mode": "publisher"
+      },
+      "publisherLanguages": [
+        "af", "ar", "bn", "bs", "ca", "ceb", "cs", "da", "de", "el",
+        "en", "es", "eu", "fa", "fi", "tl", "fr", "hi", "hr", "hu",
+        "id", "is", "it", "ja", "ko", "lt", "lv", "mk", "ms", "mt",
+        "nb", "nl", "pl", "pt", "ro", "ru", "sq", "sr", "sv", "th",
+        "tr", "uk", "vi", "yue", "zh-CN"
+      ],
+      "languages": {
+        "de": {"quality": {"metric": "WER", "value": 4.77, "group": "rumble-fleurs", "corpus": "FLEURS", "mode": "publisher"}},
+        "es": {"quality": {"metric": "WER", "value": 2.82, "group": "rumble-fleurs", "corpus": "FLEURS", "mode": "publisher"}},
+        "fr": {"quality": {"metric": "WER", "value": 5.95, "group": "rumble-fleurs", "corpus": "FLEURS", "mode": "publisher"}},
+        "it": {"quality": {"metric": "WER", "value": 2.53, "group": "rumble-fleurs", "corpus": "FLEURS", "mode": "publisher"}},
+        "nl": {"quality": {"metric": "WER", "value": 6.05, "group": "rumble-fleurs", "corpus": "FLEURS", "mode": "publisher"}},
+        "pt": {"quality": {"metric": "WER", "value": 5.31, "group": "rumble-fleurs", "corpus": "FLEURS", "mode": "publisher"}},
+        "zh-CN": {"quality": {"metric": "CER", "value": 5.82, "group": "rumble-fleurs", "corpus": "FLEURS", "mode": "publisher"}},
+        "en": {"quality": {"metric": "WER", "value": 6.6, "group": "rumble-asr-leaderboard", "corpus": "Open ASR Leaderboard", "mode": "publisher"}},
+        "hi": {"quality": {"metric": "WER", "value": 14.11, "group": "rumble-monsoon", "corpus": "Voice Arena Monsoon", "mode": "publisher"}},
+        "mk": {
+          "quality": {
+            "locale": "mk",
+            "metric": "WER",
+            "value": 12,
+            "source": "rumble-open-languages",
+            "revision": null,
+            "sourceSha256": "69194a063f4b325d198b3aaf439b3f0d0dcd9f27f2b6eee850545c6e590bc7dc",
+            "section": "Languages around the globe",
+            "mode": "publisher"
+          }
+        }
+      },
+      "engineFixture": {
+        "language": "zh-CN",
+        "kind": "controller",
+        "corpus": "AISHELL-1",
+        "seconds": 180,
+        "chunkMs": 1000,
+        "segments": 35,
+        "referenceSha256": "2b3da0a78e84857654d0986be30c8babfe0e0982e9c52cb30018cc4293cac3cc",
+        "weightsSha256": "62300e3b257ecfb2f66674e9f3c0c202bd59c3fae4ef8098c7b603311c92112d"
+      },
+      "engineReadings": {
+        "cpu": {"firstP50": 1.777944, "commitP50": 2.402355, "computeSeconds": 45.338, "firstCount": 35, "commitCount": 32, "sha256": "e5bba930f3fa6d5b2e6fb7aa0b3381946fb5adc5743f97e0f2712784b6cfd418"},
+        "cuda": {"firstP50": 1.803933, "commitP50": 2.456726, "computeSeconds": 21.979, "firstCount": 35, "commitCount": 31, "sha256": "5fd8e11e95be2a455cc488de72aac45f0387aa36397a09bc94fdfe40117ff0a7"},
+        "metal": {"firstP50": 1.692252, "commitP50": 2.383759, "computeSeconds": 20.959, "firstCount": 35, "commitCount": 32, "sha256": "e272b7c9f03c8e05be5c0e0f164795b06ba629f0bd03d8ff6bc112ab84f0d854"}
+      },
+      "qualityDefaults": {
+        "sourceLabel": "Reson8",
+        "source": "rumble",
+        "revision": "95bd5f9133a2398e5e48a98c089fe48e122bde97"
+      }
+    },
+    {
+      "id": "orukeet",
+      "name": "Orukeet r3",
+      "precision": "Q8_0",
+      "languages": {
+        "auto": {"quality": {"metric": "WER", "value": 9.85, "group": "orukeet-fleurs-25", "source": "orukeet", "scope": "aggregate", "aggregateLabel": "25 种语言合计", "clips": 20146}},
+        "bg": {"quality": {"locale": "bg", "metric": "WER", "value": 10.37, "cer": 3.34, "clips": 658}},
+        "cs": {"quality": {"locale": "cs", "metric": "WER", "value": 8.97, "cer": 2.67, "clips": 723}},
+        "da": {"quality": {"locale": "da", "metric": "WER", "value": 14.88, "cer": 5.31, "clips": 930}},
+        "de": {"quality": {"locale": "de", "metric": "WER", "value": 3.92, "cer": 1.52, "clips": 862}},
+        "el": {"quality": {"locale": "el", "metric": "WER", "value": 30.81, "cer": 9.18, "clips": 650}},
+        "en": {"quality": {"locale": "en", "metric": "WER", "value": 3.82, "cer": 1.77, "clips": 647}},
+        "es": {"quality": {"locale": "es", "metric": "WER", "value": 2.75, "cer": 1.04, "clips": 908}},
+        "et": {"quality": {"locale": "et", "metric": "WER", "value": 10.44, "cer": 3.39, "clips": 893}},
+        "fi": {"quality": {"locale": "fi", "metric": "WER", "value": 9.35, "cer": 2.16, "clips": 918}},
+        "fr": {"quality": {"locale": "fr", "metric": "WER", "value": 5.01, "cer": 1.70, "clips": 676}},
+        "hr": {"quality": {"locale": "hr", "metric": "WER", "value": 10.20, "cer": 3.67, "clips": 914}},
+        "hu": {"quality": {"locale": "hu", "metric": "WER", "value": 10.68, "cer": 2.97, "clips": 905}},
+        "it": {"quality": {"locale": "it", "metric": "WER", "value": 2.09, "cer": 0.76, "clips": 865}},
+        "lt": {"quality": {"locale": "lt", "metric": "WER", "value": 16.55, "cer": 4.27, "clips": 986}},
+        "lv": {"quality": {"locale": "lv", "metric": "WER", "value": 17.41, "cer": 4.21, "clips": 851}},
+        "mt": {"quality": {"locale": "mt", "metric": "WER", "value": 15.60, "cer": 5.08, "clips": 926}},
+        "nl": {"quality": {"locale": "nl", "metric": "WER", "value": 5.60, "cer": 1.93, "clips": 364}},
+        "pl": {"quality": {"locale": "pl", "metric": "WER", "value": 6.11, "cer": 1.95, "clips": 758}},
+        "pt": {"quality": {"locale": "pt", "metric": "WER", "value": 3.73, "cer": 1.63, "clips": 919}},
+        "ro": {"quality": {"locale": "ro", "metric": "WER", "value": 9.34, "cer": 3.07, "clips": 883}},
+        "ru": {"quality": {"locale": "ru", "metric": "WER", "value": 4.72, "cer": 1.48, "clips": 775}},
+        "sk": {"quality": {"locale": "sk", "metric": "WER", "value": 7.75, "cer": 2.41, "clips": 792}},
+        "sl": {"quality": {"locale": "sl", "metric": "WER", "value": 22.11, "cer": 8.28, "clips": 834}},
+        "sv": {"quality": {"locale": "sv", "metric": "WER", "value": 11.36, "cer": 3.45, "clips": 759}},
+        "uk": {"quality": {"locale": "uk", "metric": "WER", "value": 5.39, "cer": 1.60, "clips": 750}}
+      },
+      "engineFixture": {
+        "language": "en",
+        "kind": "sdk",
+        "corpus": "LibriSpeech",
+        "seconds": 180,
+        "chunkMs": 480,
+        "segments": 20,
+        "referenceSha256": "a9b9bbb6be7ea3de94c0ae8981df46d33fd2c8ac3b04650dfa81d9a85560c3f7",
+        "weightsSha256": "420d78f2cb9c570127bfcef36c0e2b8f95e07f81c3722fece598d8c88fbd11ce"
+      },
+      "engineReadings": {
+        "cpu": {"firstP50": 1.363203, "commitP50": 0.8212895, "computeSeconds": 130.436286, "firstCount": 20, "commitCount": 20, "sha256": "76330836596c0aac1bf7468e64a536338445d32fb3de8fc97ea51d2f48d0e8d5"},
+        "cuda": {"firstP50": 1.1016085, "commitP50": 0.568943, "computeSeconds": 32.612776, "firstCount": 20, "commitCount": 20, "sha256": "1b35d279be260b2e860b3e2c1ea3a85af72ea382c87ece510043cdbca2be60d2"},
+        "metal": {"firstP50": 0.964605, "commitP50": 0.5919465, "computeSeconds": 37.653617, "firstCount": 20, "commitCount": 20, "sha256": "e6c9298542f1c1277c4b3ca49cff201ec8f6cc4fe76d9d9b58ef4c5c0bdd4102"}
+      },
+      "qualityDefaults": {
+        "sourceLabel": "Orukeet",
+        "source": "orukeet-fleurs",
+        "precision": "FP32",
+        "mode": "offline",
+        "corpus": "FLEURS",
+        "group": "orukeet-r3-fleurs",
+        "normalization": "Orukeet r3 compound-aligned WER, pre-alignment CER",
+        "publisherWeightsSha256": "031c8ddab4845aeced904a7cde8e8aa57993b2e344716cf83a545b079c473b56",
+        "revision": "769e30364ded9e85d4ac9cdc836d4678dc5d845c",
+        "protocol": "NeMo · FP32 / BF16"
+      }
+    }
+  ]
+}

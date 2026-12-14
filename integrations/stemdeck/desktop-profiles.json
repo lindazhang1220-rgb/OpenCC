@@ -1,4 +1,12 @@
 {
+  "github-v0.22.4": {
+    "app/main.py": "675de5e6edab32cdc8211f53b2a149ff331759eeaacc2160d6db6833a3ed5999",
+    "app/core/takes.py": "66ddb40f91585823e3490fd11b16bd5feff1765518249fd68355b06c0263fd42",
+    "static/js/main.js": "8f8f6b8dbdfcae2f85fffefede4b91018875ed47503f54d7d850ef8acaeac724",
+    "app/api/takes.py": "2a9b62af6f48b2a7cbe3b643ca1942b5ab5c1c7966af7d334638aa9e9b91e811",
+    "static/js/capture/takeLanes.js": "17a8f720c0e0d77ac0fab1b277ac75b9fde5325afe29c48e80e0ff9266271152",
+    "static/js/catalog.js": "625128cf0f2a4dc6d830d894143c0d666fb3630311d9700841383b639b872cfd"
+  },
   "github-v0.21.0": {
     "app/main.py": "8335b55e5bbc898804c8dff6ee78cef54cb1ddb766ff34d676b4b08100604f2b",
     "app/core/takes.py": "d8d527468ee99e595a6c57d84376e17fd44a6cb45143cc94bfae6489794602df",

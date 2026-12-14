@@ -108,7 +108,7 @@ function New-OpenCCInstallerFailureDialog([string]$Message,[bool]$Retryable,[boo
     $pack=Get-Content -LiteralPath "$PSScriptRoot/setup-locales.json" -Raw -Encoding UTF8|ConvertFrom-Json
     $language=$pack|Where-Object locale -eq $env:OPENCC_SETUP_LANGUAGE|Select-Object -First 1
     if($language){
-      $title.Text=if($Completed){$language.results}else{$language.failure}
+      $title.Text=if($Completed){$language.results}elseif($env:OPENCC_SETUP_ACTION -eq 'Repair' -and $language.repairFailed){$language.repairFailed}else{$language.failure}
       $guide.Text=if($Retryable){$language.busy}elseif($Completed){$language.success}else{$language.retry}
       $cancel.Text=if($Retryable){$language.cancel}else{$language.close}
       if($retry){$retry.Text=$language.tryAgain}

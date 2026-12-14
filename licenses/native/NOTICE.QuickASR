@@ -1,0 +1,11 @@
+OpenCC Streaming restart stitching
+
+The suffix-to-prefix alignment in integrations/vlc/streaming/segmented_asr.hpp
+is adapted from QuickASR qwen_asr.c at v0.5.0, commit
+57ad5f2063054899ad8a9a462b26e2ff74a3493d.
+
+Repository: https://github.com/nexustar/quickasr
+License: MIT, copied in LICENSE.QuickASR.
+
+OpenCC adapts the bounded alignment to transcript text available through
+its C ABI and runs it only when decoder windows share audio.

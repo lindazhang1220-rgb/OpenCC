@@ -1,3 +1,7 @@
+# Build the OpenCC 2.0.0 application
+
+The public tree contains the desktop application and host integration code. For inference use the precompiled libraries and the packaged runtime. The private inference source, complete Worker toolchain, and signing material are not part of the public build. The following older baseline notes describe the original source snapshot.
+
 # Build the OpenCC 1.0.0 UI components
 
 This staging tree binds its file inventory to the sealed 1.0.0 source ZIP in SOURCE-BASELINE.json. It contains the independent Windows and macOS UI source, selected host adapters and installation logic. OpenCC's own source code uses the [Apache License, Version 2.0](LICENSE). A complete installer build also needs the platform dependencies in PACKAGING-INPUTS.json.

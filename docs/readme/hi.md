@@ -6,7 +6,7 @@
 
 OpenCC समय-कोड वाले सबटाइटल बनाने वाला डेस्कटॉप ऐप है। इसे सीधे या किसी संगत एडिटर या प्लेयर से खोलें। मॉडल डाउनलोड हो जाने पर स्थानीय फ़ाइलें आपके डिवाइस पर प्रोसेस होती हैं।
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.3.0 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
 
@@ -15,6 +15,11 @@ OpenCC समय-कोड वाले सबटाइटल बनाने �
 </a>
 
 [OpenCC का परिचय वीडियो देखें](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
+<!-- OpenCC Live 2.0.0 -->
+फ़ाइलों के लिए OpenCC और लाइव सबटाइटल, बोलकर लिखने या मीटिंग के लिए OpenCC Live चुनें। बदलने के लिए काम पूरा करके होम पर लौटें।
+
+[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html#live)
 
 ## Windows CPU पर तेज़ इन्फ़रेंस
 
@@ -97,9 +102,9 @@ OpenCC समय-कोड वाले सबटाइटल बनाने �
 
 ## डाउनलोड
 
-[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
+[OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 ## इंस्टॉल करें
 
@@ -134,6 +139,8 @@ Apple चिप और macOS 26 वाले Mac पर arm64 DMG खोले�
 ![OpenCC · टाइमकोड पूर्वावलोकन](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## नया क्या है
+
+**[2.0.0](../RELEASE-v2.0.0.md)** · फ़ाइलों के लिए OpenCC और लाइव सबटाइटल, बोलकर लिखने या मीटिंग के लिए OpenCC Live चुनें। बदलने के लिए काम पूरा करके होम पर लौटें।
 
 **[1.3.1](../RELEASE-v1.3.1.md)** · Studio में कोई गाना खुला न हो, तो OpenCC में StemDeck · New song चुनें और Send to host पर क्लिक करें। StemDeck प्राप्त ट्रैक के साथ नया गाना सहेजकर खोलता है।
 

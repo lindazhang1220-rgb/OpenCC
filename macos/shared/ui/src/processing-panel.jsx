@@ -8,7 +8,6 @@ export function ProcessingPanel({ t = value=>value, status, busy, progress, elap
   return <section className="processing-progress" aria-label={t("处理进度")} aria-busy={busy}>
     <div className="processing-heading"><h2>{t("\u5904\u7406\u8FDB\u5EA6")}</h2><span className="elapsed" aria-live="off">{t(elapsedLabel)} {elapsedText(elapsedMs)}</span></div>
     <p className="processing-stage" role="status" aria-live="polite">{stage || t("\u6B63\u5728\u5904\u7406\u2026")}</p>
-    {status?.diagnostic && <details className="processing-detail"><summary>{t('错误详情')}</summary><p dir="auto">{status.diagnostic}</p></details>}
     {busy && detail && <p className="processing-detail">{detail}</p>}
     {busy && counters && counters !== detail && <p className="processing-counts">{counters}</p>}
     {busy && <div className="processing-meter">

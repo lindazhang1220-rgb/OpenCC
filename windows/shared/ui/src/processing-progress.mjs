@@ -10,6 +10,35 @@ export function createProcessingProgress(requestId,kind='generate',cueTotal=null
 }
 function bytes(n){return n>=1048576?`${(n/1048576).toFixed(1)} MB`:n>=1024?`${(n/1024).toFixed(1)} KB`:`${n} B`;}
 function metric(done,all,label,estimated=false){return total(done,all)?{done,total:all,percent:100*done/all,label,estimated}:null;}
+// Live and offline use the same file counters, byte units, provider names
+// and phase vocabulary. A transfer metric belongs to the current file only.
+export function preparationProgress(activity, t=value=>value) {
+  if (!activity) return {metric:null,detail:'',percent:''};
+  const {phase,bytesDone,bytesTotal,fileIndex,fileCount,download}=activity;
+  const transfer=phase==='download'||phase==='downloading'||!phase;
+  // A worker starts with a cache probe before it has opened any URL.
+  // A cache hit can also end with all bytes satisfied, without a download.
+  const waiting=transfer && ['opening','switching','retrying'].includes(download?.state);
+  const checking=transfer && (download?.state==='comparing' ||
+    (activity.status && !download?.state && phase && activity.stage==='model'));
+  const measured=!(checking || waiting);
+  const progress=acceptProcessingFrame(createProcessingProgress('live'),{kind:'resource',activity:{
+    phase:checking?'checking':waiting?'preparing':phase||'download',
+    bytesDone:measured?bytesDone:null, bytesTotal,
+    fileIndex,fileCount,
+    download:transfer && !checking ? {
+      provider:download?.provider,
+      previousProvider:download?.previousProvider,
+      rateBytesPerSecond:measured?download?.rateBytesPerSecond:null
+    } : null,
+  }});
+  const label=checking?'检查资源':waiting?'准备资源':transfer?'下载资源':progress.label;
+  const percent=progress.metric ? Math.floor(progress.metric.percent)+'%' : '';
+  const part=total(fileIndex,fileCount) && fileIndex>0 && fileCount>1
+    ? t(`当前文件 ${fileIndex}/${fileCount}`) : '';
+  const size=measured && count(bytesDone) ? bytes(bytesDone)+(total(bytesDone,bytesTotal)?' / '+bytes(bytesTotal):'') : '';
+  return {label,metric:progress.metric,detail:processingDetail(progress,t),percent,part,size};
+}
 function resourceFilename(value) {
   if(typeof value!=='string'||!/^[-\w.]+(?:\/[-\w.]+)*$/.test(value))return null;
   const name=value.split('/').at(-1);
@@ -29,7 +58,8 @@ function reportTransfer(a,next,details) {
   if(typeof speed==='number' && Number.isFinite(speed) && speed>=0) details.push(bytes(speed)+'/s');
   if(count(a.bytesDone)){
     details.push(total(a.bytesDone,a.bytesTotal)?bytes(a.bytesDone)+' / '+bytes(a.bytesTotal):'已处理 '+bytes(a.bytesDone));
-    next.metric=metric(a.bytesDone,a.bytesTotal,'当前文件');
+    const action=phases[a.phase==='verify'?'verifying':a.phase];
+    next.metric=metric(a.bytesDone,a.bytesTotal,action || '当前文件');
   }
 }
 
@@ -91,7 +121,7 @@ export function acceptProcessingFrame(previous,frame){
     const a=frame.activity;if(!a||typeof a!=='object'||a.nativeTiming||a.phase==='native-run')return previous;
     if(a.phase==='loading'&&a.role==='align')next.pipelineStage='align';
     if(a.phase==='loading'&&a.role==='mt')next.pipelineStage='translate';
-    next.labelParts=[phases[a.phase]??'处理资源',roles[a.role]].filter(Boolean);
+    next.labelParts=[phases[a.phase==='verify'?'verifying':a.phase]??'处理资源',roles[a.role]].filter(Boolean);
     const details=[];
     if(a.phase==='download'||a.phase==='downloading'){
       const model=resourceFilename(a.modelId),file=resourceFilename(a.assetId);
@@ -105,7 +135,7 @@ export function acceptProcessingFrame(previous,frame){
       next.metric=metric(a.unitsDone,a.unitsTotal,'当前阶段');
     }
     reportTransfer(a,next,details);
-    if(total(a.fileIndex,a.fileCount))details.push(`当前文件 ${a.fileIndex}/${a.fileCount}`);
+    if(a.fileIndex>0 && total(a.fileIndex,a.fileCount))details.push(`当前文件 ${a.fileIndex}/${a.fileCount}`);
     if(a.status==='complete'&&typeof a.assetId==='string'&&a.assetId&&count(a.fileCount)&&a.fileCount>0){
       const key=JSON.stringify([a.modelId,a.role,a.phase,a.attempt]);
       const files=previous.files,finished=files.get(key)??new Set();finished.add(a.assetId);files.set(key,finished);

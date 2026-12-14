@@ -17,9 +17,21 @@ public sealed record TextTranslationOptions(string ModelId, string SourceLanguag
 [JsonDerivedType(typeof(FormatSubtitlesTask), "formatSubtitles")]
 [JsonDerivedType(typeof(ResourceSourcesTask), "resourceSources")]
 [JsonDerivedType(typeof(UrlToolArchiveTask), "urlToolArchive")]
+[JsonDerivedType(typeof(LiveModelResourcesTask), "liveModelResources")]
+[JsonDerivedType(typeof(LiveRecordingResourcesTask), "liveRecordingResources")]
+[JsonDerivedType(typeof(LiveRecordingAlignmentTask), "liveRecordingAlignment")]
 public abstract record WorkerTask(string CacheDirectory, string ResourceDirectory);
 public sealed record InspectTask(string CacheDirectory, string ResourceDirectory) : WorkerTask(CacheDirectory, ResourceDirectory);
 public sealed record UrlToolArchiveTask(string CacheDirectory, string ResourceDirectory, string Mode) : WorkerTask(CacheDirectory, ResourceDirectory);
+public sealed record LiveModelAsset(string FileName, ulong Bytes, string Sha256);
+public sealed record LiveModelIdentity(string ModelId, string FileName, ulong Bytes, string Sha256,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<LiveModelAsset>? Sidecars = null);
+public sealed record LiveRecordingResourcesTask(string CacheDirectory, string ResourceDirectory, string Language)
+    : WorkerTask(CacheDirectory, ResourceDirectory);
+public sealed record LiveRecordingAlignmentTask(string CacheDirectory, string ResourceDirectory, JsonElement Request)
+    : WorkerTask(CacheDirectory, ResourceDirectory);
+public sealed record LiveModelResourcesTask(string CacheDirectory, string ResourceDirectory,
+    IReadOnlyList<LiveModelIdentity> Models, bool Prepare) : WorkerTask(CacheDirectory, ResourceDirectory);
 public sealed record ResourceSourcesTask(string CacheDirectory, string ResourceDirectory, string? Mode = null, bool Probe = false) : WorkerTask(CacheDirectory, ResourceDirectory);
 public sealed record TranslateTextTask(string CacheDirectory, string ResourceDirectory, string InputSha256,
     TextTranslationOptions Options, IReadOnlyList<TextCue> Cues) : WorkerTask(CacheDirectory, ResourceDirectory)

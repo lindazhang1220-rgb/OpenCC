@@ -6,7 +6,7 @@
 
 OpenCC is een desktopapp voor ondertitels met tijdcodes. Open de app rechtstreeks of vanuit een geschikte editor of speler. Na het downloaden van de modellen worden lokale bestanden op uw apparaat verwerkt.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html) · [OpenCC 1.3.0 Gebruikershandleiding](https://lindazhang1220-rgb.github.io/OpenCC/nl/)
 
@@ -15,6 +15,11 @@ OpenCC is een desktopapp voor ondertitels met tijdcodes. Open de app rechtstreek
 </a>
 
 [Bekijk de introductievideo van OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
+<!-- OpenCC Live 2.0.0 -->
+Kies OpenCC voor bestanden en OpenCC Live voor liveondertiteling, dicteren en vergaderingen. Beëindig de taak en ga terug naar het beginscherm om te wisselen.
+
+[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html#live)
 
 ## CPU-versnelling op Windows
 
@@ -97,9 +102,9 @@ Offline verwerkingssnelheid als veelvoud van realtime. **35,5×** betekent 35,5 
 
 ## Downloads
 
-[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
+[OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 ## Installeren
 
@@ -134,6 +139,8 @@ Kies boven de lijst Receiving window en klik op Send to host. Vanuit een app is 
 ![OpenCC · Voorbeeld met tijdcodes](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Nieuws
+
+**[2.0.0](../RELEASE-v2.0.0.md)** · Kies OpenCC voor bestanden en OpenCC Live voor liveondertiteling, dicteren en vergaderingen. Beëindig de taak en ga terug naar het beginscherm om te wisselen.
 
 **[1.3.1](../RELEASE-v1.3.1.md)** · Als Studio leeg is, kies je StemDeck · New song in OpenCC en klik je op Send to host. StemDeck slaat een nieuw nummer met de ontvangen sporen op en opent het.
 

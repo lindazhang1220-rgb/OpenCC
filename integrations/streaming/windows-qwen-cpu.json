@@ -1,0 +1,38 @@
+{
+  "schema": "OpenCC.WindowsQwenCpu/2",
+  "common": {
+    "ggml-base.dll": "2f10286b72a722b33d19135ef5f5b80d30b8b7ab1b8ee2351f8e917bfc713ad5",
+    "ggml-cpu.dll": "ccc9874648a12ec8ec5effabd221d254092c13d51c65cb0d34f3029acd5258cf",
+    "ggml.dll": "cd651136c46d56e608b1bf19bbc5955a552699089b2e789d29c5c395f7017e77",
+    "libc++.dll": "3c69ff31b3d97540a72cf3ad48a8036154e9913174067a32321be2499c838407",
+    "libopencc_engine.dll": "669b1ba1d5099823fa9febdcb8b4fdc6b9d05a27092e7d796ea3d036d22dc6ae",
+    "libunwind.dll": "71318e31c3e28d130781a2deefcd1db67b57e3ba6954c17ecc02edb6faa03463",
+    "libwinpthread-1.dll": "98c6cbf106540e60e856c4890cfb628c52ef39f0872f684612effb3b216c6d1e",
+    "OpenCC.Streaming.Worker.exe": "14edaaeb8936b7ffdc43b4b1491cae045a81a625ef2ea183b67d8d18d0e0db01"
+  },
+  "decoders": {
+    "qwen3-asr-0.6b": {
+      "avx-vnni": "e722131c7255ca5845ef84d5ecdb8571aea6ab605c3015666f715295a4ea3a58",
+      "avx512-vnni": "c57d2db0bace44044c3ecb90ad2c910c0b84f096343f2690c446cb5f43790c70"
+    },
+    "qwen3-asr-1.7b": {
+      "avx-vnni": "b4c7b0d5012da35c32ad1af55f96b68532bab0c1d70ce1704f844207ee45ce2a",
+      "avx512-vnni": "8aa0dac42208679a1aeaecee5e87819432d2ed57c4d8425756f07b560fc781c8"
+    },
+    "rumble-2-flash": {
+      "avx512-vnni": "c57d2db0bace44044c3ecb90ad2c910c0b84f096343f2690c446cb5f43790c70",
+      "avx-vnni": "cf536b0fa4a20f4ea7230820a7435235474d42751ca01ab72fe3d45ed26046d6"
+    }
+  },
+  "sessions": {
+    "qwen3-asr-0.6b": {
+      "opencc_frozen_qwen_session.dll": "ed633dd31737c2e708e5cd794ceb09c37addcda98533c5e9549f70a6de79ebf5"
+    },
+    "qwen3-asr-1.7b": {
+      "opencc_frozen_qwen_session.dll": "ed633dd31737c2e708e5cd794ceb09c37addcda98533c5e9549f70a6de79ebf5"
+    },
+    "rumble-2-flash": {
+      "opencc_rumble_session.dll": "cb6eccb9f33774ffa903b650bc61c8f6dee29123ebbb11ca33eee3ea01d40f3c"
+    }
+  }
+}

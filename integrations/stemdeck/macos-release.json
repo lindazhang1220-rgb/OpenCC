@@ -1,5 +1,13 @@
 {
   "version": "0.21.0",
+  "additional": [{
+    "version": "0.22.4",
+    "releaseArchiveSha256": "5966f76fd169cad0df5b2be5c2a4c4c99ae8036b3849bf397d3516fd5ce0eabc",
+    "runtimeArchiveSha256": "81248d747886fc8f2382d8b3f6b1d95dd6301678f68e46f7844566521bbaee36",
+    "runtimeManifestSha256": "ebbf01c3f068f8ad29c52de5701e58506c668211cb782a24ad0ea3aad4d96e9d",
+    "launcherSha256": "6fe28927feff8581ed5e578f59f371841d447036acf41274a95d5ad1670fb3f5",
+    "pythonSha256": "01564940172b2811e1f39a4dc90e84c7a26a19cf071bbc5de67e456d82627bec"
+  }],
   "releaseArchiveSha256": "8d1e8efcfdc9506a169cc4176ff6f1a62ac589d76531bbc236b5d2acbfec9956",
   "runtimeArchiveSha256": "87bbe9886b251353ce23a3ae2edab3a94711238ce970d9289e338c5ee03089b4",
   "launcherSha256": "3a90e308680656250868200b6741a73f22ef9d02b3ef377b5cc3a4c074633f28",

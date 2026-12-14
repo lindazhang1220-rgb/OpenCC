@@ -6,7 +6,7 @@
 
 OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğrudan veya uyumlu bir düzenleyici ya da oynatıcıdan açabilirsiniz. Modeller indirildikten sonra yerel dosyalar cihazınızda işlenir.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.3.0 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
 
@@ -15,6 +15,11 @@ OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğru
 </a>
 
 [OpenCC tanıtım videosunu izleyin](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
+<!-- OpenCC Live 2.0.0 -->
+Dosyalar için OpenCC’yi, canlı altyazı, dikte ve toplantılar için OpenCC Live’ı seçin. Geçiş için görevi bitirip ana ekrana dönün.
+
+[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html#live)
 
 ## Windows’ta CPU hızlandırması
 
@@ -97,9 +102,9 @@ OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğru
 
 ## İndirmeler
 
-[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
+[OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 ## Kurulum
 
@@ -134,6 +139,8 @@ Listenin üstündeki Receiving window ile hedefi seçip Send to host’a tıklay
 ![OpenCC · Metin ve zaman kodu önizlemesi](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Yenilikler
+
+**[2.0.0](../RELEASE-v2.0.0.md)** · Dosyalar için OpenCC’yi, canlı altyazı, dikte ve toplantılar için OpenCC Live’ı seçin. Geçiş için görevi bitirip ana ekrana dönün.
 
 **[1.3.1](../RELEASE-v1.3.1.md)** · Studio'da açık parça yoksa OpenCC’de StemDeck · New song seçeneğini seçip Send to host düğmesine tıklayın. StemDeck gelen kanalları yeni bir parçaya kaydedip Studio’da açar.
 

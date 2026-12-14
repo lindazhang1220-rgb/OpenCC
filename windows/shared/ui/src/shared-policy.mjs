@@ -1,4 +1,5 @@
 import { platformSpeed } from '../../../../integrations/model-ratings/platform-speed.mjs';
+import { asrQuality } from '../../../../integrations/model-ratings/asr-quality.mjs';
 import { publisherQualityReference } from '../../../../integrations/model-ratings/publisher-quality.mjs';
 import { machineProfileVisible, modelCatalogueForRequest } from "./catalog-profile-readiness.mjs";
 import { previousWindowsReferenceIdentity } from "./windows-reference-bindings.mjs";
@@ -161329,8 +161330,17 @@ function resolveContextReference(reference, source2, target, output = "subtitles
   if (!Number.isFinite(row2.value) || row2.value <= 0 || row2.value > 5 || !row2.basis.trim() || row2.estimated !== true || row2.reference_scope !== "model-reference-estimate") return contextual;
   return { value: row2.value, basis: { kind: row2.kind, basis: row2.basis, estimated: true, reference_scope: row2.reference_scope } };
 }
+const asrLanguageTables = new Map();
+function publishedAsrGrade(id, locale) {
+  if (!asrLanguageTables.has(id)) {
+    const row = table.rows.find(r => r.task === "asr" && r.model_id === id);
+    asrLanguageTables.set(id, row ? {task:"asr", packed:packed(row.quality_references_packed), languages:row.languages, entries:row.quality_references} : null);
+  }
+  return scopedContextReference(asrLanguageTables.get(id), locale);
+}
 function referenceForContext(model, source2, target, output = "subtitles") {
-  const quality = resolveContextReference(model.referenceQuality, source2, target);
+  const selectedQuality = resolveContextReference(model.referenceQuality, source2, target);
+  const quality = model.engine === "asr" ? asrQuality(model, source2, selectedQuality, publishedAsrGrade) : selectedQuality;
   const speed = model.platformSpeed;
   return {
     ...model,

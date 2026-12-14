@@ -3,6 +3,24 @@
 #include <string.h>
 #include <unistd.h>
 
+void opencc_system_language(char *buffer, size_t capacity) {
+    @autoreleasepool {
+        NSString *locale = NSLocale.preferredLanguages.firstObject ?: @"en";
+        if (![locale getCString:buffer maxLength:capacity encoding:NSUTF8StringEncoding]) buffer[0] = 0;
+    }
+}
+
+void opencc_workspace_alert(const char *title, const char *text) {
+    @autoreleasepool {
+        [NSApplication sharedApplication];
+        NSAlert *alert = [[NSAlert alloc] init];
+        alert.messageText = [NSString stringWithUTF8String:title];
+        alert.informativeText = [NSString stringWithUTF8String:text];
+        alert.alertStyle = NSAlertStyleInformational;
+        [alert runModal];
+    }
+}
+
 // The launch handshake already verifies getppid(), the socket peer PID and UID.
 // Never accept a PID or a window identity from the webview for activation.
 static NSRunningApplication *nativeMediaOwner;
@@ -83,20 +101,27 @@ int opencc_choose_folder(char *destination, size_t capacity, const char *title) 
 
 // Called only on Tauri's main thread. The selected destination is opened with
 // create_new by Rust, so an existing user document is never overwritten.
-int opencc_choose_srt(char *destination, size_t capacity, const char *directory) {
+static int chooseExport(char *destination, size_t capacity, const char *directory, NSString *ext, NSString *name) {
     @autoreleasepool {
         if (![NSThread isMainThread] || destination == NULL || capacity == 0) return -1;
         NSSavePanel *panel = [NSSavePanel savePanel];
-        panel.title = @"保存为新的字幕文件";
-        panel.nameFieldStringValue = @"OpenCC.srt";
+        if ([ext isEqual:@"srt"]) panel.title = @"保存为新的字幕文件";
+        panel.nameFieldStringValue = name;
         if (directory != NULL) {
             panel.directoryURL = [NSURL fileURLWithFileSystemRepresentation:directory isDirectory:YES relativeToURL:nil];
         }
-        panel.allowedContentTypes = @[[UTType typeWithFilenameExtension:@"srt"]];
+        panel.allowedContentTypes = @[[UTType typeWithFilenameExtension:ext]];
         panel.allowsOtherFileTypes = NO;
         panel.canCreateDirectories = YES;
         if ([panel runModal] != NSModalResponseOK) return 0;
         if (!panel.URL.isFileURL || ![panel.URL getFileSystemRepresentation:destination maxLength:capacity]) return -1;
         return 1;
     }
+}
+
+int opencc_choose_srt(char *destination, size_t capacity, const char *directory) {
+    return chooseExport(destination,capacity,directory,@"srt",@"OpenCC.srt");
+}
+int opencc_choose_recording(char *destination, size_t capacity, const char *directory) {
+    return chooseExport(destination,capacity,directory,@"mp3",@"OpenCC Live.mp3");
 }

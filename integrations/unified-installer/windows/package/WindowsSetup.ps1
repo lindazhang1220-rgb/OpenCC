@@ -32,6 +32,7 @@ if($PSCmdlet.ParameterSetName -eq 'Discover'){
 . "$PSScriptRoot/StockBuzzSetup.ps1"
 $openccProgressOwned=$false;$openccProgressSucceeded=$false
 $mutex=$null;$held=$false
+$skipNative=$false
 $resultRows=@();$targetProgress=@{};$operation=@{partial=$false};$installStarted=$false;$maintenanceStarted=$false;$recovery=$null;$resultError=$null
 if($ProgressWindow -ne 0 -and !$PlanOnly){try{. "$PSScriptRoot/InstallerProgress.ps1";$global:OpenCCInstallerObserver=[OpenCC.Installer.ProgressObserver]::new($ProgressWindow,$ProgressLabel,$ProgressBar,$ProgressStartedTick,$true);$openccProgressOwned=$true}catch{Write-Warning 'Progress display unavailable; existing file checks and recovery are unchanged.'}}
 try{
@@ -88,7 +89,7 @@ if($values.Action -eq 'install'){
       $targetProgress[$target.path]='installed'
     }
   }
-  if(!$PlanOnly -and !$operation.partial){
+  if(!$skipNative -and !$PlanOnly -and !$operation.partial){
     foreach($hostRow in @(Get-OpenCCStemHosts $root | Where-Object status -eq 'ready')){
       $exit=Connect-OpenCCStemHost $root $hostRow.id
       if($exit -ne 0){throw "Could not connect $($hostRow.name). Close it and retry."}
@@ -182,6 +183,7 @@ if($values.Action -eq 'install'){
     if($PlanOnly){[pscustomobject]@{action=$values.Action;installRoot=$root;hosts=$journal.hosts}|ConvertTo-Json -Depth 5;return}
     $maintenanceStarted=$true
     if($values.Action -eq 'repair'){
+      Restore-OpenCCLiveRepairDirectories $journal $PSScriptRoot
       & (Join-Path $root 'Repair.ps1') -PackageRoot $PSScriptRoot
       Complete-OpenCCStockBuzzEntry $journal $PSScriptRoot -Repair
     }
@@ -207,7 +209,7 @@ $openccProgressSucceeded=$true
   exit $code
 }finally{
   if(!$PlanOnly){
-    try{Write-OpenCCOperationResults ($OptionsPath+'.results.txt') $values.Action $resultRows $root $targetProgress $openccProgressSucceeded $installStarted $maintenanceStarted $recovery $resultError}
+    try{Write-OpenCCOperationResults ($OptionsPath+'.results.txt') $values.Action $resultRows $root $targetProgress $openccProgressSucceeded $installStarted $maintenanceStarted $recovery $resultError -SkipNative:$skipNative}
     catch{Write-Warning 'Application results could not be written. The recovery journal remains authoritative.'}
   }
   if($held){$mutex.ReleaseMutex()}

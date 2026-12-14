@@ -6,7 +6,7 @@
 
 OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية مؤقتة. يمكنك تشغيله مباشرة أو من تطبيق تحرير أو تشغيل متوافق. تُعالج الملفات المحلية على جهازك بعد تنزيل النماذج المطلوبة.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html) · [OpenCC 1.3.0 دليل المستخدم](https://lindazhang1220-rgb.github.io/OpenCC/ar/)
 
@@ -15,6 +15,11 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 </a>
 
 [شاهد الفيديو التعريفي بـ OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
+<!-- OpenCC Live 2.0.0 -->
+اختر OpenCC للملفات أو OpenCC Live للترجمة النصية المباشرة والإملاء والاجتماعات. أنهِ المهمة وارجع إلى الصفحة الرئيسية للتبديل.
+
+[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/ar/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/ar/macos.html#live)
 
 ## تسريع الاستدلال على معالج Windows
 
@@ -97,9 +102,9 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 
 ## التنزيلات
 
-[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
+[OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 ## التثبيت
 
@@ -134,6 +139,8 @@ OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية 
 ![OpenCC · معاينة النص وتوقيتاته](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## الجديد
+
+**[2.0.0](../RELEASE-v2.0.0.md)** · اختر OpenCC للملفات أو OpenCC Live للترجمة النصية المباشرة والإملاء والاجتماعات. أنهِ المهمة وارجع إلى الصفحة الرئيسية للتبديل.
 
 **[1.3.1](../RELEASE-v1.3.1.md)** · إذا لم تكن هناك أغنية مفتوحة في Studio، فاختر StemDeck · New song في OpenCC وانقر على Send to host. يحفظ StemDeck أغنية جديدة بالمسارات المستلمة ويفتحها.
 

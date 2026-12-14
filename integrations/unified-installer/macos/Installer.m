@@ -84,16 +84,36 @@ static NSArray<NSDictionary *> *OCStemReceivers(NSDictionary *layout) {
     NSString *script=[support stringByAppendingPathComponent:@"stemdeck/install-receiver.py"];
     NSData *identity=[NSData dataWithContentsOfFile:[support stringByAppendingPathComponent:@"stemdeck/macos-release.json"]];
     NSDictionary *release=identity?[NSJSONSerialization JSONObjectWithData:identity options:0 error:NULL]:nil;
-    NSString *version=[release isKindOfClass:NSDictionary.class] ? release[@"version"] : nil;
-    NSData *installedIdentity=[NSData dataWithContentsOfFile:[runtime stringByAppendingPathComponent:@"runtime-manifest.json"]];
+    NSString *manifest=[runtime stringByAppendingPathComponent:@"runtime-manifest.json"];
+    NSData *installedIdentity=[NSData dataWithContentsOfFile:manifest];
     NSDictionary *installed=installedIdentity?[NSJSONSerialization JSONObjectWithData:installedIdentity options:0 error:NULL]:nil;
+    if(![release isKindOfClass:NSDictionary.class] || ![installed isKindOfClass:NSDictionary.class] ||
+       ![installed[@"arch"] isEqual:@"arm64"]) return rows;
+    NSString *version=installed[@"version"];
+    BOOL current=[version isEqual:@"0.22.4"];
+    if(current){
+        NSArray *extra=release[@"additional"];
+        if(![extra isKindOfClass:NSArray.class] || extra.count!=1 ||
+           ![extra.firstObject isKindOfClass:NSDictionary.class]) return rows;
+        release=extra.firstObject;
+        if(![release[@"runtimeManifestSha256"] isKindOfClass:NSString.class] ||
+           !OCReceiverFileMatches(manifest,release[@"runtimeManifestSha256"])) return rows;
+    } else if(![version isEqual:@"0.21.0"]) return rows;
     NSString *host=nil;
-    if([version isEqual:@"0.21.0"] && [release[@"launcherSha256"] isKindOfClass:NSString.class] &&
-       [release[@"runtimeArchiveSha256"] isKindOfClass:NSString.class] &&
-       [installed isKindOfClass:NSDictionary.class] && [installed[@"arch"] isEqual:@"arm64"] &&
-       [installed[@"version"] isEqual:version] && [installed[@"runtimeSha256"] isEqual:release[@"runtimeArchiveSha256"]]){
+    if([version isEqual:release[@"version"]] && [release[@"launcherSha256"] isKindOfClass:NSString.class] &&
+       [release[@"runtimeArchiveSha256"] isKindOfClass:NSString.class]){
         for(NSString *path in @[[NSHomeDirectory() stringByAppendingPathComponent:@"Applications/StemDeck.app"],@"/Applications/StemDeck.app"]){
             NSBundle *bundle=[NSBundle bundleWithPath:path];
+            // 0.22.4 keeps the archive digest in the application bundle,
+            // while the unpacked runtime carries a version/architecture record.
+            NSDictionary *archive=installed;
+            if(current){
+                NSData *data=[NSData dataWithContentsOfFile:[bundle pathForResource:@"runtime-manifest" ofType:@"json"] ?: @""];
+                archive=data?[NSJSONSerialization JSONObjectWithData:data options:0 error:NULL]:nil;
+                if(![archive isKindOfClass:NSDictionary.class] || ![archive[@"arch"] isEqual:@"arm64"] ||
+                   ![archive[@"version"] isEqual:version]) continue;
+            }
+            if(![archive[@"runtimeSha256"] isEqual:release[@"runtimeArchiveSha256"]]) continue;
             if([bundle.bundleIdentifier isEqual:@"app.stemdeck.desktop"] &&
                [bundle.infoDictionary[@"CFBundleShortVersionString"] isEqual:version] &&
                OCReceiverFileMatches(bundle.executablePath,release[@"launcherSha256"])){
@@ -108,6 +128,7 @@ static NSArray<NSDictionary *> *OCStemReceivers(NSDictionary *layout) {
         NSData *body=OCReceiverTask(python,@[@"-I",@"-B",script,@"status",backend],&status);
         NSDictionary *report=body&&status==0?[NSJSONSerialization JSONObjectWithData:body options:0 error:NULL]:nil;
         if([report isKindOfClass:NSDictionary.class] && [report[@"host"] isEqual:@"StemDeck"] &&
+           [report[@"profile"] isEqual:[@"github-v" stringByAppendingString:version]] &&
            [@[@"ready",@"connected"] containsObject:report[@"status"] ?: @""]){
             BOOL running=[NSRunningApplication runningApplicationsWithBundleIdentifier:@"app.stemdeck.desktop"].count>0;
             [rows addObject:@{@"id":@"StemDeck",@"name":@"StemDeck",@"version":version,

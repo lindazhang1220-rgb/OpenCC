@@ -1,6 +1,7 @@
 use super::{process, Running, Unpublished};
 use crate::audio::file_sha256;
 use serde::Deserialize;
+use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Component, Path, PathBuf};
@@ -59,8 +60,9 @@ fn io_error(error: std::io::Error) -> String { error.to_string() }
 
 pub(super) fn prepare(
     source: &Path, digest: &str, cache: &Path, work: &Path, model: &str, enhance: bool,
-    token: &Running, mirror: &str, progress: impl Fn(&str, u64, u64),
+    token: &Running, mirror: &str, progress: impl Fn(Value),
 ) -> Result<PathBuf, String> {
+    progress(json!({"phase":"verifying"}));
     let index_path = source.with_file_name("downloads.json");
     if file_sha256(&index_path)? != digest {
         return Err("Stem download catalog failed verification.".into());
@@ -90,8 +92,13 @@ pub(super) fn prepare(
     fs::create_dir(&scratch).map_err(io_error)?;
     let _cleanup = Unpublished(Some(scratch.clone()));
     let work = scratch.as_path();
-    for (id, members) in pending {
+    // Count unique network objects, not the files extracted from each archive.
+    let file_count = pending.len();
+    for (index, (id, members)) in pending.into_iter().enumerate() {
         if token.1.load(Ordering::Acquire) { return Err("Separation cancelled.".into()); }
+        let stage = |phase: &str| progress(json!({
+            "phase":phase, "fileIndex":index + 1, "fileCount":file_count
+        }));
         let (label, first) = members[0];
         let download = first.download.as_ref().ok_or("Missing download")?;
         let payload = work.join("resource.download");
@@ -102,17 +109,33 @@ pub(super) fn prepare(
             let args = ["--disable", "--fail", "--location", "--silent", "--show-error", "--proto", "=https",
                 "--proto-redir", "=https", "--connect-timeout", "20", "--max-filesize", &download.bytes.to_string(),
                 "--output", payload.to_str().ok_or("Invalid cache folder")?, url].map(str::to_owned);
-            let mut percent = None;
+            // A failed mirror can leave partial bytes. Never credit those bytes
+            // to the next provider or show them as completed on a retry.
+            if payload.exists() { fs::remove_file(&payload).map_err(io_error)?; }
+            let transfer = |received| progress(json!({
+                "phase":"download", "fileIndex":index + 1, "fileCount":file_count,
+                "bytesDone":received, "bytesTotal":download.bytes, "download":{"provider":key}
+            }));
+            transfer(0u64);
+            let mut percent = 0;
             let result = process::run(&tool("curl"), &args, work, &token.1, process::Options::separation(), |_| {
                 let received = payload.metadata().map(|v|v.len()).unwrap_or(0);
                 let current = received.saturating_mul(100) / download.bytes.max(1);
-                if percent != Some(current) { progress(label, received, download.bytes); percent = Some(current); }
+                if percent != current { transfer(received); percent = current; }
                 Ok(())
             });
-            if result.is_ok() && valid(&payload, download.bytes, &id) { fetched = true; break; }
+            if result.is_ok() {
+                stage("verifying");
+                if valid(&payload, download.bytes, &id) { fetched = true; break; }
+            }
             if token.1.load(Ordering::Acquire) { return Err("Separation cancelled.".into()); }
         }
         if !fetched { return Err(format!("Could not download or verify {label}.")); }
+        stage(if first.archive || first.zstd_archive || first.zip_member.is_some() {
+            "extracting"
+        } else {
+            "copying"
+        });
         if first.archive || first.zstd_archive {
             #[cfg(target_os = "macos")]
             {

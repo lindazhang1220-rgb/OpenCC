@@ -6,7 +6,7 @@
 
 OpenCC — настільна програма для створення субтитрів із часовими мітками. Її можна відкрити окремо або з сумісного редактора чи програвача. Після завантаження моделей локальні файли обробляються на пристрої.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html) · [OpenCC 1.3.0 Посібник користувача](https://lindazhang1220-rgb.github.io/OpenCC/uk/)
 
@@ -15,6 +15,11 @@ OpenCC — настільна програма для створення суб�
 </a>
 
 [Дивитися відео про OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
+<!-- OpenCC Live 2.0.0 -->
+Для файлів виберіть OpenCC, для субтитрів наживо, диктування й зустрічей — OpenCC Live. Для переходу завершіть завдання й поверніться на головну сторінку.
+
+[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/uk/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/uk/macos.html#live)
 
 ## Прискорення на CPU у Windows
 
@@ -97,9 +102,9 @@ OpenCC — настільна програма для створення суб�
 
 ## Завантаження
 
-[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
+[OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 ## Встановлення
 
@@ -134,6 +139,8 @@ OpenCC — настільна програма для створення суб�
 ![OpenCC · Перегляд тексту й часу](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Новини
+
+**[2.0.0](../RELEASE-v2.0.0.md)** · Для файлів виберіть OpenCC, для субтитрів наживо, диктування й зустрічей — OpenCC Live. Для переходу завершіть завдання й поверніться на головну сторінку.
 
 **[1.3.1](../RELEASE-v1.3.1.md)** · Якщо у Studio немає відкритої композиції, виберіть в OpenCC StemDeck · New song і натисніть Send to host. StemDeck збереже й відкриє нову композицію з отриманими доріжками.
 

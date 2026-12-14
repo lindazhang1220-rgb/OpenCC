@@ -4,13 +4,25 @@ Unicode true
 !include LogicLib.nsh
 !include x64.nsh
 !include FileFunc.nsh
+!ifdef OPENCC_LIVE
+!ifndef OPENCC_PLAYER_CHECKS
+  !error "Live requires player checks bound to the verified OpenCC desktop"
+!endif
+!else
+!define OPENCC_PLAYER_CHECKS "${PACKAGE}"
+!endif
+!macro IncludeOfflinePlayerChecks
+  File "${OPENCC_PLAYER_CHECKS}\VlcIntegration.ps1"
+  File "${OPENCC_PLAYER_CHECKS}\PotPlayerIntegration.ps1"
+!macroend
 Name "OpenCC"
 OutFile "${OUTPUT}"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 64
 ShowInstDetails nevershow
-BrandingText "OpenCC 1.3.1"
+!define OPENCC_SETUP_PRODUCT "OpenCC 2.0.0"
+BrandingText "${OPENCC_SETUP_PRODUCT}"
 !define MUI_ICON "${__FILEDIR__}\..\..\..\windows\shared\ui\src-tauri\icons\icon.ico"
 !define MUI_ABORTWARNING
 !define MUI_LANGDLL_ALLLANGUAGES
@@ -28,11 +40,11 @@ Page custom ChoicesCreate ChoicesLeave
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShowApplicationResults
 !insertmacro MUI_PAGE_FINISH
 !include "${__FILEDIR__}\InstallerLanguages.nsh"
-VIProductVersion "1.3.1.0"
+VIProductVersion "2.0.0.0"
 VIAddVersionKey /LANG=1033 "ProductName" "OpenCC"
-VIAddVersionKey /LANG=1033 "ProductVersion" "1.3.1"
+VIAddVersionKey /LANG=1033 "ProductVersion" "2.0.0"
 VIAddVersionKey /LANG=1033 "FileDescription" "OpenCC Installer"
-VIAddVersionKey /LANG=1033 "FileVersion" "1.3.1"
+VIAddVersionKey /LANG=1033 "FileVersion" "2.0.0"
 
 Var Action
 Var InstallRoot
@@ -61,6 +73,45 @@ Var NativePowerShell
 Var OperationStartedTick
 Var PartialOperation
 Var FinishResultsEdit
+Var ProductShortcutMode
+!ifdef OPENCC_LIVE
+Function CheckProductShortcuts
+  StrCpy $ProductShortcutMode "SetLive"
+  ${If} $Action == "Uninstall"
+    ${IfNot} ${FileExists} "$LOCALAPPDATA\OpenCC\Installer\LiveStartMenu.json"
+      Return
+    ${EndIf}
+    StrCpy $ProductShortcutMode "Retire"
+  ${EndIf}
+  check_menu_again:
+  nsExec::ExecToLog '"$NativePowerShell" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Package\LiveStartMenu.ps1" -Mode "$ProductShortcutMode" -ProgramsDirectory "$SMPROGRAMS" -InstallRoot "$InstallRoot" -OwnershipPath "$LOCALAPPDATA\OpenCC\Installer\LiveStartMenu.json" -CheckOnly'
+  Pop $0
+  ${If} $0 != 0
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(OC_menuConflict)" /SD IDCANCEL IDRETRY check_menu_again
+    SetErrorLevel 74
+    Abort
+  ${EndIf}
+FunctionEnd
+!endif
+Function UpdateProductShortcuts
+  StrCpy $ProductShortcutMode "Retire"
+!ifdef OPENCC_LIVE
+  ${If} $Action != "Uninstall"
+    StrCpy $ProductShortcutMode "SetLive"
+  ${EndIf}
+!endif
+  ${If} $ProductShortcutMode == "Retire"
+  ${AndIfNot} ${FileExists} "$LOCALAPPDATA\OpenCC\Installer\LiveStartMenu.json"
+    Return
+  ${EndIf}
+  nsExec::ExecToLog '"$NativePowerShell" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Package\LiveStartMenu.ps1" -Mode "$ProductShortcutMode" -ProgramsDirectory "$SMPROGRAMS" -InstallRoot "$InstallRoot" -OwnershipPath "$LOCALAPPDATA\OpenCC\Installer\LiveStartMenu.json"'
+  Pop $0
+  ${If} $0 != 0
+    StrCpy $FinishMessage "$(OC_hold)"
+    SetErrorLevel 74
+    Quit
+  ${EndIf}
+FunctionEnd
 Function .onInit
   ${IfNot} ${RunningX64}
     MessageBox MB_OK|MB_ICONSTOP "This package requires 64-bit Windows."
@@ -94,8 +145,7 @@ Function .onInit
   File "${__FILEDIR__}\..\setup-locales.json"
   File "${PACKAGE}\InstallerDiscovery.ps1"
   File "${PACKAGE}\AegisubIntegration.ps1"
-  File "${PACKAGE}\VlcIntegration.ps1"
-  File "${PACKAGE}\PotPlayerIntegration.ps1"
+  !insertmacro IncludeOfflinePlayerChecks
   File "${PACKAGE}\BuzzConnection.ps1"
   File "${PACKAGE}\WindowsSetup.ps1"
   File "${PACKAGE}\Initialize-WindowsPowerShell.ps1"
@@ -252,6 +302,14 @@ Function ShowApplicationScope
   ${If} $Action == "Install"
     ${If} $AppendBlocked == 1
       ${NSD_SetText} $Status "$(OC_failure) $(OC_repair) / $(OC_uninstall)"
+!ifdef OPENCC_LIVE
+    ; The list includes existing and unavailable hosts. No new host targets
+    ; does not mean the desktop payload is already installed or up to date.
+    ${ElseIf} $HostCount == 0
+      ${NSD_SetText} $Status "$(OC_nohosts)"
+    ${Else}
+      ${NSD_SetText} $Status "$(OC_install) ${OPENCC_SETUP_PRODUCT}"
+!else
     ${ElseIf} $1 == 0
     ${AndIf} $HostCount > 0
       ${NSD_SetText} $Status "$(OC_hosts) ($HostCount). $(OC_installed)"
@@ -261,6 +319,7 @@ Function ShowApplicationScope
       ${NSD_SetText} $Status "$(OC_ready) ($1). $(OC_busy)"
     ${Else}
       ${NSD_SetText} $Status "$(OC_ready) ($1). $(OC_busy)"
+!endif
     ${EndIf}
   ${Else}
     ${NSD_SetText} $Status "$(OC_hosts) ($OwnedCount). $(OC_retained)"
@@ -456,12 +515,29 @@ Section "OpenCC"
   System::Call 'kernel32::GetTickCount() i .r0'
   StrCpy $OperationStartedTick $0
   SetOutPath "$PLUGINSDIR\Package"
+  File "${__FILEDIR__}\LiveStartMenu.ps1"
   File "${__FILEDIR__}\..\setup-locales.json"
+!ifdef OPENCC_LIVE
+!ifdef STOCK_BUZZ_SETUP
+  File /x WindowsSetup.ps1 /x ReleaseUpgrade.ps1 /x InstallerDiscovery.ps1 /x InstallerResults.ps1 /x InstallerFailureDialog.ps1 /x StockBuzzSetup.ps1 /x VlcIntegration.ps1 /x PotPlayerIntegration.ps1 "${PACKAGE}\*.ps1"
+!else
+  File /x WindowsSetup.ps1 /x ReleaseUpgrade.ps1 /x InstallerDiscovery.ps1 /x InstallerResults.ps1 /x InstallerFailureDialog.ps1 /x VlcIntegration.ps1 /x PotPlayerIntegration.ps1 "${PACKAGE}\*.ps1"
+!endif
+  !insertmacro IncludeOfflinePlayerChecks
+  File "${__FILEDIR__}\package\WindowsSetup.ps1"
+  File "${__FILEDIR__}\package\InstallerResults.ps1"
+  File "${__FILEDIR__}\package\InstallerFailureDialog.ps1"
+  File "${__FILEDIR__}\package\ReleaseUpgrade.ps1"
+  File "${__FILEDIR__}\package\InstallerDiscovery.ps1"
+!else
 !ifdef STOCK_BUZZ_SETUP
   File /x StockBuzzSetup.ps1 "${PACKAGE}\*.ps1"
-  File "/oname=StockBuzzSetup.ps1" "${STOCK_BUZZ_SETUP}"
 !else
   File "${PACKAGE}\*.ps1"
+!endif
+!endif
+!ifdef STOCK_BUZZ_SETUP
+  File "/oname=StockBuzzSetup.ps1" "${STOCK_BUZZ_SETUP}"
 !endif
   File "${PACKAGE}\CORE-MANIFEST.json"
   File "${PACKAGE}\CORE-ARCHIVE.json"
@@ -494,6 +570,11 @@ Section "OpenCC"
   ${EndIf}
 !endif
   retry_operation:
+!ifdef OPENCC_LIVE
+  ; Check before WindowsSetup changes installed files or registers maintenance.
+  Call CheckProductShortcuts
+!endif
+  System::Call 'kernel32::SetEnvironmentVariableW(w "OPENCC_SETUP_ACTION", w "$Action")'
   StrCpy $PartialOperation 0
   DetailPrint "Checking installed applications and owned plugin files..."
   nsExec::ExecToLog '"$NativePowerShell" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\Package\WindowsSetup.ps1" -OptionsPath "$PLUGINSDIR\choices.ini" -ProgressWindow $HWNDPARENT -ProgressLabel $mui.InstFilesPage.Text -ProgressBar $mui.InstFilesPage.ProgressBar -ProgressStartedTick $OperationStartedTick'
@@ -517,6 +598,7 @@ Section "OpenCC"
   DetailPrint "Registering maintenance and installation records..."
   ${If} $Action == "Uninstall"
 ${AndIf} $PartialOperation == 0
+    Call UpdateProductShortcuts
     StrCpy $CachedSetup "$LOCALAPPDATA\OpenCC\Installer\OpenCCPluginSetup.exe"
     ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenCCPlugin" "UninstallString"
     StrCpy $2 0
@@ -530,7 +612,9 @@ ${AndIf} $PartialOperation == 0
     ${EndIf}
     DeleteRegKey HKCU "Software\OpenCC\Plugin"
     Delete "$SMPROGRAMS\OpenCC Plugin Maintenance.lnk"
+!ifndef OPENCC_LIVE
     Delete "$SMPROGRAMS\OpenCC.lnk"
+!endif
     Delete "$SMPROGRAMS\OpenCC Buzz Connection.lnk"
     Delete "$SMPROGRAMS\OpenCC 插件维护.lnk"
     System::Call 'kernel32::GetCurrentProcessId() i .r3'
@@ -562,10 +646,13 @@ ${AndIf} $PartialOperation == 0
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenCCPlugin" "InstallLocation" "$InstallRoot"
     ${GetParent} "$CachedSetup" $0
     SetOutPath "$0"
+    Call UpdateProductShortcuts
     CreateShortcut "$SMPROGRAMS\OpenCC Plugin Maintenance.lnk" "$CachedSetup"
     ${If} ${FileExists} "$InstallRoot\ui\OpenCC.exe"
       SetOutPath "$InstallRoot\ui"
+!ifndef OPENCC_LIVE
       CreateShortcut "$SMPROGRAMS\OpenCC.lnk" "$InstallRoot\ui\OpenCC.exe"
+!endif
       ReadRegStr $0 HKCU "Software\OpenCC\Plugin" "DesktopShortcut"
       ${If} $0 == "$DESKTOP\OpenCC.lnk"
       ${OrIfNot} ${FileExists} "$DESKTOP\OpenCC.lnk"
@@ -581,10 +668,18 @@ ${AndIf} $PartialOperation == 0
       CreateShortcut "$SMPROGRAMS\OpenCC Buzz Connection.lnk" "$InstallRoot\connections\Buzz\OpenCC.BuzzBridge.exe" '--connect "$InstallRoot\connections\Buzz\connection.json"'
     ${EndIf}
     Delete "$SMPROGRAMS\OpenCC 插件维护.lnk"
-    StrCpy $FinishMessage "$(OC_success)"
+    ${If} $Action == "Repair"
+      StrCpy $FinishMessage "$(OC_repaired)"
+    ${Else}
+      StrCpy $FinishMessage "$(OC_success)"
+    ${EndIf}
   ${EndIf}
   ${If} $PartialOperation == 1
-    StrCpy $FinishMessage "$(OC_failure)"
+    ${If} $Action == "Repair"
+      StrCpy $FinishMessage "$(OC_repairFailed)"
+    ${Else}
+      StrCpy $FinishMessage "$(OC_failure)"
+    ${EndIf}
     SetErrorLevel 74
   ${EndIf}
   System::Call 'kernel32::GetTickCount() i .r0'

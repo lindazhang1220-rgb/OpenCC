@@ -11,7 +11,7 @@ using OpenCC.Media;
 // Rust sends and receives UTF-8 JSON, including user subtitle text.
 Console.InputEncoding=new UTF8Encoding(false,true);
 Console.OutputEncoding=new UTF8Encoding(false,true);
-if((args.Length!=2 && args.Length!=5 && args.Length!=6 && args.Length!=8) || !Path.IsPathFullyQualified(args[0]) || !File.Exists(args[0]) || !Path.IsPathFullyQualified(args[1])) return 2;
+if((args.Length!=2 && args.Length!=5 && args.Length!=6 && args.Length!=7 && args.Length!=8) || !Path.IsPathFullyQualified(args[0]) || !File.Exists(args[0]) || !Path.IsPathFullyQualified(args[1])) return 2;
 var json=new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=64};
 if(args.Length==8)
 {
@@ -34,6 +34,66 @@ if(args.Length==8)
     }
     catch(Exception error){Console.Error.WriteLine(error.Message);return 1;}
 }
+if(((args.Length==5 || args.Length==7) && args[2]=="--live-cuda-runtime") ||
+   (args.Length==7 && args[2]=="--live-cuda-engine"))
+{
+    if(!Path.IsPathFullyQualified(args[3]) || !Path.IsPathFullyQualified(args[4]))return 2;
+    using var stop=new CancellationTokenSource();
+    _=Task.Run(async()=>{
+        var request=await Console.In.ReadLineAsync();
+        if(request is null or "cancel")stop.Cancel();
+    });
+    try
+    {
+        void Progress(string phase, long? bytesDone, long? bytesTotal, int? fileIndex, int? fileCount) =>
+            Console.Out.WriteLine(JsonSerializer.Serialize(new {
+                kind="progress",activity=new {role="runtime",phase,bytesDone,bytesTotal,fileIndex,fileCount}
+            },json));
+        var receipt=args[2]=="--live-cuda-engine"
+            ? await LiveCudaEngineRuntime.PrepareAsync(args[3],args[4],args[5],args[6],Progress,stop.Token)
+            : args.Length==7
+            ? await LiveCudaRuntime.PrepareOrukeetAsync(args[3],args[4],args[5],args[6],Progress,stop.Token)
+            : await LiveCudaRuntime.PrepareAsync(args[3],Progress,stop.Token);
+        Console.Out.WriteLine(JsonSerializer.Serialize(new {kind="ready",receipt},json));return 0;
+    }
+    catch(Exception error)
+    {
+        Console.Out.WriteLine(JsonSerializer.Serialize(new {kind="error",error=error.Message},json));return 1;
+    }
+}
+if(args.Length==5 && args[2]=="--live-align-recording")
+{
+    if(!Path.IsPathFullyQualified(args[3]) || !Path.IsPathFullyQualified(args[4])) return 2;
+    try
+    {
+        // Neither the dictated words nor the private recording name belong in command lines.
+        var line=await Console.In.ReadLineAsync();
+        if(line is null || line.Length > 1024*1024) return 2;
+        var request=JsonSerializer.Deserialize<JsonElement>(line,json);
+        // Only Live subtitle alignment scales with the captured media clock.
+        // Keep this in sync with recording_timing::runner_timeout.
+        if (!request.GetProperty("frames").TryGetUInt32(out var frames) || frames == 0 ||
+            !request.GetProperty("sampleRate").TryGetUInt32(out var rate) || rate is < 8000 or > 384000)
+            return 2;
+        var seconds = Math.Max(180, Math.Ceiling(frames / (4.0 * rate)));
+        using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
+        // Only an explicit second line cancels this alignment. Older callers
+        // close stdin immediately after the request and must still succeed.
+        var control = new Thread(() =>
+        {
+            try { if (Console.In.ReadLine() == "cancel") timeout.Cancel(); }
+            catch (ObjectDisposedException) { }
+            catch (IOException) { }
+        }) { IsBackground = true };
+        control.Start();
+        var task=new LiveRecordingAlignmentTask(args[3],args[4],request);
+        var result=await new OpenCcWorkerClient(args[0]).RunAsync(task,cancellationToken:timeout.Token);
+        if(result.Status!="succeeded" || result.Result is null) return 1;
+        Console.Out.WriteLine(result.Result.Value.GetRawText());
+        return 0;
+    }
+    catch(Exception) { return 1; } // Do not echo private request data in diagnostics.
+}
 if(args.Length==5)
 {
     if(args[2]!="--inspect" || !Path.IsPathFullyQualified(args[3]) || !Path.IsPathFullyQualified(args[4]))return 2;
@@ -45,12 +105,29 @@ if(args.Length==5)
     }
     catch(Exception error) { Console.Error.WriteLine(error.Message);return 1; }
 }
-if(args.Length==6 && args[2]=="--url-tool-archive")
+if((args.Length==6 && args[2] is ("--url-tool-archive" or "--live-recording-resources")) || args.Length==7)
 {
-    if(!Path.IsPathFullyQualified(args[3])||!Path.IsPathFullyQualified(args[4])||
-       args[5] is not ("auto" or "huggingface" or "modelscope"))return 2;
+    if(!Path.IsPathFullyQualified(args[3]) || !Path.IsPathFullyQualified(args[4])) return 2;
     try
     {
+        WorkerTask task;
+        if(args.Length==6 && args[2]=="--live-recording-resources")
+        {
+            if(string.IsNullOrWhiteSpace(args[5]) || args[5].Length>16) return 2;
+            task=new LiveRecordingResourcesTask(args[3],args[4],args[5]);
+        }
+        else if(args.Length==6)
+        {
+            if(args[5] is not ("auto" or "huggingface" or "modelscope")) return 2;
+            task=new UrlToolArchiveTask(args[3],args[4],args[5]);
+        }
+        else
+        {
+            if(args[2]!="--live-models" || args[5] is not ("inspect" or "prepare") || args[6].Length>16*1024) return 2;
+            var models=JsonSerializer.Deserialize<LiveModelIdentity[]>(args[6],json);
+            if(models is null || models.Length is <1 or >7) return 2;
+            task=new LiveModelResourcesTask(args[3],args[4],models,args[5]=="prepare");
+        }
         using var stop=new CancellationTokenSource();
         _=Task.Run(async()=>
         {
@@ -61,7 +138,6 @@ if(args.Length==6 && args[2]=="--url-tool-archive")
             }
             catch(ObjectDisposedException){}
         });
-        var task=new UrlToolArchiveTask(args[3],args[4],args[5]);
         var outcome=await new OpenCcWorkerClient(args[0]).RunAsync(task,frame=>
         {
             if(frame.TryGetProperty("kind",out var kind)&&kind.GetString()=="resource"&&frame.TryGetProperty("activity",out var value))

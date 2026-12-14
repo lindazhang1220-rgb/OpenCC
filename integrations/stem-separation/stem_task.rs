@@ -360,9 +360,10 @@ fn run(
         let default_directory = crate::runtime_paths::default_model_directory;
         let cache = crate::folder_preferences::active_model_directory().map(Ok).unwrap_or_else(default_directory)?;
         stem_resources::prepare(&installed.data_root, digest, &cache, &work, &model.id, selection.enhance,
-            token, &selection.download_source, |name, received, total| {
-                let _ = window.emit("opencc-stem-progress", json!({"requestId":request, "phase":"download",
-                    "resource":name.split('/').next_back(), "received":received, "total":total}));
+            token, &selection.download_source, |activity| {
+                let _ = window.emit("opencc-stem-progress", json!({
+                    "requestId":request, "phase":"resource", "activity":activity
+                }));
             })?
     } else {
         installed.data_root.clone()

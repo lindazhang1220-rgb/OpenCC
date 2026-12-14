@@ -1,0 +1,57 @@
+{
+  "repository": "Reson8/Rumble-2-Flash",
+  "revision": "95bd5f9133a2398e5e48a98c089fe48e122bde97",
+  "modelscopeRevision": "8c7ccdc42476691a9be04b3a3874774378aa1cb9",
+  "weights": {
+    "fileName": "rumble-native-bridge-q8.gguf",
+    "bytes": 644272128,
+    "sha256": "62300e3b257ecfb2f66674e9f3c0c202bd59c3fae4ef8098c7b603311c92112d"
+  },
+  "sidecars": [
+    {
+      "fileName": "added_tokens.json",
+      "bytes": 1639,
+      "sha256": "ca825ba68681938616256c9a740b1bf1a5c226b64f0c65fb1abec023eeb6145e"
+    },
+    {
+      "fileName": "config.json",
+      "bytes": 2710,
+      "sha256": "d26bf65930f3a74b44a781ddb007cd206cacb080b618f9ec96ce05392cb7f166"
+    },
+    {
+      "fileName": "generation_config.json",
+      "bytes": 162,
+      "sha256": "14c323ea60f6cb2638bb5a9265aee48a12856df12bdd18a18e86c4642f05e117"
+    },
+    {
+      "fileName": "merges.txt",
+      "bytes": 1075910,
+      "sha256": "ca57770275b525f8766ed68bf4b2d1d66b85adc41b06d8b5686cc3ca2b808aa9"
+    },
+    {
+      "fileName": "model.safetensors",
+      "bytes": 1017318776,
+      "sha256": "6dc35af40ad150e50767382a9d401eb9af9c3a1ad4e915c61fe05aecfa79a3e1"
+    },
+    {
+      "fileName": "special_tokens_map.json",
+      "bytes": 4264,
+      "sha256": "ced5ccb5336053ae8516dfb0dbab8498dfff73150d67d5a29f403471bba8d988"
+    },
+    {
+      "fileName": "tokenizer.json",
+      "bytes": 7422837,
+      "sha256": "60d63d6d615abcf61470a29a74b8c7434a96f87f2e97bca710cb767e076c0040"
+    },
+    {
+      "fileName": "tokenizer_config.json",
+      "bytes": 13640,
+      "sha256": "aff598d797fad6076b5cae243cdec760d3502f20aa5754f3c7f55ae4877fc5cb"
+    },
+    {
+      "fileName": "vocab.json",
+      "bytes": 1961918,
+      "sha256": "c5e356c0638515539c196bca5da724fcf35a91fceaf1a2204c2a7193adc21059"
+    }
+  ]
+}

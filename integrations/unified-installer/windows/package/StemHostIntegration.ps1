@@ -42,6 +42,10 @@ function Get-OpenCCStemHosts([string]$Root,[string]$SetupAssets) {
   if(!(Test-Path -LiteralPath $scriptPath -PathType Leaf) -or !(Test-Path -LiteralPath $identity -PathType Leaf)){return}
   $release=Get-Content -LiteralPath $identity -Encoding UTF8 -Raw | ConvertFrom-Json
   if($release.version -cne '0.21.0'){return}
+  $releases=@($release)
+  if($release.PSObject.Properties['additional']){
+    $releases+=@($release.additional | Where-Object version -ceq '0.22.4')
+  }
   $uninstall=@('HKLM:/SOFTWARE/Microsoft/Windows/CurrentVersion/Uninstall/*',
               'HKLM:/SOFTWARE/WOW6432Node/Microsoft/Windows/CurrentVersion/Uninstall/*',
               'HKCU:/SOFTWARE/Microsoft/Windows/CurrentVersion/Uninstall/*')
@@ -68,19 +72,25 @@ function Get-OpenCCStemHosts([string]$Root,[string]$SetupAssets) {
     $backend=Join-Path $directory 'backend'
     if(!(Test-Path -LiteralPath $launcher -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf) -or
        !(Test-Path -LiteralPath $pythonBase -PathType Leaf)){continue}
-    if((Hash $launcher) -cnotin @($release.launcherSha256,$release.nvidiaLauncherSha256) -or
-       (Hash $python) -cne $release.pythonSha256 -or
-       (Hash $pythonBase) -cne $release.pythonBaseSha256){continue}
+    $launcherSha=Hash $launcher
+    $matching=@($releases | Where-Object {
+      $launcherSha -ceq $_.launcherSha256 -or
+        ($_.PSObject.Properties['nvidiaLauncherSha256'] -and $launcherSha -ceq $_.nvidiaLauncherSha256)
+    })
+    if($matching.Count -ne 1 -or (Hash $python) -cne $matching[0].pythonSha256 -or
+       (Hash $pythonBase) -cne $matching[0].pythonBaseSha256){continue}
     # The bundled venv is relocated by StemDeck at launch. The receiver uses the pinned base Python.
     try { $line=& $pythonBase -I -B $scriptPath status $backend 2>$null } catch { continue }
     if($LASTEXITCODE -ne 0){continue}
     try{$report=$line|ConvertFrom-Json -ErrorAction Stop}catch{continue}
-    if($report.host -cne 'StemDeck' -or $report.status -cnotin @('ready','connected')){continue}
-    @{status=$report.status;python=$pythonBase;backend=$backend}
+    if($report.host -cne 'StemDeck' -or $report.status -cnotin @('ready','connected') -or
+       $report.profile -cne ("github-v"+$matching[0].version)){continue}
+    @{status=$report.status;python=$pythonBase;backend=$backend;version=$matching[0].version}
   })
   if($targets.Count){
     $ready=@($targets|Where-Object status -ceq 'ready')
-    @{id='StemDeck';name='StemDeck';version=$release.version;status=$(if($ready.Count){'ready'}else{'connected'});
+    $versions=($targets | ForEach-Object version | Sort-Object -Unique) -join ', '
+    @{id='StemDeck';name='StemDeck';version=$versions;status=$(if($ready.Count){'ready'}else{'connected'});
       running=[bool]$running.Count;targets=$targets}
   }
 }

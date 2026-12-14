@@ -8,9 +8,9 @@ export const uiLocaleOptions = supportedLocales
   .sort((a, b) => englishLanguageNames.of(a).localeCompare(englishLanguageNames.of(b), 'en'))
   .map(value => ({ value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) }));
 
-export function readUiLocalePreference() {
+export function readUiLocalePreference(key = uiLocalePreferenceKey) {
   try {
-    const value = globalThis.localStorage?.getItem(uiLocalePreferenceKey);
+    const value = globalThis.localStorage?.getItem(key) ?? globalThis.localStorage?.getItem(uiLocalePreferenceKey);
     return supportedLocales.includes(value) ? value : 'auto';
   } catch {
     return 'auto';
@@ -53,6 +53,7 @@ export function createUiTranslator(presentation, preferredLocale = 'auto', syste
   for(const pattern of patterns){const match=pattern.regex.exec(value);if(!match)continue;const args={};pattern.indices.forEach((id,i)=>args[id]=Object.hasOwn(english,match[i+1])?exact(match[i+1]):match[i+1]);return exact(pattern.key).replace(/\{([0-9]+)\}/g,(_,id)=>args[id]??'{'+id+'}');}
   return value;
  }
+ t.locale=locale;
  t.languageLabel=language=>{
   if(language.value==='auto')return t('自动');
   try{return new Intl.DisplayNames([locale],{type:'language'}).of(language.value)??language.label;}catch{return language.label;}

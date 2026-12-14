@@ -17,6 +17,12 @@ export function sileroLoadUiMessage(error) {
       !/^(?:OpenCC status \d+: )?(?:Cannot load selected Silero private(?: CPU)? library|Silero selected CUDA dependency failed to load)(?: \(Win32 \d+\))?$/.test(error)) return null;
   return {...uiMessage("无法加载语音检测组件。请重新打开 OpenCC 后重试。"),diagnostic:error};
 }
+// The operation log retains the native error. Show only localized actions here.
+export function generationErrorMessage(error) {
+  if (typeof error === 'string' && /^(?:OpenCC status \d+: )?Source checkpoint has an invalid language value(?:$|[:\r\n])/.test(error))
+    return uiMessage('无法确定源语言。请手动选择源语言后重试。');
+  return uiMessage('请检查资源后重试。');
+}
 export function retainedTranslationLanguageUiMessage(result, t) {
   if (result?.status !== 'failed' || result.sourceRetained !== true ||
       result.error !== 'Actual ASR language has no selected MT source-language mapping') return null;

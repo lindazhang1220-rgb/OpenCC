@@ -11,9 +11,13 @@ export function processingDevicePreference(value) {
 
 export function resolveProcessingDevice(settings, runtime, task) {
   const backends = availableProcessingBackends(runtime, task);
-  const hasGpu = backends.some(backend => backend !== 'cpu');
-  const preferCpu = settings.devicePreference === 'cpu' && backends.includes('cpu');
-  return { ...settings, enableGpu: hasGpu && !preferCpu };
+  const backend = preferredBackend(backends, settings.devicePreference);
+  return { ...settings, enableGpu: Boolean(backend && backend !== 'cpu') };
+}
+
+export function preferredBackend(backends, preference) {
+  if (preference === 'cpu' && backends.includes('cpu')) return 'cpu';
+  return backends.find(backend => backend !== 'cpu') ?? backends[0];
 }
 
 export function selectStemModel(models, previous) {

@@ -318,7 +318,7 @@ function Resolve-OpenCCApplications([string]$Path,[string]$InstallRoot,[string]$
 
 function Assert-OpenCCSelectedIdle([object[]]$Applications,[string]$InstallRoot){
   $root=[IO.Path]::GetFullPath($InstallRoot).TrimEnd('\')+'\';$held=@()
-  foreach($process in @(Get-Process -Name 'autosubs','SubtitleEdit','aegisub','vlc','PotPlayerMini64','OpenCC','TaskHostRunner','opencc-se-worker','OpenCC.BuzzBridge','OpenCC-1.4.2','OpenCC-1.4.3','OpenCC-1.4.4','OpenCC-1.4.5','python','pythonw' -ErrorAction SilentlyContinue)){
+  foreach($process in @(Get-Process -Name 'autosubs','SubtitleEdit','aegisub','vlc','PotPlayerMini64','OpenCC','TaskHostRunner','opencc-se-worker','OpenCC.Streaming.Worker','OpenCC.BuzzBridge','OpenCC-1.4.2','OpenCC-1.4.3','OpenCC-1.4.4','OpenCC-1.4.5','python','pythonw' -ErrorAction SilentlyContinue)){
     try{$path=$process.Path}catch{continue};if(!$path){continue}
     $match=@($Applications|Where-Object {[string]::Equals($_.path,$path,[StringComparison]::OrdinalIgnoreCase)})
     if($match.Count){$held+=($match[0].name+' '+$match[0].version)}

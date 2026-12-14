@@ -6,7 +6,7 @@
 
 OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvrez-la directement ou depuis un éditeur ou lecteur compatible. Après le téléchargement des modèles, les fichiers locaux sont traités sur votre appareil.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html) · [OpenCC 1.3.0 Manuel d’utilisation](https://lindazhang1220-rgb.github.io/OpenCC/fr/)
 
@@ -15,6 +15,11 @@ OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvre
 </a>
 
 [Voir la vidéo de présentation d’OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
+<!-- OpenCC Live 2.0.0 -->
+Choisissez OpenCC pour les fichiers et OpenCC Live pour les sous-titres en direct, la dictée et les réunions. Terminez la tâche puis revenez à l’accueil pour changer de mode.
+
+[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html#live)
 
 ## Accélération sur CPU sous Windows
 
@@ -97,9 +102,9 @@ Vitesse hors ligne en multiples du temps réel. **35,5×** correspond à 35,5 se
 
 ## Téléchargements
 
-[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
+[OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 ## Installation
 
@@ -134,6 +139,8 @@ Dans l’aperçu, choisissez Receiving window au-dessus de la liste puis Send to
 ![OpenCC · Aperçu du texte et des temps](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Nouveautés
+
+**[2.0.0](../RELEASE-v2.0.0.md)** · Choisissez OpenCC pour les fichiers et OpenCC Live pour les sous-titres en direct, la dictée et les réunions. Terminez la tâche puis revenez à l’accueil pour changer de mode.
 
 **[1.3.1](../RELEASE-v1.3.1.md)** · Si Studio est vide, sélectionnez StemDeck · New song dans OpenCC, puis cliquez sur Send to host. StemDeck enregistre et ouvre un nouveau morceau avec les pistes reçues.
 

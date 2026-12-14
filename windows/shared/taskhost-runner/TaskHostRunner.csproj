@@ -4,4 +4,7 @@
   <ItemGroup><Compile Include="../../media-preparation-r1/MediaPreparation.cs" Link="MediaPreparation.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../../media-preparation-r1/PreparedGenerationCoordinator.cs" Link="PreparedGenerationCoordinator.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../../media-client-ua-r1/MediaToolProvider.cs" Link="MediaToolProvider.cs" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../../integrations/streaming/windows-cuda12-redist.json" LogicalName="OpenCC.Live.Cuda12Redistributable.json" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../../integrations/streaming/windows-cuda-engine-archives.json" LogicalName="OpenCC.Live.CudaEngineArchives.json" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../../integrations/streaming/windows-orukeet-cuda.json" LogicalName="OpenCC.Live.OrukeetCuda.json" /></ItemGroup>
 </Project>

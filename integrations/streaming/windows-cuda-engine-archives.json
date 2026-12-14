@@ -1,0 +1,188 @@
+{
+  "schema": "OpenCC.WindowsLiveCudaEngineArchives/1",
+  "packages": [
+    {
+      "arch": "sm89",
+      "archive": "OpenCC-Live-Windows-CUDA-sm89.zip",
+      "bytes": 90945991,
+      "sha256": "0c6daf43fbd7b1a86d670f23c0491d8d35e82e3727afb14e13d05f1345d8ddd6",
+      "members": [
+        {
+          "bytes": 1851904,
+          "path": "cuda/sm89/libc++.dll",
+          "sha256": "3c69ff31b3d97540a72cf3ad48a8036154e9913174067a32321be2499c838407"
+        },
+        {
+          "bytes": 54745088,
+          "path": "cuda/sm89/libopencc_engine.dll",
+          "sha256": "5e20119cedcfbf5c779b309360c038324ce6cbaba5bf2efabb45d9a0dd8b6702"
+        },
+        {
+          "bytes": 90624,
+          "path": "cuda/sm89/libunwind.dll",
+          "sha256": "71318e31c3e28d130781a2deefcd1db67b57e3ba6954c17ecc02edb6faa03463"
+        },
+        {
+          "bytes": 376320,
+          "path": "cuda/sm89/libwinpthread-1.dll",
+          "sha256": "98c6cbf106540e60e856c4890cfb628c52ef39f0872f684612effb3b216c6d1e"
+        },
+        {
+          "bytes": 491008,
+          "path": "cuda/sm89/OpenCC.Streaming.Worker.exe",
+          "sha256": "a7b758fcf42ff3edf6c874894519dc14b5c43217055b6fc1746a3c9232022816"
+        },
+        {
+          "bytes": 1052672,
+          "path": "qwen-rumble/cuda/sm89/ggml-base.dll",
+          "sha256": "2f10286b72a722b33d19135ef5f5b80d30b8b7ab1b8ee2351f8e917bfc713ad5"
+        },
+        {
+          "bytes": 1396736,
+          "path": "qwen-rumble/cuda/sm89/ggml-cpu.dll",
+          "sha256": "ccc9874648a12ec8ec5effabd221d254092c13d51c65cb0d34f3029acd5258cf"
+        },
+        {
+          "bytes": 1210368,
+          "path": "qwen-rumble/cuda/sm89/ggml.dll",
+          "sha256": "cd651136c46d56e608b1bf19bbc5955a552699089b2e789d29c5c395f7017e77"
+        },
+        {
+          "bytes": 1851904,
+          "path": "qwen-rumble/cuda/sm89/libc++.dll",
+          "sha256": "3c69ff31b3d97540a72cf3ad48a8036154e9913174067a32321be2499c838407"
+        },
+        {
+          "bytes": 3952640,
+          "path": "qwen-rumble/cuda/sm89/libopencc_engine.dll",
+          "sha256": "669b1ba1d5099823fa9febdcb8b4fdc6b9d05a27092e7d796ea3d036d22dc6ae"
+        },
+        {
+          "bytes": 90624,
+          "path": "qwen-rumble/cuda/sm89/libunwind.dll",
+          "sha256": "71318e31c3e28d130781a2deefcd1db67b57e3ba6954c17ecc02edb6faa03463"
+        },
+        {
+          "bytes": 376320,
+          "path": "qwen-rumble/cuda/sm89/libwinpthread-1.dll",
+          "sha256": "98c6cbf106540e60e856c4890cfb628c52ef39f0872f684612effb3b216c6d1e"
+        },
+        {
+          "bytes": 54470656,
+          "path": "qwen-rumble/cuda/sm89/opencc_quickasr_decoder.dll",
+          "sha256": "e48b2a1a7c6ebd2a930963b597ff6d517d4c6306c74a521a1e0bbcbe694abaf8"
+        },
+        {
+          "bytes": 625664,
+          "path": "qwen-rumble/cuda/sm89/opencc_rumble_session.dll",
+          "sha256": "cb6eccb9f33774ffa903b650bc61c8f6dee29123ebbb11ca33eee3ea01d40f3c"
+        },
+        {
+          "bytes": 491008,
+          "path": "qwen-rumble/cuda/sm89/OpenCC.Streaming.Worker.exe",
+          "sha256": "a7b758fcf42ff3edf6c874894519dc14b5c43217055b6fc1746a3c9232022816"
+        },
+        {
+          "path": "qwen-rumble/cuda/sm89/opencc_frozen_qwen_session.dll",
+          "bytes": 628736,
+          "sha256": "ed633dd31737c2e708e5cd794ceb09c37addcda98533c5e9549f70a6de79ebf5"
+        }
+      ]
+    },
+    {
+      "arch": "sm120",
+      "archive": "OpenCC-Live-Windows-CUDA-sm120.zip",
+      "bytes": 74286754,
+      "sha256": "5de8ef2328d6b3fb337415758dc667c460e85280b0d87ebbc036ba3907db406b",
+      "members": [
+        {
+          "bytes": 1851904,
+          "path": "cuda/sm120/libc++.dll",
+          "sha256": "3c69ff31b3d97540a72cf3ad48a8036154e9913174067a32321be2499c838407"
+        },
+        {
+          "bytes": 56581120,
+          "path": "cuda/sm120/libopencc_engine.dll",
+          "sha256": "83892d4d813be726a7d435523c8bbf7a1df5176b7f80c037f90badaa98bebcf3"
+        },
+        {
+          "bytes": 90624,
+          "path": "cuda/sm120/libunwind.dll",
+          "sha256": "71318e31c3e28d130781a2deefcd1db67b57e3ba6954c17ecc02edb6faa03463"
+        },
+        {
+          "bytes": 376320,
+          "path": "cuda/sm120/libwinpthread-1.dll",
+          "sha256": "98c6cbf106540e60e856c4890cfb628c52ef39f0872f684612effb3b216c6d1e"
+        },
+        {
+          "bytes": 491008,
+          "path": "cuda/sm120/OpenCC.Streaming.Worker.exe",
+          "sha256": "a7b758fcf42ff3edf6c874894519dc14b5c43217055b6fc1746a3c9232022816"
+        },
+        {
+          "bytes": 1052672,
+          "path": "qwen-rumble/cuda/sm120/ggml-base.dll",
+          "sha256": "2f10286b72a722b33d19135ef5f5b80d30b8b7ab1b8ee2351f8e917bfc713ad5"
+        },
+        {
+          "bytes": 1396736,
+          "path": "qwen-rumble/cuda/sm120/ggml-cpu.dll",
+          "sha256": "ccc9874648a12ec8ec5effabd221d254092c13d51c65cb0d34f3029acd5258cf"
+        },
+        {
+          "bytes": 1210368,
+          "path": "qwen-rumble/cuda/sm120/ggml.dll",
+          "sha256": "cd651136c46d56e608b1bf19bbc5955a552699089b2e789d29c5c395f7017e77"
+        },
+        {
+          "bytes": 1851904,
+          "path": "qwen-rumble/cuda/sm120/libc++.dll",
+          "sha256": "3c69ff31b3d97540a72cf3ad48a8036154e9913174067a32321be2499c838407"
+        },
+        {
+          "bytes": 3952640,
+          "path": "qwen-rumble/cuda/sm120/libopencc_engine.dll",
+          "sha256": "669b1ba1d5099823fa9febdcb8b4fdc6b9d05a27092e7d796ea3d036d22dc6ae"
+        },
+        {
+          "bytes": 90624,
+          "path": "qwen-rumble/cuda/sm120/libunwind.dll",
+          "sha256": "71318e31c3e28d130781a2deefcd1db67b57e3ba6954c17ecc02edb6faa03463"
+        },
+        {
+          "bytes": 376320,
+          "path": "qwen-rumble/cuda/sm120/libwinpthread-1.dll",
+          "sha256": "98c6cbf106540e60e856c4890cfb628c52ef39f0872f684612effb3b216c6d1e"
+        },
+        {
+          "bytes": 35958784,
+          "path": "qwen-rumble/cuda/sm120/opencc_quickasr_decoder.dll",
+          "sha256": "3606eec9794c760e73431e4bef8b0bcb40af7763a783c1080b11aedf3289a89d"
+        },
+        {
+          "bytes": 625664,
+          "path": "qwen-rumble/cuda/sm120/opencc_rumble_session.dll",
+          "sha256": "cb6eccb9f33774ffa903b650bc61c8f6dee29123ebbb11ca33eee3ea01d40f3c"
+        },
+        {
+          "bytes": 491008,
+          "path": "qwen-rumble/cuda/sm120/OpenCC.Streaming.Worker.exe",
+          "sha256": "a7b758fcf42ff3edf6c874894519dc14b5c43217055b6fc1746a3c9232022816"
+        },
+        {
+          "path": "qwen-rumble/cuda/sm120/opencc_frozen_qwen_session.dll",
+          "bytes": 628736,
+          "sha256": "ed633dd31737c2e708e5cd794ceb09c37addcda98533c5e9549f70a6de79ebf5"
+        }
+      ]
+    }
+  ],
+  "sourceCoreSha256": "19e4fbfe22810c9770004a78f9967976c96fe0734a9be6b49e519f91316ed5f3",
+  "scope": "Internal Windows CUDA packages for Nemotron, Qwen INT8 and Rumble. Shared Windows capture Worker. No Orukeet CUDA 13 dependencies, model weights or NVIDIA redistributables. No release approval.",
+  "captureWorkerSha256": "a7b758fcf42ff3edf6c874894519dc14b5c43217055b6fc1746a3c9232022816",
+  "installedWorker": {
+    "bytes": 551424,
+    "sha256": "14edaaeb8936b7ffdc43b4b1491cae045a81a625ef2ea183b67d8d18d0e0db01"
+  }
+}

@@ -1,6 +1,6 @@
 [package]
 name = "opencc-prototype"
-version = "1.3.1"
+version = "2.0.0"
 edition = "2021"
 
 [[bin]]
@@ -11,12 +11,20 @@ path = "src/main.rs"
 tauri-build = "=2.6.2"
 
 [dependencies]
+unicode-segmentation = "=1.13.2"
+windows = { version = "=0.61.3", features = ["Win32_System_Com", "Win32_System_Ole", "Win32_UI_Accessibility", "Win32_Media_Audio"] }
+windows-core = "=0.61.2"
 tauri = "=2.11.2"
 serde_json = { version = "1", features = ["float_roundtrip"] }
 sha2 = "=0.10.9"
-windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Security", "Win32_System_Environment", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_UI_Controls_Dialogs", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_System_Com", "Win32_System_RestartManager", "Win32_System_Memory", "Win32_System_LibraryLoader"] }
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Environment", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_Graphics_Gdi", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Controls_Dialogs", "Win32_UI_Accessibility", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_System_Com", "Win32_System_RestartManager", "Win32_System_Memory", "Win32_System_LibraryLoader"] }
 serde = { version = "1", features = ["derive"] }
 url = "=2.5.8"
 uuid = { version = "=1.23.1", features = ["v4"] }
 zip = { version = "=4.6.1", default-features = false, features = ["deflate-flate2"] }
 flate2 = "=1.1.9"
+
+# Keep full model verification in developer and release builds. The
+# unoptimized compression loop otherwise dominates a multi-GB cold start.
+[profile.dev.package.sha2]
+opt-level = 3

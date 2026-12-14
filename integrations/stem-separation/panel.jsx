@@ -166,14 +166,18 @@ export function StemPreview({ t, result, saving, blocked, savedPath, onSave, onC
   const [sending, setSending] = React.useState(false);
   const names = Object.fromEntries([...namedStems, ['other', '其他（Other）']]);
   const base = window.__TAURI_INTERNALS__.convertFileSrc(result.id, 'opencc-stem');
-  return <section aria-label={t('分离结果')}>
-    <h2>{t('分离结果')}</h2>
-    <p>{result.tracks.length} {t('轨')} · {result.audio.sampleRate / 1000} kHz</p>
-    {result.tracks.map(track => <div key={track.id}>
-      <strong>{t(names[track.id] ?? track.id)}</strong>
-      <audio key={result.id + track.id} aria-label={t(names[track.id] ?? track.id)}
-        controls preload="none" src={base + '/' + track.id} />
-    </div>)}
+  return <section className="stem-preview" aria-label={t('分离结果')}>
+    <div className="stem-preview-heading">
+      <h2>{t('分离结果')}</h2>
+      <span>{result.tracks.length} {t('轨')} · {result.audio.sampleRate / 1000} kHz</span>
+    </div>
+    <div className="stem-track-list">
+      {result.tracks.map(track => <React.Fragment key={track.id}>
+        <strong>{t(names[track.id] ?? track.id)}</strong>
+        <audio key={result.id + track.id} aria-label={t(names[track.id] ?? track.id)}
+          controls preload="metadata" src={base + '/' + track.id} />
+      </React.Fragment>)}
+    </div>
     {result.needsOriginalConfirmation && <p role="alert">{t('48 kHz 超分失败。所有分轨仍以原始 44.1 kHz 保留。')}</p>}
     <StemDelivery key={result.id} t={t} result={result} busy={blocked || sending} onBusyChange={setSending} />
     <div className="actions">

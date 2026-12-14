@@ -1,10 +1,24 @@
+#[path = "../../../../../integrations/streaming/model_source_hint.rs"]
+mod model_source_hint;
+
 use crate::audio::{file_sha256,validate_wav};
 use serde_json::{json,Value};
 use std::{fs,io::{BufRead,BufReader,Read,Write},os::windows::{process::CommandExt,fs::{OpenOptionsExt,MetadataExt}},path::{Path,PathBuf},
     process::{Child,ChildStdin,Command,Stdio},sync::Mutex,thread};
 use tauri::{AppHandle,Emitter};
 const MAX_FRAME:usize=16*1024*1024;
-const WORKER_HASH:&str="b66264f8b9cbfea6cd453c3fd020f17f26334bbe18907fd27b72f00b5d0b23a0";
+const WORKER_HASH:&str="794f4a17e353e2e961d071a7746f8a60bc52b1400138737aec2db7eebe650358";
+const BUNDLE_WORKER_HASH:&str="901a6e246838859ca2d63a80dfcc224042f2e8eb7b9a12ee992af7b697f8b814";
+const RUMBLE_RESOURCE_WORKER_HASH:&str="1202b168f2f37d90c572722b56fbae7f869b8cf6dfba7e4a1ac59e3306771129";
+const CONTROLLER_RESOURCE_WORKER_HASH:&str="b2b1eb903c84de491741dbbc47a1d9e3376b30dfa9db6b2c1dba9bd224d10541";
+const LIVE_ALIGNMENT_WORKER_HASH:&str="b766ffb45ca3ed2b8147e27c09185f4a92a4175dc4f6d9ac05411bae397d26be";
+const LIVE_PREPARE_WORKER_HASH:&str="193f242fe0cb82067eb4c852e157133c3faa666b040ff192eb977bbcdf9350a1";
+// This worker also serves ordinary subtitle generation. Build with
+// --features worker-http and verify automaticHttpPreparation via --inspect.
+const LIVE_FINAL_WORD_WORKER_HASH:&str="fe8ca5d0a1e26356f96dff63250d613756958f20a56ee717e61ce4c4475164f2";
+const LIVE_PAUSE_WORKER_HASH:&str="366394e246739c729038db2485c86f0748828748b722cee2b7b2ded9a275029e";
+const LIVE_SOURCE_WORKER_HASH:&str="070b56ba906b9fe4c9b310b03d0313a49b3882e695bc4242b22eb8c867602aba";
+const ORUKEET_RESOURCE_WORKER_HASH:&str="7349c87ef6a8f731af0cb01e4990f9e595de6c646d522ad953beb839408c90e6";
 struct Process {child:Child,input:ChildStdin,last:Option<(Value,Value,Value)>}
 struct MediaGuard{_files:Vec<fs::File>,source:String,source_sha:String,audio:Option<(String,String)>}
 struct ToolProcess{child:Child,input:Option<ChildStdin>,lease_id:String,session:String,operation:String,ready:bool}
@@ -33,17 +47,42 @@ impl ToolProcess {
 pub struct WorkerState {inner:Mutex<Option<Process>>,catalog:Mutex<Option<Value>>,media_guard:Mutex<Option<MediaGuard>>,tool_guard:Mutex<Option<ToolProcess>>}
 impl Default for WorkerState{fn default()->Self{Self{inner:Mutex::new(None),catalog:Mutex::new(None),media_guard:Mutex::new(None),tool_guard:Mutex::new(None)}}}
 fn error(message:&str)->String{message.to_string()}
-fn read_guard(path:&Path)->Result<fs::File,String>{
+pub(crate) fn read_guard(path:&Path)->Result<fs::File,String>{
     let meta=fs::symlink_metadata(path).map_err(|_|"来源文件不可用")?;
     if !meta.is_file()||meta.file_attributes()&0x400!=0{return Err("来源文件不支持安全核验".into());}
     fs::OpenOptions::new().read(true).share_mode(1).open(path).map_err(|_|"来源文件正在修改，无法安全送回".into())
 }
 pub fn valid_id(id:&str)->bool{!id.is_empty()&&id.len()<=128&&id.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'-'||b==b'_')}
-pub fn verify_worker_identity(path: &Path) -> Result<(), String> {
-    if file_sha256(path)? != WORKER_HASH {
-        return Err("识别组件身份不匹配".into());
+// Resource preparation and capability checks use the same installed binary.
+// Share the guarded verification with the model loader. Only an actual digest
+// mismatch can take the compatibility path for a previous supported Worker.
+fn worker_digest(path: &Path) -> Result<String, String> {
+    let pin = [(path.to_path_buf(), LIVE_FINAL_WORD_WORKER_HASH.to_owned())];
+    match crate::streaming_profile::verified_assets::verify(&pin) {
+        Ok(()) => Ok(LIVE_FINAL_WORD_WORKER_HASH.to_owned()),
+        Err(reason) if reason == "live_digest_mismatch" => file_sha256(path),
+        Err(_) => Err("识别组件身份不匹配".into()),
     }
-    Ok(())
+}
+
+fn live_model_support_for_verified_worker(path: &Path) -> Result<(usize, bool), String> {
+    match worker_digest(path)?.as_str() {
+        WORKER_HASH => Ok((4, false)),
+        BUNDLE_WORKER_HASH => Ok((5, false)),
+        RUMBLE_RESOURCE_WORKER_HASH => Ok((6, false)),
+        CONTROLLER_RESOURCE_WORKER_HASH => Ok((6, true)),
+        ORUKEET_RESOURCE_WORKER_HASH | LIVE_SOURCE_WORKER_HASH | LIVE_ALIGNMENT_WORKER_HASH | LIVE_PAUSE_WORKER_HASH | LIVE_PREPARE_WORKER_HASH | LIVE_FINAL_WORD_WORKER_HASH => Ok((7, true)),
+        _ => Err("识别组件身份不匹配".into()),
+    }
+}
+
+pub fn verify_worker_identity(path: &Path) -> Result<(), String> {
+    live_model_support_for_verified_worker(path).map(|_| ())
+}
+
+pub(crate) fn installed_live_model_resources() -> Result<(usize, bool), String> {
+    let worker = configured_path(&installed_configuration()?, "workerExecutable")?;
+    live_model_support_for_verified_worker(&worker)
 }
 
 fn installed_configuration()->Result<Value,String>{
@@ -65,28 +104,83 @@ pub fn host_installation_root()->Result<PathBuf,String>{
 pub fn default_model_directory()->Result<PathBuf,String>{
     configured_path(&installed_configuration()?, "cacheDirectory")
 }
-fn config()->Result<(PathBuf,PathBuf,PathBuf,PathBuf,PathBuf),String>{
-    let cfg=installed_configuration()?;
-    let get=|key|configured_path(&cfg,key);
-    let cache=match crate::folder_preferences::active_model_directory(){
+pub(crate) fn live_resource_paths() -> Result<(PathBuf, PathBuf), String> {
+    let cfg = installed_configuration()?;
+    let cache = match crate::folder_preferences::live_model_directory() {
+        Some(path) => path,
+        None => configured_path(&cfg, "cacheDirectory")?,
+    };
+    Ok((configured_path(&cfg, "resourceDirectory")?, cache))
+}
+fn managed_resource_config(cfg:&Value,live:bool)->Result<(PathBuf,PathBuf,PathBuf,PathBuf),String>{
+    let get=|key|configured_path(cfg,key);
+    let selected = if live { crate::folder_preferences::live_model_directory() }
+        else { crate::folder_preferences::active_model_directory() };
+    let cache=match selected {
         Some(path)=>path,
         None=>get("cacheDirectory")?,
     };
-    let worker=get("workerExecutable")?;let resources=get("resourceDirectory")?;let runner=get("taskHostExecutable")?;let diagnostics=get("diagnosticsDirectory")?;
-    if !worker.is_file()||!runner.is_file()||!resources.join("distribution.json").is_file()||!cache.is_dir(){return Err("验证所需资源不可用".into());}
+    let worker=get("workerExecutable")?;let resources=get("resourceDirectory")?;let runner=get("taskHostExecutable")?;
+    if !worker.is_file()||!runner.is_file()||!resources.join("distribution.json").is_file(){
+        return Err(if live {"live_installation_invalid"} else {"验证所需资源不可用"}.into());
+    }
+    if !cache.is_dir(){return Err("验证所需资源不可用".into());}
+    verify_task_files(cfg,&runner).map_err(|error| if live {"live_installation_invalid".to_owned()} else {error})?;
+    let physical=fs::canonicalize(&cache).map_err(|e|e.to_string())?;
+    crate::folder_preferences::validate_model_directory(&physical)?;
+    verify_worker_identity(&worker).map_err(|error| if live {"live_installation_invalid".to_owned()} else {error})?;
+    Ok((runner,worker,resources,cache))
+}
+
+fn verify_task_files(cfg:&Value,runner:&Path)->Result<(),String>{
     let runtime=runner.parent().ok_or("任务运行时目录无效")?;let files=cfg.get("taskHostFiles").and_then(Value::as_array).ok_or("任务运行时清单不可用")?;
     if files.is_empty()||files.len()>512{return Err("任务运行时清单无效".into());}
     let mut names=std::collections::HashSet::new();
+    // Offline and Live both prepare resources with this runtime. Reuse the
+    // guarded model verifier for large binaries. Hash small files directly
+    // so they don't displace model identities from its bounded cache.
+    let mut large = Vec::new();
     for item in files{
         let name=item.get("name").and_then(Value::as_str).ok_or("任务运行时清单无效")?;
         let expected=item.get("sha256").and_then(Value::as_str).ok_or("任务运行时清单无效")?;
         if name.is_empty()||Path::new(name).file_name().and_then(|v|v.to_str())!=Some(name)||!names.insert(name.to_ascii_lowercase())||expected.len()!=64{return Err("任务运行时清单无效".into());}
-        if file_sha256(&runtime.join(name))?!=expected{return Err("任务运行时身份不匹配".into());}
+        let path = runtime.join(name);
+        if fs::metadata(&path).is_ok_and(|m| m.len() >= 256 * 1024) {
+            large.push((path, expected.to_owned()));
+        } else if file_sha256(&path)?!=expected{return Err("任务运行时身份不匹配".into());}
     }
     if !names.contains("taskhostrunner.exe")||!names.contains("taskhostrunner.dll")||!names.contains("opencc.plugin.taskhost.dll")||!names.contains("opencc.workerclient.dll")||!names.contains("coreclr.dll") {return Err("任务运行时清单不完整".into());}
-    let physical=fs::canonicalize(&cache).map_err(|e|e.to_string())?;
-    crate::folder_preferences::validate_model_directory(&physical)?;
-    verify_worker_identity(&worker)?;
+    if !large.is_empty() {
+        crate::streaming_profile::verified_assets::verify(&large)
+            .map_err(|_| "任务运行时身份不匹配")?;
+    }
+    Ok(())
+}
+
+#[test]
+fn malformed_runtime_inventory_requires_live_repair() {
+    let root = std::env::temp_dir().join(uuid::Uuid::new_v4().to_string());
+    fs::create_dir(&root).unwrap();
+    let catalog = root.join("distribution.json");
+    fs::write(&catalog, b"{}").unwrap();
+    let binary = std::env::current_exe().unwrap();
+    let cfg = serde_json::json!({
+        "workerExecutable":binary, "taskHostExecutable":binary,
+        "resourceDirectory":root, "cacheDirectory":root,
+        "taskHostFiles":{"value":[],"Count":220}
+    });
+    assert_eq!(managed_resource_config(&cfg,true).unwrap_err(),"live_installation_invalid");
+    assert_eq!(managed_resource_config(&cfg,false).unwrap_err(),"任务运行时清单不可用");
+    fs::remove_file(catalog).unwrap();
+    fs::remove_dir(root).unwrap();
+}
+fn config()->Result<(PathBuf,PathBuf,PathBuf,PathBuf,PathBuf),String>{
+    config_for(false)
+}
+fn config_for(live:bool)->Result<(PathBuf,PathBuf,PathBuf,PathBuf,PathBuf),String>{
+    let cfg=installed_configuration()?;
+    let diagnostics=configured_path(&cfg,"diagnosticsDirectory")?;
+    let (runner,worker,resources,cache)=managed_resource_config(&cfg,live)?;
     Ok((runner,worker,resources,cache,diagnostics))
 }
 pub fn url_media_cache() -> Result<PathBuf, String> {
@@ -99,7 +193,6 @@ pub fn resolve_url_archive(
     cancelled: &std::sync::atomic::AtomicBool,
     notify: &dyn Fn(Value),
 ) -> Result<PathBuf, String> {
-    use std::{sync::{atomic::Ordering, mpsc}, time::{Duration, Instant}};
     let chosen = match request.source {
         crate::url_media::Source::Auto => "auto",
         crate::url_media::Source::HuggingFace => "huggingface",
@@ -111,11 +204,48 @@ pub fn resolve_url_archive(
     {
         return Err("The requested video tools do not match the published archive identity".into());
     }
-    if cancelled.load(Ordering::Acquire) { return Err("Cancelled".into()); }
-    let (runner, worker, resources, _, diagnostics) = config()?;
     let cache = request.cache_directory;
+    let (receipt, _) = run_resource_task("--url-tool-archive", Some(cache), &[chosen], cancelled, &|a| {
+        notify(json!({
+            "phase":"downloading-tools","source":a["download"]["provider"],"previousSource":a["download"]["previousProvider"],
+            "state":a["download"]["state"],"downloadedBytes":a["bytesDone"],"totalBytes":a["bytesTotal"],
+            "speedBytesPerSecond":a["download"]["rateBytesPerSecond"],
+        }));
+    })?;
+    let path = PathBuf::from(receipt["path"].as_str().ok_or("The video archive path is missing")?);
+    if receipt["kind"] != "urlToolArchive" || receipt["sha256"].as_str() != Some(request.sha256)
+        || receipt["bytes"].as_u64() != Some(request.bytes) || !path.is_absolute()
+    {
+        return Err("The video archive does not match its published identity".into());
+    }
+    let owned = cache.join("url-tool-archives").join(request.sha256).join(expected_ext);
+    if path.canonicalize().map_err(|e| e.to_string())? != owned.canonicalize().map_err(|e| e.to_string())? {
+        return Err("The archive is outside its managed video tools cache".into());
+    }
+    Ok(path)
+}
+
+pub(crate) fn run_resource_task(
+    task: &str,
+    cache_override: Option<&Path>,
+    arguments: &[&str],
+    cancelled: &std::sync::atomic::AtomicBool,
+    notify: &dyn Fn(&Value),
+) -> Result<(Value, PathBuf), String> {
+    use std::{sync::{atomic::Ordering, mpsc}, time::{Duration, Instant}};
+    if cancelled.load(Ordering::Acquire) { return Err("Cancelled".into()); }
+    let live = matches!(task, "--live-recording-resources" | "--live-models" | "--live-cuda-runtime" | "--live-cuda-engine");
+    let (runner, worker, resources, active_cache, diagnostics) = config_for(live)?;
+    if task == "--live-recording-resources" && !matches!(worker_digest(&worker)?.as_str(), LIVE_PREPARE_WORKER_HASH | LIVE_FINAL_WORD_WORKER_HASH) {
+        return Err("live_recording_worker_update".into());
+    }
+    let cache = cache_override.unwrap_or(&active_cache);
+    if task == "--live-models" && crate::folder_preferences::source_root(cache, true, false)? != cache
+        && !matches!(worker_digest(&worker)?.as_str(), LIVE_SOURCE_WORKER_HASH | LIVE_ALIGNMENT_WORKER_HASH | LIVE_PAUSE_WORKER_HASH | LIVE_PREPARE_WORKER_HASH | LIVE_FINAL_WORD_WORKER_HASH) {
+        return Err("请更新 OpenCC Live 后使用所选下载来源。".into());
+    }
     let mut command = Command::new(&runner);
-    command.arg(&worker).arg(&diagnostics).arg("--url-tool-archive").arg(cache).arg(&resources).arg(chosen)
+    command.arg(&worker).arg(&diagnostics).arg(task).arg(cache).arg(&resources).args(arguments)
         .current_dir(runner.parent().ok_or("Task host directory unavailable")?)
         .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
     #[cfg(windows)]
@@ -125,7 +255,7 @@ pub fn resolve_url_archive(
     }
     let mut child = command.spawn().map_err(|e| e.to_string())?;
     let mut input = child.stdin.take();
-    let stdout = child.stdout.take().ok_or("Video archive operation has no progress stream")?;
+    let stdout = child.stdout.take().ok_or("Resource task has no progress stream")?;
     let (sender, receiver) = mpsc::sync_channel(8);
     let reader = thread::spawn(move || {
         let mut reader = BufReader::new(stdout);
@@ -134,11 +264,11 @@ pub fn resolve_url_archive(
             match (&mut reader).take(64 * 1024 + 1).read_until(b'\n', &mut line) {
                 Ok(0) => break,
                 Ok(n) if n <= 64 * 1024 && line.last() == Some(&b'\n') => {
-                    let reply = serde_json::from_slice::<Value>(&line).map_err(|_| "Invalid video archive reply");
+                    let reply = serde_json::from_slice::<Value>(&line).map_err(|_| "Invalid resource task reply");
                     if sender.send(reply).is_err() { break; }
                 }
                 _ => {
-                    let _ = sender.send(Err("Video archive reply exceeds its bound"));
+                    let _ = sender.send(Err("Resource task reply exceeds its bound"));
                     break;
                 }
             }
@@ -158,19 +288,12 @@ pub fn resolve_url_archive(
             let frame = match receiver.recv_timeout(Duration::from_millis(100)) {
                 Ok(frame) => frame?,
                 Err(mpsc::RecvTimeoutError::Timeout) => continue,
-                Err(mpsc::RecvTimeoutError::Disconnected) => return Err("The video archive task exited early".into()),
+                Err(mpsc::RecvTimeoutError::Disconnected) => return Err("The resource task exited early".into()),
             };
             match frame["kind"].as_str() {
                 Some("ready") => return Ok(frame["receipt"].clone()),
-                Some("error") => return Err(frame["error"].as_str().unwrap_or("Video archive preparation failed").to_owned()),
-                Some("progress") if cancelling.is_none() => {
-                    let a = &frame["activity"];
-                    notify(json!({
-                        "phase":"downloading-tools","source":a["download"]["provider"],"previousSource":a["download"]["previousProvider"],
-                        "state":a["download"]["state"],"downloadedBytes":a["bytesDone"],"totalBytes":a["bytesTotal"],
-                        "speedBytesPerSecond":a["download"]["rateBytesPerSecond"],
-                    }));
-                }
+                Some("error") => return Err(frame["error"].as_str().unwrap_or("Resource preparation failed").to_owned()),
+                Some("progress") if cancelling.is_none() => notify(&frame["activity"]),
                 _ => {}
             }
         }
@@ -196,19 +319,14 @@ pub fn resolve_url_archive(
     let _ = reader.join();
     if cancelled.load(Ordering::Acquire) { return Err("Cancelled".into()); }
     let receipt = outcome?;
-    let path = PathBuf::from(receipt["path"].as_str().ok_or("The video archive path is missing")?);
-    if !exited.is_some_and(|status| status.success()) || receipt["kind"] != "urlToolArchive"
-        || receipt["sha256"].as_str() != Some(request.sha256)
-        || receipt["bytes"].as_u64() != Some(request.bytes)
-        || !path.is_absolute()
-    {
-        return Err("The video archive does not match its published identity".into());
+    if !exited.is_some_and(|status| status.success()) {
+        return Err("The resource task exited unsuccessfully".into());
     }
-    let owned = cache.join("url-tool-archives").join(request.sha256).join(expected_ext);
-    if path.canonicalize().map_err(|e| e.to_string())? != owned.canonicalize().map_err(|e| e.to_string())? {
-        return Err("The archive is outside its managed video tools cache".into());
+    let mut receipt = receipt;
+    if let ("--live-models", ["inspect", request]) = (task, arguments) {
+        model_source_hint::annotate(&mut receipt, &resources, request);
     }
-    Ok(path)
+    Ok((receipt, cache.to_owned()))
 }
 
 fn start_process(runner:&Path,worker:&Path,diagnostics:&Path,app:AppHandle)->Result<Process,String>{
@@ -222,10 +340,40 @@ fn start_process(runner:&Path,worker:&Path,diagnostics:&Path,app:AppHandle)->Res
     Ok(Process{child,input,last:None})
 }
 fn send(process:&mut Process,value:Value)->Result<(),String>{let mut bytes=serde_json::to_vec(&value).map_err(|e|e.to_string())?;bytes.push(b'\n');if bytes.len()>MAX_FRAME{return Err("任务请求过大".into());}process.input.write_all(&bytes).and_then(|_|process.input.flush()).map_err(|e|e.to_string())}
-impl WorkerState{
+const MEDIA_TOOL_ARCHIVE:&str="19ccdb1d6cfd4b07a14b6a4d51fb7a24c1de4672aec1485a0d0703bb7ec5ba8b";
+const MEDIA_TOOL_SHA256:&str="3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec";
+
+// Use OpenCC's exact managed tool and keep it read-locked from start through
+// subtitle alignment. Never search PATH or trust a path provided by the UI.
+pub(crate) struct RecordingTool {
+    pub(crate) path: PathBuf,
+    _guard: fs::File,
+}
+impl RecordingTool {
+    pub(crate) fn checked(path: PathBuf) -> Result<Self, String> {
+        let guard = read_guard(&path)?;
+        if !path.is_absolute() || crate::streaming_profile::verified_assets::verify(
+            &[(path.clone(), MEDIA_TOOL_SHA256.to_owned())]).is_err() {
+            return Err("live_recording_tool".into());
+        }
+        Ok(Self { path, _guard: guard })
+    }
+}
+impl WorkerState {
+    pub(crate) fn recording_tool(&self, cache:&Path, id:&str) -> Result<RecordingTool,String> {
+        let tool = cache.join("media-tools").join(format!("ffmpeg-{MEDIA_TOOL_ARCHIVE}")).join("ffmpeg.exe");
+        if tool.is_file() { return RecordingTool::checked(tool); }
+        let receipt = self.ensure_tool_for(id.to_owned(),id.to_owned(),true)?;
+        let checked = RecordingTool::checked(tool);
+        self.release_media_tool(receipt["leaseId"].as_str().ok_or("live_recording_tool")?)?;
+        checked
+    }
     pub fn ensure_media_tool(&self,session:String,operation:String)->Result<Value,String>{
+        self.ensure_tool_for(session,operation,false)
+    }
+    fn ensure_tool_for(&self,session:String,operation:String,live:bool)->Result<Value,String>{
         if !valid_id(&session)||!valid_id(&operation){return Err("媒体工具任务身份无效".into());}
-        let (runner,worker,resources,cache,diagnostics)=config()?;
+        let (runner,worker,resources,cache,diagnostics)=config_for(live)?;
         let lease_id=format!("tool-{}-{}",std::process::id(),std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(|_|"时钟不可用")?.as_nanos());
         let output={
             let mut slot=self.tool_guard.lock().map_err(|_|"媒体工具状态不可用")?;
@@ -239,10 +387,10 @@ impl WorkerState{
             let mut bytes=Vec::new();BufReader::new(output).take(8193).read_until(b'\n',&mut bytes).map_err(|_|"媒体工具准备中断")?;
             if bytes.len()>8192||bytes.last()!=Some(&b'\n'){return Err("媒体工具准备失败，请检查下载源".to_string());}
             let receipt:Value=serde_json::from_slice(&bytes).map_err(|_|"媒体工具回执无效")?;
-            let archive="19ccdb1d6cfd4b07a14b6a4d51fb7a24c1de4672aec1485a0d0703bb7ec5ba8b";
+            let archive=MEDIA_TOOL_ARCHIVE;
             let expected=cache.join("media-tools").join(format!("ffmpeg-{archive}")).join("ffmpeg.exe");
             let reported=PathBuf::from(receipt.get("path").and_then(Value::as_str).ok_or("媒体工具路径缺失")?);
-            if receipt["schema"]!="OpenCC.MediaToolLease/1"||receipt["sourceSessionId"]!=session||receipt["operationId"]!=operation||receipt["leaseId"]!=lease_id||receipt["platform"]!="windows-x64"||receipt["origin"]!="managed"||receipt["archiveSha256"]!=archive||receipt["sha256"]!="3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec"||fs::canonicalize(&reported).map_err(|_|"媒体工具路径无效")?!=fs::canonicalize(&expected).map_err(|_|"媒体工具缓存无效")?{return Err("媒体工具身份不匹配".into());}
+            if receipt["schema"]!="OpenCC.MediaToolLease/1"||receipt["sourceSessionId"]!=session||receipt["operationId"]!=operation||receipt["leaseId"]!=lease_id||receipt["platform"]!="windows-x64"||receipt["origin"]!="managed"||receipt["archiveSha256"]!=archive||receipt["sha256"]!=MEDIA_TOOL_SHA256||fs::canonicalize(&reported).map_err(|_|"媒体工具路径无效")?!=fs::canonicalize(&expected).map_err(|_|"媒体工具缓存无效")?{return Err("媒体工具身份不匹配".into());}
             let mut slot=self.tool_guard.lock().map_err(|_|"媒体工具状态不可用")?;
             let held=slot.as_mut().filter(|v|v.lease_id==lease_id).ok_or("媒体工具交接已取消")?;
             if held.child.try_wait().map_err(|_|"媒体工具进程不可用")?.is_some(){return Err("媒体工具租约已结束".into());}held.ready=true;
@@ -299,9 +447,23 @@ impl WorkerState{
     }
     pub fn release_media(&self)->Result<(),String>{self.media_guard.lock().map_err(|_|error("来源核验不可用"))?.take();Ok(())}
     pub fn sources(&self,mode:String)->Result<Value,String>{
+        self.sources_for(mode, false)
+    }
+    pub fn sources_for(&self,mode:String,live:bool)->Result<Value,String>{
         if !matches!(mode.as_str(),"read"|"auto"|"huggingface"|"modelscope"){return Err("下载源无效".into());}
-        let (runner,worker,resources,cache,diagnostics)=config()?;
-        let output=Command::new(&runner).arg(&worker).arg(&diagnostics).arg("--sources").arg(&cache).arg(&resources).arg(mode)
+        let configured=installed_configuration().and_then(|cfg|managed_resource_config(&cfg,live));
+        let (runner,worker,resources,cache)=match configured {
+            Ok(paths)=>paths,
+            Err(_) if mode=="read"=>return Ok(json!({"unavailable":true})),
+            Err(error)=>return Err(error),
+        };
+        if live && mode != "read" && !matches!(worker_digest(&worker)?.as_str(), LIVE_SOURCE_WORKER_HASH | LIVE_ALIGNMENT_WORKER_HASH | LIVE_PAUSE_WORKER_HASH | LIVE_PREPARE_WORKER_HASH | LIVE_FINAL_WORD_WORKER_HASH) {
+            return Err("LIVE_SOURCE_UPDATE_REQUIRED".into());
+        }
+        let cache=crate::folder_preferences::source_root(&cache, live, mode != "read")?;
+        // The positional directory is required by the shared runner ABI.
+        // Its --sources command never uses it to create an offline job.
+        let output=Command::new(&runner).arg(&worker).arg(&cache).arg("--sources").arg(&cache).arg(&resources).arg(mode)
             .current_dir(runner.parent().ok_or("Missing task host directory")?).creation_flags(0x08000000).output().map_err(|e|e.to_string())?;
         if !output.status.success(){return Err(format!("下载源设置失败：{}",String::from_utf8_lossy(&output.stderr)));}
         if output.stdout.len()>MAX_FRAME{return Err("下载源状态过大".into());}
@@ -678,3 +840,33 @@ mod observation_tests{
     }
 }
 impl Drop for WorkerState{fn drop(&mut self){if let Ok(state)=self.inner.get_mut(){if let Some(mut process)=state.take(){let _=send(&mut process,json!({"kind":"shutdown"}));}}}}
+
+// The same verified TaskHost runs an existing local forced aligner. No audio
+// device, user transcript on argv, ASR pass, network access or model fallback.
+pub(crate) fn align_recording(request: &Value) -> Result<Value, ()> {
+    align_recording_for(request, None)
+}
+
+pub(crate) fn align_recording_for(request: &Value, owner: Option<&std::sync::Weak<()>>) -> Result<Value, ()> {
+    let (runner,worker,resources,cache,diagnostics) = config_for(true).map_err(|_| ())?;
+    run_scoped_task(&runner, &worker, &resources, &cache, &diagnostics, request, owner)
+}
+
+#[cfg(test)]
+pub(crate) fn run_recording_task(
+    runner: &Path, worker: &Path, resources: &Path, cache: &Path, diagnostics: &Path, request: &Value,
+) -> Result<Value, ()> {
+    run_scoped_task(runner, worker, resources, cache, diagnostics, request, None)
+}
+
+fn run_scoped_task(
+    runner: &Path, worker: &Path, resources: &Path, cache: &Path, diagnostics: &Path, request: &Value,
+    owner: Option<&std::sync::Weak<()>>,
+) -> Result<Value, ()> {
+    if !matches!(file_sha256(worker).map_err(|_| ())?.as_str(), LIVE_ALIGNMENT_WORKER_HASH | LIVE_PAUSE_WORKER_HASH | LIVE_PREPARE_WORKER_HASH | LIVE_FINAL_WORD_WORKER_HASH) { return Err(()); }
+    let mut command = Command::new(runner);
+    command.arg(worker).arg(diagnostics).arg("--live-align-recording")
+        .arg(cache).arg(resources).current_dir(runner.parent().ok_or(())?)
+        .creation_flags(0x08000000);
+    crate::recording_subtitles::recording_timing::run_task(&mut command, request, owner)
+}

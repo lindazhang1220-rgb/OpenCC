@@ -6,7 +6,7 @@
 
 OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 직접 또는 호환 편집기나 플레이어에서 열 수 있습니다. 모델 다운로드 후 로컬 파일은 기기에서 처리합니다.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html) · [OpenCC 1.3.0 사용 설명서](https://lindazhang1220-rgb.github.io/OpenCC/ko/)
 
@@ -15,6 +15,11 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
 </a>
 
 [OpenCC 소개 영상 보기](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
+<!-- OpenCC Live 2.0.0 -->
+파일은 OpenCC에서, 실시간 자막과 받아쓰기, 회의 기록은 OpenCC Live에서 처리합니다. 작업을 끝내고 홈으로 돌아가면 전환할 수 있습니다.
+
+[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html#live)
 
 ## Windows CPU 가속
 
@@ -97,9 +102,9 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
 
 ## 다운로드
 
-[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
+[OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 ## 설치
 
@@ -134,6 +139,8 @@ Apple 칩과 macOS 26을 사용하는 Mac에서 arm64 DMG와 OpenCC Setup을 차
 ![OpenCC · 타임코드 미리보기](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## 새 소식
+
+**[2.0.0](../RELEASE-v2.0.0.md)** · 파일은 OpenCC에서, 실시간 자막과 받아쓰기, 회의 기록은 OpenCC Live에서 처리합니다. 작업을 끝내고 홈으로 돌아가면 전환할 수 있습니다.
 
 **[1.3.1](../RELEASE-v1.3.1.md)** · Studio에서 곡을 열지 않은 상태라면 OpenCC의 대상에서 StemDeck · New song을 선택하고 Send to host를 클릭합니다. StemDeck이 받은 스템을 새 곡으로 저장하고 엽니다.
 

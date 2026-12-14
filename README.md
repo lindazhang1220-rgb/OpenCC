@@ -8,13 +8,18 @@
 
 OpenCC is a native inference engine and desktop app for offline speech recognition, subtitle translation, and seven-stem separation. It accelerates transcription on Windows CPUs and supports NVIDIA CUDA on Windows and Metal on Apple silicon. Open a recording or a supported URL, save timed subtitles, or send them directly to a compatible editor or player.
 
-[Download OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
+[Download OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
   <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Watch the OpenCC trailer" width="480">
 </a>
 
 [Watch the OpenCC trailer](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
+<!-- OpenCC Live 2.0.0 -->
+Choose OpenCC for files or OpenCC Live for real-time captions, dictation and meetings. Stop the current task and return home to switch.
+
+[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#live)
 
 ## How Fast Is It?
 
@@ -92,14 +97,14 @@ Offline processing speed, as a multiple of real time. **35.5×** means 35.5 seco
 
 ## Prebuilt binaries
 
-Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
+Use the installer for your platform and compare its SHA-256 with the matching [GitHub release](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0). If you use an editor or player, install the host separately from its publisher. OpenCC also runs on its own.
 
 | Platform | Backends | Installer |
 | --- | --- | --- |
-| Windows x64 | CPU and NVIDIA CUDA | [OpenCC-1.3.1-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) |
-| macOS 26 on Apple Silicon | Metal | [OpenCC-1.3.1-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) |
+| Windows x64 | CPU and NVIDIA CUDA | [OpenCC-2.0.0-Windows-x64.exe](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) |
+| macOS 26 on Apple Silicon | Metal | [OpenCC-2.0.0-macOS-arm64.dmg](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) |
 
-[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt) · [OpenCC 1.3.1 release notes](docs/RELEASE-v1.3.1.md) · [1.1.0 notes](RELEASE-v1.1.0.md)
+[SHA-256 checksums](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt) · [OpenCC 2.0.0 release notes](docs/RELEASE-v2.0.0.md) · [1.1.0 notes](RELEASE-v1.1.0.md)
 
 ### Windows installation
 
@@ -160,6 +165,8 @@ For a URL, wait for the media download and use the local file shown under **Inpu
 - **Native host integration.** Editors receive timed text you can edit and save. Players load a selectable subtitle track. With several hosts open, choose the destination by application and window title.
 
 ## News
+
+**[2.0.0](docs/RELEASE-v2.0.0.md)** · Choose OpenCC for files or OpenCC Live for real-time captions, dictation and meetings. Stop the current task and return home to switch.
 
 **[1.3.1](docs/RELEASE-v1.3.1.md)** · With an empty Studio, choose StemDeck · New song under Destination in OpenCC and click Send to host. StemDeck saves and opens a new song with the delivered stems.
 

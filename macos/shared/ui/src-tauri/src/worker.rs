@@ -1,10 +1,14 @@
+#[path = "../../../../../integrations/streaming/model_source_hint.rs"]
+mod model_source_hint;
+
 use crate::audio::{file_sha256,validate_wav};
 use serde_json::{json,Value};
 use std::{fs,io::{BufRead,BufReader,Read,Write},os::unix::fs::MetadataExt,path::{Path,PathBuf},
     process::{Child,ChildStdin,Command,Stdio},sync::Mutex,thread};
 use tauri::{AppHandle,Emitter};
+use std::{sync::atomic::{AtomicBool, Ordering}, time::Instant};
 const MAX_FRAME:usize=16*1024*1024;
-const WORKER_HASH:&str="6d121c87bb46d96e49ce573873c24ac7f37e7a353566f9bbf90895412e033a05";
+const WORKER_HASH:&str="fbf9415d447af56b4026909a39435dcc7df7a35ca915ae53f4b0fd80bd616fde";
 struct Process {child:Child,input:ChildStdin,last:Option<(Value,Value,Value)>}
 struct MediaGuard{_files:Vec<fs::File>,source:String,source_sha:String,audio:Option<(String,String)>}
 struct ToolProcess{child:Child,input:Option<ChildStdin>,lease_id:String,session:String,operation:String,ready:bool}
@@ -55,17 +59,78 @@ impl MediaGuard{
 }
 pub fn valid_id(id:&str)->bool{!id.is_empty()&&id.len()<=128&&id.bytes().all(|b|b.is_ascii_alphanumeric()||b==b'-'||b==b'_')}
 static RESOURCES:Mutex<Option<(PathBuf,PathBuf,PathBuf)>>=Mutex::new(None);
-#[cfg(target_os="macos")]
-fn prepare_resources(runner:&Path,application:&Path,provider:&Path)->Result<PathBuf,String>{
-    let mut cached=RESOURCES.lock().map_err(|_|error("资源准备状态不可用"))?;
+// Only local archive preparation has this deadline. It never downloads models,
+// transcribes audio, or waits for user input. Do not hold up a second session
+// when the first helper never gets far enough to send a reply.
+fn bootstrap_check(cancelled: &AtomicBool, deadline: Instant) -> Result<(), String> {
+    if cancelled.load(Ordering::Acquire) {
+        return Err("Cancelled".into());
+    }
+    if Instant::now() >= deadline {
+        return Err("资源准备超时，请重试。".into());
+    }
+    Ok(())
+}
+
+fn run_bootstrap(mut command: Command, cancelled: &AtomicBool, deadline: Instant) -> Result<Value, String> {
+    use std::sync::mpsc;
+    const LIMIT: u64 = 64 * 1024;
+    bootstrap_check(cancelled, deadline)?;
+    let mut child = command.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null())
+        .spawn().map_err(|_| error("无法启动资源准备任务"))?;
+    let result = (|| {
+        let pipe = child.stdout.take().ok_or("资源准备结果不可用")?;
+        let (sender, receiver) = mpsc::sync_channel(1);
+        // Drain concurrently, even if the reply exceeds the OS pipe capacity.
+        thread::Builder::new().name("OpenCC resources".into()).spawn(move || {
+            let mut bytes = Vec::new();
+            let result = pipe.take(LIMIT + 1).read_to_end(&mut bytes).map(|_| bytes);
+            let _ = sender.send(result);
+        }).map_err(|_| error("无法读取资源准备结果"))?;
+        let poll = std::time::Duration::from_millis(30);
+        let bytes = loop {
+            bootstrap_check(cancelled, deadline)?;
+            match receiver.recv_timeout(poll) {
+                Ok(Ok(bytes)) if bytes.len() <= LIMIT as usize => break bytes,
+                Ok(Ok(_)) => return Err(error("资源准备结果过大")),
+                Err(mpsc::RecvTimeoutError::Timeout) => continue,
+                _ => return Err(error("无法读取资源准备结果")),
+            }
+        };
+        loop {
+            bootstrap_check(cancelled, deadline)?;
+            match child.try_wait() {
+                Ok(Some(status)) if status.success() => break,
+                Ok(None) => thread::sleep(poll),
+                _ => return Err(error("资源准备失败")),
+            }
+        }
+        serde_json::from_slice(&bytes).map_err(|_| error("资源准备结果无效"))
+    })();
+    if result.is_err() {
+        let _ = child.kill();
+        let _ = child.wait();
+    }
+    result
+}
+
+fn prepare_resources(runner:&Path,application:&Path,provider:&Path,cancelled:&AtomicBool)->Result<PathBuf,String>{
+    let deadline=Instant::now()+std::time::Duration::from_secs(60);
+    let mut cached=loop {
+        bootstrap_check(cancelled,deadline)?;
+        match RESOURCES.try_lock() {
+            Ok(cache) => break cache,
+            Err(std::sync::TryLockError::WouldBlock) => thread::sleep(std::time::Duration::from_millis(30)),
+            Err(_) => return Err(error("资源准备状态不可用")),
+        }
+    };
     if let Some((old_application,old_provider,path))=cached.as_ref(){
         if old_application==application&&old_provider==provider&&path.join("distribution.json").is_file(){return Ok(path.clone());}
     }
-    let output=Command::new(runner).arg("--prepare-resources").arg(application).arg(provider)
-        .current_dir(runner.parent().ok_or("任务运行时目录无效")?).output().map_err(|e|e.to_string())?;
-    if !output.status.success(){return Err(format!("资源准备失败：{}",String::from_utf8_lossy(&output.stderr)));}
-    if output.stdout.len()>64*1024{return Err("资源准备结果过大".into());}
-    let value:Value=serde_json::from_slice(&output.stdout).map_err(|_|error("资源准备结果无效"))?;
+    let mut command=Command::new(runner);
+    command.arg("--prepare-resources").arg(application).arg(provider)
+        .current_dir(runner.parent().ok_or("任务运行时目录无效")?);
+    let value=run_bootstrap(command,cancelled,deadline)?;
     let path=PathBuf::from(value.get("resourceDirectory").and_then(Value::as_str).ok_or("资源准备结果缺少路径")?);
     let allowed=fs::canonicalize(provider.join("resources-expanded")).map_err(|_|error("资源目录不可用"))?;
     let resolved=fs::canonicalize(path).map_err(|_|error("资源准备目录不可用"))?;
@@ -81,10 +146,17 @@ pub fn verify_worker_identity(path: &Path) -> Result<(), String> {
 }
 
 fn config()->Result<(PathBuf,PathBuf,PathBuf,PathBuf,PathBuf),String>{
-    let cfg=crate::runtime_paths::configuration()?;
+    config_for(false)
+}
+fn config_for(live:bool)->Result<(PathBuf,PathBuf,PathBuf,PathBuf,PathBuf),String>{
+    config_for_request(live, &AtomicBool::new(false))
+}
+fn config_for_request(live:bool,cancelled:&AtomicBool)->Result<(PathBuf,PathBuf,PathBuf,PathBuf,PathBuf),String>{
+    if cancelled.load(Ordering::Acquire) {return Err("Cancelled".into());}
+    let cfg=crate::runtime_paths::configuration_for(live)?;
     let get=|key:&str|->Result<PathBuf,String>{let v=cfg.get(key).and_then(Value::as_str).ok_or("验证资源配置不完整")?;let p=PathBuf::from(v);if !p.is_absolute(){return Err("验证资源路径无效".into());}Ok(p)};
-    let worker=get("workerExecutable")?;let resources=prepare_resources(&get("taskHostExecutable")?,&get("resourceBundleApplicationDirectory")?,&get("resourceProviderDirectory")?)?;let cache=get("cacheDirectory")?;let runner=get("taskHostExecutable")?;let diagnostics=get("diagnosticsDirectory")?;
-    if !worker.is_file()||!runner.is_file()||!resources.join("distribution.json").is_file()||!cache.is_dir(){return Err("验证所需资源不可用".into());}
+    let worker=get("workerExecutable")?;let cache=get("cacheDirectory")?;let runner=get("taskHostExecutable")?;let diagnostics=get("diagnosticsDirectory")?;
+    if !worker.is_file()||!runner.is_file()||runner.file_name().and_then(|n|n.to_str())!=Some("TaskHostRunner")||!cache.is_dir(){return Err("验证所需资源不可用".into());}
     let runtime=runner.parent().ok_or("任务运行时目录无效")?;let files=cfg.get("taskHostFiles").and_then(Value::as_array).ok_or("任务运行时清单不可用")?;
     if files.is_empty()||files.len()>512{return Err("任务运行时清单无效".into());}
     let mut names=std::collections::HashSet::new();
@@ -97,7 +169,9 @@ fn config()->Result<(PathBuf,PathBuf,PathBuf,PathBuf,PathBuf),String>{
     }
     if !names.contains("taskhostrunner")||!names.contains("taskhostrunner.dll")||!names.contains("opencc.plugin.taskhost.dll")||!names.contains("opencc.workerclient.dll")||!names.contains("libcoreclr.dylib") {return Err("任务运行时清单不完整".into());}
     identities.push(worker_identity(&worker));
+    // Authenticate the exact task runner before its first use, including a cold cache.
     crate::runtime_identity::verify(&identities)?;
+    let resources=prepare_resources(&runner,&get("resourceBundleApplicationDirectory")?,&get("resourceProviderDirectory")?,cancelled)?;
     Ok((runner,worker,resources,cache,diagnostics))
 }
 pub fn url_media_cache() -> Result<PathBuf, String> {
@@ -110,7 +184,6 @@ pub fn resolve_url_archive(
     cancelled: &std::sync::atomic::AtomicBool,
     notify: &dyn Fn(Value),
 ) -> Result<PathBuf, String> {
-    use std::{sync::{atomic::Ordering, mpsc}, time::{Duration, Instant}};
     let chosen = match request.source {
         crate::url_media::Source::Auto => "auto",
         crate::url_media::Source::HuggingFace => "huggingface",
@@ -122,23 +195,119 @@ pub fn resolve_url_archive(
     {
         return Err("The requested video tools do not match the published archive identity".into());
     }
-    if cancelled.load(Ordering::Acquire) { return Err("Cancelled".into()); }
-    let (runner, worker, resources, _, diagnostics) = config()?;
+    if cancelled.load(std::sync::atomic::Ordering::Acquire) { return Err("Cancelled".into()); }
+    let (runner, worker, resources, _, diagnostics) = config_for_request(false,cancelled)?;
     // The archive request owns the cache selected at submission. Settings may
     // be read again while the task is running, but must not redirect this job.
     let cache = request.cache_directory;
     let mut command = Command::new(&runner);
     command.arg(&worker).arg(&diagnostics).arg("--url-tool-archive").arg(cache).arg(&resources).arg(chosen)
-        .current_dir(runner.parent().ok_or("Task host directory unavailable")?)
-        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
-    #[cfg(windows)]
+        .current_dir(runner.parent().ok_or("Task host directory unavailable")?);
+    let receipt = run_resource_command(command, cancelled, &|activity| notify(json!({
+        "phase":"downloading-tools","source":activity["download"]["provider"],"previousSource":activity["download"]["previousProvider"],
+        "state":activity["download"]["state"],"downloadedBytes":activity["bytesDone"],"totalBytes":activity["bytesTotal"],
+        "speedBytesPerSecond":activity["download"]["rateBytesPerSecond"],
+    })))?;
+    let path = PathBuf::from(receipt["path"].as_str().ok_or("The video archive path is missing")?);
+    if receipt["kind"] != "urlToolArchive" || receipt["sha256"].as_str() != Some(request.sha256)
+        || receipt["bytes"].as_u64() != Some(request.bytes) || !path.is_absolute()
     {
-        use std::os::windows::process::CommandExt;
-        command.creation_flags(0x08000000); // CREATE_NO_WINDOW
+        return Err("The video archive does not match its published identity".into());
     }
+    let owned = cache.join("url-tool-archives").join(request.sha256).join(expected_ext);
+    let held = read_guard(&owned)?;
+    same_file(&held, &path).map_err(|_| "The archive is outside its managed video tools cache")?;
+    Ok(path)
+}
+
+// Use the Live resource worker pinned by the streaming manifest. The
+// packaged offline ASR executable has a separate identity and purpose.
+const MEDIA_TOOL_SHA256:&str="591260c945d0eef150e3bf82b0ef988bd36a9cecc18ff05d6679617159f0a95e";
+pub(crate) fn check_recording_tool(path:&Path)->Result<(),()> {
+    if file_sha256(path).map_err(|_|())?!=MEDIA_TOOL_SHA256 { return Err(()); }
+    Ok(())
+}
+pub(crate) struct RecordingTools {
+    pub path: PathBuf,
+    pub language: String,
+    cache: PathBuf,
+    lease: String,
+    owner: std::sync::Arc<WorkerState>,
+}
+impl Drop for RecordingTools {
+    fn drop(&mut self) { let _ = self.owner.release_media_tool(&self.lease); }
+}
+
+impl RecordingTools {
+    pub fn prepare(owner: std::sync::Arc<WorkerState>, session: &str, language: &str,
+                   cancelled: &std::sync::atomic::AtomicBool, notify: &dyn Fn(Value))
+        -> Result<Option<Self>,String> {
+        let (runner,_,resources,cache,diagnostics)=config_for_request(true,cancelled)?;
+        let worker=crate::streaming_profile::resource_worker()?;
+        let mut command=Command::new(&runner);
+        command.arg(worker).arg(diagnostics).arg("--live-recording-resources")
+            .arg(&cache).arg(resources).arg(language).current_dir(runner.parent().ok_or("live_recording_tool")?);
+        let receipt=run_resource_command(command,cancelled,notify)?;
+        if receipt["language"]!=language { return Err("live_recording_worker_update".into()); }
+        if receipt["kind"]=="liveRecordingUnsupported" { return Ok(None); }
+        if receipt["kind"]!="liveRecordingReady" || receipt["aligner"]!="qwen3-forced-aligner-0.6b"
+            || receipt["vad"]!="silero-vad" { return Err("live_recording_worker_update".into()); }
+        let tool=owner.ensure_tool_for(session.to_owned(),session.to_owned(),Some((&cache,cancelled)))
+            .map_err(|_|"live_recording_tool")?;
+        let lease=tool["leaseId"].as_str().ok_or("live_recording_tool")?.to_owned();
+        let path=PathBuf::from(tool["path"].as_str().ok_or("live_recording_tool")?);
+        Ok(Some(Self{path,language:language.to_owned(),cache,owner,lease}))
+    }
+    pub(crate) fn alignment_cache(&self) -> &Path { &self.cache }
+
+
+}
+
+// A failed alignment may outlive the media tool lease. Re-resolve the
+// approved binaries, but do not use another cache, language or input.
+pub(crate) fn align_saved_recording(expected_cache: &Path, language: &str, request: &Value, owner: Option<&std::sync::Weak<()>>) -> Result<Value,()> {
+        let (runner,_,resources,cache,diagnostics)=config_for(true).map_err(|_|())?;
+        if cache!=expected_cache || request["language"]!=language { return Err(()); }
+        let worker=crate::streaming_profile::resource_worker().map_err(|_|())?;
+        let mut command=Command::new(&runner);
+        command.arg(worker).arg(diagnostics).current_dir(runner.parent().ok_or(())?);
+        run_scoped_task(command,&resources,&cache,request,owner)
+}
+
+#[cfg(test)]
+pub(crate) fn run_recording_task(command:Command,resources:&Path,cache:&Path,request:&Value)->Result<Value,()> {
+    run_scoped_task(command, resources, cache, request, None)
+}
+
+fn run_scoped_task(mut command:Command,resources:&Path,cache:&Path,request:&Value,
+                   owner:Option<&std::sync::Weak<()>>)->Result<Value,()> {
+    command.arg("--live-align-recording").arg(cache).arg(resources);
+    crate::recording_timing::run_task(&mut command,request,owner)
+}
+
+pub(crate) fn live_model_task(
+    worker: &Path, action: &str, request: &str, cancelled: &std::sync::atomic::AtomicBool, notify: &dyn Fn(Value),
+) -> Result<(Value, PathBuf), String> {
+    let (runner, _, resources, cache, diagnostics) = config_for_request(true,cancelled)?;
+    let mut command = Command::new(&runner);
+    command.arg(worker).arg(diagnostics).arg("--live-models").arg(&cache).arg(&resources).arg(action).arg(request)
+        .current_dir(runner.parent().ok_or("Task host directory unavailable")?);
+    let mut receipt = run_resource_command(command, cancelled, notify)?;
+    if action == "inspect" {
+        model_source_hint::annotate(&mut receipt, &resources, request);
+    }
+    Ok((receipt, cache))
+}
+
+fn run_resource_command(
+    mut command: Command, cancelled: &std::sync::atomic::AtomicBool, notify: &dyn Fn(Value),
+) -> Result<Value, String> {
+    use std::{sync::{atomic::Ordering, mpsc}, time::{Duration, Instant}};
+    if cancelled.load(Ordering::Acquire) { return Err("Cancelled".into()); }
+    command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
     let mut child = command.spawn().map_err(|e| e.to_string())?;
     let mut input = child.stdin.take();
-    let stdout = child.stdout.take().ok_or("Video archive operation has no progress stream")?;
+    let stdout = child.stdout.take().ok_or("Resource task has no progress stream")?;
     let (sender, receiver) = mpsc::sync_channel(8);
     let reader = thread::spawn(move || {
         let mut reader = BufReader::new(stdout);
@@ -147,11 +316,11 @@ pub fn resolve_url_archive(
             match (&mut reader).take(64 * 1024 + 1).read_until(b'\n', &mut line) {
                 Ok(0) => break,
                 Ok(n) if n <= 64 * 1024 && line.last() == Some(&b'\n') => {
-                    let reply = serde_json::from_slice::<Value>(&line).map_err(|_| "Invalid video archive reply");
+                    let reply = serde_json::from_slice::<Value>(&line).map_err(|_| "Invalid resource response");
                     if sender.send(reply).is_err() { break; }
                 }
                 _ => {
-                    let _ = sender.send(Err("Video archive reply exceeds its bound"));
+                    let _ = sender.send(Err("Resource response exceeds its limit"));
                     break;
                 }
             }
@@ -171,19 +340,12 @@ pub fn resolve_url_archive(
             let frame = match receiver.recv_timeout(Duration::from_millis(100)) {
                 Ok(frame) => frame?,
                 Err(mpsc::RecvTimeoutError::Timeout) => continue,
-                Err(mpsc::RecvTimeoutError::Disconnected) => return Err("The video archive task exited early".into()),
+                Err(mpsc::RecvTimeoutError::Disconnected) => return Err("The resource task exited early".into()),
             };
             match frame["kind"].as_str() {
                 Some("ready") => return Ok(frame["receipt"].clone()),
-                Some("error") => return Err(frame["error"].as_str().unwrap_or("Video archive preparation failed").to_owned()),
-                Some("progress") if cancelling.is_none() => {
-                    let a = &frame["activity"];
-                    notify(json!({
-                        "phase":"downloading-tools","source":a["download"]["provider"],"previousSource":a["download"]["previousProvider"],
-                        "state":a["download"]["state"],"downloadedBytes":a["bytesDone"],"totalBytes":a["bytesTotal"],
-                        "speedBytesPerSecond":a["download"]["rateBytesPerSecond"],
-                    }));
-                }
+                Some("error") => return Err(frame["error"].as_str().unwrap_or("Resource preparation failed").to_owned()),
+                Some("progress") if cancelling.is_none() => notify(frame["activity"].clone()),
                 _ => {}
             }
         }
@@ -209,18 +371,8 @@ pub fn resolve_url_archive(
     let _ = reader.join();
     if cancelled.load(Ordering::Acquire) { return Err("Cancelled".into()); }
     let receipt = outcome?;
-    let path = PathBuf::from(receipt["path"].as_str().ok_or("The video archive path is missing")?);
-    if !exited.is_some_and(|status| status.success()) || receipt["kind"] != "urlToolArchive"
-        || receipt["sha256"].as_str() != Some(request.sha256)
-        || receipt["bytes"].as_u64() != Some(request.bytes)
-        || !path.is_absolute()
-    {
-        return Err("The video archive does not match its published identity".into());
-    }
-    let owned = cache.join("url-tool-archives").join(request.sha256).join(expected_ext);
-    let held = read_guard(&owned)?;
-    same_file(&held, &path).map_err(|_| "The archive is outside its managed video tools cache")?;
-    Ok(path)
+    if !exited.is_some_and(|status| status.success()) { return Err("The resource task did not finish".into()); }
+    Ok(receipt)
 }
 
 fn start_process(runner:&Path,worker:&Path,diagnostics:&Path,app:AppHandle)->Result<Process,String>{
@@ -236,12 +388,19 @@ fn start_process(runner:&Path,worker:&Path,diagnostics:&Path,app:AppHandle)->Res
 fn send(process:&mut Process,value:Value)->Result<(),String>{let mut bytes=serde_json::to_vec(&value).map_err(|e|e.to_string())?;bytes.push(b'\n');if bytes.len()>MAX_FRAME{return Err("任务请求过大".into());}process.input.write_all(&bytes).and_then(|_|process.input.flush()).map_err(|e|e.to_string())}
 impl WorkerState{
     pub fn ensure_media_tool(&self,session:String,operation:String)->Result<Value,String>{
+        self.ensure_tool_for(session,operation,None)
+    }
+    fn ensure_tool_for(&self,session:String,operation:String,live:Option<(&Path,&std::sync::atomic::AtomicBool)>)->Result<Value,String>{
         if !valid_id(&session)||!valid_id(&operation){return Err("媒体工具任务身份无效".into());}
-        let (runner,worker,resources,cache,diagnostics)=config()?;
+        let (runner,worker,resources,cache,diagnostics)=match live {
+            Some((_,cancelled)) => config_for_request(true,cancelled)?,
+            None => config()?,
+        };
         let lease_id=format!("tool-{}-{}",std::process::id(),std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(|_|"时钟不可用")?.as_nanos());
         let output={
             let mut slot=self.tool_guard.lock().map_err(|_|"媒体工具状态不可用")?;
             if slot.is_some(){return Err("媒体工具正在交接".into());}
+            if live.is_some_and(|(root,cancel)|root!=cache || cancel.load(std::sync::atomic::Ordering::Acquire)){return Err("Cancelled".into());}
             let mut child=Command::new(&runner).args([worker.as_os_str(),diagnostics.as_os_str(),std::ffi::OsStr::new("--media-tool"),cache.as_os_str(),resources.as_os_str(),std::ffi::OsStr::new(&session),std::ffi::OsStr::new(&operation),std::ffi::OsStr::new(&lease_id)])
                 .current_dir(runner.parent().ok_or("任务目录不可用")?).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().map_err(|e|e.to_string())?;
             let output=child.stdout.take().ok_or("媒体工具通信不可用")?;let input=child.stdin.take().ok_or("媒体工具通信不可用")?;
@@ -254,7 +413,7 @@ impl WorkerState{
             let archive="21721909d4a24544359aff1ac5ce0dded8a947a2abc4c939c8d525a7c6cc881b";
             let expected=cache.join("media-tools").join(format!("ffmpeg-{archive}")).join("ffmpeg");
             let reported=PathBuf::from(receipt.get("path").and_then(Value::as_str).ok_or("媒体工具路径缺失")?);
-            if receipt["schema"]!="OpenCC.MediaToolLease/1"||receipt["sourceSessionId"]!=session||receipt["operationId"]!=operation||receipt["leaseId"]!=lease_id||receipt["platform"]!="macos-arm64"||receipt["origin"]!="managed"||receipt["archiveSha256"]!=archive||receipt["sha256"]!="591260c945d0eef150e3bf82b0ef988bd36a9cecc18ff05d6679617159f0a95e"||fs::canonicalize(&reported).map_err(|_|"媒体工具路径无效")?!=fs::canonicalize(&expected).map_err(|_|"媒体工具缓存无效")?{return Err("媒体工具身份不匹配".into());}
+            if receipt["schema"]!="OpenCC.MediaToolLease/1"||receipt["sourceSessionId"]!=session||receipt["operationId"]!=operation||receipt["leaseId"]!=lease_id||receipt["platform"]!="macos-arm64"||receipt["origin"]!="managed"||receipt["archiveSha256"]!=archive||receipt["sha256"]!=MEDIA_TOOL_SHA256||fs::canonicalize(&reported).map_err(|_|"媒体工具路径无效")?!=fs::canonicalize(&expected).map_err(|_|"媒体工具缓存无效")?{return Err("媒体工具身份不匹配".into());}
             let mut slot=self.tool_guard.lock().map_err(|_|"媒体工具状态不可用")?;
             let held=slot.as_mut().filter(|v|v.lease_id==lease_id).ok_or("媒体工具交接已取消")?;
             if held.child.try_wait().map_err(|_|"媒体工具进程不可用")?.is_some(){return Err("媒体工具租约已结束".into());}held.ready=true;
@@ -309,8 +468,15 @@ impl WorkerState{
     }
     pub fn release_media(&self)->Result<(),String>{self.media_guard.lock().map_err(|_|error("来源核验不可用"))?.take();Ok(())}
     pub fn sources(&self,mode:String)->Result<Value,String>{
+        self.sources_for(mode, false)
+    }
+    pub fn sources_for(&self,mode:String,live:bool)->Result<Value,String>{
         if !matches!(mode.as_str(),"read"|"auto"|"huggingface"|"modelscope"){return Err("下载源无效".into());}
-        let (runner,worker,resources,cache,diagnostics)=config()?;
+        let (runner,worker,resources,cache,diagnostics)=config_for(live)?;
+        if live && mode != "read" && !crate::streaming_profile::supports_live_sources()? {
+            return Err("LIVE_SOURCE_UPDATE_REQUIRED".into());
+        }
+        let cache=crate::folder_preferences::source_root(&cache, live, mode != "read")?;
         let output=Command::new(&runner).arg(&worker).arg(&diagnostics).arg("--sources").arg(&cache).arg(&resources).arg(mode)
             .current_dir(runner.parent().ok_or("Missing task host directory")?).output().map_err(|e|e.to_string())?;
         if !output.status.success(){return Err(format!("下载源设置失败：{}",String::from_utf8_lossy(&output.stderr)));}
@@ -514,6 +680,28 @@ fn write_apply(root:&Path,request_id:String,operation_id:String,started_utc:Stri
 #[cfg(test)]
 mod observation_tests{
     use super::*;
+    #[test]
+    fn local_resource_wait_can_be_cancelled_and_retried() {
+        use std::time::Duration;
+        let pending = || {
+            let mut cmd=Command::new("/bin/sleep");
+            cmd.arg("10");
+            cmd
+        };
+        let until=|n|Instant::now()+Duration::from_millis(n);
+        let stop=AtomicBool::new(false);
+        assert!(run_bootstrap(pending(),&stop,until(80)).unwrap_err().contains("超时"));
+        thread::scope(|scope| {
+            scope.spawn(|| {
+                thread::sleep(Duration::from_millis(60));
+                stop.store(true,Ordering::Release);
+            });
+            assert_eq!(run_bootstrap(pending(),&stop,until(2000)).unwrap_err(),"Cancelled");
+        });
+        let mut ok=Command::new("/usr/bin/printf");
+        ok.arg(r#"{"resourceDirectory":"ok"}"#);
+        assert_eq!(run_bootstrap(ok,&AtomicBool::new(false),until(2000)).unwrap()["resourceDirectory"],"ok");
+    }
     #[test]
     fn mac_media_identity_detects_write_and_replacement_without_claiming_a_lock(){
         let root=std::env::temp_dir().join(format!("opencc-mac-identity-{}-{}",std::process::id(),std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));

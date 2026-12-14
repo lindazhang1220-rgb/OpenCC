@@ -1,6 +1,6 @@
 {
   "schema": "opencc.precompiled-inference-libraries/1",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "files": [
     {
       "path": "benchmarks/mt-source/lib/macos-arm64/libbenchmark-mt-source.dylib",
@@ -175,10 +175,430 @@
           "kind": "sdk"
         }
       ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/d83634dde2935704/libopencc_engine.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Live runtime library",
+      "bytes": 3950592,
+      "sha256": "d83634dde2935704fe157334332f3f03e190263d6cb48cd33fab27f505132ae2",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "cpu/libopencc_engine.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/a24ba448535acf50/libopencc_engine.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Live runtime library",
+      "bytes": 703488,
+      "sha256": "a24ba448535acf501db1851b408cfd5b272f2da3261fc60026074696df05ec9c",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "orukeet/cpu/libopencc_engine.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/efc25a15545e26c3/libopencc_engine.dll",
+      "platform": "windows-x64",
+      "backend": "cuda",
+      "role": "Live runtime library",
+      "bytes": 702464,
+      "sha256": "efc25a15545e26c34396a50d66086281ea3ce630e1b1a5488a45e419b621caf0",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "orukeet/cuda/sm120/libopencc_engine.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/847a8a937b5bdf24/libopencc_engine.dll",
+      "platform": "windows-x64",
+      "backend": "cuda",
+      "role": "Live runtime library",
+      "bytes": 703488,
+      "sha256": "847a8a937b5bdf24efd17176bbc5433142b62ca27b4cf3064c81524f107b5b43",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "orukeet/cuda/sm89/libopencc_engine.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/669b1ba1d5099823/libopencc_engine.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Live runtime library",
+      "bytes": 3952640,
+      "sha256": "669b1ba1d5099823fa9febdcb8b4fdc6b9d05a27092e7d796ea3d036d22dc6ae",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "qwen3-asr-0.6b/cpu/avx-vnni/libopencc_engine.dll",
+        "qwen3-asr-0.6b/cpu/avx512-vnni/libopencc_engine.dll",
+        "qwen3-asr-1.7b/cpu/avx-vnni/libopencc_engine.dll",
+        "qwen3-asr-1.7b/cpu/avx512-vnni/libopencc_engine.dll",
+        "rumble-2-flash/cpu/avx-vnni/libopencc_engine.dll",
+        "rumble-2-flash/cpu/avx512-vnni/libopencc_engine.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/ed633dd31737c2e7/opencc_frozen_qwen_session.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Live runtime library",
+      "bytes": 628736,
+      "sha256": "ed633dd31737c2e708e5cd794ceb09c37addcda98533c5e9549f70a6de79ebf5",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "qwen3-asr-0.6b/cpu/avx-vnni/opencc_frozen_qwen_session.dll",
+        "qwen3-asr-0.6b/cpu/avx512-vnni/opencc_frozen_qwen_session.dll",
+        "qwen3-asr-1.7b/cpu/avx-vnni/opencc_frozen_qwen_session.dll",
+        "qwen3-asr-1.7b/cpu/avx512-vnni/opencc_frozen_qwen_session.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/e722131c7255ca58/opencc_quickasr_decoder.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Live runtime library",
+      "bytes": 2109440,
+      "sha256": "e722131c7255ca5845ef84d5ecdb8571aea6ab605c3015666f715295a4ea3a58",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "qwen3-asr-0.6b/cpu/avx-vnni/opencc_quickasr_decoder.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/c57d2db0bace4404/opencc_quickasr_decoder.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Live runtime library",
+      "bytes": 2216448,
+      "sha256": "c57d2db0bace44044c3ecb90ad2c910c0b84f096343f2690c446cb5f43790c70",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "qwen3-asr-0.6b/cpu/avx512-vnni/opencc_quickasr_decoder.dll",
+        "rumble-2-flash/cpu/avx512-vnni/opencc_quickasr_decoder.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/b4c7b0d5012da35c/opencc_quickasr_decoder.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Live runtime library",
+      "bytes": 2113024,
+      "sha256": "b4c7b0d5012da35c32ad1af55f96b68532bab0c1d70ce1704f844207ee45ce2a",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "qwen3-asr-1.7b/cpu/avx-vnni/opencc_quickasr_decoder.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/8aa0dac42208679a/opencc_quickasr_decoder.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Live runtime library",
+      "bytes": 2217472,
+      "sha256": "8aa0dac42208679a1aeaecee5e87819432d2ed57c4d8425756f07b560fc781c8",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "qwen3-asr-1.7b/cpu/avx512-vnni/opencc_quickasr_decoder.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/cf536b0fa4a20f4e/opencc_quickasr_decoder.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Live runtime library",
+      "bytes": 2109440,
+      "sha256": "cf536b0fa4a20f4ea7230820a7435235474d42751ca01ab72fe3d45ed26046d6",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "rumble-2-flash/cpu/avx-vnni/opencc_quickasr_decoder.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/windows-x64/cb6eccb9f33774ff/opencc_rumble_session.dll",
+      "platform": "windows-x64",
+      "backend": "cpu",
+      "role": "Live runtime library",
+      "bytes": 625664,
+      "sha256": "cb6eccb9f33774ffa903b650bc61c8f6dee29123ebbb11ca33eee3ea01d40f3c",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "rumble-2-flash/cpu/avx-vnni/opencc_rumble_session.dll",
+        "rumble-2-flash/cpu/avx512-vnni/opencc_rumble_session.dll"
+      ]
+    },
+    {
+      "path": "engines/streaming/macos-arm64/969d43703b845c31/libopencc_engine.0.dylib",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "role": "Live runtime library",
+      "bytes": 12163480,
+      "sha256": "969d43703b845c31ab4738abae49ec98f417c32f9855b7b2fc343c3286681649",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "metal/libopencc_engine.0.dylib"
+      ]
+    },
+    {
+      "path": "engines/streaming/macos-arm64/ad2c4ef45d07de9a/libopencc_engine.0.dylib",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "role": "Live runtime library",
+      "bytes": 3833064,
+      "sha256": "ad2c4ef45d07de9ad8e3548fc88ce4cbbff5b28c4e4a041bbd5faee6a8f70d7d",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "rumble-2-flash/metal/libopencc_engine.0.dylib"
+      ]
+    },
+    {
+      "path": "engines/streaming/macos-arm64/40a46d87e0b6f41a/libopencc_quickasr_decoder.dylib",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "role": "Live runtime library",
+      "bytes": 11617776,
+      "sha256": "40a46d87e0b6f41ad0ac92ab707299f6fabae26f096569a78fc903e20d58cfd4",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "rumble-2-flash/metal/libopencc_quickasr_decoder.dylib"
+      ]
+    },
+    {
+      "path": "engines/streaming/macos-arm64/114db4022af4a106/libopencc_rumble_session.dylib",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "role": "Live runtime library",
+      "bytes": 2432656,
+      "sha256": "114db4022af4a106722682ba0e45f4a6a21c07ef263df7a718d5bc42b936b08e",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "rumble-2-flash/metal/libopencc_rumble_session.dylib"
+      ]
+    },
+    {
+      "path": "engines/streaming/macos-arm64/e12fec4009923ace/libopencc_engine.0.dylib",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "role": "Live runtime library",
+      "bytes": 3832120,
+      "sha256": "e12fec4009923ace49d094691f021d231ae853733b69970523292793c9b74a6a",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "qwen3-asr/metal/libopencc_engine.0.dylib"
+      ]
+    },
+    {
+      "path": "engines/streaming/macos-arm64/fd7240a74b2231dc/libopencc_frozen_qwen_session.dylib",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "role": "Live runtime library",
+      "bytes": 2432656,
+      "sha256": "fd7240a74b2231dcf1f8f15e45c4a7a4eb961357f9e40d5ed867fbffdba351a3",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "qwen3-asr/metal/libopencc_frozen_qwen_session.dylib"
+      ]
+    },
+    {
+      "path": "engines/streaming/macos-arm64/fffb1711398a570d/libopencc_quickasr_decoder.dylib",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "role": "Live runtime library",
+      "bytes": 11619056,
+      "sha256": "fffb1711398a570d1db21dbbd64dd4d4f0dcfa6aa44c562ebc68ddee6693d1d8",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "qwen3-asr/metal/libopencc_quickasr_decoder.dylib"
+      ]
+    },
+    {
+      "path": "engines/streaming/macos-arm64/0dc468faa488e758/libopencc_engine.0.dylib",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "role": "Live runtime library",
+      "bytes": 577880,
+      "sha256": "0dc468faa488e75818e52a166f71e26f9471d9ee3a7086f21f05e4badcb92b05",
+      "origin": "engines/streaming/MANIFEST.json",
+      "notices": [
+        "LICENSE",
+        "licenses/native/ggml-LICENSE",
+        "licenses/native/LICENSE.transcribe.cpp",
+        "licenses/native/LICENSE.audio.cpp",
+        "licenses/native/LICENSE.QuickASR",
+        "licenses/native/NOTICE.QuickASR"
+      ],
+      "installedPaths": [
+        "orukeet/metal/libopencc_engine.0.dylib"
+      ]
     }
   ],
   "completeInferenceRuntime": false,
   "selectedReleaseIdentity": {
+    "installerSha256": {
+      "windows-x64": "71b478e7bff19a62fee092145f6ba5b74242a7ae2bd21f3483329b12475b0603",
+      "macos-arm64": "9914b1ed4cabd496807181802e95621fc5d58e87e491e7e36e919ae6a7a27b0d"
+    },
+    "catalogueSha256": {
+      "windows-x64": "4e4313eff75aeaa80c736cdf85b8922cd47b35defd47337e44b908a0cf1a91d0",
+      "macos-arm64": "d115560e0eaefa02f9a3f579d78d7af13b57b523cec6eb3f119582e0ebaced73"
+    }
+  },
+  "priorOfflineIdentity": {
     "installerSha256": {
       "windows-x64": "d7965b4c4522ca22ba72e3adb916c1f5e38c9fc6f95e84f23fb5574ce18aa52c",
       "macos-arm64": "e5bb4806b72ed27e94dcd6ab051952474cff1022d2ed500bc458ca857d8535b8"

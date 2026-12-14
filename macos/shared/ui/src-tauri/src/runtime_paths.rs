@@ -15,6 +15,9 @@ pub fn initialize(root:PathBuf)->Result<(),String>{
     let root=fs::canonicalize(root).map_err(|e|e.to_string())?;
     USER_ROOT.set(root).map_err(|_|"用户状态已经初始化".to_string())
 }
+pub fn user_directory()->Result<&'static Path,String>{
+    USER_ROOT.get().map(PathBuf::as_path).ok_or_else(||"用户状态目录未初始化".into())
+}
 fn inside_bundle(base:&Path,relative:&str)->Result<PathBuf,String>{
     let value=Path::new(relative);
     if relative.is_empty()||relative.contains('\\')||value.is_absolute()||value.components().any(|c|!matches!(c,Component::Normal(_))){return Err("包内资源路径无效".into());}
@@ -32,10 +35,19 @@ pub fn default_model_directory()->Result<PathBuf,String>{
     }else{root.join("Models")};
     Ok(cache)
 }
-pub fn configuration()->Result<Value,String>{
+pub fn bundle_contents()->Result<PathBuf,String>{
     let exe=std::env::current_exe().map_err(|e|e.to_string())?;
     let ui_directory=fs::canonicalize(exe.parent().ok_or("应用目录不可用")?).map_err(|e|e.to_string())?;
-    let base=ui_directory.ancestors().find(|dir|dir.file_name().and_then(|v|v.to_str())==Some("Contents")&&dir.parent().and_then(Path::extension).and_then(|v|v.to_str())==Some("app")).ok_or("应用必须位于已安装的 app 包中")?.to_path_buf();
+    ui_directory.ancestors().find(|dir|dir.file_name().and_then(|v|v.to_str())==Some("Contents")&&dir.parent().and_then(Path::extension).and_then(|v|v.to_str())==Some("app"))
+        .map(Path::to_path_buf).ok_or_else(||"应用必须位于已安装的 app 包中".into())
+}
+pub fn configuration()->Result<Value,String>{
+    configuration_for(false)
+}
+pub fn configuration_for(live:bool)->Result<Value,String>{
+    let exe=std::env::current_exe().map_err(|e|e.to_string())?;
+    let ui_directory=exe.parent().ok_or("应用目录不可用")?;
+    let base=bundle_contents()?;
     let adjacent=ui_directory.join("runtime-layout.json");
     let layout_path=if adjacent.is_file(){adjacent}else{inside_bundle(&base,"Resources/OpenCC/runtime-layout.json")?};
     if fs::metadata(&layout_path).map_err(|_|"运行资源清单不可用")?.len()>256*1024{return Err("运行资源清单过大".into());}
@@ -44,7 +56,9 @@ pub fn configuration()->Result<Value,String>{
     let get=|key:&str|inside_bundle(&base,layout.get(key).and_then(Value::as_str).ok_or("运行资源清单不完整")?);
     let worker=get("workerExecutable")?;let runner=get("taskHostExecutable")?;let bundle=get("resourceBundleApplicationDirectory")?;
     let root=USER_ROOT.get().ok_or("用户状态目录未初始化")?;
-    let cache=match crate::folder_preferences::active_model_directory(){
+    let selected = if live { crate::folder_preferences::live_model_directory() }
+        else { crate::folder_preferences::active_model_directory() };
+    let cache=match selected {
         Some(path)=>path,
         None=>default_model_directory()?,
     };

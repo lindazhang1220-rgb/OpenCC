@@ -6,7 +6,7 @@
 
 OpenCC — настольное приложение для создания субтитров с тайм-кодами. Его можно открыть напрямую или из совместимого редактора либо плеера. После загрузки моделей локальные файлы обрабатываются на устройстве.
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html) · [OpenCC 1.3.0 Руководство пользователя](https://lindazhang1220-rgb.github.io/OpenCC/ru/)
 
@@ -15,6 +15,11 @@ OpenCC — настольное приложение для создания с�
 </a>
 
 [Смотреть видео об OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
+
+<!-- OpenCC Live 2.0.0 -->
+Для файлов выберите OpenCC, для живых субтитров, диктовки и встреч — OpenCC Live. Чтобы переключиться, завершите задачу и вернитесь на главный экран.
+
+[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/ru/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/ru/macos.html#live)
 
 ## Ускорение на CPU в Windows
 
@@ -97,9 +102,9 @@ OpenCC — настольное приложение для создания с�
 
 ## Загрузка
 
-[OpenCC 1.3.1](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v1.3.1)
+[OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0)
 
-[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/OpenCC-1.3.1-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v1.3.1/SHA256SUMS.txt)
+[Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
 ## Установка
 
@@ -134,6 +139,8 @@ OpenCC — настольное приложение для создания с�
 ![OpenCC · Просмотр текста и тайм-кодов](../screenshots/opencc-1.1.0-result-preview.png)
 
 ## Новости
+
+**[2.0.0](../RELEASE-v2.0.0.md)** · Для файлов выберите OpenCC, для живых субтитров, диктовки и встреч — OpenCC Live. Чтобы переключиться, завершите задачу и вернитесь на главный экран.
 
 **[1.3.1](../RELEASE-v1.3.1.md)** · Если в Studio нет открытой композиции, выберите в OpenCC StemDeck · New song и нажмите Send to host. StemDeck сохранит и откроет новую композицию с полученными дорожками.
 

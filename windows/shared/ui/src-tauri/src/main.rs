@@ -1,4 +1,4 @@
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+#![cfg_attr(all(windows, not(test)), windows_subsystem = "windows")]
 use std::{ffi::c_void, ptr};
 use tauri::{Emitter, Manager, State};
 mod bridge;
@@ -23,6 +23,18 @@ mod stem_task;
 #[path = "../../../../../integrations/stem-separation/stem_delivery.rs"]
 mod stem_delivery;
 mod url_media;
+#[path = "../../../../../integrations/file-host/workspace_entry.rs"]
+mod workspace_entry;
+#[path = "../../../../../integrations/streaming/live_close.rs"]
+mod live_close;
+#[path = "../../../../../integrations/streaming/recording_recovery.rs"]
+mod recording_recovery;
+mod workspace_window;
+mod live_captions;
+mod streaming_profile;
+mod live_dictation;
+mod recording_subtitles;
+mod streaming_cuda;
 
 #[link(name="kernel32")]
 unsafe extern "system" {
@@ -88,31 +100,35 @@ async fn choose_input_media(window:tauri::WebviewWindow,bridge:State<'_,BridgeSt
 }
 
 #[tauri::command]
-fn folder_preferences()->folder_preferences::FolderPreferences{
-    folder_preferences::snapshot(worker::default_model_directory().ok())
+fn folder_preferences(window:tauri::WebviewWindow)->folder_preferences::FolderPreferences{
+    folder_preferences::snapshot_for(worker::default_model_directory().ok(), streaming_profile::is_live_window(&window))
 }
 
 #[tauri::command]
 async fn choose_folder_preference(window:tauri::WebviewWindow,kind:folder_preferences::FolderKind,title:String)->Result<folder_preferences::FolderPreferences,String>{
+    let live=streaming_profile::is_live_window(&window);
+    let kind=kind.in_workspace(live)?;
     let owner=window.hwnd().map_err(|_|"文件夹选择窗口不可用")?.0 as isize;
     tauri::async_runtime::spawn_blocking(move||{
-        if let Some(path)=export::choose_folder(owner,title)? {
+        if let Some(path)=export::choose_preference_folder(owner,title,live)? {
             folder_preferences::save(kind,&path)?;
         }
-        Ok(folder_preferences())
+        Ok(folder_preferences(window))
     }).await.map_err(|_|"无法选择文件夹".to_string())?
 }
 
 #[tauri::command]
-fn open_folder_preference(kind: folder_preferences::FolderKind) -> Result<folder_preferences::FolderPreferences, String> {
+fn open_folder_preference(window:tauri::WebviewWindow,kind: folder_preferences::FolderKind) -> Result<folder_preferences::FolderPreferences, String> {
+    let kind=kind.in_workspace(streaming_profile::is_live_window(&window))?;
     folder_preferences::open(kind, worker::default_model_directory().ok())?;
-    Ok(folder_preferences())
+    Ok(folder_preferences(window))
 }
 
 #[tauri::command]
-fn reset_folder_preference(kind:folder_preferences::FolderKind)->Result<folder_preferences::FolderPreferences,String>{
+fn reset_folder_preference(window:tauri::WebviewWindow,kind:folder_preferences::FolderKind)->Result<folder_preferences::FolderPreferences,String>{
+    let kind=kind.in_workspace(streaming_profile::is_live_window(&window))?;
     folder_preferences::reset(kind)?;
-    Ok(folder_preferences())
+    Ok(folder_preferences(window))
 }
 
 #[tauri::command]
@@ -183,6 +199,31 @@ async fn install_host_integration(app: tauri::AppHandle, host: String) -> Result
     }).await.map_err(|_| "无法启动宿主接入。".to_owned())?
 }
 
+// Reuse the original, cached OpenCC maintenance wizard. Opening it is a user
+// action, never an automatic repair or a silent host-integration request.
+fn live_setup_path(app: &tauri::AppHandle) -> Option<std::path::PathBuf> {
+    // A portable review build must not offer to repair a different installation.
+    let installed_root = worker::host_installation_root().ok()?.canonicalize().ok()?;
+    let current = std::env::current_exe().ok()?.canonicalize().ok()?;
+    if !current.starts_with(&installed_root) { return None; }
+    let path = app.path().local_data_dir().ok()?.join("OpenCC/Installer/OpenCCPluginSetup.exe");
+    path.is_file().then_some(path)
+}
+
+#[tauri::command]
+fn live_setup_available(app: tauri::AppHandle) -> bool {
+    live_setup_path(&app).is_some()
+}
+
+#[tauri::command]
+fn open_live_setup(app: tauri::AppHandle) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+    let setup = live_setup_path(&app).ok_or("请重新运行当前版本的 OpenCC Setup。")?;
+    std::process::Command::new(setup).creation_flags(0x08000000).spawn()
+        .map_err(|_| "无法打开安装程序。请重新运行 OpenCC Setup。".to_string())?;
+    Ok(())
+}
+
 #[tauri::command]
 async fn list_desktop_targets(context: State<'_, SourceContext>, path: String) -> Result<Vec<serde_json::Value>, String> {
     if !context.0.matches_desktop_media(&path, None) { return Ok(Vec::new()); }
@@ -217,8 +258,9 @@ async fn get_runtime_status(manager:State<'_,WorkerManager>)->Result<serde_json:
     let worker=manager.0.clone();tauri::async_runtime::spawn_blocking(move||worker.inspect()).await.map_err(|_|"模型目录读取失败".to_string())?
 }
 #[tauri::command]
-async fn resource_sources(manager:State<'_,WorkerManager>,mode:String)->Result<serde_json::Value,String>{
-    let worker=manager.0.clone();tauri::async_runtime::spawn_blocking(move||worker.sources(mode)).await.map_err(|_|"下载源设置失败".to_string())?
+async fn resource_sources(window:tauri::WebviewWindow,manager:State<'_,WorkerManager>,mode:String)->Result<serde_json::Value,String>{
+    let live=streaming_profile::is_live_window(&window);
+    let worker=manager.0.clone();tauri::async_runtime::spawn_blocking(move||worker.sources_for(mode,live)).await.map_err(|_|"下载源设置失败".to_string())?
 }
 fn media_session(context: &SourceContext) -> Result<String, String> {
     let snapshot = context.0.snapshot().ok_or("来源不可用")?;
@@ -446,8 +488,25 @@ fn read_native_host()->(Option<serde_json::Value>,Option<std::sync::Arc<bridge::
 }
 
 fn build_application(context:Option<serde_json::Value>,bridge:Option<std::sync::Arc<bridge::HostBridge>>,is_buzz:bool,file_host:Option<file_host::FileHost>){
+    let startup = tauri::generate_context!();
+    let id = startup.config().identifier.clone();
+    let desktop = context.is_none() && bridge.is_none() && file_host.is_none()
+        && streaming_profile::is_desktop_launch();
+    let live = streaming_profile::live_window_requested();
+    use workspace_entry::Page;
+    // Standalone starts unselected. Explicit Live and file/host launches
+    // retain their original target. Offline-only distributions skip Home.
+    let page = if live { Page::Live }
+        else if desktop && worker::installed_live_model_resources().is_ok() { Page::Home }
+        else { Page::Offline };
+    let workspace = match workspace_entry::Workspace::new(&id, desktop, page) {
+        Ok(workspace) => workspace,
+        Err(error) => { workspace_window::denied(&id, page, error); return; }
+    };
     let closing_bridge=if is_buzz{bridge.clone()}else{None};
     tauri::Builder::default()
+        .manage(workspace)
+        .manage(streaming_profile::LiveMicrophone::default())
         .manage(std::sync::Arc::new(stem_task::StemManager::default()))
         .register_asynchronous_uri_scheme_protocol("opencc-stem", |context, request, responder| {
             let manager = context.app_handle().state::<std::sync::Arc<stem_task::StemManager>>().inner().clone();
@@ -455,6 +514,11 @@ fn build_application(context:Option<serde_json::Value>,bridge:Option<std::sync::
         })
         .manage(SourceContext(std::sync::Arc::new(current_media::SourceState::new(context.or_else(|| Some(current_media::SourceState::desktop_context())))))).manage(BridgeState(bridge)).manage(FileHostState(file_host)).manage(WorkerManager(std::sync::Arc::new(worker::WorkerState::default()))).manage(UrlMediaManager(std::sync::Arc::new(url_media::State::default())))
         .setup(move|app|{
+            if let Some(window) = app.get_webview_window("main") {
+                if desktop { workspace_window::mark(window.hwnd()?.0, &id); }
+                if live { window.set_title("OpenCC Live")?; }
+            }
+            if let Ok(local) = app.path().app_local_data_dir() { recording_recovery::initialize(local); }
             folder_preferences::initialize(app.path().app_data_dir()?, app.path().document_dir().ok(), app.path().download_dir().ok());
             if let Some(channel)=closing_bridge{
                 if let Some(window)=app.get_webview_window("main"){window.set_title("OpenCC")?;}
@@ -463,7 +527,13 @@ fn build_application(context:Option<serde_json::Value>,bridge:Option<std::sync::
             }
             Ok(())
         })
-        .on_window_event(move |_, event| {
+        .on_window_event(move |window, event| {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if window.label() == "main" && window.get_webview_window("main")
+                    .is_some_and(|main| live_close::requested(&main)) {
+                    api.prevent_close();
+                }
+            }
             if is_buzz {
                 match event {
                     tauri::WindowEvent::CloseRequested { .. } => eprintln!("OpenCC Buzz window: close requested"),
@@ -472,6 +542,6 @@ fn build_application(context:Option<serde_json::Value>,bridge:Option<std::sync::
                 }
             }
         })
-        .invoke_handler(tauri::generate_handler![stem_task::list_stem_models,stem_task::start_stem_separation,stem_task::cancel_stem_separation,stem_task::discard_stem_result,stem_task::accept_original_stems,stem_task::save_stem_result,stem_delivery::list_stem_targets,stem_task::send_stem_result,scan_installed_hosts,install_host_integration,folder_preferences,choose_folder_preference,open_folder_preference,reset_folder_preference,return_file_host_result,list_desktop_targets,send_desktop_result,get_source_context,choose_input_media,host_request,get_runtime_status,resource_sources,fetch_url_media,cancel_url_media,release_url_media,start_generation,start_text_translation,cancel_generation,retry_generation,record_apply,record_cancel,record_state_probe,verify_prepared,verify_direct,verify_last_direct,release_media,save_result_srt,ensure_media_tool,release_media_tool,cancel_media_tool,record_start])
-        .run(tauri::generate_context!()).expect("OpenCC prototype failed");
+        .invoke_handler(workspace_entry::guard(tauri::generate_handler![workspace_entry::workspace_language,workspace_entry::current_workspace,workspace_entry::select_workspace,live_close::resolve_live_close,live_close::recover_live_recordings,streaming_profile::list_live_hosts,streaming_profile::list_live_inputs,streaming_profile::prepare_live_recording,streaming_profile::start_live_microphone,streaming_profile::stop_live_microphone,streaming_profile::live_caption_action,streaming_profile::save_live_recording,live_dictation::set_live_shortcut,live_dictation::dismiss_live_dictation,streaming_profile::get_live_host_state,streaming_profile::request_live_host_enabled,streaming_profile::get_streaming_profile,streaming_profile::set_streaming_options,streaming_profile::streaming_models,streaming_profile::live_model_resources,streaming_profile::prepare_live_model,streaming_profile::cancel_live_model,live_setup_available,open_live_setup,stem_task::list_stem_models,stem_task::start_stem_separation,stem_task::cancel_stem_separation,stem_task::discard_stem_result,stem_task::accept_original_stems,stem_task::save_stem_result,stem_delivery::list_stem_targets,stem_task::send_stem_result,scan_installed_hosts,install_host_integration,folder_preferences,choose_folder_preference,open_folder_preference,reset_folder_preference,return_file_host_result,list_desktop_targets,send_desktop_result,get_source_context,choose_input_media,host_request,get_runtime_status,resource_sources,fetch_url_media,cancel_url_media,release_url_media,start_generation,start_text_translation,cancel_generation,retry_generation,record_apply,record_cancel,record_state_probe,verify_prepared,verify_direct,verify_last_direct,release_media,save_result_srt,ensure_media_tool,release_media_tool,cancel_media_tool,record_start]))
+        .run(startup).expect("OpenCC prototype failed");
 }

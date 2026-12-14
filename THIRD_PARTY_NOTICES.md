@@ -1,3 +1,7 @@
+# OpenCC 2.0.0 notices
+
+The [Live library inventory](engines/streaming/MANIFEST.json) lists the compiled additions. See [QuickASR license](licenses/native/LICENSE.QuickASR), [QuickASR notice](licenses/native/NOTICE.QuickASR), [ggml](licenses/native/ggml-LICENSE), [transcribe.cpp](licenses/native/LICENSE.transcribe.cpp), [audio.cpp](licenses/native/LICENSE.audio.cpp), [AutoSubs](licenses/AutoSubs-LICENSE) and [Lucide](licenses/lucide-react-LICENSE). Model files are obtained separately under their publishers’ terms. [NVIDIA Nemotron 3.5](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) uses [OpenMDW 1.1](https://openmdw.ai/license/1-1/).
+
 # Third-party notices and redistribution review
 
 OpenCC 1.0.0 uses components with separate terms. This inventory records the actual release inputs. The root Apache-2.0 license covers OpenCC-authored code within its stated scope. Third-party license texts retain their original copyright notices. Private SDK materials and each bundled or downloadable upstream asset have separate release decisions.

@@ -1,0 +1,40 @@
+{
+  "schema": "OpenCC.WindowsCuda12Redistributable/1",
+  "toolkit": "12.8.1",
+  "packages": [
+    {
+      "archive": "libcublas-windows-x86_64-12.8.4.1-archive.zip",
+      "url": "https://developer.download.nvidia.com/compute/cuda/redist/libcublas/windows-x86_64/libcublas-windows-x86_64-12.8.4.1-archive.zip",
+      "bytes": 563660944,
+      "sha256": "57a470112cec7e112c95253dde8b3c7184d795dbd92b0bde77a4cb7f8c94c8aa",
+      "members": [
+        {
+          "fileName": "cublas64_12.dll",
+          "member": "libcublas-windows-x86_64-12.8.4.1-archive/bin/cublas64_12.dll",
+          "bytes": 113716224,
+          "sha256": "9513540e4ec4c51ee9e7304138c2cc255c29a8c181f9e80c38efa25738becd99"
+        },
+        {
+          "fileName": "cublasLt64_12.dll",
+          "member": "libcublas-windows-x86_64-12.8.4.1-archive/bin/cublasLt64_12.dll",
+          "bytes": 674667520,
+          "sha256": "b199d1ff892a81b7fd3d57ba1781549609b41500b36008fef326038393ad46c7"
+        }
+      ]
+    },
+    {
+      "archive": "cuda_cudart-windows-x86_64-12.8.90-archive.zip",
+      "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cudart/windows-x86_64/cuda_cudart-windows-x86_64-12.8.90-archive.zip",
+      "bytes": 3037735,
+      "sha256": "4a39058fd8519444a81cfc7ae055d136f48d1a31ffa41ae255b35b2edd61e13b",
+      "members": [
+        {
+          "fileName": "cudart64_12.dll",
+          "member": "cuda_cudart-windows-x86_64-12.8.90-archive/bin/cudart64_12.dll",
+          "bytes": 573952,
+          "sha256": "c2c9a9c22a9bcba90e261825968836787b331038047a26770cffb7a583c28344"
+        }
+      ]
+    }
+  ]
+}

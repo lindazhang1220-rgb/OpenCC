@@ -13,9 +13,13 @@ pub fn choose_media(owner:isize,title:String)->Result<Option<std::path::PathBuf>
 }
 
 pub fn choose_folder(owner: isize, title: String) -> Result<Option<std::path::PathBuf>, String> {
+    choose_preference_folder(owner, title, false)
+}
+
+pub fn choose_preference_folder(owner: isize, title: String, allow_path: bool) -> Result<Option<std::path::PathBuf>, String> {
     use windows_sys::Win32::{
         System::Com::{CoInitializeEx, CoTaskMemFree, CoUninitialize, COINIT_APARTMENTTHREADED},
-        UI::Shell::{SHBrowseForFolderW, SHGetPathFromIDListEx, BROWSEINFOW, BIF_RETURNONLYFSDIRS, BIF_NEWDIALOGSTYLE},
+        UI::Shell::{SHBrowseForFolderW, SHGetPathFromIDListEx, BROWSEINFOW, BIF_RETURNONLYFSDIRS, BIF_NEWDIALOGSTYLE, BIF_EDITBOX, BIF_VALIDATE, BFFM_VALIDATEFAILEDW},
     };
 
     if title.is_empty() || title.len() > 2048 || title.contains('\0') {
@@ -24,11 +28,18 @@ pub fn choose_folder(owner: isize, title: String) -> Result<Option<std::path::Pa
     let title: Vec<u16> = title.encode_utf16().chain(std::iter::once(0)).collect();
     let mut display_name = [0u16; 260];
     let mut path = vec![0u16; 32768];
+    // For a mistyped Live path keep the picker open. Never commit the
+    // previously highlighted folder as a substitute for the requested one.
+    unsafe extern "system" fn validate(_: *mut std::ffi::c_void, msg: u32, _: isize, _: isize) -> i32 {
+        i32::from(msg == BFFM_VALIDATEFAILEDW)
+    }
     let browse = BROWSEINFOW {
         hwndOwner: owner as *mut std::ffi::c_void,
         pszDisplayName: display_name.as_mut_ptr(),
         lpszTitle: title.as_ptr(),
-        ulFlags: BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE,
+        ulFlags: BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE |
+            if allow_path { BIF_EDITBOX | BIF_VALIDATE } else { 0 },
+        lpfn: if allow_path { Some(validate) } else { None },
         ..Default::default()
     };
     unsafe {
@@ -79,28 +90,45 @@ fn write_new(path:&std::path::Path,text:&str)->Result<(),String>{
     out.write_all(text.as_bytes()).and_then(|_|out.flush()).map_err(|e|format!("写入字幕文件未完成：{e}"))
 }
 
-// User chooses a new file. create_new prevents overwriting a user document,
-// even if a destination appears after the dialog closes.
-pub fn save_srt(transcript:Value,owner:isize)->Result<Value,String>{
-    let text=render_srt(&transcript)?;
+fn choose_export(owner:isize,initial:Option<&std::path::Path>,filename:&std::ffi::OsStr,
+    filter:&str,extension:&str,title:&str)->Result<Option<std::path::PathBuf>,String>{
     let mut file=vec![0u16;32768];
-    let filter:Vec<u16>="SubRip 字幕 (*.srt)\0*.srt\0\0".encode_utf16().collect();
-    let ext:Vec<u16>="srt\0".encode_utf16().collect();
-    let title:Vec<u16>="保存为新的字幕文件\0".encode_utf16().collect();
+    let filter:Vec<u16>=filter.encode_utf16().collect();
+    let ext:Vec<u16>=extension.encode_utf16().collect();
+    let title:Vec<u16>=title.encode_utf16().collect();
     let mut dialog=OPENFILENAMEW::default();
     dialog.lStructSize=size_of::<OPENFILENAMEW>() as u32;dialog.hwndOwner=owner as *mut std::ffi::c_void;dialog.lpstrFilter=filter.as_ptr();dialog.lpstrFile=file.as_mut_ptr();dialog.nMaxFile=file.len() as u32;
-    dialog.lpstrDefExt=ext.as_ptr();dialog.lpstrTitle=title.as_ptr();dialog.Flags=OFN_EXPLORER|OFN_NOCHANGEDIR|OFN_PATHMUSTEXIST;
-    let initial_directory=crate::folder_preferences::subtitle_directory().map(|path|{
+    dialog.lpstrDefExt=ext.as_ptr();if !title.is_empty(){dialog.lpstrTitle=title.as_ptr();}dialog.Flags=OFN_EXPLORER|OFN_NOCHANGEDIR|OFN_PATHMUSTEXIST;
+    let initial_directory=initial.map(|path|{
         use std::os::windows::ffi::OsStrExt;
-        let filename:Vec<u16>=path.join("OpenCC.srt").as_os_str().encode_wide().collect();
+        let filename:Vec<u16>=path.join(filename).as_os_str().encode_wide().collect();
         if filename.len()<file.len(){file[..filename.len()].copy_from_slice(&filename);}
         path.as_os_str().encode_wide().chain(std::iter::once(0)).collect::<Vec<_>>()
     });
     if let Some(directory)=&initial_directory{dialog.lpstrInitialDir=directory.as_ptr();}
     let chosen=unsafe{GetSaveFileNameW(&mut dialog)};
-    if chosen==0{let code=unsafe{CommDlgExtendedError()};return if code==0{Ok(json!({"status":"cancelled"}))}else{Err(format!("无法打开保存窗口 ({code})"))};}
+    if chosen==0{let code=unsafe{CommDlgExtendedError()};return if code==0{Ok(None)}else{Err(format!("无法打开保存窗口 ({code})"))};}
     let end=file.iter().position(|&c|c==0).ok_or("保存路径无效")?;
     let path=std::path::PathBuf::from(OsString::from_wide(&file[..end]));
+    Ok(Some(path))
+}
+
+pub fn choose_recording(owner:isize, suggested:&std::path::Path, paired:bool)->Result<Option<std::path::PathBuf>,()>{
+    if suggested.extension().is_some_and(|ext|ext.eq_ignore_ascii_case("mp3")) {
+        let filter=if paired {"MP3 + SRT (*.mp3)\0*.mp3\0\0"} else {"MP3 (*.mp3)\0*.mp3\0\0"};
+        return choose_export(owner,suggested.parent(),suggested.file_name().ok_or(())?,filter,"mp3\0","").map_err(|_|());
+    }
+    let filter=if paired {"WAV + SRT (*.wav)\0*.wav\0\0"} else {"WAV (*.wav)\0*.wav\0\0"};
+    choose_export(owner,suggested.parent(),suggested.file_name().ok_or(())?,filter,"wav\0","").map_err(|_|())
+}
+
+// User chooses a new file. create_new prevents overwriting a user document,
+// even if a destination appears after the dialog closes.
+pub fn save_srt(transcript:Value,owner:isize)->Result<Value,String>{
+    let text=render_srt(&transcript)?;
+    let Some(path)=choose_export(owner,crate::folder_preferences::subtitle_directory().as_deref(),
+        std::ffi::OsStr::new("OpenCC.srt"),"SubRip 字幕 (*.srt)\0*.srt\0\0","srt\0","保存为新的字幕文件\0")?
+        else {return Ok(json!({"status":"cancelled"}));};
     if !path.is_absolute()||path.extension().and_then(|x|x.to_str()).is_none_or(|x|!x.eq_ignore_ascii_case("srt")){return Err("请选择新的 .srt 文件".into())}
     write_new(&path,&text)?;
     Ok(json!({"status":"saved","path":path.to_string_lossy()}))

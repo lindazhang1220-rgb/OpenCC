@@ -57,6 +57,55 @@ function Sync-OpenCCReleaseFile($State,$Rows,[string]$Source,[string]$Path,[stri
   Save-OpenCCHostTransactions $State
 }
 
+function Restore-OpenCCLiveRepairDirectories($State,[string]$PackageRoot) {
+  # The installed 1.x repair script can replace files only in existing
+  # folders. Keep its identity and ownership checks intact after upgrade.
+  $root=[IO.Path]::GetFullPath($State.installRoot).TrimEnd('\')
+  $prefix=(Join-Path $root 'ui\streaming')+'\'
+  $pending=@{}
+  foreach($row in $State.files){
+    $dest=[IO.Path]::GetFullPath($row.path)
+    if(!$dest.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)){continue}
+    $parent=Split-Path $dest -Parent
+    if(!(Test-FSPath -LiteralPath $parent -PathType Container)){
+      $pending[$dest]=$row.sha256
+    }
+  }
+  if(!$pending.Count){return}
+  Assert-DirectoryChain $root
+  $pin=Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PackageRoot 'CORE-ARCHIVE.json')|ConvertFrom-Json
+  $manifestPath=Join-Path $PackageRoot 'CORE-MANIFEST.json'
+  if((Hash $manifestPath) -cne $pin.manifestSha256){throw 'The release manifest failed verification.'}
+  $manifest=Get-Content -Raw -Encoding UTF8 -LiteralPath $manifestPath|ConvertFrom-Json
+  $folders=@{}
+  foreach($file in $manifest.files){
+    if($file.path -cnotlike 'payload/ui/streaming/*'){continue}
+    $relative=$file.path.Substring(8)
+    $dest=[IO.Path]::GetFullPath((Join-Path $root $relative))
+    if(!$pending.ContainsKey($dest)){continue}
+    if($relative -cne $dest.Substring($root.Length+1).Replace('\','/') -or
+       $file.sha256 -cne $pending[$dest] -or
+       (Hash (Package-Source $PackageRoot $relative)) -cne $file.sha256){
+      throw "Verified repair source unavailable: $dest"
+    }
+    $pending.Remove($dest)
+    $folder=Split-Path $dest -Parent
+    while(!(Test-FSPath -LiteralPath $folder -PathType Container)){
+      if(!$folder.StartsWith($root+'\',[StringComparison]::OrdinalIgnoreCase) -or
+          (Test-FSPath -LiteralPath $folder)){throw "Invalid Live repair directory: $folder"}
+      $folders[$folder]=$true
+      $folder=Split-Path $folder -Parent
+    }
+    Assert-DirectoryChain $folder
+  }
+  if($pending.Count){throw 'The installer does not contain the missing Live components.'}
+  foreach($folder in @($folders.Keys|Sort-Object Length)){
+    Assert-DirectoryChain (Split-Path $folder -Parent)
+    New-FSDirectory $folder|Out-Null
+    Assert-DirectoryChain $folder
+  }
+}
+
 function Update-OpenCCRelease($State,[string]$PackageRoot) {
   $pin=Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PackageRoot 'CORE-ARCHIVE.json')|ConvertFrom-Json
   $manifestPath=Join-Path $PackageRoot 'CORE-MANIFEST.json'
@@ -70,13 +119,16 @@ function Update-OpenCCRelease($State,[string]$PackageRoot) {
   $uiEntry=@($manifest.files|Where-Object path -ceq 'payload/ui/OpenCC.exe')
   if($uiEntry.Count -ne 1){throw 'The release manifest has no unique OpenCC app.'}
   $newSha=$uiEntry[0].sha256
+  $recognitionFiles=@($manifest.files|Where-Object path -clike 'payload/ui/streaming/*')
+  $recognitionRoot=[IO.Path]::GetFullPath((Join-Path $root 'ui/streaming')).TrimEnd('\')+'\'
   $runtimePaths=@('payload/runtime/OpenCC.Plugin.TaskHost.dll','payload/runtime/OpenCC.WorkerClient.dll')
+  if($recognitionFiles.Count){$runtimePaths+=@('payload/runtime/TaskHostRunner.dll')}
   $runtimeFiles=@($manifest.files|Where-Object {$_.path -cin $runtimePaths})
   if($runtimeFiles.Count -ne $runtimePaths.Count){throw 'The release is missing subtitle processing components.'}
   $workerPath='payload/worker/opencc-se-worker.exe'
   $workerEntry=@($manifest.files|Where-Object path -ceq $workerPath)
   if($workerEntry.Count -ne 1){throw 'The release is missing the speech processing worker.'}
-  $files=@($manifest.files|Where-Object {$_.path -clike 'payload/ui/stem-separation/*' -or $_.path -clike 'payload/ui/stem-hosts/*'})+ $runtimeFiles + $workerEntry
+  $files=@($manifest.files|Where-Object {$_.path -clike 'payload/ui/stem-separation/*' -or $_.path -clike 'payload/ui/stem-hosts/*'}) + $recognitionFiles + $runtimeFiles + $workerEntry
   $changed=@($files|Where-Object {
     $destination=[IO.Path]::GetFullPath((Join-Path $root $_.path.Substring(8)))
     $rows[$destination].sha256 -cne $_.sha256
@@ -116,7 +168,9 @@ function Update-OpenCCRelease($State,[string]$PackageRoot) {
   foreach($file in $files){
     $relative=$file.path.Substring(8)
     $target=[IO.Path]::GetFullPath((Join-Path $root $relative))
-    if($file.path -cne $workerPath -and $file.path -cnotin $runtimePaths -and !$target.StartsWith((Join-Path $root 'ui\stem-'),[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid release destination.'}
+    if($file.path -clike 'payload/ui/streaming/*'){
+      if(!$target.StartsWith($recognitionRoot,[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid Live recognition destination.'}
+    }elseif($file.path -cne $workerPath -and $file.path -cnotin $runtimePaths -and !$target.StartsWith((Join-Path $root 'ui\stem-'),[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid release destination.'}
     Sync-OpenCCReleaseFile $State $rows (Package-Source $PackageRoot $relative) $target $file.sha256
     Complete-InstallerProgressItem
   }

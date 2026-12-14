@@ -29,7 +29,8 @@ function reportTransfer(a,next,details) {
   if(typeof speed==='number' && Number.isFinite(speed) && speed>=0) details.push(bytes(speed)+'/s');
   if(count(a.bytesDone)){
     details.push(total(a.bytesDone,a.bytesTotal)?bytes(a.bytesDone)+' / '+bytes(a.bytesTotal):'已处理 '+bytes(a.bytesDone));
-    next.metric=metric(a.bytesDone,a.bytesTotal,'当前文件');
+    const action=phases[a.phase==='verify'?'verifying':a.phase];
+    next.metric=metric(a.bytesDone,a.bytesTotal,action || '当前文件');
   }
 }
 
@@ -91,7 +92,7 @@ export function acceptProcessingFrame(previous,frame){
     const a=frame.activity;if(!a||typeof a!=='object'||a.nativeTiming||a.phase==='native-run')return previous;
     if(a.phase==='loading'&&a.role==='align')next.pipelineStage='align';
     if(a.phase==='loading'&&a.role==='mt')next.pipelineStage='translate';
-    next.labelParts=[phases[a.phase]??'处理资源',roles[a.role]].filter(Boolean);
+    next.labelParts=[phases[a.phase==='verify'?'verifying':a.phase]??'处理资源',roles[a.role]].filter(Boolean);
     const details=[];
     if(a.phase==='download'||a.phase==='downloading'){
       const model=resourceFilename(a.modelId),file=resourceFilename(a.assetId);
@@ -105,7 +106,7 @@ export function acceptProcessingFrame(previous,frame){
       next.metric=metric(a.unitsDone,a.unitsTotal,'当前阶段');
     }
     reportTransfer(a,next,details);
-    if(total(a.fileIndex,a.fileCount))details.push(`当前文件 ${a.fileIndex}/${a.fileCount}`);
+    if(a.fileIndex>0 && total(a.fileIndex,a.fileCount))details.push(`当前文件 ${a.fileIndex}/${a.fileCount}`);
     if(a.status==='complete'&&typeof a.assetId==='string'&&a.assetId&&count(a.fileCount)&&a.fileCount>0){
       const key=JSON.stringify([a.modelId,a.role,a.phase,a.attempt]);
       const files=previous.files,finished=files.get(key)??new Set();finished.add(a.assetId);files.set(key,finished);

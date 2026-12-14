@@ -1,0 +1,224 @@
+{
+  "schema": "OpenCC.WindowsOrukeetCuda/1",
+  "audio": {
+    "archive": "audio-v0.9.8-lib-windows-x64-cuda13.3.zip",
+    "url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.8/audio-v0.9.8-lib-windows-x64-cuda13.3.zip",
+    "sha256": "94e95e8c8487077ef7d91d128759b044982e7296ed9b28019beb1c911aed2b9f",
+    "bytes": 265823792,
+    "members": [
+      {
+        "fileName": "audiocpp.dll",
+        "member": "libs/audiocpp.dll",
+        "bytes": 36986880,
+        "sha256": "3a242083181312e3bbd49d1d2830c957d51fabba6aabf363ad96cbb6535210e6"
+      },
+      {
+        "fileName": "ggml-base.dll",
+        "member": "libs/ggml-base.dll",
+        "bytes": 692736,
+        "sha256": "e8a4435f5e56fee38481a9a4ed3cdb828003bc5cf31c528768737e5ebccf92bf"
+      },
+      {
+        "fileName": "ggml-cpu-alderlake.dll",
+        "member": "libs/ggml-cpu-alderlake.dll",
+        "bytes": 945664,
+        "sha256": "7052f989a382926f00293db4dee06df8d5cdb88d78d47359fdb7e51d8f9503a9"
+      },
+      {
+        "fileName": "ggml-cpu-cannonlake.dll",
+        "member": "libs/ggml-cpu-cannonlake.dll",
+        "bytes": 1049088,
+        "sha256": "66e6760c8854276ec8e6e7d793eaf4aeaa59c18cfdf7c369213ab19c76bec415"
+      },
+      {
+        "fileName": "ggml-cpu-cascadelake.dll",
+        "member": "libs/ggml-cpu-cascadelake.dll",
+        "bytes": 1048064,
+        "sha256": "04747c30e182286f705ce55d04303f63712d94552f3663a1e1cfb48133c02b48"
+      },
+      {
+        "fileName": "ggml-cpu-haswell.dll",
+        "member": "libs/ggml-cpu-haswell.dll",
+        "bytes": 947200,
+        "sha256": "9bb37677b3116afa6be8590266fcf2a565b96c5cc75377ac73dfbf5d34434102"
+      },
+      {
+        "fileName": "ggml-cpu-icelake.dll",
+        "member": "libs/ggml-cpu-icelake.dll",
+        "bytes": 1048064,
+        "sha256": "3e4cb08bad148485e4a34600ce346bbd41381a49e21301d7b60ab0538a79ae28"
+      },
+      {
+        "fileName": "ggml-cpu-sandybridge.dll",
+        "member": "libs/ggml-cpu-sandybridge.dll",
+        "bytes": 888320,
+        "sha256": "65a60574a640b0aa5f7c4264f4ca287dcff1cc04cd1a585d50abe768fadac706"
+      },
+      {
+        "fileName": "ggml-cpu-skylakex.dll",
+        "member": "libs/ggml-cpu-skylakex.dll",
+        "bytes": 1049088,
+        "sha256": "bd950f2f48cf79513ec6e4532f66ba172fdb5db25acce574a5d22efd549f2ef6"
+      },
+      {
+        "fileName": "ggml-cpu-sse42.dll",
+        "member": "libs/ggml-cpu-sse42.dll",
+        "bytes": 807936,
+        "sha256": "a11ff0044cfb5ddb8d40bb833f40ab6cddfe4f66c3f75076fd116330a744a82c"
+      },
+      {
+        "fileName": "ggml-cpu-x64.dll",
+        "member": "libs/ggml-cpu-x64.dll",
+        "bytes": 809472,
+        "sha256": "6f38593326256275022bc89c12fe7da9b9e4ecb2671dd104535e278957ddac52"
+      },
+      {
+        "fileName": "ggml-cuda.dll",
+        "member": "libs/ggml-cuda.dll",
+        "bytes": 259252224,
+        "sha256": "a8dd82fed4b61e067d8e2e7dfe0b714a0ca454ad851397c14eba34a97d914085"
+      },
+      {
+        "fileName": "ggml.dll",
+        "member": "libs/ggml.dll",
+        "bytes": 66560,
+        "sha256": "a519f424554d6524b998bbab8b0d58d23e1af2e7c6579e11d33ed76bd3e6f7a5"
+      },
+      {
+        "fileName": "msvcp140_1.dll",
+        "member": "libs/msvcp140_1.dll",
+        "bytes": 35952,
+        "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+      },
+      {
+        "fileName": "msvcp140_2.dll",
+        "member": "libs/msvcp140_2.dll",
+        "bytes": 280200,
+        "sha256": "3ea06f0ee098b4823cb79599df3780e7f23cce52c19aac31d2a0d47efe33a5e9"
+      },
+      {
+        "fileName": "msvcp140_atomic_wait.dll",
+        "member": "libs/msvcp140_atomic_wait.dll",
+        "bytes": 50304,
+        "sha256": "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479"
+      },
+      {
+        "fileName": "msvcp140_codecvt_ids.dll",
+        "member": "libs/msvcp140_codecvt_ids.dll",
+        "bytes": 31872,
+        "sha256": "f2069a52880ec885ee7f0511186100eb7fada0411a2b4948fafea7735b878a18"
+      },
+      {
+        "fileName": "msvcp140.dll",
+        "member": "libs/msvcp140.dll",
+        "bytes": 557728,
+        "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+      },
+      {
+        "fileName": "vcruntime140_1.dll",
+        "member": "libs/vcruntime140_1.dll",
+        "bytes": 49792,
+        "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+      },
+      {
+        "fileName": "vcruntime140_threads.dll",
+        "member": "libs/vcruntime140_threads.dll",
+        "bytes": 38528,
+        "sha256": "219915cf20822f34d5e7c1fdd4e21ae7f3396881096c51036225fb8f84b47afa"
+      },
+      {
+        "fileName": "vcruntime140.dll",
+        "member": "libs/vcruntime140.dll",
+        "bytes": 124544,
+        "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+      }
+    ]
+  },
+  "dependencies": [
+    {
+      "fileName": "cublas64_13.dll",
+      "sha256": "5add17ca3a604bc2ab87dae529bfeee92d03ff02d080356a8a063c8cda59d935",
+      "bytes": 45290096
+    },
+    {
+      "fileName": "cublasLt64_13.dll",
+      "sha256": "b956f770feb0005a087a7c8f7becf0c2f51496997dc4bbc3080f4a4feee16a03",
+      "bytes": 462043760
+    },
+    {
+      "fileName": "cufft64_12.dll",
+      "sha256": "179249539bd1e2fc7567f3a1b511ae7e421635ae1d50ffb4fbaa66056ab0aa49",
+      "bytes": 236194928
+    },
+    {
+      "fileName": "nvJitLink_130_0.dll",
+      "sha256": "b8c72e46179017989ce406cb4f761bae824626fb75686606114b7528df92c9ce",
+      "bytes": 103557232
+    },
+    {
+      "fileName": "cudart64_13.dll",
+      "sha256": "c159ce7fddfbcbdc87b91502c8c1d85a882204ed898300eccdff3d5e1093a773",
+      "bytes": 551024
+    }
+  ],
+  "cacheRoots": [
+    "payloads/windows-x86_64/asr-130-cuda-fluid-speech-pro/9dd0cb3fb638d75713a8593e27c2b8e333fecc9c27fa3fd7e7ad94531219b19a",
+    "payloads/windows-x86_64/asr-130-cuda-hojo-asr-v1.5/35f07ef5458525d17f2ebf17e4b5dd8ea34cac4f86ddfee8a95a27e2381866cc"
+  ],
+  "architectures": {
+    "sm89": [
+      {
+        "fileName": "libopencc_engine.dll",
+        "sha256": "847a8a937b5bdf24efd17176bbc5433142b62ca27b4cf3064c81524f107b5b43",
+        "bytes": 703488
+      },
+      {
+        "fileName": "OpenCC.Streaming.Worker.exe",
+        "sha256": "14edaaeb8936b7ffdc43b4b1491cae045a81a625ef2ea183b67d8d18d0e0db01",
+        "bytes": 551424
+      },
+      {
+        "fileName": "libc++.dll",
+        "sha256": "3c69ff31b3d97540a72cf3ad48a8036154e9913174067a32321be2499c838407",
+        "bytes": 1851904
+      },
+      {
+        "fileName": "libunwind.dll",
+        "sha256": "71318e31c3e28d130781a2deefcd1db67b57e3ba6954c17ecc02edb6faa03463",
+        "bytes": 90624
+      },
+      {
+        "fileName": "libwinpthread-1.dll",
+        "sha256": "98c6cbf106540e60e856c4890cfb628c52ef39f0872f684612effb3b216c6d1e",
+        "bytes": 376320
+      }
+    ],
+    "sm120": [
+      {
+        "fileName": "libopencc_engine.dll",
+        "sha256": "efc25a15545e26c34396a50d66086281ea3ce630e1b1a5488a45e419b621caf0",
+        "bytes": 702464
+      },
+      {
+        "fileName": "OpenCC.Streaming.Worker.exe",
+        "sha256": "14edaaeb8936b7ffdc43b4b1491cae045a81a625ef2ea183b67d8d18d0e0db01",
+        "bytes": 551424
+      },
+      {
+        "fileName": "libc++.dll",
+        "sha256": "3c69ff31b3d97540a72cf3ad48a8036154e9913174067a32321be2499c838407",
+        "bytes": 1851904
+      },
+      {
+        "fileName": "libunwind.dll",
+        "sha256": "71318e31c3e28d130781a2deefcd1db67b57e3ba6954c17ecc02edb6faa03463",
+        "bytes": 90624
+      },
+      {
+        "fileName": "libwinpthread-1.dll",
+        "sha256": "98c6cbf106540e60e856c4890cfb628c52ef39f0872f684612effb3b216c6d1e",
+        "bytes": 376320
+      }
+    ]
+  }
+}

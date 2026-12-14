@@ -1,11 +1,22 @@
 function Write-OpenCCOperationResults(
   [string]$OutputPath,[string]$Action,[object[]]$Rows,[string]$Root,[hashtable]$TargetProgress,
-  [bool]$Succeeded,[bool]$InstallStarted,[bool]$MaintenanceStarted,$Recovered,[string]$ErrorMessage
+  [bool]$Succeeded,[bool]$InstallStarted,[bool]$MaintenanceStarted,$Recovered,[string]$ErrorMessage,
+  [switch]$SkipNative
 ){
   $journal=if($Root){Get-OpenCCInstallationJournal $Root}
   $lines=[Collections.Generic.List[string]]::new()
-  if($ErrorMessage){$lines.Add((Get-OpenCCSetupText 'failure' 'OpenCC Setup could not finish.'))}
-  if($Succeeded){$lines.Add($(if($Action -eq 'uninstall'){'OpenCC - '+(Get-OpenCCSetupText 'removed' 'Removed')}else{'OpenCC - '+(Get-OpenCCSetupText 'installed' 'Installed')}))}
+  if($ErrorMessage){
+    if($Action -eq 'repair'){$lines.Add((Get-OpenCCSetupText 'repairFailed' 'Repair incomplete.'))}
+    else{$lines.Add((Get-OpenCCSetupText 'failure' 'OpenCC Setup could not finish.'))}
+  }
+  if($Succeeded){
+    $outcome=switch($Action){
+      'uninstall' {Get-OpenCCSetupText 'removed' 'Removed'}
+      'repair' {Get-OpenCCSetupText 'repaired' 'Repair complete.'}
+      default {Get-OpenCCSetupText 'installed' 'Installed'}
+    }
+    $lines.Add('OpenCC - '+$outcome)
+  }
   foreach($row in @(Get-OpenCCProductApplications $Rows)){
     $name=if($row.kind -eq 'SubtitleEdit'){'Subtitle Edit'}else{$row.kind}
     $phase=$TargetProgress[[string]$row.path]
@@ -17,6 +28,7 @@ function Write-OpenCCOperationResults(
       'retained' {Get-OpenCCSetupText 'installed' 'Installed'}
       default {
         if($row.label -in @('OpenCC built in','OpenCC installed')){Get-OpenCCSetupText 'installed' 'Installed'}
+        elseif($phase -and $Action -eq 'repair'){Get-OpenCCSetupText 'repairFailed' 'Repair incomplete.'}
         elseif($phase){Get-OpenCCSetupText 'failure' 'Installation incomplete'}
         elseif(!$Succeeded -and $InstallStarted){Get-OpenCCSetupText 'ready' 'Ready to install'}
       }
@@ -24,7 +36,8 @@ function Write-OpenCCOperationResults(
     if($status){$lines.Add($name+' '+$row.version+' - '+$status)}
   }
   if($journal.stockBuzz.status -eq 'committed'){$lines.Add('Buzz - '+(Get-OpenCCSetupText 'installed' 'Installed'))}
-  if($Root -and $Action -ne 'uninstall'){
+  # Only report stem applications when native integrations were requested.
+  if(!$SkipNative -and $Root -and $Action -eq 'install'){
     foreach($hostRow in @(Get-OpenCCStemHosts $Root)){
       $status=if($hostRow.status -eq 'connected'){Get-OpenCCSetupText 'installed' 'Installed'}else{Get-OpenCCSetupText 'ready' 'Ready to install'}
       $lines.Add($hostRow.name+' '+$hostRow.version+' - '+$status)

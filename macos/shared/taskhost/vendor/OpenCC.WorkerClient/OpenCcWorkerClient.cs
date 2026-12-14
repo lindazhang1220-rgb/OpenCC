@@ -107,7 +107,10 @@ public sealed class OpenCcWorkerClient(string workerExecutable, WorkerClientOpti
                 if (body.GetProperty("kind").GetString() != "hello" || body.GetProperty("nonce").GetString() != nonce)
                     throw new InvalidDataException("Worker handshake does not belong to this launch");
                 var required=task switch {InspectTask=>"inspect",TranslateTextTask=>"translateText",TranscribeAudioTask=>"transcribeAudio",
-                    FormatSubtitlesTask=>"formatSubtitles",ResourceSourcesTask=>"resourceSources",UrlToolArchiveTask=>"urlToolArchive",_=>throw new ArgumentException("Unknown worker task")};
+                    FormatSubtitlesTask=>"formatSubtitles",ResourceSourcesTask=>"resourceSources",UrlToolArchiveTask=>"urlToolArchive",
+                    LiveModelResourcesTask=>"liveModelResources",
+                    LiveRecordingResourcesTask=>"liveRecordingResources",
+                    LiveRecordingAlignmentTask=>"liveRecordingAlignment",_=>throw new ArgumentException("Unknown worker task")};
                 if (!body.GetProperty("capabilities").EnumerateArray().Any(v=>v.GetString()==required))
                     throw new InvalidDataException("Installed worker does not support this task contract");
             }
