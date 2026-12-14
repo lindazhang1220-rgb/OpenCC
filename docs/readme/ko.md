@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · **한국어** · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 직접 또는 호환 편집기나 플레이어에서 열 수 있습니다. 모델 다운로드 후 로컬 파일은 기기에서 처리합니다.
+<!-- OpenCC:workspaces-v2 -->
+파일은 OpenCC에서, 실시간 자막과 받아쓰기, 회의 기록은 OpenCC Live에서 처리합니다. 작업을 끝내고 홈으로 돌아가면 전환할 수 있습니다.
+
+- **[OpenCC · 오프라인 처리](#opencc-offline)** — 파일과 지원 URL로 시간 코드 자막을 생성하고 번역하거나 음원을 7개 트랙으로 분리합니다.
+- **[OpenCC Live](#opencc-live)** — 오디오 및 동영상 · 커서 위치에 받아쓰기 · 회의 녹음 및 전사
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
 
 [OpenCC 소개 영상 보기](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-파일은 OpenCC에서, 실시간 자막과 받아쓰기, 회의 기록은 OpenCC Live에서 처리합니다. 작업을 끝내고 홈으로 돌아가면 전환할 수 있습니다.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html#live)
+## OpenCC · 오프라인 처리
 
-## Windows CPU 가속
+파일과 지원 URL로 시간 코드 자막을 생성하고 번역하거나 음원을 7개 트랙으로 분리합니다.
+
 
 오프라인 처리 속도를 실시간 배수로 표시했습니다. **35.5×**는 네이티브 추론 1초당 오디오 35.5초를 처리한다는 뜻입니다. Windows는 i7-14700KF 및 RTX 4090, Mac은 Apple M5로 측정했습니다.
 
@@ -79,6 +83,48 @@ OpenCC는 타임코드가 있는 자막을 만드는 데스크톱 앱입니다. 
 —는 공개 측정값이 없음을 뜻합니다. 자막 번역은 원문 자막이 차지하는 시간을 기준으로 합니다.
 
 [입력·측정 방법·엔진 비교](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · 실시간 자막, 받아쓰기, 회의 전사
+
+언어와 장치를 선택하고 추천 모델을 확인하거나 변경하세요. 시작하면 필요한 파일이 자동으로 다운로드됩니다. 각 화면의 설정에서 다운로드 출처를 선택할 수 있습니다.
+
+- **오디오 및 동영상** — 재생 전에도 앱을 선택할 수 있습니다. 실시간 자막을 켜고 재생하세요. 시스템 오디오에는 다른 앱과 알림 소리도 포함됩니다. 기본 설정에서는 중지하면 자막 창이 닫히며 오디오와 자막은 저장되지 않습니다.
+- **커서 위치에 받아쓰기** — 마이크와 단축키를 설정하고 입력란에 커서를 놓으세요. 키를 누른 채 말하고 놓으면 확정된 텍스트가 한 번만 입력됩니다. 전환 모드에서는 다시 눌러 종료합니다. Esc를 누르면 입력이 취소됩니다.
+- **회의 녹음 및 전사** — 회의 앱과 마이크를 함께 선택해 양쪽 발언을 담으세요. 같은 소리를 중복 선택하지 마세요. 동의를 받고 시작한 다음 중지하고 저장하면 같은 이름의 MP3와 SRT가 생성됩니다. 동영상은 시작 전에 동시 녹음을 켜세요.
+
+받아쓰기는 마이크 권한이 필요합니다. macOS에서는 재생음에 시스템 오디오 권한, 텍스트 입력에 손쉬운 사용 권한이 필요합니다.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ko/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ko/macos.html#live) · [측정 방법 및 데이터](../live-performance.md)
+
+### 실제 화면 자막
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — 마지막 5분 동안 지연이 계속 늘어나지 않았습니다.
+
+정상 속도 재생 중 일치하는 문장 끝의 표시 지연 (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### 첫 글자 / 확정 / 연산 속도
+
+발화 시작부터 첫 글자, 발화 종료부터 확정까지 걸린 엔진 응답 시간의 중앙값입니다(초). 속도는 오디오 길이를 누적 연산 시간으로 나눈 값입니다.
+
+| 모델 | 샘플 | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* 일치한 구간 중 절반 이상은 발화 종료 시 이미 확정되었습니다.
+
+### 동일 모델 비교
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | 연산 속도 | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ OpenCC 메뉴에서 열고 받은 자막이 보이는지 확인합니다. 같은
 
 ## OpenCC 설정
 
-오른쪽 위의 톱니바퀴를 선택하세요. 설정 제목에 OpenCC 1.3.0이 표시됩니다.
+오른쪽 위의 톱니바퀴를 선택하세요. 설정 제목에 OpenCC 2.0.0이 표시됩니다.
 
 - 인터페이스 언어를 선택하거나 호스트 앱 또는 시스템의 언어를 따르세요. 테마는 시스템을 따릅니다.
 - 자동, Hugging Face 또는 ModelScope를 선택하세요. 다운로드 소스는 모델 폴더별로 저장되며 새 폴더는 자동으로 시작합니다.

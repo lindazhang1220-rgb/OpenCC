@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · **Tiếng Việt** · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn có thể mở trực tiếp hoặc từ trình chỉnh sửa hay trình phát tương thích. Sau khi tải mô hình, các tệp cục bộ được xử lý trên thiết bị.
+<!-- OpenCC:workspaces-v2 -->
+Chọn OpenCC để xử lý tệp hoặc OpenCC Live để xem phụ đề trực tiếp, nhập giọng nói và chép lời cuộc họp. Kết thúc tác vụ rồi về trang chủ để chuyển.
+
+- **[OpenCC · Xử lý ngoại tuyến](#opencc-offline)** — Tạo và dịch phụ đề có mã thời gian hoặc tách âm thanh thành bảy bản từ tệp và URL được hỗ trợ.
+- **[OpenCC Live](#opencc-live)** — Âm thanh và video · Nhập tại con trỏ · Chép lời cuộc họp
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC là ứng dụng máy tính tạo phụ đề có mã thời gian. Bạn 
 
 [Xem video giới thiệu OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-Chọn OpenCC để xử lý tệp hoặc OpenCC Live để xem phụ đề trực tiếp, nhập giọng nói và chép lời cuộc họp. Kết thúc tác vụ rồi về trang chủ để chuyển.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html#live)
+## OpenCC · Xử lý ngoại tuyến
 
-## Tăng tốc bằng CPU trên Windows
+Tạo và dịch phụ đề có mã thời gian hoặc tách âm thanh thành bảy bản từ tệp và URL được hỗ trợ.
+
 
 Tốc độ xử lý ngoại tuyến tính theo bội số thời gian thực. **35,5×** nghĩa là xử lý 35,5 giây âm thanh trong một giây suy luận gốc. Windows dùng i7-14700KF và RTX 4090. Mac dùng Apple M5.
 
@@ -79,6 +83,48 @@ Tốc độ xử lý ngoại tuyến tính theo bội số thời gian thực. *
 — nghĩa là chưa có số đo công khai. Dịch phụ đề lấy khoảng thời gian của phụ đề gốc làm mốc.
 
 [Đầu vào, phương pháp đo và so sánh bộ máy](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · Phụ đề trực tiếp, nhập giọng nói và cuộc họp
+
+Chọn ngôn ngữ và thiết bị. Bạn có thể đổi mô hình đề xuất. Các tệp còn thiếu sẽ được tải khi bắt đầu. Mỗi chế độ có cài đặt nguồn tải riêng.
+
+- **Âm thanh và video** — Chọn ứng dụng trước hoặc trong khi phát và bật phụ đề. Âm thanh hệ thống bao gồm cả ứng dụng khác và thông báo. Theo mặc định, khi dừng sẽ không lưu âm thanh hay phụ đề.
+- **Nhập tại con trỏ** — Đặt micrô và phím tắt. Đặt con trỏ vào ô nhập, giữ phím tắt và nói. Thả phím để chèn văn bản một lần. Ở chế độ bật tắt, nhấn lại để kết thúc. Esc để hủy.
+- **Chép lời cuộc họp** — Chọn ứng dụng họp và micrô để thu cả hai bên, tránh chọn trùng nguồn. Xin phép trước khi bắt đầu. Dừng rồi lưu MP3 và SRT. Với video, hãy bật ghi âm trước khi bắt đầu.
+
+Cho phép dùng micrô. Trên macOS, hãy cho phép ghi âm thanh hệ thống và cấp quyền Trợ năng để chèn văn bản.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html#live) · [Dữ liệu và phương pháp](../live-performance.md)
+
+### Phụ đề trên màn hình
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — Độ trễ không tăng liên tục trong năm phút cuối.
+
+Độ trễ hiển thị cuối câu khớp khi phát ở tốc độ thường (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### Chữ đầu / Chốt câu / Tốc độ tính toán
+
+Độ trễ trung vị của bộ máy tính bằng giây, từ đầu lời nói đến chữ đầu và từ cuối lời nói đến lúc chốt. Tốc độ bằng thời lượng âm thanh chia cho thời gian tính toán.
+
+| Mô hình | Mẫu | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* Ít nhất một nửa số đoạn khớp đã được chốt khi kết thúc lời nói.
+
+### So sánh cùng mô hình
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | Tốc độ tính toán | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ Dùng menu OpenCC, gửi rồi kiểm tra phụ đề khi phát. Mở lại cùn
 
 ## Cài đặt OpenCC
 
-Chọn biểu tượng bánh răng ở góc trên bên phải. Tiêu đề cài đặt hiển thị OpenCC 1.3.0.
+Chọn biểu tượng bánh răng ở góc trên bên phải. Tiêu đề cài đặt hiển thị OpenCC 2.0.0.
 
 - Chọn ngôn ngữ giao diện hoặc dùng ngôn ngữ của ứng dụng chủ hay hệ thống. Giao diện theo chủ đề hệ thống.
 - Chọn Tự động, Hugging Face hoặc ModelScope. Mỗi thư mục mô hình lưu nguồn riêng. Thư mục mới dùng Tự động.

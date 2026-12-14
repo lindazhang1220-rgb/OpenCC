@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · **Italiano** · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC è un’app desktop che crea sottotitoli con codici temporali. Puoi aprirla direttamente o da un editor o lettore compatibile. Dopo aver scaricato i modelli, i file locali vengono elaborati sul dispositivo.
+<!-- OpenCC:workspaces-v2 -->
+Scegli OpenCC per i file e OpenCC Live per sottotitoli in diretta, dettatura e riunioni. Termina l’attività e torna alla schermata iniziale per cambiare.
+
+- **[OpenCC · Elaborazione offline](#opencc-offline)** — Crea e traduci sottotitoli con codici temporali o separa sette tracce da file e URL supportati.
+- **[OpenCC Live](#opencc-live)** — Audio e video · Dettatura al cursore · Trascrizione delle riunioni
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC è un’app desktop che crea sottotitoli con codici temporali. Puoi aprir
 
 [Guarda il video di presentazione di OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-Scegli OpenCC per i file e OpenCC Live per sottotitoli in diretta, dettatura e riunioni. Termina l’attività e torna alla schermata iniziale per cambiare.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html#live)
+## OpenCC · Elaborazione offline
 
-## Accelerazione su CPU in Windows
+Crea e traduci sottotitoli con codici temporali o separa sette tracce da file e URL supportati.
+
 
 Velocità offline come multiplo del tempo reale. **35,5×** equivale a 35,5 secondi di audio per ogni secondo di inferenza nativa. Windows usa i7-14700KF e RTX 4090. Il Mac usa Apple M5.
 
@@ -79,6 +83,48 @@ Velocità offline come multiplo del tempo reale. **35,5×** equivale a 35,5 seco
 — indica che manca una misurazione pubblicata. La traduzione usa l’intervallo dei sottotitoli originali.
 
 [Input, metodo di misura e confronti](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · Sottotitoli in diretta, dettatura e riunioni
+
+Seleziona lingua e dispositivo. Puoi cambiare il modello consigliato. I file necessari vengono scaricati all’avvio. Ogni area ha le proprie impostazioni di download.
+
+- **Audio e video** — Seleziona l’app anche prima della riproduzione e attiva i sottotitoli. L’audio di sistema include anche altre app e notifiche. Per impostazione predefinita, quando interrompi non vengono salvati audio o sottotitoli.
+- **Dettatura al cursore** — Scegli microfono e scorciatoia. Posiziona il cursore in un campo, tieni premuti i tasti mentre parli e rilasciali per inserire una sola volta il testo finale. In modalità alternata premi di nuovo per terminare. Esc annulla l’inserimento.
+- **Trascrizione delle riunioni** — Seleziona l’app della riunione e il microfono senza duplicare le fonti. Avvia con il consenso dei partecipanti. Dopo l’arresto salva i file MP3 e SRT. Per i video attiva la registrazione prima di iniziare.
+
+Autorizza il microfono. In macOS consenti anche la registrazione dell’audio di sistema e l’accessibilità per inserire il testo.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/it/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/it/macos.html#live) · [Dati e metodo](../live-performance.md)
+
+### Sottotitoli visibili
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — Nessun aumento costante del ritardo negli ultimi cinque minuti.
+
+Ritardo delle frasi abbinate a fine frase durante la riproduzione normale (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### Primo testo / Testo finale / Velocità di calcolo
+
+Ritardo mediano del motore in secondi dall’inizio del parlato per il primo testo e dalla fine per quello definitivo. La velocità è la durata audio divisa per il tempo di calcolo.
+
+| Modello | Campione | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* Almeno metà dei segmenti corrispondenti era già definitiva alla fine del parlato.
+
+### Confronto a parità di modello
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | Velocità di calcolo | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ Usa il menu OpenCC, invia e verifica il testo sul video. Riapri lo stesso video 
 
 ## Impostazioni di OpenCC
 
-Seleziona l’ingranaggio in alto a destra. L’intestazione mostra OpenCC 1.3.0.
+Seleziona l’ingranaggio in alto a destra. L’intestazione mostra OpenCC 2.0.0.
 
 - Scegli la lingua dell’interfaccia o segui quella dell’app host o del sistema. L’aspetto segue il sistema.
 - Scegli Automatico, Hugging Face o ModelScope. Ogni cartella dei modelli conserva la propria fonte. Una nuova cartella usa Automatico.

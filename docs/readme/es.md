@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · **Español** · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC es una aplicación de escritorio que genera subtítulos con códigos de tiempo. Puedes abrirla directamente o desde un editor o reproductor compatible. Con los modelos instalados, procesa archivos locales en tu equipo.
+<!-- OpenCC:workspaces-v2 -->
+Elige OpenCC para archivos y OpenCC Live para subtítulos en directo, dictado y reuniones. Termina la tarea y vuelve al inicio para cambiar.
+
+- **[OpenCC · Procesamiento sin conexión](#opencc-offline)** — Crea y traduce subtítulos con códigos de tiempo o separa siete pistas de archivos y URL compatibles.
+- **[OpenCC Live](#opencc-live)** — Audio y vídeo · Dictado en el cursor · Transcripción de reuniones
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC es una aplicación de escritorio que genera subtítulos con códigos de t
 
 [Ver el video de presentación de OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-Elige OpenCC para archivos y OpenCC Live para subtítulos en directo, dictado y reuniones. Termina la tarea y vuelve al inicio para cambiar.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html#live)
+## OpenCC · Procesamiento sin conexión
 
-## Aceleración por CPU en Windows
+Crea y traduce subtítulos con códigos de tiempo o separa siete pistas de archivos y URL compatibles.
+
 
 Velocidad de procesamiento sin conexión como múltiplo del tiempo real. **35,5×** equivale a 35,5 segundos de audio por segundo de inferencia nativa. Windows usa i7-14700KF y RTX 4090. Mac usa Apple M5.
 
@@ -79,6 +83,48 @@ Velocidad de procesamiento sin conexión como múltiplo del tiempo real. **35,5�
 — indica que no hay medición publicada. La traducción usa el intervalo temporal de los subtítulos originales.
 
 [Entradas, método y comparación de motores](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · Subtítulos en directo, dictado y reuniones
+
+Elige el idioma y el dispositivo. Puedes cambiar el modelo recomendado. Al iniciar se descargan los archivos necesarios. Cada espacio tiene su propia configuración de descarga.
+
+- **Audio y vídeo** — Elige la aplicación antes o durante la reproducción y activa los subtítulos. El audio del sistema incluye otras aplicaciones y avisos. De forma predeterminada, al parar se cierra la ventana sin guardar audio ni subtítulos.
+- **Dictado en el cursor** — Configura el micrófono y el atajo. Coloca el cursor en un campo, mantén pulsado el atajo mientras hablas y suéltalo para insertar el texto final una sola vez. En modo alterno, vuelve a pulsar para terminar. Esc cancela la entrada.
+- **Transcripción de reuniones** — Elige la aplicación de reunión y tu micrófono para incluir ambas partes sin duplicar fuentes. Pide permiso antes de empezar. Detén la sesión y pulsa Guardar para obtener MP3 y SRT. Para vídeos, activa la grabación antes de empezar.
+
+Permite el uso del micrófono. En macOS, permite también capturar el audio del sistema y usar Accesibilidad para insertar texto.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html#live) · [Datos y método](../live-performance.md)
+
+### Subtítulos en pantalla
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — El retraso no aumentó de forma sostenida en los últimos cinco minutos.
+
+Retardo de los finales de frase coincidentes a velocidad normal (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### Primer texto / Texto final / Velocidad de cálculo
+
+Mediana del tiempo del motor en segundos desde el inicio del habla hasta el primer texto y desde el final hasta el texto definitivo. La velocidad es la duración del audio dividida por el tiempo de cálculo.
+
+| Modelo | Muestra | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* Al menos la mitad de los segmentos coincidentes ya estaban confirmados al terminar.
+
+### Comparación con el mismo modelo
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | Velocidad de cálculo | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ Usa el menú OpenCC. Envía a IINA y comprueba la imagen. Vuelve a abrir el víd
 
 ## Ajustes de OpenCC
 
-Pulsa el engranaje en la parte superior derecha. En el encabezado verás OpenCC 1.3.0.
+Pulsa el engranaje en la parte superior derecha. En el encabezado verás OpenCC 2.0.0.
 
 - Elige el idioma de la interfaz o sigue el de la aplicación anfitriona o el sistema. La apariencia sigue al sistema.
 - Elige Automático, Hugging Face o ModelScope. Cada carpeta de modelos guarda su propia fuente. Las carpetas nuevas comienzan en Automático.

@@ -6,7 +6,13 @@
 
 [![Windows x64](https://img.shields.io/badge/Windows_x64-CPU_%7C_CUDA-1665A7)](#prebuilt-binaries) [![Apple Silicon](https://img.shields.io/badge/macOS_26-Metal-42454B)](#mac-installation) [![License](https://img.shields.io/badge/license-Apache_2.0-486344)](LICENSE)
 
-OpenCC is a native inference engine and desktop app for offline speech recognition, subtitle translation, and seven-stem separation. It accelerates transcription on Windows CPUs and supports NVIDIA CUDA on Windows and Metal on Apple silicon. Open a recording or a supported URL, save timed subtitles, or send them directly to a compatible editor or player.
+<!-- OpenCC:workspaces-v2 -->
+OpenCC 2.0.0 brings two workflows to one desktop app. Choose **OpenCC** to work with files or **OpenCC Live** for captions as you listen, dictation at the cursor and meeting transcripts. Both run locally on Windows CPU, NVIDIA CUDA or Apple silicon with Metal.
+
+- **[OpenCC · Offline](#opencc-offline)** — Timed subtitles, translation and seven-stem separation for files and supported URLs.
+- **[OpenCC Live](#opencc-live)** — Audio and video · Cursor dictation · Meeting transcription
+
+Each workspace keeps its own settings. Finish the task and return home to switch.
 
 [Download OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 
@@ -16,12 +22,12 @@ OpenCC is a native inference engine and desktop app for offline speech recogniti
 
 [Watch the OpenCC trailer](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-Choose OpenCC for files or OpenCC Live for real-time captions, dictation and meetings. Stop the current task and return home to switch.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#live)
+## OpenCC · Offline
 
-## How Fast Is It?
+Timed subtitles, translation and seven-stem separation for files and supported URLs.
+
 
 Offline processing speed, as a multiple of real time. **35.5×** means 35.5 seconds of audio per second of native inference. The Windows results use an Intel Core i7-14700KF and an RTX 4090. The Mac results use an Apple M5.
 
@@ -86,14 +92,52 @@ Offline processing speed, as a multiple of real time. **35.5×** means 35.5 seco
 <p><strong>Players</strong> &nbsp; <a href="https://www.videolan.org/vlc/"><img src="docs/host-icons/vlc.png" alt="" width="24"> VLC</a> &nbsp; <a href="https://potplayer.tv/"><img src="docs/host-icons/potplayer.png" alt="" width="24"> PotPlayer</a> &nbsp; <a href="https://github.com/iina/iina"><img src="docs/host-icons/iina.png" alt="" width="24"> IINA</a></p>
 <p><strong>Stem separation</strong> &nbsp; <a href="https://github.com/stemdeckapp/stemdeck"><img src="docs/host-icons/stemdeck.png" alt="" width="24"> StemDeck</a> &nbsp; <a href="https://github.com/audacity/audacity"><img src="docs/host-icons/audacity.png" alt="" width="24"> Audacity</a></p>
 
-> [!TIP]
-> **OpenCC 1.3.0 highlights**
->
-> Choose from ten new models for speech recognition, subtitle translation and direct speech translation. Index-Echo S2TT pairs Chinese speech with English, Japanese or Spanish subtitles in a single pass.
->
-> Choose the receiving window above the result preview. Seven subtitle editors and players receive timed text. StemDeck and Audacity receive separated audio tracks.
->
-> Compare models using two-decimal Accuracy and Speed scores. The Settings gear gives you control over interface language, model location, download source and default subtitle folder.
+<a id="opencc-live"></a>
+
+## OpenCC Live · Real-time captions, dictation and meetings
+
+Choose the language and device. You can change the suggested model. OpenCC downloads missing files when you start. Use Settings in the current workspace to choose the download source.
+
+- **Audio and video** — Choose an app before or during playback. Turn on Live captions, then play. System audio also includes other apps and alerts. By default, stopping closes the overlay without saving audio or subtitles.
+- **Cursor dictation** — Set a shortcut and choose a microphone. Place the cursor in an editable field. Hold the shortcut to speak and release it to insert the final text once. In toggle mode, press again to finish. Esc cancels without inserting.
+- **Meeting transcription** — Choose the meeting app and your microphone to include both sides. Avoid selecting the same sound twice. Start with consent. Stop, then choose Save for matching MP3 and SRT files. For video, enable recording before starting to keep both files.
+
+Allow microphone access for dictation and meetings. On macOS, allow system audio for playback and Accessibility for text insertion.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/macos.html#live) · [How to read the results](docs/live-performance.md)
+
+### Visible captions
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — No sustained increase in delay over the final five minutes.
+
+Matched sentence endings during normal playback (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### First text / Final text / Compute speed
+
+First text from speech start and final text from speech end, in seconds. Both are median engine event delays. Speed is audio duration divided by compute time.
+
+| Model | Sample | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* Already final by segment end at the median.
+
+For example, Qwen3-ASR 0.6B on RTX 4090 returned first text after 1.13 s and finalized 0.64 s after the segment ended, with 9.12× compute speed. These engine events exclude capture and rendering. Different samples and chunk sizes do not form one ranking.
+
+### Same-model comparison
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | Compute speed | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
+
+With identical weights and streaming logic on the same machine, the median compute saving was 89.747 s. Both made four character edits in 447. The speedup describes compute time, not a reduction in on-screen delay.
+
 
 ## Prebuilt binaries
 
@@ -120,6 +164,8 @@ Use the installer for your platform and compare its SHA-256 with the matching [G
 After installing a new host, open **Settings → Host integrations → Scan installed hosts**. Save your work, close the new host and click **Install** beside its name. Reopen it to use its **OpenCC** command. **Scan for hosts** beside **Send to host** refreshes open receiving windows. For AutoSubs and Subtitle Edit, open the source media in the receiving window. In Aegisub, review the replacement prompt if the window contains different media.
 
 ## Quick start
+
+Choose **OpenCC** on the home screen to follow these steps. For real-time use, see [OpenCC Live](#opencc-live).
 
 1. Choose a local audio or video file, or paste a supported media URL such as an accessible public YouTube link. When OpenCC opens with media from a host, check that it is the source you want.
 2. Select the spoken language. For Windows CPU inference, set **Device** to **CPU** and choose a compatible recognition model. Choose **Transcribe only** or select a target language for translation.
@@ -239,7 +285,9 @@ OpenCC accepts local media and supported URLs, exports the stems you select as W
 
 ## Supported hosts
 
-OpenCC 1.3.0 integrates with the desktop apps below. Setup checks compatibility with the installed build.
+These integrations send offline results to other apps. Live captions use an independent overlay and do not require a player plug-in.
+
+OpenCC 2.0.0 integrates with the desktop apps below. Setup checks compatibility with the installed build.
 
 | Host | Windows x64 | macOS 26 | Where to open OpenCC and what to check |
 | --- | --- | --- | --- |
@@ -276,7 +324,7 @@ Editors receive timed text for review and saving. Players load a selectable subt
 
 [Windows manual](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac manual](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [All 21 languages](https://lindazhang1220-rgb.github.io/OpenCC/index.html)
 
-Open either platform guide to review installation, settings, subtitle generation and the illustrated chapters for each host. The Mac installation chapter also explains the Open Anyway prompt. Screenshots use the English interface across all language editions.
+Open either platform guide to review installation, settings, subtitle generation and the illustrated chapters for each host. The Mac installation chapter also explains the Open Anyway prompt.
 
 ## Build from source
 

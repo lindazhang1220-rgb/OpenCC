@@ -4,7 +4,13 @@
 
 [English](../../README.md) · **简体中文** · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打开，也可以从已接入的编辑器或播放器打开同一个应用。下载所需模型后，本地音视频可离线转写。
+<!-- OpenCC:workspaces-v2 -->
+OpenCC 2.0.0 在一台电脑上提供两种工作方式。处理已有文件，选 **OpenCC**。边听边看字幕、向光标处听写或记录会议，选 **OpenCC Live**。两种模式都在本机推理，支持 Windows CPU、NVIDIA CUDA 和 Apple Silicon Metal。
+
+- **[OpenCC · 离线处理](#opencc-offline)** — 处理本地文件或受支持的链接，生成带时码的字幕、翻译字幕或分离七条音轨。
+- **[OpenCC Live](#opencc-live)** — 听看音视频 · 光标听写 · 会议录音实时转录
+
+两种模式独立保存设置。结束当前任务后，点击「返回首页」即可切换。
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,14 +22,14 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 [观看 OpenCC 宣传视频](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-处理文件选 OpenCC。实时字幕、光标听写和会议转录选 OpenCC Live。结束当前任务后，点击「返回首页」即可切换。
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#live)
+## OpenCC · 离线处理
 
-## OpenCC 有多快？
+处理本地文件或受支持的链接，生成带时码的字幕、翻译字幕或分离七条音轨。
 
-下表是离线处理速度，相对于实时播放的倍数。**35.5×** 表示每秒原生推理能处理 35.5 秒音频。Windows 使用 i7-14700KF 和 RTX 4090，Mac 使用 Apple M5。
+
+以下四张表是离线处理速度，相对于实时播放的倍数。**35.5×** 表示每秒原生推理能处理 35.5 秒音频。Windows 使用 i7-14700KF 和 RTX 4090，Mac 使用 Apple M5。
 
 ### 语音识别
 
@@ -80,6 +86,52 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 [输入、计时方法与引擎对比](../benchmarks.md#offline-throughput)
 
+<a id="opencc-live"></a>
+
+## OpenCC Live · 实时字幕、光标听写和会议转录
+
+先选源语言和设备，再确认或更换推荐模型。首次开始时会自动下载所需文件。两个工作区可分别在设置中选择模型下载来源。
+
+- **听看音视频** — 选择播放器或浏览器，尚未出声也可以选。开启「实时字幕」，再播放音视频。选择「系统声音」会同时收进其他应用和通知声。默认只显示浮窗，停止后不保存音频或字幕。
+- **光标听写** — 选择麦克风，在设置中指定快捷键。将光标放到要输入的位置，按住快捷键说话，松开后定稿只写入一次。使用切换模式时，再按一次结束。按 Esc 取消，不写入文字。
+- **会议录音实时转录** — 线上会议同时选择会议应用和自己的麦克风，避免重复选择同一路声音。征得同意后点击「开始」。结束时点击「停止」，再点「保存」，得到同名 MP3 和 SRT。听看音视频时如需保留两种文件，请事先勾选「同步录音」。
+
+听写或录制自己的发言需要麦克风权限。macOS 上，播放字幕需要允许录制系统音频，向光标处写入文字还需允许辅助功能。
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#live) · [数据与测量方法](../live-performance.md)
+
+### 实际字幕上屏
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — 最后五分钟未见延迟持续增长。
+
+正常播放时，匹配到的句末文字上屏延迟 (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### 首字 / 定稿 / 计算速度
+
+首字从语段开始计时，定稿从语段结束计时，均为引擎返回结果的中位延迟，单位为秒。计算速度为音频时长除以累计计算耗时。
+
+| 模型 | 样本 | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* 至少一半匹配语段在段末时已定稿。
+
+以 Qwen3-ASR 0.6B 在 RTX 4090 上为例，开口后 1.13 秒收到首字，语段结束后 0.64 秒收到定稿，计算速度为实时的 9.12 倍。表中是引擎事件，实际浮窗显示还包括音频采集与绘制。不同语料、分块的模型不作统一排名。
+
+### 同模型加速对比
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | 计算速度 | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
+
+同机、同权重、同流式逻辑，三组配对的累计计算耗时中位数减少 89.747 秒，两边均为 447 字中 4 处编辑错误。此次对比衡量计算加速，不代表字幕提前 89.747 秒。
+
 <table>
   <tbody>
     <tr>
@@ -126,6 +178,8 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 ## 生成字幕
 
+从首页进入 **OpenCC**，按以下步骤处理已有音视频。需要边播放边显示字幕时，请使用 [OpenCC Live](#opencc-live)。
+
 准确度和速度按 0 到 5 分打分，界面保留两位小数，例如 4.52。
 
 选择本地音视频或粘贴受支持的 URL。选择媒体中的语言，参考推荐模型及准确度和速度评分，点击 Generate。首次下载会显示资源名；本地文件在资源齐备后可离线处理。结果预览显示文字和时码。
@@ -162,6 +216,8 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 ## 使用宿主
 
+以下接入用于离线结果送回。Live 字幕通过独立浮窗显示，无需给播放器安装插件。
+
 **AutoSubs** · [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html#autosubs) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html#autosubs)
 
 打开媒体，点顶部 OpenCC 按钮。生成后送回原窗口，按提示确认保存；在宿主历史里重开核对字幕和媒体预览。
@@ -196,7 +252,7 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 ## OpenCC 设置
 
-点击右上角齿轮。设置标题下显示 OpenCC 1.3.0。
+点击右上角齿轮。设置标题下显示 OpenCC 2.0.0。
 
 - 选择界面语言，或跟随宿主或系统。界面颜色跟随系统。
 - 下载源可选自动、Hugging Face 或 ModelScope。每个模型目录分别记录下载源，新目录默认用自动。
@@ -219,7 +275,7 @@ OpenCC 是一款在本机生成带时码字幕的桌面应用。可以直接打�
 
 模型权重可在首次使用时按需下载。
 
-| 模型与性能 · 1.3.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
+| 模型与性能 · 2.0.0 | Windows CPU | NVIDIA CUDA | Apple Metal |
 | --- | :---: | :---: | :---: |
 | Qwen3-ASR 0.6B | ✓ | ✓ | ✓ |
 | Qwen3-ASR 1.7B | ✓ | ✓ | ✓ |

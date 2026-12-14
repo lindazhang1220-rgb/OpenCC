@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · **Bahasa Indonesia** · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsung atau dari editor maupun pemutar yang kompatibel. Setelah model diunduh, file lokal diproses di perangkat Anda.
+<!-- OpenCC:workspaces-v2 -->
+Pilih OpenCC untuk berkas atau OpenCC Live untuk takarir langsung, dikte, dan rapat. Selesaikan tugas dan kembali ke beranda untuk beralih.
+
+- **[OpenCC · Pemrosesan luring](#opencc-offline)** — Buat dan terjemahkan takarir berkode waktu atau pisahkan tujuh trek dari berkas dan URL yang didukung.
+- **[OpenCC Live](#opencc-live)** — Audio dan video · Dikte di posisi kursor · Transkripsi rapat
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC adalah aplikasi desktop untuk membuat subtitel berkode waktu. Buka langsu
 
 [Tonton video pengenalan OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-Pilih OpenCC untuk berkas atau OpenCC Live untuk takarir langsung, dikte, dan rapat. Selesaikan tugas dan kembali ke beranda untuk beralih.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#live)
+## OpenCC · Pemrosesan luring
 
-## Akselerasi CPU di Windows
+Buat dan terjemahkan takarir berkode waktu atau pisahkan tujuh trek dari berkas dan URL yang didukung.
+
 
 Kecepatan pemrosesan offline dalam kelipatan waktu nyata. **35,5×** berarti 35,5 detik audio per detik inferensi native. Windows menggunakan i7-14700KF dan RTX 4090. Mac menggunakan Apple M5.
 
@@ -79,6 +83,48 @@ Kecepatan pemrosesan offline dalam kelipatan waktu nyata. **35,5×** berarti 35,
 — berarti hasil pengukuran belum dipublikasikan. Terjemahan takarir menggunakan rentang waktu takarir sumber.
 
 [Masukan, metode pengukuran, dan perbandingan mesin](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · Takarir langsung, dikte, dan rapat
+
+Pilih bahasa dan perangkat. Model yang disarankan bisa diganti. Berkas yang belum ada diunduh saat mulai. Sumber unduhan diatur terpisah di setiap ruang kerja.
+
+- **Audio dan video** — Pilih aplikasi sebelum atau saat memutar media lalu aktifkan takarir. Audio sistem juga mencakup aplikasi lain dan notifikasi. Secara default, audio dan takarir tidak disimpan saat berhenti.
+- **Dikte di posisi kursor** — Atur mikrofon dan pintasan. Letakkan kursor di kolom, tahan pintasan dan bicara. Lepaskan untuk menyisipkan teks sekali. Dalam mode alih, tekan lagi untuk selesai. Esc membatalkan.
+- **Transkripsi rapat** — Pilih aplikasi rapat dan mikrofon Anda tanpa menggandakan sumber. Minta izin lalu mulai. Hentikan dan simpan MP3 serta SRT. Untuk video, aktifkan perekaman sebelum mulai.
+
+Izinkan mikrofon. Di macOS, izinkan juga perekaman audio sistem dan Aksesibilitas untuk menyisipkan teks.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html#live) · [Data dan metode](../live-performance.md)
+
+### Takarir di layar
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — Jeda tidak terus meningkat dalam lima menit terakhir.
+
+Jeda tampilan akhir kalimat yang cocok pada kecepatan normal (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### Teks pertama / Teks akhir / Kecepatan komputasi
+
+Median jeda mesin dalam detik sejak awal ucapan untuk teks pertama dan sejak akhir ucapan untuk teks akhir. Kecepatan adalah durasi audio dibagi waktu komputasi.
+
+| Model | Sampel | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* Setidaknya separuh segmen yang cocok sudah final saat ucapan berakhir.
+
+### Perbandingan model yang sama
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | Kecepatan komputasi | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ Gunakan menu OpenCC dan periksa teks saat diputar. Buka video yang sama untuk me
 
 ## Pengaturan OpenCC
 
-Pilih ikon roda gigi di kanan atas. Bagian atas pengaturan menampilkan OpenCC 1.3.0.
+Pilih ikon roda gigi di kanan atas. Bagian atas pengaturan menampilkan OpenCC 2.0.0.
 
 - Pilih bahasa antarmuka atau ikuti aplikasi induk atau sistem. Tampilan mengikuti sistem.
 - Pilih Otomatis, Hugging Face, atau ModelScope. Setiap folder model menyimpan sumbernya sendiri. Folder baru memakai Otomatis.

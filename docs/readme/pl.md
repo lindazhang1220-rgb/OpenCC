@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · **Polski** · [Svenska](sv.md)
 
-OpenCC to aplikacja komputerowa do tworzenia napisów z kodem czasowym. Uruchom ją samodzielnie lub z obsługiwanego edytora albo odtwarzacza. Po pobraniu modeli pliki lokalne są przetwarzane na urządzeniu.
+<!-- OpenCC:workspaces-v2 -->
+Wybierz OpenCC do plików lub OpenCC Live do napisów na żywo, dyktowania i spotkań. Zakończ zadanie i wróć do ekranu głównego, aby przełączyć tryb.
+
+- **[OpenCC · Przetwarzanie offline](#opencc-offline)** — Twórz i tłumacz napisy z kodami czasu lub rozdziel dźwięk na siedem ścieżek z plików i obsługiwanych adresów URL.
+- **[OpenCC Live](#opencc-live)** — Dźwięk i wideo · Dyktowanie w miejscu kursora · Transkrypcja spotkań
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC to aplikacja komputerowa do tworzenia napisów z kodem czasowym. Uruchom 
 
 [Obejrzyj film przedstawiający OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-Wybierz OpenCC do plików lub OpenCC Live do napisów na żywo, dyktowania i spotkań. Zakończ zadanie i wróć do ekranu głównego, aby przełączyć tryb.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#live)
+## OpenCC · Przetwarzanie offline
 
-## Przyspieszenie na CPU w Windows
+Twórz i tłumacz napisy z kodami czasu lub rozdziel dźwięk na siedem ścieżek z plików i obsługiwanych adresów URL.
+
 
 Szybkość przetwarzania offline jako wielokrotność czasu rzeczywistego. **35,5×** oznacza 35,5 sekundy dźwięku na sekundę natywnego wnioskowania. Windows używa i7-14700KF i RTX 4090, a Mac Apple M5.
 
@@ -79,6 +83,48 @@ Szybkość przetwarzania offline jako wielokrotność czasu rzeczywistego. **35,
 — oznacza brak opublikowanego pomiaru. Dla tłumaczenia liczy się zakres czasu napisów źródłowych.
 
 [Dane wejściowe, metoda pomiaru i porównania](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · Napisy na żywo, dyktowanie i spotkania
+
+Wybierz język i urządzenie. Proponowany model można zmienić. Brakujące pliki zostaną pobrane po uruchomieniu. Źródło pobierania ustawia się osobno.
+
+- **Dźwięk i wideo** — Wybierz aplikację przed odtwarzaniem lub w jego trakcie i włącz napisy. Dźwięk systemowy obejmuje też inne aplikacje i powiadomienia. Domyślnie zatrzymanie zamyka okno bez zapisywania dźwięku i napisów.
+- **Dyktowanie w miejscu kursora** — Ustaw mikrofon i skrót. Umieść kursor w polu, przytrzymaj skrót i mów. Zwolnij klawisze, aby wstawić tekst jeden raz. W trybie przełączania naciśnij ponownie. Esc anuluje.
+- **Transkrypcja spotkań** — Wybierz aplikację spotkania i mikrofon. Nie dubluj źródeł. Uzyskaj zgodę i rozpocznij. Po zatrzymaniu zapisz MP3 i SRT. W przypadku wideo włącz nagrywanie przed rozpoczęciem.
+
+Zezwól na dostęp do mikrofonu. W macOS zezwól też na nagrywanie dźwięku systemowego i dostępność do wstawiania tekstu.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/pl/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pl/macos.html#live) · [Dane i metoda](../live-performance.md)
+
+### Napisy na ekranie
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — W ostatnich pięciu minutach opóźnienie nie rosło stale.
+
+Opóźnienie wyświetlania dopasowanych końców zdań przy normalnej prędkości (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### Pierwszy tekst / Zatwierdzenie / Szybkość obliczeń
+
+Mediana opóźnienia silnika w sekundach od początku mowy do pierwszego tekstu i od końca do zatwierdzenia. Szybkość to czas nagrania podzielony przez czas obliczeń.
+
+| Model | Próbka | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* Co najmniej połowa pasujących fragmentów była zatwierdzona na końcu wypowiedzi.
+
+### Porównanie tego samego modelu
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | Szybkość obliczeń | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ Użyj menu OpenCC. Sprawdź napisy podczas odtwarzania. Ponownie otwórz to samo
 
 ## Ustawienia OpenCC
 
-Kliknij koło zębate w prawym górnym rogu. Nagłówek ustawień pokazuje OpenCC 1.3.0.
+Kliknij koło zębate w prawym górnym rogu. Nagłówek ustawień pokazuje OpenCC 2.0.0.
 
 - Wybierz język interfejsu lub użyj języka aplikacji nadrzędnej albo systemu. Wygląd odpowiada ustawieniom systemu.
 - Wybierz Automatycznie, Hugging Face lub ModelScope. Każdy folder modeli zapamiętuje źródło. Nowe foldery używają opcji Automatycznie.

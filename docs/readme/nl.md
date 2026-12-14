@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · **Nederlands** · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC is een desktopapp voor ondertitels met tijdcodes. Open de app rechtstreeks of vanuit een geschikte editor of speler. Na het downloaden van de modellen worden lokale bestanden op uw apparaat verwerkt.
+<!-- OpenCC:workspaces-v2 -->
+Kies OpenCC voor bestanden en OpenCC Live voor liveondertiteling, dicteren en vergaderingen. Beëindig de taak en ga terug naar het beginscherm om te wisselen.
+
+- **[OpenCC · Offline](#opencc-offline)** — Maak en vertaal ondertitels met tijdcodes of splits bestanden en ondersteunde URL’s in zeven sporen.
+- **[OpenCC Live](#opencc-live)** — Audio en video · Dicteren bij de cursor · Vergaderingen uitschrijven
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC is een desktopapp voor ondertitels met tijdcodes. Open de app rechtstreek
 
 [Bekijk de introductievideo van OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-Kies OpenCC voor bestanden en OpenCC Live voor liveondertiteling, dicteren en vergaderingen. Beëindig de taak en ga terug naar het beginscherm om te wisselen.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html#live)
+## OpenCC · Offline
 
-## CPU-versnelling op Windows
+Maak en vertaal ondertitels met tijdcodes of splits bestanden en ondersteunde URL’s in zeven sporen.
+
 
 Offline verwerkingssnelheid als veelvoud van realtime. **35,5×** betekent 35,5 seconden audio per seconde native inferentie. Windows gebruikt i7-14700KF en RTX 4090. Mac gebruikt Apple M5.
 
@@ -79,6 +83,48 @@ Offline verwerkingssnelheid als veelvoud van realtime. **35,5×** betekent 35,5 
 — betekent dat er geen meting is gepubliceerd. Bij vertaling wordt de tijdspanne van de bronondertitels gebruikt.
 
 [Invoer, meetmethode en enginevergelijkingen](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · Liveondertiteling, dicteren en vergaderingen
+
+Kies taal en apparaat. Je kunt het aanbevolen model wijzigen. Ontbrekende bestanden worden bij de start gedownload. Kies de downloadbron per werkruimte.
+
+- **Audio en video** — Kies de app vóór of tijdens het afspelen en schakel ondertiteling in. Systeemaudio bevat ook andere apps en meldingen. Standaard sluit het venster bij stoppen zonder audio of ondertitels op te slaan.
+- **Dicteren bij de cursor** — Stel de microfoon en sneltoets in. Zet de cursor in een veld, houd de sneltoets ingedrukt en spreek. Laat los om de tekst één keer in te voegen. Druk bij schakelen nogmaals om te stoppen. Esc annuleert.
+- **Vergaderingen uitschrijven** — Kies de vergaderapp en je microfoon zonder bronnen dubbel te selecteren. Vraag toestemming en start. Stop en sla MP3 en SRT op. Zet bij video de opname vooraf aan.
+
+Geef toegang tot de microfoon. Sta in macOS ook systeemaudio en toegankelijkheid voor tekstinvoer toe.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html#live) · [Gegevens en methode](../live-performance.md)
+
+### Ondertitels op het scherm
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — Geen aanhoudende toename tijdens de laatste vijf minuten.
+
+Vertraging bij herkende zinseinden op normale snelheid (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### Eerste tekst / Definitief / Rekensnelheid
+
+Mediane vertraging van de engine in seconden vanaf het begin van de spraak en vanaf het einde voor de definitieve tekst. Snelheid is audiolengte gedeeld door rekentijd.
+
+| Model | Fragment | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* Minstens de helft van de overeenkomende fragmenten was aan het eind al definitief.
+
+### Vergelijking met hetzelfde model
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | Rekensnelheid | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ Gebruik het OpenCC-menu en controleer na het versturen de weergave. Open dezelfd
 
 ## OpenCC-instellingen
 
-Selecteer het tandwiel rechtsboven. Boven in de instellingen staat OpenCC 1.3.0.
+Selecteer het tandwiel rechtsboven. Boven in de instellingen staat OpenCC 2.0.0.
 
 - Kies de interfacetaal of volg de host-app of het systeem. Het uiterlijk volgt het systeem.
 - Kies Automatisch, Hugging Face of ModelScope. Elke modellenmap onthoudt zijn eigen bron. Een nieuwe map begint op Automatisch.

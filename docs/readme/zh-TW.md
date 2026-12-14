@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · **繁體中文** · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開啟，也可從相容的編輯器或播放器啟動同一個應用程式。下載所需模型後，本機影音可離線轉錄。
+<!-- OpenCC:workspaces-v2 -->
+處理檔案請選 OpenCC。即時字幕、游標聽寫和會議轉錄請選 OpenCC Live。結束工作後，按「返回首頁」即可切換。
+
+- **[OpenCC · 離線處理](#opencc-offline)** — 處理本機檔案或支援的網址，產生含時間碼的字幕、翻譯字幕或分離七條音軌。
+- **[OpenCC Live](#opencc-live)** — 聆聽音訊與觀看影片 · 游標聽寫 · 會議錄音與即時轉錄
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 [觀看 OpenCC 宣傳影片](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-處理檔案請選 OpenCC。即時字幕、游標聽寫和會議轉錄請選 OpenCC Live。結束工作後，按「返回首頁」即可切換。
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#live)
+## OpenCC · 離線處理
 
-## OpenCC 有多快？
+處理本機檔案或支援的網址，產生含時間碼的字幕、翻譯字幕或分離七條音軌。
+
 
 下表為離線處理速度相對於即時播放的倍數。**35.5×** 代表每秒原生推論可處理 35.5 秒音訊。Windows 使用 i7-14700KF 和 RTX 4090，Mac 使用 Apple M5。
 
@@ -79,6 +83,48 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 — 代表該路線沒有已公開的計時。字幕翻譯按原字幕涵蓋的時間折算。
 
 [輸入、計時方法與引擎比較](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · 即時字幕、游標聽寫與會議轉錄
+
+先選來源語言和裝置，再確認或更換推薦模型。開始時會自動下載所需檔案。兩個工作區可分別在設定中選擇下載來源。
+
+- **聆聽音訊與觀看影片** — 選擇播放器或瀏覽器，即使尚未播放也能選取。開啟即時字幕後播放。系統音訊也會包含其他應用程式與通知聲。預設只顯示浮動字幕，停止後不儲存音訊或字幕。
+- **游標聽寫** — 選擇麥克風並設定快速鍵。將游標放在輸入欄，按住快速鍵說話，放開後只插入一次定稿。切換模式下再按一次即可結束。按 Esc 取消，不插入文字。
+- **會議錄音與即時轉錄** — 同時選擇會議應用程式和麥克風，以收錄雙方發言，避免重複選取相同音訊。取得同意後開始，停止後按儲存，即可取得同名的 MP3 和 SRT。觀看影片時如需保留檔案，請事先開啟同步錄音。
+
+聽寫或錄製自己的發言需允許麥克風。macOS 上需允許錄製系統音訊才能產生播放字幕，另需允許輔助使用才能插入文字。
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html#live) · [資料與測量方法](../live-performance.md)
+
+### 實際字幕顯示
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — 最後五分鐘未見延遲持續增加。
+
+正常播放時相符句尾的顯示延遲 (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### 首字 / 定稿 / 運算速度
+
+首字從語段開始計時，定稿從語段結束計時，皆為引擎回傳結果的延遲中位數，單位為秒。運算速度是音訊長度除以累計運算時間。
+
+| 模型 | 樣本 | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* 至少一半的相符語段在結束時已定稿。
+
+### 同模型加速比較
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | 運算速度 | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ OpenCC 是在本機產生含時間碼字幕的桌面應用程式。可直接開�
 
 ## OpenCC 設定
 
-點選右上角齒輪。設定標題下方會顯示 OpenCC 1.3.0。
+點選右上角齒輪。設定標題下方會顯示 OpenCC 2.0.0。
 
 - 選擇介面語言，或跟隨宿主應用程式或系統。外觀跟隨系統。
 - 下載來源可選自動、Hugging Face 或 ModelScope。各模型資料夾分別記錄下載來源，新資料夾預設為自動。

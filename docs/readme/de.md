@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · **Deutsch** · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC ist eine Desktop-App für zeitcodierte Untertitel. Sie starten sie direkt oder aus einem kompatiblen Editor oder Player. Nach dem Modelldownload verarbeitet OpenCC lokale Dateien auf Ihrem Gerät.
+<!-- OpenCC:workspaces-v2 -->
+Für Dateien wählst du OpenCC, für Live-Untertitel, Diktate und Besprechungen OpenCC Live. Beende die Aufgabe und wechsle über die Startseite.
+
+- **[OpenCC · Offline](#opencc-offline)** — Erstelle Untertitel mit Zeitcodes, übersetze sie oder trenne sieben Spuren aus Dateien und unterstützten URLs.
+- **[OpenCC Live](#opencc-live)** — Audio und Video · Am Cursor diktieren · Besprechung aufzeichnen
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC ist eine Desktop-App für zeitcodierte Untertitel. Sie starten sie direkt
 
 [Das Video zu OpenCC ansehen](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-Für Dateien wählst du OpenCC, für Live-Untertitel, Diktate und Besprechungen OpenCC Live. Beende die Aufgabe und wechsle über die Startseite.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html#live)
+## OpenCC · Offline
 
-## CPU-Beschleunigung unter Windows
+Erstelle Untertitel mit Zeitcodes, übersetze sie oder trenne sieben Spuren aus Dateien und unterstützten URLs.
+
 
 Offline-Geschwindigkeit als Vielfaches der Echtzeit. **35,5×** entspricht 35,5 Sekunden Audio pro Sekunde nativer Inferenz. Windows verwendet i7-14700KF und RTX 4090. Der Mac verwendet Apple M5.
 
@@ -79,6 +83,48 @@ Offline-Geschwindigkeit als Vielfaches der Echtzeit. **35,5×** entspricht 35,5 
 — kennzeichnet eine fehlende veröffentlichte Messung. Bei Untertiteln zählt die Zeitspanne der Originaluntertitel.
 
 [Eingaben, Messmethode und Engine-Vergleiche](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · Live-Untertitel, Diktat und Besprechungen
+
+Wähle Sprache und Gerät. Du kannst das empfohlene Modell ändern. Fehlende Dateien werden beim Start geladen. Die Downloadquelle legst du in den jeweiligen Einstellungen fest.
+
+- **Audio und Video** — Wähle die App, schalte Live-Untertitel ein und starte die Wiedergabe. Systemaudio enthält auch andere Apps und Hinweise. Standardmäßig schließt sich beim Stoppen das Fenster, ohne Ton oder Untertitel zu speichern.
+- **Am Cursor diktieren** — Lege Mikrofon und Tastenkürzel fest. Setze den Cursor ins Textfeld. Halte die Tasten beim Sprechen gedrückt und lasse sie los, um den fertigen Text einmal einzufügen. Im Umschaltmodus erneut drücken. Esc bricht die Eingabe ab.
+- **Besprechung aufzeichnen** — Wähle Konferenz-App und Mikrofon für beide Seiten, jede Quelle nur einmal. Hole die Zustimmung ein und starte. Klicke nach dem Stoppen auf Speichern, um MP3 und SRT zu erhalten. Für Videos aktiviere die Aufnahme vor dem Start.
+
+Erlaube den Mikrofonzugriff. Unter macOS benötigt OpenCC außerdem Zugriff auf Systemaudio und zum Einfügen von Text die Bedienungshilfen.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/de/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/de/macos.html#live) · [Daten und Messverfahren](../live-performance.md)
+
+### Sichtbare Untertitel
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — In den letzten fünf Minuten stieg die Verzögerung nicht dauerhaft an.
+
+Anzeigeverzögerung erkannter Satzenden bei normaler Wiedergabe (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### Erster Text / Endfassung / Rechentempo
+
+Mediane Antwortzeit der Engine in Sekunden ab Sprachbeginn bzw. ab Sprachende. Das Tempo entspricht der Audiodauer geteilt durch die Rechenzeit.
+
+| Modell | Audio | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* Bei mindestens der Hälfte der erkannten Abschnitte stand der Text am Ende bereits fest.
+
+### Gleiches Modell im Vergleich
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | Rechentempo | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ Starten Sie über das OpenCC-Menü. Prüfen Sie nach der Übergabe die Anzeige u
 
 ## OpenCC-Einstellungen
 
-Klicken Sie oben rechts auf das Zahnrad. In den Einstellungen steht OpenCC 1.3.0.
+Klicken Sie oben rechts auf das Zahnrad. In den Einstellungen steht OpenCC 2.0.0.
 
 - Wählen Sie die Oberflächensprache oder übernehmen Sie die Sprache des Hosts oder Systems. Das Erscheinungsbild folgt dem System.
 - Wählen Sie Automatisch, Hugging Face oder ModelScope. Jeder Modellordner speichert seine Quelle. Neue Ordner beginnen mit Automatisch.

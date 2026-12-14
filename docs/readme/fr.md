@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · **Français** · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvrez-la directement ou depuis un éditeur ou lecteur compatible. Après le téléchargement des modèles, les fichiers locaux sont traités sur votre appareil.
+<!-- OpenCC:workspaces-v2 -->
+Choisissez OpenCC pour les fichiers et OpenCC Live pour les sous-titres en direct, la dictée et les réunions. Terminez la tâche puis revenez à l’accueil pour changer de mode.
+
+- **[OpenCC · Hors ligne](#opencc-offline)** — Créez et traduisez des sous-titres horodatés ou séparez sept pistes à partir de fichiers et d’URL compatibles.
+- **[OpenCC Live](#opencc-live)** — Audio et vidéo · Dictée au curseur · Transcription de réunion
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC est une application de bureau qui crée des sous-titres horodatés. Ouvre
 
 [Voir la vidéo de présentation d’OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-Choisissez OpenCC pour les fichiers et OpenCC Live pour les sous-titres en direct, la dictée et les réunions. Terminez la tâche puis revenez à l’accueil pour changer de mode.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html#live)
+## OpenCC · Hors ligne
 
-## Accélération sur CPU sous Windows
+Créez et traduisez des sous-titres horodatés ou séparez sept pistes à partir de fichiers et d’URL compatibles.
+
 
 Vitesse hors ligne en multiples du temps réel. **35,5×** correspond à 35,5 secondes d’audio traitées par seconde d’inférence native. Windows utilise un i7-14700KF et une RTX 4090. Le Mac utilise une Apple M5.
 
@@ -79,6 +83,48 @@ Vitesse hors ligne en multiples du temps réel. **35,5×** correspond à 35,5 se
 — signale l’absence de mesure publiée. La traduction utilise la durée des sous-titres source.
 
 [Entrées, méthode de mesure et comparaisons](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · Sous-titres en direct, dictée et réunions
+
+Sélectionnez la langue et l’appareil. Vous pouvez changer le modèle proposé. Les fichiers nécessaires sont téléchargés au démarrage. Chaque espace a ses propres réglages de téléchargement.
+
+- **Audio et vidéo** — Choisissez l’application avant ou pendant la lecture et activez les sous-titres. Le son du système inclut aussi les autres applications et les notifications. Par défaut, l’arrêt ferme la fenêtre sans enregistrer le son ni les sous-titres.
+- **Dictée au curseur** — Réglez le micro et le raccourci. Placez le curseur dans un champ. Maintenez le raccourci en parlant, puis relâchez-le pour insérer le texte final une seule fois. En mode bascule, appuyez à nouveau pour terminer. Échap annule la saisie.
+- **Transcription de réunion** — Sélectionnez l’application de réunion et le micro, sans doubler la même source. Démarrez avec l’accord des participants. Après l’arrêt, enregistrez les fichiers MP3 et SRT. Pour une vidéo, activez l’enregistrement avant de commencer.
+
+Autorisez le micro. Sous macOS, autorisez aussi la capture du son système et l’accessibilité pour insérer le texte.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/fr/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/fr/macos.html#live) · [Données et méthode](../live-performance.md)
+
+### Sous-titres à l’écran
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — Aucune hausse continue du retard pendant les cinq dernières minutes.
+
+Retard d’affichage des fins de phrase alignées à vitesse normale (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### Premier texte / Texte définitif / Vitesse de calcul
+
+Délai médian du moteur en secondes depuis le début de la parole pour le premier texte et depuis la fin pour le texte définitif. La vitesse divise la durée audio par le temps de calcul.
+
+| Modèle | Extrait | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* Au moins la moitié des segments alignés étaient déjà définitifs à leur fin.
+
+### Comparaison à modèle identique
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | Vitesse de calcul | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ Utilisez le menu OpenCC et vérifiez le texte à l’écran. Rouvrez la même vi
 
 ## Paramètres d’OpenCC
 
-Cliquez sur la roue dentée en haut à droite. L’en-tête affiche OpenCC 1.3.0.
+Cliquez sur la roue dentée en haut à droite. L’en-tête affiche OpenCC 2.0.0.
 
 - Choisissez la langue de l’interface ou suivez celle de l’application hôte ou du système. L’apparence suit le système.
 - Choisissez Automatique, Hugging Face ou ModelScope. Chaque dossier de modèles conserve sa source. Un nouveau dossier utilise Automatique.

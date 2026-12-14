@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · **日本語** · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC はタイムコード付き字幕を作成するデスクトップアプリです。直接起動することも、対応する編集ソフトやプレーヤーから起動することもできます。モデルを取得した後は、ローカルファイルを端末上で処理できます。
+<!-- OpenCC:workspaces-v2 -->
+ファイルの処理は OpenCC、リアルタイム字幕、音声入力、会議の文字起こしは OpenCC Live を選びます。作業を終了してホームに戻ると切り替えられます。
+
+- **[OpenCC · オフライン処理](#opencc-offline)** — ファイルや対応 URL からタイムコード付き字幕を作成し、字幕を翻訳したり音声を 7 トラックに分離したりできます。
+- **[OpenCC Live](#opencc-live)** — 音声・動画の再生 · カーソル位置に音声入力 · 会議の文字起こし
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC はタイムコード付き字幕を作成するデスクトップアプ�
 
 [OpenCC の紹介動画を見る](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-ファイルの処理は OpenCC、リアルタイム字幕、音声入力、会議の文字起こしは OpenCC Live を選びます。作業を終了してホームに戻ると切り替えられます。
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html#live)
+## OpenCC · オフライン処理
 
-## Windows CPU での高速化
+ファイルや対応 URL からタイムコード付き字幕を作成し、字幕を翻訳したり音声を 7 トラックに分離したりできます。
+
 
 オフライン処理の実時間倍率です。**35.5×** は、ネイティブ推論1秒で35.5秒の音声を処理できることを示します。Windows は i7-14700KF と RTX 4090、Mac は Apple M5 を使用しました。
 
@@ -79,6 +83,48 @@ OpenCC はタイムコード付き字幕を作成するデスクトップアプ�
 — は公開計測値がない構成です。字幕翻訳では字幕区間の長さを基準にします。
 
 [入力・計測方法・エンジン比較](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · リアルタイム字幕、音声入力、会議の文字起こし
+
+言語とデバイスを選びます。おすすめのモデルは変更できます。開始時に必要なファイルが自動でダウンロードされます。ダウンロード元は各画面の設定で選べます。
+
+- **音声・動画の再生** — 再生前でもアプリを選べます。ライブ字幕をオンにして再生します。システム音声には他のアプリや通知の音も含まれます。初期設定では停止すると字幕が閉じ、音声や字幕は保存されません。
+- **カーソル位置に音声入力** — マイクとショートカットを設定し、入力欄にカーソルを置きます。キーを押しながら話し、離すと確定した文字が一度だけ挿入されます。切り替え方式ではもう一度押して終了します。Esc で入力を取り消せます。
+- **会議の文字起こし** — 会議アプリとマイクを選ぶと双方の発言が入ります。同じ音声を重複して選ばず、同意を得て開始してください。停止後に保存すると同名の MP3 と SRT が作成されます。動画の場合は開始前に同時録音をオンにします。
+
+音声入力にはマイクの許可が必要です。macOS では再生音の収録にシステムオーディオ、文字の挿入にアクセシビリティの許可が必要です。
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/ja/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/ja/macos.html#live) · [測定方法とデータ](../live-performance.md)
+
+### 字幕の画面表示
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — 最後の 5 分間に遅延の継続的な増加は見られませんでした。
+
+通常再生時に一致した文末の表示遅延 (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### 初回表示 / 確定 / 計算速度
+
+初回の文字は発話開始から、確定は発話終了からのエンジン応答時間の中央値（秒）です。速度は音声の長さを累積計算時間で割った値です。
+
+| モデル | 音声 | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* 一致した区間の半数以上は発話終了時に確定済みです。
+
+### 同じモデルでの比較
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | 計算速度 | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ OpenCC メニューを使い、送信後に画面を確認します。同じ動�
 
 ## OpenCC の設定
 
-右上の歯車を選びます。設定の見出しに OpenCC 1.3.0 が表示されます。
+右上の歯車を選びます。設定の見出しに OpenCC 2.0.0 が表示されます。
 
 - 表示言語を選ぶか、ホストアプリまたはシステムに合わせます。外観はシステムに従います。
 - 自動、Hugging Face、ModelScope から選びます。ダウンロード元はモデルフォルダーごとに記憶され、新規フォルダーでは自動になります。

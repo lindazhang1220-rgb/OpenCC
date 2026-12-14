@@ -4,7 +4,11 @@
 
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · [العربية](ar.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · **Türkçe** · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
-OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğrudan veya uyumlu bir düzenleyici ya da oynatıcıdan açabilirsiniz. Modeller indirildikten sonra yerel dosyalar cihazınızda işlenir.
+<!-- OpenCC:workspaces-v2 -->
+Dosyalar için OpenCC’yi, canlı altyazı, dikte ve toplantılar için OpenCC Live’ı seçin. Geçiş için görevi bitirip ana ekrana dönün.
+
+- **[OpenCC · Çevrimdışı](#opencc-offline)** — Dosyalardan ve desteklenen bağlantılardan zaman kodlu altyazı oluşturun, çevirin veya sesi yedi kanala ayırın.
+- **[OpenCC Live](#opencc-live)** — Ses ve video · İmleçte dikte · Toplantı dökümü
 
 [Windows x64 · EXE](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-Windows-x64.exe) · [macOS arm64 · DMG](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/OpenCC-2.0.0-macOS-arm64.dmg) · [SHA-256](https://github.com/lindazhang1220-rgb/OpenCC/releases/download/v2.0.0/SHA256SUMS.txt)
 
@@ -16,12 +20,12 @@ OpenCC zaman kodlu altyazılar oluşturan bir masaüstü uygulamasıdır. Doğru
 
 [OpenCC tanıtım videosunu izleyin](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
 
-<!-- OpenCC Live 2.0.0 -->
-Dosyalar için OpenCC’yi, canlı altyazı, dikte ve toplantılar için OpenCC Live’ı seçin. Geçiş için görevi bitirip ana ekrana dönün.
+<a id="opencc-offline"></a>
 
-[OpenCC Live · Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html#live) · [OpenCC Live · macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html#live)
+## OpenCC · Çevrimdışı
 
-## Windows’ta CPU hızlandırması
+Dosyalardan ve desteklenen bağlantılardan zaman kodlu altyazı oluşturun, çevirin veya sesi yedi kanala ayırın.
+
 
 Çevrimdışı işleme hızı gerçek zamanın katı olarak gösterilir. **35,5×**, her yerel çıkarım saniyesinde 35,5 saniyelik sesin işlendiği anlamına gelir. Windows’ta i7-14700KF ve RTX 4090, Mac’te Apple M5 kullanıldı.
 
@@ -79,6 +83,48 @@ Dosyalar için OpenCC’yi, canlı altyazı, dikte ve toplantılar için OpenCC 
 — yayımlanmış ölçüm olmadığını belirtir. Altyazı çevirisinde kaynak altyazıların zaman aralığı kullanılır.
 
 [Girdiler, ölçüm yöntemi ve motor karşılaştırmaları](../benchmarks.md#offline-throughput)
+
+<a id="opencc-live"></a>
+
+## OpenCC Live · Canlı altyazı, dikte ve toplantılar
+
+Dili ve aygıtı seçin. Önerilen modeli değiştirebilirsiniz. Eksik dosyalar başlatınca indirilir. Her bölümde indirme kaynağını ayrı seçebilirsiniz.
+
+- **Ses ve video** — Oynatmadan önce veya oynatma sırasında uygulamayı seçip altyazıları açın. Sistem sesine diğer uygulamalar ve bildirimler de dahildir. Varsayılan olarak durdurduğunuzda ses ve altyazılar kaydedilmez.
+- **İmleçte dikte** — Mikrofonu ve kısayolu ayarlayın. İmleci alana yerleştirin, kısayolu basılı tutup konuşun. Bıraktığınızda metin bir kez eklenir. Geçiş modunda bitirmek için yeniden basın. Esc iptal eder.
+- **Toplantı dökümü** — Toplantı uygulamasını ve mikrofonunuzu seçin. Aynı sesi iki kez seçmeyin. İzin alıp başlatın. Durdurduktan sonra MP3 ve SRT dosyalarını kaydedin. Video için kaydı önceden açın.
+
+Mikrofon izni verin. macOS’te sistem sesini kaydetmeye ve metin eklemek için Erişilebilirlik erişimine de izin verin.
+
+[Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html#live) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html#live) · [Veri ve yöntem](../live-performance.md)
+
+### Ekrandaki altyazılar
+
+**Qwen3-ASR 0.6B INT8 · 31 min 21 s · EN · 1×** — Son beş dakikada sürekli gecikme artışı görülmedi.
+
+Normal hızda eşleşen cümle sonlarının görünme gecikmesi (P90) · i7-14700KF **1.36 s** · i9-13900HX **1.86 s** · RTX 5090 D v2 **0.68 s** · Apple M5 **0.78 s**.
+
+### İlk metin / Kesin metin / Hesaplama hızı
+
+Motorun saniye cinsinden ortanca gecikmesi, ilk metin için konuşmanın başından, kesin metin için sonundan ölçülür. Hız, ses süresinin hesaplama süresine oranıdır.
+
+| Model | Örnek | i7-14700KF · CPU | RTX 4090 · CUDA | Apple M5 · Metal |
+|---|---|---:|---:|---:|
+| Qwen3-ASR 0.6B INT8 | EN · 121 s | 1.58 / 1.07 / 2.00× | 1.13 / 0.64 / 9.12× | 1.17 / 0.69 / 4.58× |
+| Qwen3-ASR 1.7B INT8 | EN · 121 s | 1.89 / 1.49 / 1.28× | 1.16 / 0.63 / 8.52× | 1.30 / 0.81 / 3.16× |
+| Nemotron 3.5 Streaming 0.6B | EN · 180 s | 1.00 / 0.00* / 5.64× | 1.02 / 0.00* / 4.05× | 1.04 / 0.00* / 4.14× |
+| Rumble-2-Flash 0.5B INT8 | zh-CN · 180 s | 1.78 / 2.40 / 3.97× | 1.80 / 2.46 / 8.19× | 1.69 / 2.38 / 8.59× |
+| Orukeet r3 Q8_0 | EN · 180 s | 1.36 / 0.82 / 1.38× | 1.10 / 0.57 / 5.52× | 0.96 / 0.59 / 4.78× |
+
+\* Eşleşen bölümlerin en az yarısı konuşma bittiğinde kesinleşmişti.
+
+### Aynı modelle karşılaştırma
+
+Qwen3-ASR 1.7B INT8 · Ryzen 7 9850X3D CPU · AISHELL · 180 s · 1× · 8 threads · 1 s · P50 (n=3)
+
+| QuickASR 0.5.0 | OpenCC | Hesaplama hızı | CER |
+|---:|---:|---:|---:|
+| 231.750 s | **142.003 s** | **1.63×** | 4/447 → 4/447 |
 
 <table>
   <tbody>
@@ -196,7 +242,7 @@ OpenCC menüsünü kullanın ve gönderildikten sonra altyazıyı oynatırken ko
 
 ## OpenCC ayarları
 
-Sağ üstteki dişli simgesini seçin. Ayarlar başlığında OpenCC 1.3.0 görünür.
+Sağ üstteki dişli simgesini seçin. Ayarlar başlığında OpenCC 2.0.0 görünür.
 
 - Arayüz dilini seçin veya ana uygulamanın ya da sistemin dilini kullanın. Görünüm sistemi izler.
 - Otomatik, Hugging Face veya ModelScope’u seçin. Her model klasörü kendi kaynağını hatırlar. Yeni klasörler Otomatik ile başlar.
