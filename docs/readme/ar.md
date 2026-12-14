@@ -1,5 +1,7 @@
 # OpenCC
 
+[OpenCC · getopencc.web.app](https://getopencc.web.app)
+
 [English](../../README.md) · [简体中文](zh-CN.md) · [繁體中文](zh-TW.md) · [日本語](ja.md) · [한국어](ko.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Português do Brasil](pt-BR.md) · [Русский](ru.md) · [Українська](uk.md) · **العربية** · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md) · [ไทย](th.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Svenska](sv.md)
 
 OpenCC تطبيق مكتبي يحوّل الكلام إلى ترجمة نصية مؤقتة. يمكنك تشغيله مباشرة أو من تطبيق تحرير أو تشغيل متوافق. تُعالج الملفات المحلية على جهازك بعد تنزيل النماذج المطلوبة.
