@@ -15,7 +15,7 @@ Kies OpenCC voor bestanden en OpenCC Live voor liveondertiteling, dicteren en ve
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/nl/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/nl/macos.html) · [OpenCC 1.3.0 Gebruikershandleiding](https://lindazhang1220-rgb.github.io/OpenCC/nl/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Bekijk de introductievideo van OpenCC" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="Bekijk de introductievideo van OpenCC" width="480">
 </a>
 
 [Bekijk de introductievideo van OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)

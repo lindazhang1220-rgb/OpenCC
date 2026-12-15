@@ -15,7 +15,7 @@
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/hi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/hi/macos.html) · [OpenCC 1.3.0 उपयोगकर्ता मार्गदर्शिका](https://lindazhang1220-rgb.github.io/OpenCC/hi/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="OpenCC का परिचय वीडियो देखें" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="OpenCC का परिचय वीडियो देखें" width="480">
 </a>
 
 [OpenCC का परिचय वीडियो देखें](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)

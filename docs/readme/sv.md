@@ -15,7 +15,7 @@ Välj OpenCC för filer och OpenCC Live för direkttextning, diktering och möte
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/sv/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/sv/macos.html) · [OpenCC 1.3.0 Användarhandbok](https://lindazhang1220-rgb.github.io/OpenCC/sv/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Se introduktionsvideon för OpenCC" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="Se introduktionsvideon för OpenCC" width="480">
 </a>
 
 [Se introduktionsvideon för OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)

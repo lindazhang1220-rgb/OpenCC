@@ -17,7 +17,7 @@ Each workspace keeps its own settings. Finish the task and return home to switch
 [Download OpenCC 2.0.0](https://github.com/lindazhang1220-rgb/OpenCC/releases/tag/v2.0.0) · [Windows guide](https://lindazhang1220-rgb.github.io/OpenCC/windows.html) · [Mac guide](https://lindazhang1220-rgb.github.io/OpenCC/macos.html) · [Supported models](#supported-models) · [Host integrations](#supported-hosts) · [Build from source](#build-from-source)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Watch the OpenCC trailer" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="Watch the OpenCC trailer" width="480">
 </a>
 
 [Watch the OpenCC trailer](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)

@@ -15,7 +15,7 @@ Dosyalar için OpenCC’yi, canlı altyazı, dikte ve toplantılar için OpenCC 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/tr/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/tr/macos.html) · [OpenCC 1.3.0 Kullanım kılavuzu](https://lindazhang1220-rgb.github.io/OpenCC/tr/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="OpenCC tanıtım videosunu izleyin" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="OpenCC tanıtım videosunu izleyin" width="480">
 </a>
 
 [OpenCC tanıtım videosunu izleyin](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)

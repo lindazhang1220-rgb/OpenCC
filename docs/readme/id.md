@@ -15,7 +15,7 @@ Pilih OpenCC untuk berkas atau OpenCC Live untuk takarir langsung, dikte, dan ra
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/id/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/id/macos.html) · [OpenCC 1.3.0 Panduan pengguna](https://lindazhang1220-rgb.github.io/OpenCC/id/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Tonton video pengenalan OpenCC" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="Tonton video pengenalan OpenCC" width="480">
 </a>
 
 [Tonton video pengenalan OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)

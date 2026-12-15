@@ -15,7 +15,7 @@ Chọn OpenCC để xử lý tệp hoặc OpenCC Live để xem phụ đề tr�
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/vi/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/vi/macos.html) · [OpenCC 1.3.0 Hướng dẫn sử dụng](https://lindazhang1220-rgb.github.io/OpenCC/vi/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Xem video giới thiệu OpenCC" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="Xem video giới thiệu OpenCC" width="480">
 </a>
 
 [Xem video giới thiệu OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)

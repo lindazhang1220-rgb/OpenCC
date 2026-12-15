@@ -15,7 +15,7 @@ Escolha OpenCC para arquivos e OpenCC Live para legendas ao vivo, ditado e reuni
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/macos.html) · [OpenCC 1.3.0 Manual do usuário](https://lindazhang1220-rgb.github.io/OpenCC/pt-BR/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Assista ao vídeo de apresentação do OpenCC" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="Assista ao vídeo de apresentação do OpenCC" width="480">
 </a>
 
 [Assista ao vídeo de apresentação do OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)

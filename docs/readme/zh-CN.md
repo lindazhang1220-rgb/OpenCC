@@ -17,7 +17,7 @@ OpenCC 2.0.0 在一台电脑上提供两种工作方式。处理已有文件，�
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/macos.html) · [OpenCC 2.0.0 用户手册](https://lindazhang1220-rgb.github.io/OpenCC/zh-CN/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="观看 OpenCC 宣传视频" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="观看 OpenCC 宣传视频" width="480">
 </a>
 
 [观看 OpenCC 宣传视频](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)

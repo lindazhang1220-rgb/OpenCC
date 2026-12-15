@@ -15,7 +15,7 @@ Elige OpenCC para archivos y OpenCC Live para subtítulos en directo, dictado y 
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/es/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/es/macos.html) · [OpenCC 1.3.0 Manual de usuario](https://lindazhang1220-rgb.github.io/OpenCC/es/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="Ver el video de presentación de OpenCC" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="Ver el video de presentación de OpenCC" width="480">
 </a>
 
 [Ver el video de presentación de OpenCC](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)

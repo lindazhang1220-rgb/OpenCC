@@ -15,7 +15,7 @@
 [Windows](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/windows.html) · [macOS](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/macos.html) · [OpenCC 2.0.0 使用手冊](https://lindazhang1220-rgb.github.io/OpenCC/zh-TW/)
 
 <a href="https://lindazhang1220-rgb.github.io/OpenCC/trailer.html">
-  <img src="https://i.ytimg.com/vi/zuknzWhCeNE/maxresdefault.jpg" alt="觀看 OpenCC 宣傳影片" width="480">
+  <img src="https://i.ytimg.com/vi/1AtGWa-nVCc/sddefault.jpg" alt="觀看 OpenCC 宣傳影片" width="480">
 </a>
 
 [觀看 OpenCC 宣傳影片](https://lindazhang1220-rgb.github.io/OpenCC/trailer.html)
